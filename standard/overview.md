@@ -170,6 +170,48 @@ The standard must not inherently favor:
 
 Architectural and implementation choices are evaluated according to their suitability, security, correctness, reliability, and applicable requirements.
 
+### 11.1. Outcome-Based Evaluation
+
+ARS primarily evaluates required outcomes and security properties rather than implementation mechanisms.
+
+Different implementation approaches may satisfy the same criterion when they demonstrably provide equivalent outcomes under the applicable requirements, threat model, and operating conditions.
+
+The number of implementation mechanisms available for achieving the same outcome must not, by itself, increase the capability assessment.
+
+Mechanism-specific requirements apply where the evaluated product implements the corresponding mechanism or claims conformance with an applicable specification.
+
+Technology neutrality must not be used to exempt a product from applicable security, correctness, reliability, interoperability, or functional requirements.
+
+Architectural limitations must be evaluated through their observable consequences rather than through architectural preferences.
+
+Applicability and required outcomes must be defined independently of the product being evaluated.
+
+### 11.2. Equivalence and Standards Conformance
+
+ARS distinguishes functional equivalence, security equivalence, interoperability, and standards conformance.
+
+Alternative approaches may satisfy outcome-based criteria when sufficient evidence demonstrates that the required functional or security properties are achieved under the applicable threat model and operating conditions.
+
+Functional equivalence does not establish security equivalence.
+
+Functional or security equivalence does not establish interoperability or standards conformance.
+
+Where a criterion explicitly evaluates conformance with a specification, its applicable normative requirements must be satisfied.
+
+No implementation approach must be presumed secure or insecure solely because it is standardized, proprietary, widely adopted, novel, familiar, or unfamiliar.
+
+The required evidence must be proportionate to the evaluated claims, security assumptions, complexity, and applicable risks.
+
+Established industry analysis may contribute to the available evidence but must not replace implementation-specific verification.
+
+Alternative approaches must not receive equivalence credit solely on the basis of product claims, terminology, or architectural similarity.
+
+Equivalence requirements must be defined independently of the evaluated product and must not be weakened to accommodate its implementation.
+
+A demonstrated equivalence for one criterion must not automatically establish equivalence for other criteria or for an entire specification.
+
+The assessment must preserve the distinction between verified equivalence, demonstrated deficiencies, and insufficient evidence.
+
 ## 12. Evaluation Limitations
 
 ARS evaluations represent the available evidence at a particular point in time.

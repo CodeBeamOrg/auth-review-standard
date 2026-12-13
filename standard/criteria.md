@@ -34,6 +34,8 @@ An atomic criterion must evaluate one independently assessable requirement or ou
 
 A criterion must not combine unrelated capabilities, security properties, reliability guarantees, or experience characteristics into a single assessment.
 
+Criterion authors must specify the property, material paths or conditions, and any stricter evidence requirement needed to distinguish anchors. Use the governing evidence and configuration rules directly for shared procedures. Lists of verification methods identify suitable approaches unless the criterion explicitly requires a particular method and justifies it for the property.
+
 A criterion may require multiple verification activities where those activities are necessary to establish the same required outcome.
 
 Atomicity concerns the evaluated requirement rather than the number of verification steps.
@@ -746,6 +748,8 @@ The assessment-scope configuration scope MUST preserve the explicitly establishe
 The selected-configurations scope MUST identify the configuration conditions governing selection.
 
 The all-applicable-configurations scope MUST include all configurations applicable to the assessed requirement within the governing assessment boundaries.
+
+Identify material instances and reuse property-specific evidence using the [effective configuration rules](applicability.md#effective-configuration). This preserves all applicable configurations while allowing equivalent configurations to share an evidence record.
 
 Configuration scope MUST NOT override criterion applicability.
 

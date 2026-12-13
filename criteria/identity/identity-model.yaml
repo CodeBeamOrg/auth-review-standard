@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.0"
+catalog_version: "0.1.1"
 
 catalog_id: CAT-IDN-01
 
@@ -26,19 +26,20 @@ dependencies:
   schemas:
     criterion: "0.1.0"
 
-  taxonomy: "0.1.0"
+  taxonomy: "0.1.1"
 
   vocabulary:
-    RSP: "0.1.0"
-    CAP: "0.1.0"
+    RSP: "0.1.1"
+    CAP: "0.1.1"
     SEC: "0.1.0"
     THR: "0.1.0"
-    VFM: "0.1.0"
+    VFM: "0.1.1"
 
-  security_gates: "0.1.0"
+  security_gates: "0.1.1"
 
 limitations:
   - This draft pilot covers the five IDN.01 topics. Its scoring anchors and applicability rules require maintainer and pilot-assessment review.
+  - Apply the governing Standard Assessment evidence, applicability, and material instance rules. Verification methods identify suitable approaches subject to each criterion minimum and security-critical evidence requirements.
   - Does not prescribe a particular identity representation or persistence model.
   - Does not universally require support for every identity type.
   - Does not independently establish real-world identity proofing.
@@ -51,7 +52,7 @@ criteria:
   # ============================================================
 
   - id: IDN-01-C-001
-    revision: 1
+    revision: 2
     title: Human Identity Representation
     status: draft
 
@@ -150,13 +151,10 @@ criteria:
         - Availability to applicable identity-dependent operations.
         - Coverage of the required human identity scope.
 
-      minimum_evidence: >
-        Evidence must establish the required human
-        identity scope and demonstrate whether the
-        product provides an implemented representation
-        usable by applicable identity-dependent
-        operations. A product declaration alone is
-        insufficient to establish full satisfaction.
+      minimum_evidence: >-
+        Trace each required human subject type through its supported representation and relevant
+        identity-dependent interaction. Establish any unsupported required type from the bounded
+        delivery inventory.
 
       verification_methods:
         - documentation-inspection
@@ -217,7 +215,7 @@ criteria:
   # ============================================================
 
   - id: IDN-01-C-002
-    revision: 1
+    revision: 2
     title: Non-Human Identity Representation
     status: draft
 
@@ -317,14 +315,10 @@ criteria:
         - Availability to applicable identity-dependent operations.
         - Coverage of the required non-human identity types.
 
-      minimum_evidence: >
-        Evidence must establish the required
-        non-human identity scope and demonstrate
-        whether the product provides functional
-        representations for the required subject
-        types. Merely naming a service account,
-        application, device, workload, or agent
-        capability does not establish satisfaction.
+      minimum_evidence: >-
+        Trace each required non-human subject type through its representation and applicable
+        operation. Establish whether the supported path represents a distinct subject and identify
+        unsupported required types.
 
       verification_methods:
         - documentation-inspection
@@ -382,7 +376,7 @@ criteria:
       critical_verification: false
 
   - id: IDN-01-Q-001
-    revision: 2
+    revision: 3
     title: Non-Human Identity Attribution
     status: draft
 
@@ -494,16 +488,10 @@ criteria:
         - Correct attribution across relevant representation transformations.
         - Prevention of unintended subject substitution.
 
-      minimum_evidence: >
-        Evidence must establish the applicable
-        subject relationships and identify where
-        attribution distinctions are required.
-        Full satisfaction requires sufficient
-        verification of relevant representation
-        paths and transformations. A sufficiently
-        verified counterexample may establish
-        non-satisfaction without exhaustive
-        verification of the remaining scope.
+      minimum_evidence: >-
+        Trace acting and represented subject bindings through each material transformation and
+        consumption path. Establish whether the two subjects remain distinguishable when both are
+        required.
 
       verification_methods:
         - documentation-inspection
@@ -615,7 +603,7 @@ criteria:
   # ============================================================
 
   - id: IDN-01-C-003
-    revision: 1
+    revision: 2
     title: Identity Representation Extensibility
     status: draft
 
@@ -727,17 +715,10 @@ criteria:
         - Availability of extended representations to applicable identity-dependent operations.
         - Demonstrable coverage of required extension outcomes.
 
-      minimum_evidence: >
-        Evidence must establish the required
-        extension outcomes and demonstrate the
-        functional availability of corresponding
-        supported extension mechanisms. Full
-        satisfaction requires sufficient evidence
-        for every required extension outcome.
-        Partial satisfaction requires evidence
-        establishing both supported and unmet
-        required outcomes. An extension interface
-        or product declaration alone is insufficient.
+      minimum_evidence: >-
+        Trace each required extension or adaptation outcome through a supported usable mechanism and
+        its consumer. Score partial satisfaction only when both supported and unmet outcomes are
+        established.
 
       verification_methods:
         - documentation-inspection
@@ -797,7 +778,7 @@ criteria:
 
   
   - id: IDN-01-Q-002
-    revision: 2
+    revision: 3
     title: Identity Representation Consistency
     status: draft
 
@@ -909,17 +890,9 @@ criteria:
         - Preservation of required semantics during representation transformations.
         - Explicit handling of unsupported or ambiguous representations.
 
-      minimum_evidence: >
-        Evidence must establish the required
-        identity semantics and identify applicable
-        representation interfaces and transformations.
-        Full satisfaction requires sufficient
-        verification that those semantics are
-        preserved throughout the evaluated scope.
-        A sufficiently verified counterexample
-        may establish non-satisfaction without
-        exhaustive verification of the remaining
-        representation paths.
+      minimum_evidence: >-
+        Identify the identity semantics and trace their preservation across material interfaces and
+        transformations, including delegated boundaries.
 
       verification_methods:
         - documentation-inspection
@@ -1006,7 +979,7 @@ criteria:
         - identity-integrity
 
   - id: IDN-01-E-001
-    revision: 2
+    revision: 3
     title: Identity Model Usability
     status: draft
     classification:
@@ -1071,20 +1044,14 @@ criteria:
           interaction. The intended consumer can complete each applicable task and distinguish the
           result from relevant unsuccessful outcomes using supported guidance and feedback.
       minimum_evidence: >-
-        Before execution, record intended actors, prerequisites, interfaces, tasks and expected
-        outcomes. Run the documented workflow as the intended actor, with the stated prerequisites and
-        without reviewer coaching. Retain the steps and the observations that let the actor identify
-        the outcome. A reported failure must be reproduced or corroborated and attributable to the
-        supported workflow. A verified violation in an applicable instance supports 0. If neither a
-        violation nor full satisfaction is established, record insufficient evidence.
+        Walk through defining and consuming a supported identity representation under the Experience
+        verification rules. Trace guidance and feedback for an unsuccessful representation task.
       verification_methods:
+        - workflow-assessment
         - interface-inspection
-        - behavioral-verification
-        - positive-functional-testing
-        - negative-functional-testing
       positive_conditions:
         - >-
-          Perform the applicable task and verify the actor can identify the result from the provided
+          Trace the applicable task and how the actor can identify the result from the provided
           interface and guidance.
       boundary_conditions:
         - >-
@@ -1092,7 +1059,7 @@ criteria:
           if the actor is expected to use one.
       negative_conditions:
         - >-
-          Observe the feedback for a relevant unsuccessful outcome and compare it with the successful
+          Trace the feedback for a relevant unsuccessful outcome and compare it with the successful
           result.
     equivalence:
       allowed: true
@@ -1115,7 +1082,7 @@ criteria:
   # Identity Uniqueness and Stability
 
   - id: IDN-01-C-004
-    revision: 1
+    revision: 2
     title: Stable Identity Identification
     status: draft
     classification:
@@ -1166,10 +1133,8 @@ criteria:
           Each required interaction can obtain or consume the applicable continuity reference and use
           it for a subsequent identity-dependent operation.
       minimum_evidence: >-
-        Identify the required intervals, interactions and identity classes. Verify each required
-        obtain-and-use contract or establish an unsupported interaction from the supported interface
-        and product behavior. A verified violation in an applicable instance supports 0. If neither a
-        violation nor full satisfaction is established, record insufficient evidence.
+        Identify required intervals, interactions, and subject types. Trace how each supported
+        obtain-and-use contract supplies continuity or establish the unsupported required interaction.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1200,7 +1165,7 @@ criteria:
       relevant: false
       critical_verification: false
   - id: IDN-01-Q-003
-    revision: 1
+    revision: 2
     title: Identity Reference Uniqueness
     status: draft
     classification:
@@ -1255,13 +1220,9 @@ criteria:
           All applicable assignment paths preserve a single assigned identity per effective reference
           in each namespace, including when attempted assignments conflict.
       minimum_evidence: >-
-        Identify the effective namespace and equality rules. Corroborate enforcement across all
-        assignment paths by inspecting effective implementation or configuration, or by equivalent
-        assurance evidence. Verify material conflicts, including overlapping assignments when
-        supported. A missing reference capability alone establishes neither a violation nor
-        enforcement of the assignment invariant. A verified violation in an applicable instance
-        supports 0. If neither a violation nor full satisfaction is established, record insufficient
-        evidence.
+        Establish effective namespaces and equality rules. Trace enforcement across assignment paths,
+        including resulting behavior under material conflicts such as overlapping assignments. Use
+        targeted verification where effective conflict behavior remains uncertain.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1310,7 +1271,7 @@ criteria:
             A duplicate assignment causes an incorrect identity association and an unauthorized
             security outcome.
   - id: IDN-01-Q-004
-    revision: 1
+    revision: 2
     title: Identity Reference Stability
     status: draft
     classification:
@@ -1367,12 +1328,8 @@ criteria:
           Applicable transitions preserve the original binding throughout validity. Retirement and
           reuse, where supported, prevent old references from binding to a replacement identity.
       minimum_evidence: >-
-        Establish the required lifetime and transition semantics from the assessment scope and
-        interface contract. Verify before-and-after bindings on each material transition path,
-        including retained references after expiration or retirement where applicable. Corroborate the
-        coverage using effective implementation, configuration or equivalent assurance evidence. A
-        verified violation in an applicable instance supports 0. If neither a violation nor full
-        satisfaction is established, record insufficient evidence.
+        Establish required lifetimes and transition semantics. Trace before-and-after bindings,
+        including handling of retained references after expiration or retirement where applicable.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1415,7 +1372,7 @@ criteria:
             A changed reference binding causes an incorrect identity association and an unauthorized
             security outcome.
   - id: IDN-01-Q-006
-    revision: 1
+    revision: 2
     title: Identity Resolution Integrity
     status: draft
     classification:
@@ -1464,10 +1421,8 @@ criteria:
           Valid references resolve to the intended in-boundary identity, and unresolved, ambiguous,
           out-of-boundary or unreliable results do not produce a usable identity.
       minimum_evidence: >-
-        Establish the resolution contract, binding and namespace selection for each applicable path.
-        Verify correct resolution and supported no-result or failure semantics. Corroborate delegated
-        results at the product boundary. A verified violation in an applicable instance supports 0. If
-        neither a violation nor full satisfaction is established, record insufficient evidence.
+        Trace namespace selection, binding, resolution, and no-result or failure handling for each
+        material path. Include retained validation and interpretation of delegated results.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1510,7 +1465,7 @@ criteria:
             Incorrect identity association produces an unauthorized security outcome within the
             evaluated identity boundary.
   - id: IDN-01-E-002
-    revision: 2
+    revision: 3
     title: Identity Reference Usability
     status: draft
     classification:
@@ -1570,20 +1525,15 @@ criteria:
           and distinguish the result from relevant unsuccessful outcomes using supported guidance and
           feedback.
       minimum_evidence: >-
-        Before execution, record intended actors, prerequisites, interfaces, tasks and expected
-        outcomes. Run the documented workflow as the intended actor, with the stated prerequisites and
-        without reviewer coaching. Retain the steps and the observations that let the actor identify
-        the outcome. A reported failure must be reproduced or corroborated and attributable to the
-        supported workflow. A verified violation in an applicable instance supports 0. If neither a
-        violation nor full satisfaction is established, record insufficient evidence.
+        Walk through selecting and using the canonical reference under the Experience verification
+        rules. Trace how the consumer identifies the intended namespace, validity conditions, and
+        unsuccessful outcomes where relevant.
       verification_methods:
+        - workflow-assessment
         - interface-inspection
-        - behavioral-verification
-        - positive-functional-testing
-        - negative-functional-testing
       positive_conditions:
         - >-
-          Perform the applicable task and verify the actor can identify the result from the provided
+          Trace the applicable task and how the actor can identify the result from the provided
           interface and guidance.
       boundary_conditions:
         - >-
@@ -1591,7 +1541,7 @@ criteria:
           distinguishes them.
       negative_conditions:
         - >-
-          Observe the feedback for a relevant unsuccessful outcome and compare it with the successful
+          Trace the feedback for a relevant unsuccessful outcome and compare it with the successful
           result.
     equivalence:
       allowed: true
@@ -1614,7 +1564,7 @@ criteria:
   # External Identity References
 
   - id: IDN-01-C-005
-    revision: 1
+    revision: 2
     title: External Identity Referencing
     status: draft
     classification:
@@ -1662,10 +1612,9 @@ criteria:
           Every required local interaction can use a reference to the intended externally maintained
           identity.
       minimum_evidence: >-
-        Establish required external authorities and local interactions, then observe a reference being
-        made available to each required interaction or verify an unsupported required path. A verified
-        violation in an applicable instance supports 0. If neither a violation nor full satisfaction
-        is established, record insufficient evidence.
+        Identify separately authoritative namespaces and required local interactions. Trace how a
+        supported integration supplies each interaction with a usable authority-bound reference, or
+        establish the unsupported required path.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1691,7 +1640,7 @@ criteria:
       relevant: false
       critical_verification: false
   - id: IDN-01-Q-007
-    revision: 1
+    revision: 2
     title: External Identity Reference Integrity
     status: draft
     classification:
@@ -1743,10 +1692,9 @@ criteria:
           All applicable paths preserve the intended authority and subject binding, including
           rejection or safe non-use when the binding cannot be established.
       minimum_evidence: >-
-        Identify authority, namespace and subject semantics for each supported or required path.
-        Verify binding through ingestion and consumption, including a same-subject-value case across
-        distinct authorities when applicable. A verified violation in an applicable instance supports
-        0. If neither a violation nor full satisfaction is established, record insufficient evidence.
+        Trace authority, namespace, and subject binding through ingestion and use. Cover equivalent
+        subject values from distinct authorities when applicable, implicit authority binding, and
+        handling of ambiguous references.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1789,7 +1737,7 @@ criteria:
             A reference bound to an incorrect external authority or subject causes an unauthorized
             security outcome.
   - id: IDN-01-Q-008
-    revision: 1
+    revision: 2
     title: External Identity Association Integrity
     status: draft
     classification:
@@ -1843,10 +1791,9 @@ criteria:
           Every applicable transition takes effect only after its applicable authorization and trust
           conditions are met, including retries, competing transitions and partial failures.
       minimum_evidence: >-
-        Establish the authorized actors, authoritative external binding and transition rules. Verify
-        enforcement across exposed transition paths, including paths through delegated components.
-        Inspect resulting association state. A verified violation in an applicable instance supports
-        0. If neither a violation nor full satisfaction is established, record insufficient evidence.
+        Identify actors, authoritative bindings, and transition rules. Trace retained validation,
+        enforcement, and resulting association state across material transitions including delegated
+        paths.
       verification_methods:
         - interface-inspection
         - behavioral-verification
@@ -1895,7 +1842,7 @@ criteria:
             An association transition violates an applicable trust or authorization condition and
             produces an unauthorized security outcome.
   - id: IDN-01-E-003
-    revision: 2
+    revision: 3
     title: External Identity Reference Usability
     status: draft
     classification:
@@ -1954,26 +1901,21 @@ criteria:
           applicable task and distinguish the result from relevant unsuccessful outcomes using
           supported guidance and feedback.
       minimum_evidence: >-
-        Before execution, record intended actors, prerequisites, interfaces, tasks and expected
-        outcomes. Run the documented workflow as the intended actor, with the stated prerequisites and
-        without reviewer coaching. Retain the steps and the observations that let the actor identify
-        the outcome. A reported failure must be reproduced or corroborated and attributable to the
-        supported workflow. A verified violation in an applicable instance supports 0. If neither a
-        violation nor full satisfaction is established, record insufficient evidence.
+        Walk through using the supported external reference under the Experience verification rules.
+        Trace how the consumer determines effective authority and distinguishes successful, unknown,
+        and ambiguous outcomes where applicable.
       verification_methods:
+        - workflow-assessment
         - interface-inspection
-        - behavioral-verification
-        - positive-functional-testing
-        - negative-functional-testing
       positive_conditions:
         - >-
-          Perform the applicable task and verify the actor can identify the result from the provided
+          Trace the applicable task and how the actor can identify the result from the provided
           interface and guidance.
       boundary_conditions:
         - Verify material workflow differences between configured authorities and consumer interfaces.
       negative_conditions:
         - >-
-          Observe the feedback for a relevant unsuccessful outcome and compare it with the successful
+          Trace the feedback for a relevant unsuccessful outcome and compare it with the successful
           result.
     equivalence:
       allowed: true

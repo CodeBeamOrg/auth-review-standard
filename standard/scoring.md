@@ -1447,8 +1447,8 @@ ARS defines the following initial numerical result publication states.
 
 | State | Meaning |
 |---|---|
-| Unavailable | No sufficiently established numerical result exists |
-| Provisional | A numerical result exists but publication requirements remain unmet |
+| Unavailable | A headline assessment score cannot be reported. An observed subset score and bounds may still be available |
+| Provisional | The observed score meets the reporting floor in Section 19.4 and one or more qualification requirements are unmet |
 | Qualified | The result satisfies the applicable publication thresholds but retains unresolved scope or evidence limitations permitted by those thresholds |
 | Complete | All applicable criteria within the defined result scope have sufficiently established scores |
 
@@ -1485,21 +1485,17 @@ A sufficiently verified high score may qualify for publication while having a Fa
 
 ### 19.4. Provisional Results
 
-A result must remain Provisional where applicable publication thresholds are not satisfied.
+Use the Section 10 Observed Score as the provisional assessment score when qualification requirements are unmet and all of the following hold, using unrounded values:
 
-Provisional results may be reported for transparency.
+- The observed score exists.
+- Assigned criteria account for strictly more than half of the effective weight and strictly more than half of the criterion count.
+- Each material aggregation area has an assigned criterion within that area. Material areas use the same scope rules as qualification, including each applicable domain-dimension cell. A confirmed non-applicable area is excluded.
 
-They must clearly identify:
+With unresolved applicability, apply the two coverage and material-area checks in every admissible nonempty applicability scenario under Section 12.8, retaining unresolved criteria as unassigned where assumed applicable. If the scenario inventory or its coverage cannot be established, the headline score is Unavailable. Report a provisional point estimate, if eligible, as the observed score of the confirmed applicable scope, clearly labeled conditional. Report scenario-envelope bounds when all admissible scenarios are accounted for. Otherwise report confirmed-scope bounds as conditional and identify what remains outside them.
 
-- Observed Score.
-- Verification Coverage.
-- Score Uncertainty Range.
-- Unresolved applicability.
-- Material evidence limitations.
-- Security Gate Status.
-- Unmet publication requirements.
+The majority rule gives the evaluated portion more influence than the unresolved portion by both criterion count and effective weight. The material-area rule prevents a favorable score in one area from representing a wholly unassessed area. These conditions are a reporting floor and do not make the evaluated subset statistically representative. With fixed applicability and unrestricted unknown scores, the weight rule limits the range width to less than 50 points. Retain the qualification thresholds in Section 19.2 and calibrate the reporting floor against independent pilot assessments.
 
-Provisional results must not be represented as complete or qualified product ratings.
+If the floor fails, report the headline as Unavailable. A computable Observed Score may appear in the evidence breakdown as a diagnostic for the scored subset, alongside coverage and bounds. Report the applicable scope, counts of scored and unassigned criteria, applicability resolution, weighted and count-based coverage, evidence confidence, verification limitations, deterministic uncertainty bounds, qualification status and unmet requirements, and independent Security Gate outcomes. Use the [Standard Assessment report structure](../assessment/standard-assessment.md#report).
 
 ### 19.5. Qualified Results
 
@@ -1886,7 +1882,7 @@ LowerBound = 65
 UpperBound = 85
 ```
 
-The result must be reported as a Provisional Observed Score with its uncertainty range.
+If these criteria cover all material areas, report 81.25 as the Provisional assessment score with its uncertainty range. Otherwise report the headline as Unavailable and retain 81.25 as the diagnostic Observed Score.
 
 Criterion E must not be assigned a zero score.
 
@@ -2189,10 +2185,10 @@ Publication status MUST describe the completeness and evidential qualification o
 
 Publication status MUST be derived from validated assessment results using the following precedence:
 
-1. **Unavailable:** No eligible observed score can be calculated.
+1. **Unavailable:** No observed score exists or the observed score fails the reporting floor in Section 19.4.
 2. **Complete:** All applicable criteria are sufficiently evidenced and assigned satisfaction results, all applicability decisions are resolved, and all applicable publication requirements are satisfied.
 3. **Qualified:** An eligible observed score exists and all minimum publication requirements are satisfied, but the assessment is not complete.
-4. **Provisional:** An eligible observed score exists, but one or more qualification requirements remain unsatisfied or unresolved.
+4. **Provisional:** The observed score meets the reporting floor in Section 19.4 and one or more qualification requirements remain unsatisfied or unresolved.
 
 Invalid assessment records MUST be rejected or corrected before publication status is assigned.
 

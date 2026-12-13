@@ -853,9 +853,11 @@
           "$ref": "#/$defs/nonEmptyStringList"
         },
         "minimum_evidence": {
+          "description": "Property-specific evidence needed to distinguish the permitted anchors, including any justified method requirements.",
           "$ref": "#/$defs/nonEmptyString"
         },
         "verification_methods": {
+          "description": "Suitable methods under the governing evidence rules and the criterion minimum. Listing a method does not independently make it mandatory.",
           "$ref": "#/$defs/verificationMethodList"
         },
         "verification_paths": {

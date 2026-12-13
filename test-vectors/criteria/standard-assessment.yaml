@@ -1,0 +1,231 @@
+schema_version: 0.1.0
+vector_version: 0.1.0
+suite_id: TV-CRT-STANDARD-ASSESSMENT
+title: Standard Assessment evidence and scope
+description: Focused synthetic regression cases for Standard Assessment.
+status: draft
+dependencies:
+  standard: 0.1.0
+vectors:
+  - id: TV-CRT-601
+    title: Source inspection establishes representation
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: IDN-01-C-001
+      evidence: >-
+        A public human account entry point resolves a configured implementation whose source maps a
+        distinct subject through the persistence and consumption path. The versioned defaults and
+        adverse paths agree with the contract. No runtime checks were run.
+    expected:
+      score: 4
+      evidence: inspected-implementation
+      executed: false
+  - id: TV-CRT-602
+    title: An isolated implementation fragment leaves satisfaction unassigned
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: IDN-01-Q-002
+      evidence: >-
+        A model class has an identity field. Registration and a separately distributed effective
+        mapper are unavailable. It is unclear whether the required semantics survive serialization.
+    expected:
+      score: null
+      evidence: insufficient
+  - id: TV-CRT-603
+    title: A declared required subject type is unsupported
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/applicability.md
+        version: 0.1.0
+        section: 7.7 and 7.8
+    input:
+      criterion: IDN-01-C-002
+      evidence: >-
+        The scoped contract undertakes both device and workload subjects. A bounded inventory
+        establishes that the device credential attaches to a human record and has no distinct
+        subject representation. Workload support is present.
+    expected:
+      applicability: applicable
+      score: 0
+  - id: TV-CRT-604
+    title: An inspected test artifact does not resolve effective runtime behavior
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: IDN-01-Q-003
+      evidence: >-
+        A uniqueness test describes overlap cases. There are no execution records. The active data
+        adapter and its transactional guarantees are undisclosed, so inspection cannot establish the
+        overlap outcome.
+    expected:
+      score: null
+      test_artifact_inspected: true
+      test_executed: false
+  - id: TV-CRT-605
+    title: The bounded scope genuinely excludes a non-human requirement
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/applicability.md
+        version: 0.1.0
+        section: 7.7 and 7.8
+    input:
+      criterion: IDN-01-C-002
+      evidence: >-
+        The assessment is of a human identity framework. Supported interfaces, scenarios, and
+        integration inventories confirm there is no non-human identity responsibility or included
+        independent requirement.
+    expected:
+      applicability: not-applicable
+      score: null
+  - id: TV-CRT-606
+    title: Native and modular delivery satisfy the same capability
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/profiles.md
+        version: 0.1.0
+        section: '4.2'
+    input:
+      criterion: IDN-01-C-004
+      evidence: >-
+        Compare a native identity handle with a compatible maintained package providing the same
+        supported obtain-and-use contract and continuity interval across all required interactions.
+    expected:
+      native_score: 4
+      modular_score: 4
+  - id: TV-CRT-607
+    title: A compatible maintained third-party integration establishes external reference capability
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/profiles.md
+        version: 0.1.0
+        section: '4.2'
+    input:
+      criterion: IDN-01-C-005
+      evidence: >-
+        A compatible maintained third-party plugin supplies scoped references from a separately
+        governed namespace to every required interaction through a supported registration and
+        documented prerequisites.
+    expected:
+      score: 4
+      delivery: community-provided
+  - id: TV-CRT-608
+    title: An extension point alone fails a required external capability
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/profiles.md
+        version: 0.1.0
+        section: '4.2'
+    input:
+      criterion: IDN-01-C-005
+      evidence: >-
+        An external reference interaction is required. The bounded inventory confirms that its only
+        proposed integration is an interface with no compatible usable implementation.
+    expected:
+      applicability: applicable
+      score: 0
+  - id: TV-CRT-609
+    title: Provider guarantees do not pass a retained gate
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/security-gates.md
+        version: 0.1.0
+        section: 16 and 17
+    input:
+      criterion: GATE-IDENTITY-CONFUSION
+      evidence: >-
+        A provider establishes authoritative subject identifiers. The product's retained
+        interpretation and binding paths are inaccessible and no equivalent evidence covers them.
+    expected:
+      gate: undetermined
+  - id: TV-CRT-610
+    title: Shared representation evidence covers distinct authentication modes
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/applicability.md
+        version: 0.1.0
+        section: Effective Configuration
+    input:
+      criterion: IDN-01-Q-002
+      evidence: >-
+        Two supported modes use identical effective mapping, storage, and representation semantics.
+        The relevant equivalence is traced. Their separate authentication resolution paths do not
+        affect this criterion.
+    expected:
+      material_instances: 1
+      score: 4
+  - id: TV-CRT-611
+    title: Distinct resolution paths need separate coverage
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      criterion: IDN-01-Q-006
+      evidence: >-
+        One supported resolver has sufficient evidence for 4. Another uses a distinct unchecked
+        namespace-selection path. No violation or satisfaction has been established for the second
+        path.
+    expected:
+      material_instances: 2
+      score: null
+      atomic_bounds:
+        - 0
+        - 4
+  - id: TV-CRT-612
+    title: A supported workflow walkthrough establishes the minimum Experience outcome
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/dimensions.md
+        version: 0.1.0
+        section: '6.10'
+    input:
+      criterion: IDN-01-E-002
+      evidence: >-
+        A competent integrator can select and use the canonical reference from documented
+        prerequisites, a supported example, and feedback traceable through the interface for both
+        successful use and invalid input. Actual task execution did not occur.
+    expected:
+      score: 4
+      workflow: inspected
+      consumer_observation: false
+  - id: TV-CRT-613
+    title: Separate storage under the same authority does not establish external referencing
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/vocabulary.md
+        version: 0.1.0
+        section: '6.2'
+    input:
+      criterion: IDN-01-E-003
+      evidence: >-
+        An application-owned subject is adapted in place. Profile rows and credential records are
+        stored separately under the same authority. The bounded inventory confirms no external
+        authority reference paths.
+    expected:
+      applicability: not-applicable
+      score: null

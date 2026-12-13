@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schemas/vocabulary.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.0"
+catalog_version: "0.1.1"
 
 category: VFM
 
@@ -436,7 +436,7 @@ entries:
       - Penalizing a programmatic product solely for lacking a graphical interface.
 
   - key: workflow-assessment
-    revision: 1
+    revision: 2
     title: Workflow Assessment
     status: draft
     definition: >
@@ -452,6 +452,7 @@ entries:
       - Perform identity administration tasks.
       - Investigate and resolve configuration errors.
       - Execute supported recovery and maintenance workflows.
+      - Trace a representative task and its feedback using supported guidance and interface evidence.
       - Evaluate the discoverability of secure integration guidance.
       - Examine whether common mistakes are prevented or clearly communicated.
     limitations:
@@ -460,7 +461,7 @@ entries:
       - Necessary security requirements must not be penalized merely for adding complexity.
       - Evaluated consumer roles and prerequisites must be identified.
       - A successful expert workflow may not establish suitability for other intended consumers.
-      - Documentation-only workflow review must be distinguished from actual task execution.
+      - An inspected walkthrough must be distinguished from actual task execution and consumer observation.
     non_examples:
       - Ranking integration quality solely by lines of code.
       - Assuming graphical interfaces are superior to programmatic interfaces.

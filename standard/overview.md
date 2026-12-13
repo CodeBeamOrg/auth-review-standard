@@ -8,6 +8,8 @@ Auth Review Standard (ARS) defines a structured methodology for evaluating authe
 
 The standard aims to make evaluations transparent, consistent, reproducible, and meaningful across different product types and technology ecosystems.
 
+[Standard Assessment](../assessment/standard-assessment.md) is the default review mode for product assessments.
+
 ## 2. Evaluation Architecture
 
 ARS consists of three complementary assessment components:

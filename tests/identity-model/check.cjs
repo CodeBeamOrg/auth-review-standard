@@ -171,6 +171,9 @@ function evaluate(node, facts) {
   return results.includes(true) ? true : results.includes(null) ? null : false;
 }
 const tests = [
+  ['IDN-01-C-002', { 'required-capability:non-human-identity-representation': true, 'implemented-capability:non-human-identity-representation': false }, true],
+  ['IDN-01-C-002', { 'required-capability:non-human-identity-representation': false, 'implemented-capability:non-human-identity-representation': false }, false],
+  ['IDN-01-E-003', { 'responsibility:external-identity-reference-consumer-support': true, 'implemented-capability:external-identity-referencing': true }, true],
   ['IDN-01-C-004', { 'required-capability:stable-identity-identification': true, 'implemented-capability:stable-identity-identification': false }, true],
   ['IDN-01-C-005', { 'required-capability:external-identity-referencing': true, 'implemented-capability:external-identity-referencing': false }, true],
   ['IDN-01-Q-001', { 'responsibility:non-human-subject-attribution': false, 'implemented-capability:non-human-identity-representation': true }, false],
@@ -197,6 +200,65 @@ assert.throws(() => checkExpression({ any: [{ type: 'responsibility', value: 'id
 assert.throws(() => checkExpression({ type: 'score', value: '4' }));
 assert.throws(() => checkExpression({ type: 'responsibility', value: 'unknown-key' }));
 console.log(tests.length, 'pilot applicability cases passed; 3 malformed/unresolved expressions rejected');
+
+for (const criterion of catalog.criteria.filter(item => item.classification.dimension === 'experience')) {
+  assert.equal(criterion.assessment.model, 'binary', criterion.id);
+  assert(criterion.evidence.verification_methods.includes('workflow-assessment'), criterion.id);
+}
+
+const validateSuite = ajv.getSchema(schema['test-vector-suite'].$id ?? 'test-vector-suite.schema.json');
+const numericalSuite = parse(read('test-vectors/scoring/standard-assessment.yaml'));
+const evidenceSuite = parse(read('test-vectors/criteria/standard-assessment.yaml'));
+for (const suite of [numericalSuite, evidenceSuite]) {
+  assert(validateSuite(suite), ajv.errorsText(validateSuite.errors));
+  assert.equal(new Set(suite.vectors.map(vector => vector.id)).size, suite.vectors.length);
+}
+for (const vector of evidenceSuite.vectors) {
+  assert(criteria.has(vector.input.criterion) || gates.has(vector.input.criterion), vector.id);
+}
+
+// Fixture weights are already normalized per admissible scenario. These cases
+// isolate the reporting floor and bounds from hierarchy and qualification.
+function summarizeScenario(rows) {
+  const scored = rows.filter(row => row.score !== null);
+  const sumWeight = items => items.reduce((total, row) => total + row.weight, 0);
+  const total = sumWeight(rows);
+  assert.equal(total, 100);
+  const weight = sumWeight(scored);
+  const contribution = scored.reduce((sum, row) => sum + row.weight * row.score, 0);
+  const coveredAreas = new Set(scored.flatMap(row => row.areas));
+  return {
+    observed: weight ? contribution / weight : null,
+    bounds: [contribution / total, (contribution + (total - weight) * 100) / total],
+    representative: weight > total / 2 && scored.length > rows.length / 2
+      && rows.every(row => row.areas.every(area => coveredAreas.has(area))),
+  };
+}
+
+for (const vector of numericalSuite.vectors) {
+  const { scenarios, scenario_inventory_complete: exhaustive, gate } = vector.input;
+  const results = scenarios.map(summarizeScenario);
+  const confirmed = results[0];
+  const report = exhaustive && confirmed.observed !== null && results.every(result => result.representative);
+  const bounds = exhaustive ? [
+    Math.min(...results.map(result => result.bounds[0])),
+    Math.max(...results.map(result => result.bounds[1])),
+  ] : confirmed.bounds;
+  const round = value => value === null ? null : Number(value.toFixed(9));
+  assert.deepEqual({
+    status: report ? 'provisional' : 'unavailable',
+    observed: round(confirmed.observed),
+    headline: report ? round(confirmed.observed) : null,
+    bounds: bounds.map(round),
+    gate,
+  }, {
+    ...vector.expected,
+    observed: round(vector.expected.observed),
+    headline: round(vector.expected.headline),
+  }, vector.id);
+}
+console.log(numericalSuite.vectors.length, 'numerical reporting vectors executed;',
+  evidenceSuite.vectors.length, 'semantic vectors structurally validated');
 
 
 

@@ -341,6 +341,49 @@ This example defines a logical record structure.
 
 The machine-readable fact schema must establish the final representation.
 
+### Multiple Fact Assertions
+
+Multiple accepted fact assertions may exist for the same condition identity and evaluation scope.
+
+Fact resolution MUST consider the condition type, condition value, and evaluation scope.
+
+Only assertions associated with the same condition identity and applicable scope may participate in the same resolution operation.
+
+The following resolution rules apply:
+
+| Accepted Assertion States | Resolved State |
+|---|---|
+| No matching assertions | Unknown |
+| Only Unknown assertions | Unknown |
+| True assertions without False assertions | True |
+| False assertions without True assertions | False |
+| Both True and False assertions | Unknown |
+
+Unknown assertions do not independently contradict confirmed True or False assertions.
+
+Conflicting accepted assertions MUST remain unresolved until the underlying contradiction has been addressed through evidence assessment.
+
+Fact resolution MUST NOT resolve contradictions solely through:
+
+- Assertion insertion order.
+- Assertion count.
+- Majority voting.
+- Preference for positive or negative assertions.
+- Reviewer preference.
+- Expected assessment outcomes.
+
+These rules apply to accepted assertions after evidence relevance, validity, sufficiency, and scope have been assessed.
+
+Facts MUST NOT be implicitly propagated between product versions, components, configurations, operational contexts, or other distinct evaluation scopes.
+
+Any reuse of evidence across evaluation scopes MUST be explicitly justified and recorded through the applicable evidence and scope assessment processes.
+
+Fact resolution and logical expression evaluation are distinct operations.
+
+A logically determined applicability result does not independently resolve conflicting or unknown facts within the expression.
+
+Material fact conflicts MUST remain traceable even when the final logical result can be determined without resolving them.
+
 ## 6. Applicability Expression Structure
 
 ### 6.1. Expression Types
@@ -1927,6 +1970,205 @@ Where a released applicability expression is found to be incorrect, the defect m
 Reviewers must not silently modify the released expression.
 
 Affected assessments may report the limitation and provide separately identified exploratory analysis.
+
+### Capability Presence and Security Responsibility
+
+Required capability, implemented capability, criterion applicability, and criterion satisfaction are independent assessment concepts.
+
+A capability requirement MUST NOT be inferred solely from the presence or absence of its implementation.
+
+Implementation presence MUST NOT be inferred solely from a capability requirement.
+
+A required capability criterion MUST NOT become inapplicable solely because the required capability is absent.
+
+An optional capability may activate applicable assessment criteria when its implementation is included in the evaluation scope.
+
+#### Defective Implementations
+
+An existing implementation MUST NOT be classified as absent solely because it is incomplete, defective, insecure, or otherwise insufficient.
+
+Where an implementation exists within the evaluation scope, its deficiencies MUST be assessed through applicable criteria.
+
+Implementation presence does not establish functional completeness, correctness, security, reliability, or satisfaction of any criterion.
+
+#### Implementation-Specific Criteria
+
+Criteria evaluating the implementation-specific properties of a capability may be classified as Not Applicable when the absence of that implementation has been established and no independent requirement activates the criterion.
+
+Unknown implementation presence MUST NOT be treated as confirmed implementation absence.
+
+#### Responsibility-Based Requirements
+
+A criterion evaluating a required security property MUST NOT become inapplicable solely because a particular protective mechanism is absent.
+
+Where the relevant responsibility and applicability conditions are established, the required security outcome remains subject to assessment.
+
+Alternative mechanisms may satisfy the same outcome-based criterion when equivalence is demonstrated under the applicable requirements and operating conditions.
+
+Mechanism-specific criteria may remain inapplicable when the corresponding mechanism is absent, provided that their applicability is not independently established by another requirement or conformance claim.
+
+#### Capability Delivery
+
+Native and integrated implementations MUST be evaluated according to their actual capabilities, responsibility boundaries, and demonstrated behavior.
+
+An extension point, theoretical implementation possibility, roadmap item, or unsupported integration MUST NOT independently establish implementation presence.
+
+A capability claim supported by insufficient evidence MUST remain unresolved unless other sufficient evidence establishes its presence or absence.
+
+Delegated responsibilities MUST be attributed to the responsible component or evaluated integrated system according to the declared assessment scope.
+
+#### Assessment Independence
+
+Applicability evaluation MUST NOT independently assign a satisfaction score.
+
+A missing required capability may result in a Not Satisfied capability assessment when its absence is sufficiently established.
+
+The absence of an optional implementation does not independently establish a Quality or Experience deficiency.
+
+The absence of a required security outcome MUST be assessed as a deficiency when the relevant criterion is applicable and sufficient evidence establishes non-satisfaction.
+
+### Configuration-Specific Applicability
+
+Configuration conditions represent independently established properties of an evaluation scope.
+
+Configuration conditions MUST NOT be treated as mutually exclusive unless an explicit requirement establishes such exclusivity.
+
+A configuration may simultaneously satisfy multiple configuration conditions.
+
+#### Configuration Classification
+
+Default, recommended production, supported alternative, development, test, experimental, legacy, explicitly insecure, custom, and externally managed classifications do not independently establish criterion satisfaction, implementation quality, security, or operational suitability.
+
+A configuration classification MUST NOT automatically establish or negate another configuration condition.
+
+Missing or unresolved configuration classifications MUST NOT be treated as confirmed negative classifications.
+
+#### Effective Configuration
+
+Applicability MUST consider the effective configuration within the evaluated scope.
+
+Product-wide mechanism or capability support MUST NOT independently establish that the corresponding mechanism or capability is enabled, implemented, or used within a particular configuration.
+
+Configuration-specific implementation presence and product-wide capability availability MUST remain distinguishable.
+
+Evidence established for one configuration MUST NOT automatically establish equivalent behavior in another configuration.
+
+#### Security Requirements
+
+Configuration classification MUST NOT independently exempt a product or component from otherwise applicable security requirements.
+
+Development, test, experimental, legacy, custom, or explicitly insecure classifications may affect applicability only through the criterion's declared applicability conditions and the established evaluation scope.
+
+A production recommendation MUST NOT be interpreted as evidence of security or production suitability.
+
+An insecure default or recommended production configuration MUST remain subject to all applicable assessment requirements.
+
+#### Externally Managed Configurations
+
+External configuration management MUST NOT independently establish delegation of technical or security responsibilities.
+
+Responsibility boundaries MUST be established separately.
+
+Where a responsibility remains within the evaluated scope, its applicable requirements MUST remain subject to assessment.
+
+#### Configuration Selection and Aggregation
+
+Configuration selection, applicability evaluation, criterion satisfaction, and result aggregation are distinct assessment operations.
+
+Applicability evaluation MUST NOT independently select the most favorable configuration or assign an aggregated satisfaction score.
+
+Applicable configuration instances MUST be evaluated according to the declared assessment scope and criterion-specific requirements.
+
+Configuration-specific results MUST remain traceable after aggregation.
+
+The exclusion of a configuration from the evaluation scope MUST be justified and disclosed where it materially affects the interpretation of assessment results.
+
+### Evaluation Instance Identity and Coverage
+
+An atomic criterion defines a stable assessment requirement.
+
+An evaluation instance represents the application of a specific criterion revision within a declared evaluation scope.
+
+A criterion may produce multiple evaluation instances when its applicability or satisfaction must be assessed independently across relevant components, configurations, roles, operational contexts, product versions, or other scope boundaries.
+
+#### Instance Identity
+
+Each evaluation instance MUST be uniquely identifiable within the assessment.
+
+Its identity MUST be associated with:
+
+- The atomic criterion identifier.
+- The criterion revision.
+- The declared evaluation scope.
+
+Different instance identifiers MUST NOT be used to represent duplicate evaluations of the same criterion revision and equivalent evaluation scope within the same assessment.
+
+Repeated verification attempts, reviewer passes, or evidence collection activities do not independently establish distinct evaluation instances.
+
+#### Scope Independence
+
+Applicability MUST be evaluated independently for each candidate evaluation instance.
+
+Facts established for one instance MUST NOT automatically establish applicability or satisfaction for another instance.
+
+Component-level, configuration-level, role-level, context-level, and version-level results MUST remain attributable to their respective evaluation scopes.
+
+System-level applicability MUST be established according to the responsibilities and conditions of the evaluated system.
+
+Component-level results MUST NOT automatically be interpreted as system-level results without a justified assessment of the relevant boundaries and interactions.
+
+#### Candidate Instance Set
+
+The candidate evaluation instance set MUST be established according to the declared assessment scope and applicable criterion requirements.
+
+Candidate selection MUST NOT depend on anticipated satisfaction scores or favorable assessment outcomes.
+
+Candidate instances with unresolved applicability MUST remain included in the candidate set until their applicability has been resolved or their exclusion has been independently justified.
+
+Changes to the candidate instance set MUST remain traceable.
+
+Duplicate instance identities and unresolved instance references MUST be treated as validation errors.
+
+#### Applicability Resolution Coverage
+
+Applicability resolution coverage measures the proportion of candidate evaluation instances for which applicability has been resolved.
+
+Resolved instances include:
+
+- Applicable instances.
+- Not Applicable instances.
+
+Undetermined instances are not resolved.
+
+Applicability resolution coverage is calculated as:
+
+`Resolved Instance Count / Candidate Instance Count × 100`
+
+An empty candidate instance set has no defined applicability resolution coverage percentage.
+
+Applicability resolution coverage MUST NOT be interpreted as criterion satisfaction, assessment coverage, verification coverage, or product quality.
+
+Coverage thresholds MUST be evaluated using unrounded values. Rounding is permitted for presentation according to the scoring specification.
+
+#### Criterion Weight Independence
+
+The number of evaluation instances MUST NOT independently increase or decrease the weight of an atomic criterion.
+
+Instance-specific satisfaction results MUST be aggregated or reported separately according to the criterion's declared assessment and aggregation requirements.
+
+Distinct evaluation instances MUST NOT be counted as additional atomic criteria.
+
+Product capability breadth may be assessed through independently defined criteria where distinct functional or operational outcomes justify separate assessment.
+
+Instance-level findings, evidence, applicability decisions, and material deficiencies MUST remain traceable after criterion-level aggregation.
+
+#### Assessment Boundaries
+
+Applicability evaluation MUST NOT independently assign satisfaction scores or determine product suitability.
+
+A fully resolved candidate instance set does not independently establish that applicable criteria have been assessed or sufficiently verified.
+
+An assessment containing only Not Applicable instances may have complete applicability resolution without producing a satisfaction score.
 
 ## 28. Relationship with Other ARS Specifications
 

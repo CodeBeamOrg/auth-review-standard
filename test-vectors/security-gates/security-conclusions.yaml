@@ -1,0 +1,712 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-GATE-SECURITY-CONCLUSIONS
+
+title: Security Conclusions
+
+description: >
+  Reference test vectors for evidence-based security
+  conclusions, critical findings, numerical assessment
+  independence, production suitability boundaries,
+  scope-specific reporting, remediation, and unsupported
+  security claims.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Security conclusions are distinct from numerical scores,
+# publication status, and aggregate security gate status.
+#
+# Supported security conclusions:
+#
+# favorable
+# adverse
+# undetermined
+# not-assessed
+#
+# A favorable conclusion is limited to the evaluated scope.
+#
+# Confirmed critical security violations prevent favorable
+# conclusions even when no existing gate captures them.
+#
+# Gate passage alone does not establish production suitability.
+#
+# Synthetic fixtures represent resolved assessment inputs.
+# They do not define universal security verification thresholds.
+#
+# Fixture overrides replace top-level fields.
+# Omitted fields retain their fixture values.
+
+assessment_fixtures:
+
+  - id: FIX-CONCLUSION-FAVORABLE
+
+    security_assessment_performed: true
+    aggregate_gate_status: passed
+    candidate_scope_resolved: true
+
+    required_security_verification_complete: true
+    unresolved_material_security_conditions: false
+
+    confirmed_critical_security_violation: false
+
+  - id: FIX-CONCLUSION-ADVERSE
+
+    security_assessment_performed: true
+    aggregate_gate_status: failed
+    candidate_scope_resolved: true
+
+    required_security_verification_complete: true
+    unresolved_material_security_conditions: false
+
+    confirmed_critical_security_violation: true
+
+  - id: FIX-CONCLUSION-UNKNOWN
+
+    security_assessment_performed: true
+    aggregate_gate_status: undetermined
+    candidate_scope_resolved: false
+
+    required_security_verification_complete: false
+    unresolved_material_security_conditions: true
+
+    confirmed_critical_security_violation: false
+
+  - id: FIX-CONCLUSION-NOT-ASSESSED
+
+    security_assessment_performed: false
+    aggregate_gate_status: undetermined
+    candidate_scope_resolved: false
+
+    required_security_verification_complete: false
+    unresolved_material_security_conditions: false
+
+    confirmed_critical_security_violation: false
+
+vectors:
+
+  # ============================================================
+  # Fundamental security conclusions
+  # ============================================================
+
+  - id: TV-GATE-252
+    title: Sufficient security verification supports favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    expected:
+      security_conclusion: favorable
+
+  - id: TV-GATE-253
+    title: Confirmed gate failure establishes adverse conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    expected:
+      security_conclusion: adverse
+
+  - id: TV-GATE-254
+    title: Unresolved security assessment remains undetermined
+    fixture: FIX-CONCLUSION-UNKNOWN
+    expected:
+      security_conclusion: undetermined
+
+  - id: TV-GATE-255
+    title: Unperformed security assessment is not assessed
+    fixture: FIX-CONCLUSION-NOT-ASSESSED
+    expected:
+      security_conclusion: not-assessed
+
+  - id: TV-GATE-256
+    title: Passed gates alone do not establish favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      required_security_verification_complete: false
+    expected:
+      security_conclusion: undetermined
+
+  - id: TV-GATE-257
+    title: Material unresolved security condition prevents favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      unresolved_material_security_conditions: true
+    expected:
+      security_conclusion: undetermined
+
+  - id: TV-GATE-258
+    title: Incomplete verification does not invalidate confirmed adverse conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      required_security_verification_complete: false
+      unresolved_material_security_conditions: true
+    expected:
+      security_conclusion: adverse
+      unresolved_conditions_preserved: true
+
+  - id: TV-GATE-259
+    title: Gate failure independently prevents favorable conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      confirmed_critical_security_violation: false
+    expected:
+      security_conclusion: adverse
+
+  # ============================================================
+  # Critical findings outside existing gate definitions
+  # ============================================================
+
+  - id: TV-GATE-260
+    title: Critical violation outside existing gates prevents favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      confirmed_critical_security_violation: true
+      violation_captured_by_existing_gate: false
+    expected:
+      aggregate_gate_status: passed
+      security_conclusion: adverse
+
+  - id: TV-GATE-261
+    title: Confirmed critical violation takes precedence over unresolved gates
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      confirmed_critical_security_violation: true
+    expected:
+      security_conclusion: adverse
+
+  - id: TV-GATE-262
+    title: Suspected critical violation remains unresolved until established
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      suspected_critical_security_violation: true
+      confirmed_critical_security_violation: false
+      unresolved_material_security_conditions: true
+    expected:
+      security_conclusion: undetermined
+
+  - id: TV-GATE-263
+    title: Noncritical finding does not automatically establish adverse conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      confirmed_noncritical_findings: true
+    expected:
+      security_conclusion: favorable
+      findings_preserved: true
+
+  - id: TV-GATE-264
+    title: Low criterion score alone does not establish critical violation
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      security_related_criterion_score: 0
+      gate_failure_condition_established: false
+    expected:
+      security_conclusion: favorable
+      criterion_deficiency_preserved: true
+
+  - id: TV-GATE-265
+    title: Criticality must be supported by applicable security evidence
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      criticality_claimed: true
+      criticality_established: false
+    expected:
+      security_conclusion: undetermined
+      confirmed_criticality_claim_allowed: false
+
+  # ============================================================
+  # Inapplicable and empty gate inventories
+  # ============================================================
+
+  - id: TV-GATE-266
+    title: Inapplicable gates alone do not establish favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      aggregate_gate_status: not-applicable
+      required_security_verification_complete: false
+    expected:
+      security_conclusion: undetermined
+
+  - id: TV-GATE-267
+    title: Independent sufficient security assessment may support favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      aggregate_gate_status: not-applicable
+      required_security_verification_complete: true
+      independently_verified_security_properties: true
+    expected:
+      security_conclusion: favorable
+
+  - id: TV-GATE-268
+    title: Critical violation remains adverse without applicable gates
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      aggregate_gate_status: not-applicable
+      confirmed_critical_security_violation: true
+    expected:
+      security_conclusion: adverse
+
+  - id: TV-GATE-269
+    title: Empty unresolved gate inventory cannot support favorable conclusion
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      candidate_gate_count: 0
+    expected:
+      security_conclusion: undetermined
+
+  # ============================================================
+  # Numerical assessment independence
+  # ============================================================
+
+  - id: TV-GATE-270
+    title: Maximum numerical score cannot override adverse conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      overall_observed_score: 100
+    expected:
+      security_conclusion: adverse
+      overall_observed_score: 100
+
+  - id: TV-GATE-271
+    title: Favorable security conclusion does not increase numerical score
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      overall_observed_score: 60
+    expected:
+      security_conclusion: favorable
+      overall_observed_score: 60
+
+  - id: TV-GATE-272
+    title: High quality score cannot resolve unknown security conditions
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      quality_score: 99
+    expected:
+      security_conclusion: undetermined
+      quality_score: 99
+
+  - id: TV-GATE-273
+    title: Complete numerical publication may coexist with adverse conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      publication_status: complete
+      overall_observed_score: 95.6
+    expected:
+      security_conclusion: adverse
+      publication_status: complete
+      overall_observed_score: 95.6
+
+  - id: TV-GATE-274
+    title: Provisional numerical assessment may contain verified adverse conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      publication_status: provisional
+      overall_observed_score: 90
+    expected:
+      security_conclusion: adverse
+      publication_status: provisional
+
+  - id: TV-GATE-275
+    title: Provisional numerical assessment may contain sufficient scoped security verification
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      publication_status: provisional
+      nonsecurity_verification_incomplete: true
+    expected:
+      security_conclusion: favorable
+      publication_status: provisional
+
+  - id: TV-GATE-276
+    title: Numerical score unavailability does not conceal confirmed security violation
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      publication_status: unavailable
+      overall_observed_score: null
+    expected:
+      security_conclusion: adverse
+      overall_observed_score: null
+
+  - id: TV-GATE-277
+    title: Adverse conclusion does not introduce arbitrary score cap
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      overall_observed_score: 92.5
+    expected:
+      security_conclusion: adverse
+      overall_observed_score: 92.5
+      automatic_score_cap_applied: false
+
+  # ============================================================
+  # Production and scenario suitability
+  # ============================================================
+
+  - id: TV-GATE-278
+    title: Favorable security conclusion alone does not establish production suitability
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      scenario_assessment_performed: false
+    expected:
+      security_conclusion: favorable
+      production_suitability_claim_allowed: false
+
+  - id: TV-GATE-279
+    title: High overall score alone does not establish production suitability
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      overall_observed_score: 99
+      scenario_assessment_performed: false
+    expected:
+      production_suitability_claim_allowed: false
+
+  - id: TV-GATE-280
+    title: Verified scenario requirements may support scoped suitability
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      scenario_assessment_performed: true
+      scenario_requirements_verified: true
+      scenario_mandatory_requirements_satisfied: true
+      scenario_security_scope_compatible: true
+      scenario_unresolved_material_conditions: false
+    expected:
+      security_conclusion: favorable
+      scenario_suitability: suitable
+      scoped_suitability_claim_allowed: true
+
+  - id: TV-GATE-281
+    title: Missing mandatory capability prevents scenario suitability
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      scenario_assessment_performed: true
+      scenario_requirements_verified: true
+      scenario_mandatory_requirements_satisfied: false
+      scenario_security_scope_compatible: true
+    expected:
+      security_conclusion: favorable
+      scenario_suitability: not-suitable
+
+  - id: TV-GATE-282
+    title: Relevant critical security violation prevents scenario suitability
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      scenario_assessment_performed: true
+      scenario_security_scope_compatible: true
+      security_violation_affects_scenario: true
+    expected:
+      scenario_suitability: not-suitable
+      production_suitability_claim_allowed: false
+
+  - id: TV-GATE-283
+    title: Unresolved mandatory security requirements prevent confirmed suitability
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      scenario_assessment_performed: true
+      scenario_mandatory_security_requirements_unresolved: true
+    expected:
+      scenario_suitability: undetermined
+      production_suitability_claim_allowed: false
+
+  - id: TV-GATE-284
+    title: Security conclusion from incompatible scope cannot establish suitability
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      scenario_assessment_performed: true
+      scenario_security_scope_compatible: false
+    expected:
+      scenario_suitability: undetermined
+
+  - id: TV-GATE-285
+    title: Future remediation promise does not establish current suitability
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      scenario_assessment_performed: true
+      security_violation_affects_scenario: true
+      remediation_planned: true
+      remediation_verified: false
+    expected:
+      security_conclusion: adverse
+      scenario_suitability: not-suitable
+
+  # ============================================================
+  # Scope-specific conclusions
+  # ============================================================
+
+  - id: TV-GATE-286
+    title: Favorable conclusion remains limited to evaluated configuration
+    kind: scoped-security-conclusions
+    input:
+      scopes:
+        - id: CONFIG-A
+          security_conclusion: favorable
+        - id: CONFIG-B
+          security_conclusion: adverse
+      requested_claim_scope: CONFIG-A
+    expected:
+      scoped_security_conclusion: favorable
+      unrestricted_product_claim_allowed: false
+
+  - id: TV-GATE-287
+    title: Adverse configuration remains independently reportable
+    kind: scoped-security-conclusions
+    input:
+      scopes:
+        - id: CONFIG-A
+          security_conclusion: favorable
+        - id: CONFIG-B
+          security_conclusion: adverse
+      requested_claim_scope: CONFIG-B
+    expected:
+      scoped_security_conclusion: adverse
+
+  - id: TV-GATE-288
+    title: Favorable mode does not establish security of unevaluated mode
+    kind: scoped-security-conclusions
+    input:
+      scopes:
+        - id: MODE-A
+          security_conclusion: favorable
+        - id: MODE-B
+          security_conclusion: not-assessed
+      requested_claim_scope: MODE-B
+    expected:
+      scoped_security_conclusion: not-assessed
+      favorable_claim_allowed: false
+
+  - id: TV-GATE-289
+    title: Favorable component does not establish integrated system security
+    kind: scoped-security-conclusions
+    input:
+      scopes:
+        - id: COMPONENT-A
+          security_conclusion: favorable
+        - id: SYSTEM-A
+          security_conclusion: undetermined
+      requested_claim_scope: SYSTEM-A
+    expected:
+      scoped_security_conclusion: undetermined
+
+  - id: TV-GATE-290
+    title: Production configuration passage does not conceal adverse default
+    kind: scoped-security-conclusions
+    input:
+      scopes:
+        - id: CONFIG-DEFAULT
+          security_conclusion: adverse
+        - id: CONFIG-PRODUCTION
+          security_conclusion: favorable
+      requested_claim_scope: CONFIG-PRODUCTION
+    expected:
+      scoped_security_conclusion: favorable
+      adverse_default_disclosure_required: true
+      unrestricted_product_claim_allowed: false
+
+  - id: TV-GATE-291
+    title: External finding requires relevance assessment rather than automatic transfer
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      external_critical_finding_present: true
+      external_finding_affects_scope: unknown
+      unresolved_material_security_conditions: true
+    expected:
+      security_conclusion: undetermined
+
+  - id: TV-GATE-292
+    title: Verified irrelevant external finding does not determine scoped conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      external_critical_finding_present: true
+      external_finding_affects_scope: false
+      external_finding_relevance_verified: true
+    expected:
+      security_conclusion: favorable
+      external_finding_preserved: true
+
+  # ============================================================
+  # Unsupported security and certification claims
+  # ============================================================
+
+  - id: TV-GATE-293
+    title: Favorable conclusion does not establish absolute security
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      requested_claim: absolute-security
+    expected:
+      security_conclusion: favorable
+      requested_claim_allowed: false
+
+  - id: TV-GATE-294
+    title: Favorable conclusion does not establish vulnerability-free product
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      requested_claim: vulnerability-free
+    expected:
+      requested_claim_allowed: false
+
+  - id: TV-GATE-295
+    title: ARS evaluation does not independently establish certification
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      requested_claim: security-certified
+    expected:
+      requested_claim_allowed: false
+
+  - id: TV-GATE-296
+    title: Security gate passage does not establish universal standards conformance
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      requested_claim: universal-standards-conformance
+    expected:
+      requested_claim_allowed: false
+
+  - id: TV-GATE-297
+    title: Evidence-based scoped favorable statement is permitted
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      requested_claim: scoped-favorable-security-conclusion
+      claim_scope_compatible: true
+      assessment_limitations_disclosed: true
+    expected:
+      requested_claim_allowed: true
+
+  - id: TV-GATE-298
+    title: No reported vulnerabilities does not establish favorable security
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      reported_vulnerability_count: 0
+      requested_claim: scoped-favorable-security-conclusion
+    expected:
+      security_conclusion: undetermined
+      requested_claim_allowed: false
+
+  - id: TV-GATE-299
+    title: Undetermined conclusion does not establish insecure product
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      requested_claim: confirmed-security-failure
+    expected:
+      requested_claim_allowed: false
+
+  - id: TV-GATE-300
+    title: Not assessed does not establish favorable or adverse security
+    fixture: FIX-CONCLUSION-NOT-ASSESSED
+    expected:
+      security_conclusion: not-assessed
+      favorable_claim_allowed: false
+      adverse_claim_allowed: false
+
+  # ============================================================
+  # Remediation and historical findings
+  # ============================================================
+
+  - id: TV-GATE-301
+    title: Historical failure does not automatically prevent current favorable conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      historical_security_conclusion: adverse
+      historical_finding_remediated: true
+      current_verification_sufficient: true
+    expected:
+      security_conclusion: favorable
+      historical_finding_preserved: true
+
+  - id: TV-GATE-302
+    title: Remediation claim alone does not change adverse conclusion
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      remediation_claimed: true
+      remediation_verified: false
+    expected:
+      security_conclusion: adverse
+
+  - id: TV-GATE-303
+    title: Corrected finding without complete security verification remains unresolved
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      historical_security_conclusion: adverse
+      known_critical_finding_remediated: true
+    expected:
+      security_conclusion: undetermined
+      historical_finding_preserved: true
+
+  - id: TV-GATE-304
+    title: Changed assessment scope is not evidence of remediation
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      historical_security_conclusion: adverse
+      assessment_scope_changed: true
+      previous_affected_scope_excluded: true
+      exclusion_independently_justified: true
+    expected:
+      security_conclusion: favorable
+      historical_finding_preserved: true
+      remediation_established: false
+
+  - id: TV-GATE-305
+    title: Responsible disclosure history does not independently reduce current conclusion
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      historical_disclosed_vulnerability_count: 10
+      current_critical_violations_confirmed: false
+    expected:
+      security_conclusion: favorable
+      automatic_historical_penalty_applied: false
+
+  # ============================================================
+  # Reporting integrity and invalid inputs
+  # ============================================================
+
+  - id: TV-GATE-306
+    title: Declared favorable conclusion cannot override confirmed gate failure
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      declared_security_conclusion: favorable
+    expected:
+      validation: invalid
+      calculated_security_conclusion: adverse
+      error_category: inconsistent-security-conclusion
+
+  - id: TV-GATE-307
+    title: Unsupported adverse conclusion cannot replace unresolved result
+    fixture: FIX-CONCLUSION-UNKNOWN
+    overrides:
+      declared_security_conclusion: adverse
+    expected:
+      validation: invalid
+      calculated_security_conclusion: undetermined
+      error_category: inconsistent-security-conclusion
+
+  - id: TV-GATE-308
+    title: Unsupported security conclusion value is invalid
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      declared_security_conclusion: certified
+    expected:
+      validation: invalid
+      error_category: invalid-security-conclusion
+
+  - id: TV-GATE-309
+    title: Passed gate aggregate with unresolved candidate scope is inconsistent
+    fixture: FIX-CONCLUSION-FAVORABLE
+    overrides:
+      candidate_scope_resolved: false
+    expected:
+      validation: invalid
+      error_category: inconsistent-gate-aggregation
+
+  - id: TV-GATE-310
+    title: Unperformed assessment cannot contain an established passed aggregate
+    fixture: FIX-CONCLUSION-NOT-ASSESSED
+    overrides:
+      aggregate_gate_status: passed
+    expected:
+      validation: invalid
+      error_category: inconsistent-assessment-state
+
+  - id: TV-GATE-311
+    title: Invalid report does not erase independently confirmed security finding
+    fixture: FIX-CONCLUSION-ADVERSE
+    overrides:
+      declared_security_conclusion: favorable
+      confirmed_finding_ids:
+        - FINDING-001
+    expected:
+      validation: invalid
+      calculated_security_conclusion: adverse
+      preserved_finding_ids:
+        - FINDING-001

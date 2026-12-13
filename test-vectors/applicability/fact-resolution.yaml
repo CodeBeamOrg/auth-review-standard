@@ -1,0 +1,990 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-APP-FACT-RESOLUTION
+
+title: Applicability Fact Resolution
+
+description: >
+  Reference test vectors for resolving applicability
+  facts within explicit evaluation scopes, including
+  missing facts, confirmed absence, conflicting facts,
+  scope isolation, and condition identity.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Scope identifiers represent distinct evaluation scopes.
+# No implicit inheritance between scopes is assumed.
+#
+# Facts represent accepted applicability assertions.
+# Evidence collection and evidence sufficiency assessment
+# occur before these assertions enter fact resolution.
+#
+# Conflicting accepted assertions must not be resolved
+# through insertion order, majority voting, or preference
+# for a particular logical state.
+
+scopes:
+
+  - id: SCOPE-001
+    description: Default product configuration.
+
+  - id: SCOPE-002
+    description: Recommended production configuration.
+
+  - id: SCOPE-003
+    description: Supported alternative configuration.
+
+  - id: SCOPE-004
+    description: First independently evaluated component.
+
+  - id: SCOPE-005
+    description: Second independently evaluated component.
+
+  - id: SCOPE-006
+    description: First evaluated product version.
+
+  - id: SCOPE-007
+    description: Second evaluated product version.
+
+fact_sets:
+
+  # ============================================================
+  # FS-001 - Basic fact states
+  # ============================================================
+
+  - id: FS-001
+    facts:
+
+      - id: FACT-001
+        type: profile
+        value: PRF.04
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-002
+        type: profile
+        value: PRF.01
+        scope: SCOPE-001
+        state: "false"
+
+      - id: FACT-003
+        type: profile
+        value: PRF.05
+        scope: SCOPE-001
+        state: unknown
+
+  # ============================================================
+  # FS-002 - Empty fact set
+  # ============================================================
+
+  - id: FS-002
+    facts: []
+
+  # ============================================================
+  # FS-003 - Conflicting accepted assertions
+  # ============================================================
+
+  - id: FS-003
+    facts:
+
+      - id: FACT-004
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-005
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+  # ============================================================
+  # FS-004 - Conflict with reversed insertion order
+  # ============================================================
+
+  - id: FS-004
+    facts:
+
+      - id: FACT-006
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+      - id: FACT-007
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+  # ============================================================
+  # FS-005 - Consistent positive assertions
+  # ============================================================
+
+  - id: FS-005
+    facts:
+
+      - id: FACT-008
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-009
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+  # ============================================================
+  # FS-006 - Consistent negative assertions
+  # ============================================================
+
+  - id: FS-006
+    facts:
+
+      - id: FACT-010
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+      - id: FACT-011
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+  # ============================================================
+  # FS-007 - Confirmed assertion and unknown assertion
+  # ============================================================
+
+  - id: FS-007
+    facts:
+
+      - id: FACT-012
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-013
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: unknown
+
+  # ============================================================
+  # FS-008 - Negative assertion and unknown assertion
+  # ============================================================
+
+  - id: FS-008
+    facts:
+
+      - id: FACT-014
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+      - id: FACT-015
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: unknown
+
+  # ============================================================
+  # FS-009 - Multiple unknown assertions
+  # ============================================================
+
+  - id: FS-009
+    facts:
+
+      - id: FACT-016
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: unknown
+
+      - id: FACT-017
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: unknown
+
+  # ============================================================
+  # FS-010 - Majority does not resolve contradiction
+  # ============================================================
+
+  - id: FS-010
+    facts:
+
+      - id: FACT-018
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-019
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-020
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+  # ============================================================
+  # FS-011 - Configuration scope isolation
+  # ============================================================
+
+  - id: FS-011
+    facts:
+
+      - id: FACT-021
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+      - id: FACT-022
+        type: mechanism
+        value: jwt
+        scope: SCOPE-002
+        state: "true"
+
+      - id: FACT-023
+        type: configuration
+        value: default-configuration
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-024
+        type: configuration
+        value: recommended-production-configuration
+        scope: SCOPE-002
+        state: "true"
+
+  # ============================================================
+  # FS-012 - Component scope isolation
+  # ============================================================
+
+  - id: FS-012
+    facts:
+
+      - id: FACT-025
+        type: responsibility
+        value: authentication-attempt-processing
+        scope: SCOPE-004
+        state: "true"
+
+      - id: FACT-026
+        type: responsibility
+        value: authentication-attempt-processing
+        scope: SCOPE-005
+        state: "false"
+
+  # ============================================================
+  # FS-013 - Product version isolation
+  # ============================================================
+
+  - id: FS-013
+    facts:
+
+      - id: FACT-027
+        type: mechanism
+        value: jwt
+        scope: SCOPE-006
+        state: "false"
+
+      - id: FACT-028
+        type: mechanism
+        value: jwt
+        scope: SCOPE-007
+        state: "true"
+
+  # ============================================================
+  # FS-014 - Condition type isolation
+  # ============================================================
+
+  - id: FS-014
+    facts:
+
+      - id: FACT-029
+        type: required-capability
+        value: password-authentication
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-030
+        type: implemented-capability
+        value: password-authentication
+        scope: SCOPE-001
+        state: "false"
+
+  # ============================================================
+  # FS-015 - Condition value isolation
+  # ============================================================
+
+  - id: FS-015
+    facts:
+
+      - id: FACT-031
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-032
+        type: mechanism
+        value: opaque-token
+        scope: SCOPE-001
+        state: "false"
+
+  # ============================================================
+  # FS-016 - Profile and role independence
+  # ============================================================
+
+  - id: FS-016
+    facts:
+
+      - id: FACT-033
+        type: profile
+        value: PRF.09
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-034
+        type: role
+        value: PRF.09:enforcement
+        scope: SCOPE-001
+        state: "false"
+
+  # ============================================================
+  # FS-017 - Conflict limited to one scope
+  # ============================================================
+
+  - id: FS-017
+    facts:
+
+      - id: FACT-035
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "true"
+
+      - id: FACT-036
+        type: mechanism
+        value: jwt
+        scope: SCOPE-001
+        state: "false"
+
+      - id: FACT-037
+        type: mechanism
+        value: jwt
+        scope: SCOPE-002
+        state: "true"
+
+  # ============================================================
+  # FS-018 - Required capability without implementation fact
+  # ============================================================
+
+  - id: FS-018
+    facts:
+
+      - id: FACT-038
+        type: required-capability
+        value: password-authentication
+        scope: SCOPE-001
+        state: "true"
+
+vectors:
+
+  # ============================================================
+  # Basic fact resolution
+  # ============================================================
+
+  - id: TV-APP-090
+    title: Resolve confirmed positive fact
+    fact_set: FS-001
+    scope: SCOPE-001
+    expression:
+      type: profile
+      value: PRF.04
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-001]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-091
+    title: Resolve confirmed negative fact
+    fact_set: FS-001
+    scope: SCOPE-001
+    expression:
+      type: profile
+      value: PRF.01
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-002]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-092
+    title: Resolve explicit unknown fact
+    fact_set: FS-001
+    scope: SCOPE-001
+    expression:
+      type: profile
+      value: PRF.05
+    expected:
+      resolution: unresolved
+      matched_facts: [FACT-003]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-093
+    title: Missing fact does not establish absence
+    fact_set: FS-001
+    scope: SCOPE-001
+    expression:
+      type: profile
+      value: PRF.02
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-094
+    title: Empty fact set does not establish absence
+    fact_set: FS-002
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-095
+    title: Universal expression requires no facts
+    fact_set: FS-002
+    scope: SCOPE-001
+    expression:
+      universal: true
+    expected:
+      resolution: not-required
+      matched_facts: []
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Conflicting and consistent assertions
+  # ============================================================
+
+  - id: TV-APP-096
+    title: Contradictory assertions remain unresolved
+    fact_set: FS-003
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-004, FACT-005]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-097
+    title: Fact insertion order does not resolve contradiction
+    fact_set: FS-004
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-006, FACT-007]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-098
+    title: Consistent positive assertions resolve to true
+    fact_set: FS-005
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-008, FACT-009]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-099
+    title: Consistent negative assertions resolve to false
+    fact_set: FS-006
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-010, FACT-011]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-100
+    title: Unknown assertion does not contradict confirmed presence
+    fact_set: FS-007
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-012, FACT-013]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-101
+    title: Unknown assertion does not contradict confirmed absence
+    fact_set: FS-008
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-014, FACT-015]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-102
+    title: Multiple unknown assertions remain unknown
+    fact_set: FS-009
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: unresolved
+      matched_facts: [FACT-016, FACT-017]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-103
+    title: Majority voting must not resolve conflicting facts
+    fact_set: FS-010
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-018, FACT-019, FACT-020]
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Configuration scope isolation
+  # ============================================================
+
+  - id: TV-APP-104
+    title: Resolve mechanism in default configuration
+    fact_set: FS-011
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-021]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-105
+    title: Resolve mechanism in production configuration
+    fact_set: FS-011
+    scope: SCOPE-002
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-022]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-106
+    title: Facts must not implicitly propagate to another configuration
+    fact_set: FS-011
+    scope: SCOPE-003
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-107
+    title: Default configuration condition resolves within its scope
+    fact_set: FS-011
+    scope: SCOPE-001
+    expression:
+      type: configuration
+      value: default-configuration
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-023]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-108
+    title: Configuration labels must not imply unrecorded facts
+    fact_set: FS-011
+    scope: SCOPE-002
+    expression:
+      type: configuration
+      value: default-configuration
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Component scope isolation
+  # ============================================================
+
+  - id: TV-APP-109
+    title: Responsibility confirmed for first component
+    fact_set: FS-012
+    scope: SCOPE-004
+    expression:
+      type: responsibility
+      value: authentication-attempt-processing
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-025]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-110
+    title: Responsibility absent from second component
+    fact_set: FS-012
+    scope: SCOPE-005
+    expression:
+      type: responsibility
+      value: authentication-attempt-processing
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-026]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-111
+    title: Component responsibility must not imply product-wide responsibility
+    fact_set: FS-012
+    scope: SCOPE-001
+    expression:
+      type: responsibility
+      value: authentication-attempt-processing
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Product version isolation
+  # ============================================================
+
+  - id: TV-APP-112
+    title: Resolve mechanism for first product version
+    fact_set: FS-013
+    scope: SCOPE-006
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-027]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-113
+    title: Resolve mechanism for second product version
+    fact_set: FS-013
+    scope: SCOPE-007
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-028]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-114
+    title: Historical fact must not automatically apply to another scope
+    fact_set: FS-013
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Condition identity
+  # ============================================================
+
+  - id: TV-APP-115
+    title: Required capability resolves independently of implementation
+    fact_set: FS-014
+    scope: SCOPE-001
+    expression:
+      type: required-capability
+      value: password-authentication
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-029]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-116
+    title: Implemented capability resolves independently of requirement
+    fact_set: FS-014
+    scope: SCOPE-001
+    expression:
+      type: implemented-capability
+      value: password-authentication
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-030]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-117
+    title: Resolve first mechanism independently
+    fact_set: FS-015
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-031]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-118
+    title: Resolve second mechanism independently
+    fact_set: FS-015
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: opaque-token
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-032]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-119
+    title: Profile presence does not establish every profile role
+    fact_set: FS-016
+    scope: SCOPE-001
+    expression:
+      type: role
+      value: PRF.09:enforcement
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-034]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-120
+    title: Absent role does not invalidate broader profile
+    fact_set: FS-016
+    scope: SCOPE-001
+    expression:
+      type: profile
+      value: PRF.09
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-033]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-121
+    title: Required capability does not imply implemented capability
+    fact_set: FS-018
+    scope: SCOPE-001
+    expression:
+      type: implemented-capability
+      value: password-authentication
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Conflict scope isolation
+  # ============================================================
+
+  - id: TV-APP-122
+    title: Conflict remains unresolved in affected scope
+    fact_set: FS-017
+    scope: SCOPE-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-035, FACT-036]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-123
+    title: Conflict does not contaminate independent scope
+    fact_set: FS-017
+    scope: SCOPE-002
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-037]
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Negation and unresolved facts
+  # ============================================================
+
+  - id: TV-APP-124
+    title: Negation of missing fact remains unknown
+    fact_set: FS-002
+    scope: SCOPE-001
+    expression:
+      not:
+        type: mechanism
+        value: jwt
+    expected:
+      resolution: missing
+      matched_facts: []
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-125
+    title: Negation of conflicting fact remains unknown
+    fact_set: FS-003
+    scope: SCOPE-001
+    expression:
+      not:
+        type: mechanism
+        value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-004, FACT-005]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-126
+    title: Negation of confirmed absence resolves to true
+    fact_set: FS-006
+    scope: SCOPE-001
+    expression:
+      not:
+        type: mechanism
+        value: jwt
+    expected:
+      resolution: confirmed
+      matched_facts: [FACT-010, FACT-011]
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Conflict preservation during logical evaluation
+  # ============================================================
+
+  - id: TV-APP-127
+    title: True OR conflicting fact resolves to true
+    fact_set: FS-003
+    scope: SCOPE-001
+    expression:
+      any:
+        - universal: true
+        - type: mechanism
+          value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-004, FACT-005]
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-128
+    title: False AND conflicting fact resolves to false
+    fact_set: FS-003
+    scope: SCOPE-001
+    expression:
+      all:
+        - not:
+            universal: true
+        - type: mechanism
+          value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-004, FACT-005]
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-129
+    title: True AND conflicting fact remains unknown
+    fact_set: FS-003
+    scope: SCOPE-001
+    expression:
+      all:
+        - universal: true
+        - type: mechanism
+          value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-004, FACT-005]
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-130
+    title: False OR conflicting fact remains unknown
+    fact_set: FS-003
+    scope: SCOPE-001
+    expression:
+      any:
+        - not:
+            universal: true
+        - type: mechanism
+          value: jwt
+    expected:
+      resolution: conflicting
+      matched_facts: [FACT-004, FACT-005]
+      logical_result: unknown
+      applicability: undetermined

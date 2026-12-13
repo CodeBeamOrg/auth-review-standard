@@ -1,0 +1,566 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-ATOMIC-SATISFACTION
+
+title: Atomic Criterion Satisfaction
+
+description: >
+  Reference test vectors for atomic criterion scoring,
+  permitted satisfaction values, evidence sufficiency,
+  applicability boundaries, and normalized scores.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# These fixtures test scoring mechanics.
+# They do not independently establish satisfaction.
+#
+# Criterion-specific anchors determine satisfaction.
+# A score assignment must be supported by sufficient evidence.
+#
+# Confidence is not a numerical score multiplier.
+# Unknown satisfaction must not be converted to zero.
+#
+# Normalized scores use a scale from 0 to 100.
+# Published numerical values use one decimal place.
+
+criterion_fixtures:
+
+  - id: FIX-SAT-001
+    title: Binary satisfaction criterion
+    assessment:
+      model: binary
+      anchors:
+        "0": Required outcome is not satisfied.
+        "4": Required outcome is fully satisfied.
+
+  - id: FIX-SAT-002
+    title: Ternary satisfaction criterion
+    assessment:
+      model: ternary
+      anchors:
+        "0": Required outcome is not satisfied.
+        "2": Required outcome is partially satisfied.
+        "4": Required outcome is fully satisfied.
+
+  - id: FIX-SAT-003
+    title: Ordinal satisfaction criterion
+    assessment:
+      model: ordinal
+      anchors:
+        "0": Required outcome is not satisfied.
+        "1": Required outcome has limited satisfaction.
+        "2": Required outcome is partially satisfied.
+        "3": Required outcome is substantially satisfied.
+        "4": Required outcome is fully satisfied.
+
+vectors:
+
+  # ============================================================
+  # Binary scoring
+  # ============================================================
+
+  - id: TV-SCR-001
+    title: Binary criterion not satisfied
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 0
+    expected:
+      validation: valid
+      score: 0
+      normalized_score: 0.00
+
+  - id: TV-SCR-002
+    title: Binary criterion fully satisfied
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 4
+    expected:
+      validation: valid
+      score: 4
+      normalized_score: 100.00
+
+  - id: TV-SCR-003
+    title: Binary criterion rejects limited satisfaction score
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 1
+    expected:
+      validation: invalid
+      error_category: unsupported-score
+
+  - id: TV-SCR-004
+    title: Binary criterion rejects partial satisfaction score
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 2
+    expected:
+      validation: invalid
+      error_category: unsupported-score
+
+  - id: TV-SCR-005
+    title: Binary criterion rejects substantial satisfaction score
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 3
+    expected:
+      validation: invalid
+      error_category: unsupported-score
+
+  # ============================================================
+  # Ternary scoring
+  # ============================================================
+
+  - id: TV-SCR-006
+    title: Ternary criterion not satisfied
+    criterion_fixture: FIX-SAT-002
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 0
+    expected:
+      validation: valid
+      score: 0
+      normalized_score: 0.00
+
+  - id: TV-SCR-007
+    title: Ternary criterion partially satisfied
+    criterion_fixture: FIX-SAT-002
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 2
+    expected:
+      validation: valid
+      score: 2
+      normalized_score: 50.00
+
+  - id: TV-SCR-008
+    title: Ternary criterion fully satisfied
+    criterion_fixture: FIX-SAT-002
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 4
+    expected:
+      validation: valid
+      score: 4
+      normalized_score: 100.00
+
+  - id: TV-SCR-009
+    title: Ternary criterion rejects limited satisfaction score
+    criterion_fixture: FIX-SAT-002
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 1
+    expected:
+      validation: invalid
+      error_category: unsupported-score
+
+  - id: TV-SCR-010
+    title: Ternary criterion rejects substantial satisfaction score
+    criterion_fixture: FIX-SAT-002
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 3
+    expected:
+      validation: invalid
+      error_category: unsupported-score
+
+  # ============================================================
+  # Ordinal scoring
+  # ============================================================
+
+  - id: TV-SCR-011
+    title: Ordinal criterion not satisfied
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 0
+    expected:
+      validation: valid
+      score: 0
+      normalized_score: 0.00
+
+  - id: TV-SCR-012
+    title: Ordinal criterion has limited satisfaction
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 1
+    expected:
+      validation: valid
+      score: 1
+      normalized_score: 25.00
+
+  - id: TV-SCR-013
+    title: Ordinal criterion partially satisfied
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 2
+    expected:
+      validation: valid
+      score: 2
+      normalized_score: 50.00
+
+  - id: TV-SCR-014
+    title: Ordinal criterion substantially satisfied
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 3
+    expected:
+      validation: valid
+      score: 3
+      normalized_score: 75.00
+
+  - id: TV-SCR-015
+    title: Ordinal criterion fully satisfied
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 4
+    expected:
+      validation: valid
+      score: 4
+      normalized_score: 100.00
+
+  # ============================================================
+  # Invalid numerical values
+  # ============================================================
+
+  - id: TV-SCR-016
+    title: Negative atomic score is invalid
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: -1
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-017
+    title: Atomic score above maximum is invalid
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 5
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-018
+    title: Fractional atomic score is invalid
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 3.65
+    expected:
+      validation: invalid
+      error_category: invalid-score-type
+
+  - id: TV-SCR-019
+    title: Numeric string must not be silently coerced
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: "4"
+    expected:
+      validation: invalid
+      error_category: invalid-score-type
+
+  - id: TV-SCR-020
+    title: Boolean must not be interpreted as atomic score
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: true
+    expected:
+      validation: invalid
+      error_category: invalid-score-type
+
+  # ============================================================
+  # Applicability boundaries
+  # ============================================================
+
+  - id: TV-SCR-021
+    title: Not applicable criterion remains unscored
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: not-applicable
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  - id: TV-SCR-022
+    title: Not applicable criterion must not receive zero
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: not-applicable
+      score: 0
+    expected:
+      validation: invalid
+      error_category: score-on-inapplicable-criterion
+
+  - id: TV-SCR-023
+    title: Not applicable criterion must not receive full credit
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: not-applicable
+      score: 4
+    expected:
+      validation: invalid
+      error_category: score-on-inapplicable-criterion
+
+  - id: TV-SCR-024
+    title: Undetermined applicability remains unscored
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: undetermined
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  - id: TV-SCR-025
+    title: Undetermined applicability must not receive zero
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: undetermined
+      score: 0
+    expected:
+      validation: invalid
+      error_category: unresolved-applicability
+
+  - id: TV-SCR-026
+    title: Undetermined applicability must not receive full credit
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: undetermined
+      score: 4
+    expected:
+      validation: invalid
+      error_category: unresolved-applicability
+
+  # ============================================================
+  # Evidence sufficiency
+  # ============================================================
+
+  - id: TV-SCR-027
+    title: Insufficient evidence leaves satisfaction unassigned
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  - id: TV-SCR-028
+    title: Insufficient evidence must not produce zero
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      score: 0
+    expected:
+      validation: invalid
+      error_category: insufficient-evidence
+
+  - id: TV-SCR-029
+    title: Insufficient evidence must not produce full credit
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      score: 4
+    expected:
+      validation: invalid
+      error_category: insufficient-evidence
+
+  - id: TV-SCR-030
+    title: Partial evidence leaves satisfaction unassigned
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: partial
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  - id: TV-SCR-031
+    title: Partial evidence must not imply partial satisfaction
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: partial
+      score: 2
+    expected:
+      validation: invalid
+      error_category: insufficient-evidence
+
+  - id: TV-SCR-032
+    title: Unavailable evidence leaves satisfaction unassigned
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: unavailable
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  - id: TV-SCR-033
+    title: Unavailable evidence must not imply non-satisfaction
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: unavailable
+      score: 0
+    expected:
+      validation: invalid
+      error_category: insufficient-evidence
+
+  - id: TV-SCR-034
+    title: Unresolved conflicting evidence leaves satisfaction unassigned
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: conflicting
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  - id: TV-SCR-035
+    title: Unresolved conflicting evidence must not produce a score
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: conflicting
+      score: 3
+    expected:
+      validation: invalid
+      error_category: unresolved-evidence-conflict
+
+  # ============================================================
+  # Confirmed deficiencies and unknown satisfaction
+  # ============================================================
+
+  - id: TV-SCR-036
+    title: Confirmed non-satisfaction receives zero
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: 0
+    expected:
+      validation: valid
+      score: 0
+      normalized_score: 0.00
+
+  - id: TV-SCR-037
+    title: Unknown satisfaction remains distinct from confirmed zero
+    criterion_fixture: FIX-SAT-001
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+
+  # ============================================================
+  # Confidence independence
+  # ============================================================
+
+  - id: TV-SCR-038
+    title: High confidence does not increase satisfaction score
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      confidence: high
+      score: 2
+    expected:
+      validation: valid
+      score: 2
+      normalized_score: 50.00
+
+  - id: TV-SCR-039
+    title: Moderate confidence does not multiply satisfaction score
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      confidence: moderate
+      score: 3
+    expected:
+      validation: valid
+      score: 3
+      normalized_score: 75.00
+
+  - id: TV-SCR-040
+    title: Confidence cannot replace evidence sufficiency
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      confidence: high
+      score: 4
+    expected:
+      validation: invalid
+      error_category: insufficient-evidence
+
+  # ============================================================
+  # Incomplete assessment
+  # ============================================================
+
+  - id: TV-SCR-041
+    title: Applicable criterion may await satisfaction assignment
+    criterion_fixture: FIX-SAT-003
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      score: null
+    expected:
+      validation: valid
+      score: null
+      normalized_score: null
+      assessment_complete: false

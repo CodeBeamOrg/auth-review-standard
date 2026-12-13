@@ -1,0 +1,1059 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-APP-CAPABILITY-APPLICABILITY
+
+title: Capability Applicability
+
+description: >
+  Reference test vectors for distinguishing required
+  capabilities, implemented capabilities, implementation
+  quality, experience, and responsibility-based security
+  requirements.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# These fixtures represent synthetic evaluation conditions.
+# They do not establish normative requirements for
+# particular authentication products or profiles.
+#
+# Applicability does not independently determine
+# criterion satisfaction or assign a numerical score.
+#
+# An implemented capability may be defective, incomplete,
+# insecure, or otherwise insufficient.
+#
+# Implementation presence must not be confused with
+# successful implementation.
+
+scopes:
+
+  - id: SCOPE-001
+    description: Synthetic authentication product assessment.
+
+criterion_fixtures:
+
+  # ============================================================
+  # Required capability availability
+  # ============================================================
+
+  - id: FIX-CAP-001
+    title: Required password authentication capability
+    dimension: capability
+    expression:
+      type: required-capability
+      value: password-authentication
+
+  # ============================================================
+  # Implementation-specific quality
+  # ============================================================
+
+  - id: FIX-CAP-002
+    title: Password authentication implementation quality
+    dimension: quality
+    expression:
+      type: implemented-capability
+      value: password-authentication
+
+  # ============================================================
+  # Implementation-specific experience
+  # ============================================================
+
+  - id: FIX-CAP-003
+    title: Password authentication experience
+    dimension: experience
+    expression:
+      type: implemented-capability
+      value: password-authentication
+
+  # ============================================================
+  # Responsibility-based quality
+  # ============================================================
+
+  - id: FIX-CAP-004
+    title: Authentication attempt protection
+    dimension: quality
+    expression:
+      type: responsibility
+      value: authentication-attempt-processing
+
+  # ============================================================
+  # Mechanism-specific quality
+  # ============================================================
+
+  - id: FIX-CAP-005
+    title: Rate limiting implementation quality
+    dimension: quality
+    expression:
+      all:
+        - type: responsibility
+          value: authentication-attempt-processing
+        - type: mechanism
+          value: rate-limiting
+
+  # ============================================================
+  # Combined implementation and responsibility
+  # ============================================================
+
+  - id: FIX-CAP-006
+    title: Password authentication protection
+    dimension: quality
+    expression:
+      all:
+        - type: responsibility
+          value: authentication-attempt-processing
+        - type: implemented-capability
+          value: password-authentication
+
+  # ============================================================
+  # Required or implemented capability
+  # ============================================================
+
+  - id: FIX-CAP-007
+    title: Required or implemented password capability
+    dimension: capability
+    expression:
+      any:
+        - type: required-capability
+          value: password-authentication
+        - type: implemented-capability
+          value: password-authentication
+
+fact_sets:
+
+  # ============================================================
+  # FS-001 - Required and implemented capability
+  # ============================================================
+
+  - id: FS-001
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+  # ============================================================
+  # FS-002 - Required but absent capability
+  # ============================================================
+
+  - id: FS-002
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "false"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+  # ============================================================
+  # FS-003 - Optional and absent capability
+  # ============================================================
+
+  - id: FS-003
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "false"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "false"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+  # ============================================================
+  # FS-004 - Optional but implemented capability
+  # ============================================================
+
+  - id: FS-004
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "false"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+  # ============================================================
+  # FS-005 - Required capability with unknown implementation
+  # ============================================================
+
+  - id: FS-005
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: unknown
+
+  # ============================================================
+  # FS-006 - Unknown requirement with known implementation
+  # ============================================================
+
+  - id: FS-006
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: unknown
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+  # ============================================================
+  # FS-007 - Unknown requirement with absent implementation
+  # ============================================================
+
+  - id: FS-007
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: unknown
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "false"
+
+  # ============================================================
+  # FS-008 - Optional capability with unknown implementation
+  # ============================================================
+
+  - id: FS-008
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "false"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: unknown
+
+  # ============================================================
+  # FS-009 - Requirement and implementation both unknown
+  # ============================================================
+
+  - id: FS-009
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: unknown
+
+      - type: implemented-capability
+        value: password-authentication
+        state: unknown
+
+  # ============================================================
+  # FS-010 - Responsibility without a specific mechanism
+  # ============================================================
+
+  - id: FS-010
+    facts:
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+      - type: mechanism
+        value: rate-limiting
+        state: "false"
+
+  # ============================================================
+  # FS-011 - Responsibility with a specific mechanism
+  # ============================================================
+
+  - id: FS-011
+    facts:
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+      - type: mechanism
+        value: rate-limiting
+        state: "true"
+
+  # ============================================================
+  # FS-012 - Responsibility with unknown mechanism
+  # ============================================================
+
+  - id: FS-012
+    facts:
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+      - type: mechanism
+        value: rate-limiting
+        state: unknown
+
+  # ============================================================
+  # FS-013 - Responsibility outside evaluation scope
+  # ============================================================
+
+  - id: FS-013
+    facts:
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "false"
+
+      - type: mechanism
+        value: rate-limiting
+        state: "false"
+
+  # ============================================================
+  # FS-014 - Unresolved responsibility
+  # ============================================================
+
+  - id: FS-014
+    facts:
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: unknown
+
+      - type: mechanism
+        value: rate-limiting
+        state: "true"
+
+  # ============================================================
+  # FS-015 - Defective but implemented capability
+  # ============================================================
+
+  - id: FS-015
+    description: >
+      A password authentication implementation exists
+      but fails an applicable security requirement.
+      Its defective behavior does not establish absence
+      of implementation.
+
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "true"
+
+  # ============================================================
+  # FS-016 - Implemented capability with unresolved responsibility
+  # ============================================================
+
+  - id: FS-016
+    facts:
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: unknown
+
+  # ============================================================
+  # FS-017 - Implemented capability outside specific responsibility
+  # ============================================================
+
+  - id: FS-017
+    facts:
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+      - type: responsibility
+        value: authentication-attempt-processing
+        state: "false"
+
+  # ============================================================
+  # FS-018 - Missing facts
+  # ============================================================
+
+  - id: FS-018
+    facts: []
+
+  # ============================================================
+  # FS-019 - Extension-ready but not implemented
+  # ============================================================
+
+  - id: FS-019
+    description: >
+      The product provides an extension point through
+      which password authentication could be implemented.
+      No such implementation is included in the
+      evaluated scope.
+
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "false"
+
+  # ============================================================
+  # FS-020 - Integrated implementation
+  # ============================================================
+
+  - id: FS-020
+    description: >
+      Password authentication is provided through an
+      implemented and supported integration included
+      in the evaluated system.
+
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "true"
+
+  # ============================================================
+  # FS-021 - Roadmap-only capability
+  # ============================================================
+
+  - id: FS-021
+    description: >
+      Password authentication is planned for a future
+      product version. Its absence from the evaluated
+      version has been confirmed.
+
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: "false"
+
+  # ============================================================
+  # FS-022 - Documented but unverified implementation
+  # ============================================================
+
+  - id: FS-022
+    description: >
+      Product documentation claims password
+      authentication support, but the available
+      evidence is insufficient to resolve
+      implementation presence.
+
+    facts:
+      - type: required-capability
+        value: password-authentication
+        state: "true"
+
+      - type: implemented-capability
+        value: password-authentication
+        state: unknown
+
+vectors:
+
+  # ============================================================
+  # Required and implemented capability
+  # ============================================================
+
+  - id: TV-APP-131
+    title: Required implemented capability is applicable
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-132
+    title: Implemented capability activates quality assessment
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-133
+    title: Implemented capability activates experience assessment
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-003
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Required but absent capability
+  # ============================================================
+
+  - id: TV-APP-134
+    title: Required capability remains applicable when absent
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-135
+    title: Absent implementation does not activate implementation quality
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-136
+    title: Absent implementation does not activate implementation experience
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-003
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-137
+    title: Missing capability does not remove existing security responsibility
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Optional and absent capability
+  # ============================================================
+
+  - id: TV-APP-138
+    title: Optional absent capability is outside requirement scope
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-139
+    title: Optional absent capability has no implementation quality
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-140
+    title: Optional absent capability has no implementation experience
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-003
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-141
+    title: Optional capability absence does not remove general protection
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Optional but implemented capability
+  # ============================================================
+
+  - id: TV-APP-142
+    title: Optional implementation does not alter requirement fact
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-143
+    title: Optional implementation remains subject to quality assessment
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-144
+    title: Optional implementation remains subject to experience assessment
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-003
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Unknown implementation
+  # ============================================================
+
+  - id: TV-APP-145
+    title: Required capability remains applicable with unknown implementation
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-146
+    title: Unknown implementation does not establish quality inapplicability
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-147
+    title: Unknown implementation does not establish experience inapplicability
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-003
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Unknown requirement
+  # ============================================================
+
+  - id: TV-APP-148
+    title: Implementation presence does not resolve unknown requirement
+    fact_set: FS-006
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-149
+    title: Implemented capability activates quality despite unknown requirement
+    fact_set: FS-006
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-150
+    title: Absent implementation does not resolve unknown requirement
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-151
+    title: Confirmed absence resolves implementation-specific quality
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-152
+    title: Optional requirement does not establish implementation absence
+    fact_set: FS-008
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-153
+    title: Unknown requirement and implementation remain unresolved
+    fact_set: FS-009
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Outcome-based security requirements
+  # ============================================================
+
+  - id: TV-APP-154
+    title: Protection requirement remains applicable without rate limiting
+    fact_set: FS-010
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-155
+    title: Rate limiting quality is inapplicable when mechanism is absent
+    fact_set: FS-010
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-005
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-156
+    title: Protection requirement applies when rate limiting exists
+    fact_set: FS-011
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-157
+    title: Implemented rate limiting activates mechanism-specific quality
+    fact_set: FS-011
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-005
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-158
+    title: Unknown mechanism does not remove protection responsibility
+    fact_set: FS-012
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-159
+    title: Unknown mechanism leaves mechanism-specific quality unresolved
+    fact_set: FS-012
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-005
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Responsibility boundaries
+  # ============================================================
+
+  - id: TV-APP-160
+    title: Confirmed absence of responsibility excludes related criterion
+    fact_set: FS-013
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-161
+    title: Unknown responsibility leaves protection applicability unresolved
+    fact_set: FS-014
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-162
+    title: Mechanism presence does not independently resolve responsibility
+    fact_set: FS-014
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-005
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Defective implementation
+  # ============================================================
+
+  - id: TV-APP-163
+    title: Defective implementation remains subject to quality assessment
+    fact_set: FS-015
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-164
+    title: Defective implementation remains subject to experience assessment
+    fact_set: FS-015
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-003
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-165
+    title: Defective implementation does not remove protection responsibility
+    fact_set: FS-015
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Combined applicability conditions
+  # ============================================================
+
+  - id: TV-APP-166
+    title: Implementation and responsibility activate specific protection
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-006
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-167
+    title: Absent implementation excludes implementation-specific protection
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-006
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-168
+    title: Unknown responsibility leaves combined condition unresolved
+    fact_set: FS-016
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-006
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-169
+    title: Implementation does not override confirmed responsibility boundary
+    fact_set: FS-017
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-006
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  # ============================================================
+  # Required or implemented capability
+  # ============================================================
+
+  - id: TV-APP-170
+    title: Required and implemented capability activates combined criterion
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-171
+    title: Required absent capability activates combined criterion
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-172
+    title: Optional absent capability excludes combined criterion
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-173
+    title: Optional implemented capability activates combined criterion
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-174
+    title: Required capability resolves combined criterion despite unknown implementation
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-175
+    title: Implemented capability resolves combined criterion despite unknown requirement
+    fact_set: FS-006
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-176
+    title: Unknown requirement and absent implementation leave combined criterion unresolved
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-177
+    title: Optional requirement and unknown implementation leave combined criterion unresolved
+    fact_set: FS-008
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-178
+    title: Both unknown conditions leave combined criterion unresolved
+    fact_set: FS-009
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-007
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Missing evidence
+  # ============================================================
+
+  - id: TV-APP-179
+    title: Missing requirement fact does not establish optional capability
+    fact_set: FS-018
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-180
+    title: Missing implementation fact does not establish absence
+    fact_set: FS-018
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-181
+    title: Missing responsibility fact does not establish exemption
+    fact_set: FS-018
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-004
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Capability delivery boundaries
+  # ============================================================
+
+  - id: TV-APP-182
+    title: Extension-ready capability remains applicable when required
+    fact_set: FS-019
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-183
+    title: Extension point alone does not activate implementation quality
+    fact_set: FS-019
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-184
+    title: Integrated capability remains applicable when required
+    fact_set: FS-020
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-185
+    title: Implemented integration activates implementation quality
+    fact_set: FS-020
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-186
+    title: Roadmap-only capability remains applicable when required
+    fact_set: FS-021
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-187
+    title: Roadmap-only capability does not activate implementation quality
+    fact_set: FS-021
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-188
+    title: Documented but unverified capability remains applicable when required
+    fact_set: FS-022
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-001
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-189
+    title: Documented claim alone does not resolve implementation applicability
+    fact_set: FS-022
+    scope: SCOPE-001
+    criterion_fixture: FIX-CAP-002
+    expected:
+      logical_result: unknown
+      applicability: undetermined

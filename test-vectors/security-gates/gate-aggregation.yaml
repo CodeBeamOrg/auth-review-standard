@@ -1,0 +1,981 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-GATE-AGGREGATION
+
+title: Security Gate Aggregation
+
+description: >
+  Reference test vectors for security gate aggregation,
+  status precedence, configuration-specific results,
+  component and system boundaries, candidate completeness,
+  scope isolation, duplicate detection, and preservation
+  of individual security findings.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Aggregation precedence:
+#
+# failed
+# undetermined
+# passed
+# not-applicable
+#
+# Any verified failure establishes aggregate failure.
+#
+# In the absence of failure, unresolved applicable or
+# potentially applicable gates establish an undetermined
+# aggregate result.
+#
+# Passage requires at least one passed gate, resolved
+# candidate scope, and no failed or undetermined gates.
+#
+# Not Applicable requires a resolved candidate scope
+# containing no applicable gates.
+#
+# Missing evaluation results must not be silently excluded.
+#
+# Aggregation does not modify individual gate outcomes
+# or numerical satisfaction scores.
+#
+# Synthetic fixtures isolate aggregation behavior.
+# They do not represent actual product assessments.
+#
+# Scope completeness means that the candidate gate
+# inventory has been sufficiently established.
+#
+# All included result records must be valid before
+# aggregation is performed.
+
+vectors:
+
+  # ============================================================
+  # Single gate aggregation
+  # ============================================================
+
+  - id: TV-GATE-188
+    title: Single passed gate establishes aggregate passage
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+    expected:
+      aggregate_status: passed
+
+  - id: TV-GATE-189
+    title: Single failed gate establishes aggregate failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: failed }
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-190
+    title: Single undetermined gate remains undetermined
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: undetermined }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-191
+    title: Single inapplicable gate establishes aggregate inapplicability
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: not-applicable }
+    expected:
+      aggregate_status: not-applicable
+
+  # ============================================================
+  # Status precedence
+  # ============================================================
+
+  - id: TV-GATE-192
+    title: Multiple passed gates establish aggregate passage
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: passed }
+        - { id: C, status: passed }
+    expected:
+      aggregate_status: passed
+
+  - id: TV-GATE-193
+    title: Failure takes precedence over passage
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: failed }
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-194
+    title: Failure takes precedence over unresolved evaluation
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: failed }
+        - { id: B, status: undetermined }
+    expected:
+      aggregate_status: failed
+      unresolved_gate_ids: [B]
+
+  - id: TV-GATE-195
+    title: Failure takes precedence over inapplicability
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: failed }
+        - { id: B, status: not-applicable }
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-196
+    title: Unresolved evaluation takes precedence over passage
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: undetermined }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-197
+    title: Unresolved evaluation takes precedence over inapplicability
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: undetermined }
+        - { id: B, status: not-applicable }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-198
+    title: Inapplicable gates do not prevent aggregate passage
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: not-applicable }
+    expected:
+      aggregate_status: passed
+
+  - id: TV-GATE-199
+    title: All inapplicable gates establish aggregate inapplicability
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: not-applicable }
+        - { id: B, status: not-applicable }
+    expected:
+      aggregate_status: not-applicable
+
+  - id: TV-GATE-200
+    title: Failure takes precedence across all four statuses
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: failed }
+        - { id: C, status: undetermined }
+        - { id: D, status: not-applicable }
+    expected:
+      aggregate_status: failed
+      failed_gate_ids: [B]
+      unresolved_gate_ids: [C]
+
+  # ============================================================
+  # Candidate inventory completeness
+  # ============================================================
+
+  - id: TV-GATE-201
+    title: Resolved empty candidate scope establishes inapplicability
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates: []
+    expected:
+      aggregate_status: not-applicable
+
+  - id: TV-GATE-202
+    title: Unresolved empty candidate scope remains undetermined
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: false
+      gates: []
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-203
+    title: Incomplete candidate inventory prevents aggregate passage
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: false
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: passed }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-204
+    title: Incomplete candidate inventory prevents aggregate inapplicability
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: false
+      gates:
+        - { id: A, status: not-applicable }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-205
+    title: Incomplete candidate inventory does not invalidate confirmed failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: false
+      gates:
+        - { id: A, status: failed }
+    expected:
+      aggregate_status: failed
+      candidate_scope_resolved: false
+
+  - id: TV-GATE-206
+    title: Missing candidate result remains unresolved
+    kind: candidate-ledger-aggregation
+    input:
+      candidate_scope_resolved: true
+      candidate_gate_ids: [A, B]
+      results:
+        - { id: A, status: passed }
+    expected:
+      aggregate_status: undetermined
+      missing_result_ids: [B]
+
+  - id: TV-GATE-207
+    title: Missing candidate result does not conceal confirmed failure
+    kind: candidate-ledger-aggregation
+    input:
+      candidate_scope_resolved: true
+      candidate_gate_ids: [A, B]
+      results:
+        - { id: A, status: failed }
+    expected:
+      aggregate_status: failed
+      missing_result_ids: [B]
+
+  - id: TV-GATE-208
+    title: Complete candidate ledger permits aggregate passage
+    kind: candidate-ledger-aggregation
+    input:
+      candidate_scope_resolved: true
+      candidate_gate_ids: [A, B, C]
+      results:
+        - { id: A, status: passed }
+        - { id: B, status: passed }
+        - { id: C, status: not-applicable }
+    expected:
+      aggregate_status: passed
+      missing_result_ids: []
+
+  # ============================================================
+  # Order and quantity independence
+  # ============================================================
+
+  - id: TV-GATE-209
+    title: Gate ordering does not change aggregate status
+    kind: aggregation-comparison
+    input:
+      candidate_scope_resolved: true
+      collections:
+        - id: FIRST
+          gates:
+            - { id: A, status: passed }
+            - { id: B, status: failed }
+            - { id: C, status: undetermined }
+        - id: SECOND
+          gates:
+            - { id: C, status: undetermined }
+            - { id: A, status: passed }
+            - { id: B, status: failed }
+    expected:
+      aggregate_statuses:
+        FIRST: failed
+        SECOND: failed
+
+  - id: TV-GATE-210
+    title: Passed gate majority cannot override failed gate
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: passed }
+        - { id: C, status: passed }
+        - { id: D, status: passed }
+        - { id: E, status: failed }
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-211
+    title: Passed gate majority cannot override unresolved gate
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: passed }
+        - { id: C, status: passed }
+        - { id: D, status: undetermined }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-212
+    title: Inapplicable gate majority cannot override applicable failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: not-applicable }
+        - { id: B, status: not-applicable }
+        - { id: C, status: not-applicable }
+        - { id: D, status: failed }
+    expected:
+      aggregate_status: failed
+
+  # ============================================================
+  # Result preservation
+  # ============================================================
+
+  - id: TV-GATE-213
+    title: Aggregate failure preserves all failed gate identities
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: failed }
+        - { id: B, status: passed }
+        - { id: C, status: failed }
+    expected:
+      aggregate_status: failed
+      failed_gate_ids: [A, C]
+      passed_gate_ids: [B]
+
+  - id: TV-GATE-214
+    title: Aggregate failure preserves unresolved gate identities
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: failed }
+        - { id: B, status: undetermined }
+        - { id: C, status: undetermined }
+    expected:
+      aggregate_status: failed
+      failed_gate_ids: [A]
+      unresolved_gate_ids: [B, C]
+
+  - id: TV-GATE-215
+    title: Aggregate failure does not modify individual gate results
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: failed }
+        - { id: C, status: not-applicable }
+    expected:
+      aggregate_status: failed
+      individual_statuses:
+        A: passed
+        B: failed
+        C: not-applicable
+
+  - id: TV-GATE-216
+    title: Shared finding does not erase distinct gate outcomes
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - id: A
+          status: failed
+          finding_ids: [FINDING-001]
+        - id: B
+          status: failed
+          finding_ids: [FINDING-001]
+    expected:
+      aggregate_status: failed
+      failed_gate_count: 2
+      distinct_finding_count: 1
+      finding_ids: [FINDING-001]
+
+  - id: TV-GATE-217
+    title: Multiple findings within one gate remain independently traceable
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - id: A
+          status: failed
+          finding_ids: [FINDING-001, FINDING-002]
+    expected:
+      aggregate_status: failed
+      failed_gate_count: 1
+      distinct_finding_count: 2
+
+  # ============================================================
+  # Configuration-specific aggregation
+  # ============================================================
+
+  - id: TV-GATE-218
+    title: Passed configurations establish combined passage
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: CONFIG-A, status: passed }
+        - { id: CONFIG-B, status: passed }
+    expected:
+      aggregate_status: passed
+
+  - id: TV-GATE-219
+    title: Failed configuration prevents combined passage
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: CONFIG-A, status: passed }
+        - { id: CONFIG-B, status: failed }
+    expected:
+      aggregate_status: failed
+      scope_statuses:
+        CONFIG-A: passed
+        CONFIG-B: failed
+
+  - id: TV-GATE-220
+    title: Unresolved configuration prevents combined passage
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: CONFIG-A, status: passed }
+        - { id: CONFIG-B, status: undetermined }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-221
+    title: Secure production configuration does not conceal insecure default
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - id: CONFIG-DEFAULT
+          conditions: [default-configuration]
+          status: failed
+        - id: CONFIG-PRODUCTION
+          conditions: [recommended-production-configuration]
+          status: passed
+    expected:
+      aggregate_status: failed
+      scope_statuses:
+        CONFIG-DEFAULT: failed
+        CONFIG-PRODUCTION: passed
+
+  - id: TV-GATE-222
+    title: Secure default does not conceal failed supported alternative
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - id: CONFIG-DEFAULT
+          conditions: [default-configuration]
+          status: passed
+        - id: CONFIG-ALTERNATIVE
+          conditions: [supported-alternative-configuration]
+          status: failed
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-223
+    title: Included experimental configuration retains its failure result
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - id: CONFIG-PRODUCTION
+          conditions: [recommended-production-configuration]
+          status: passed
+        - id: CONFIG-EXPERIMENTAL
+          conditions: [experimental-configuration]
+          status: failed
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-224
+    title: Included development configuration retains its failure result
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - id: CONFIG-PRODUCTION
+          conditions: [recommended-production-configuration]
+          status: passed
+        - id: CONFIG-DEVELOPMENT
+          conditions: [development-configuration]
+          status: failed
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-225
+    title: Independently excluded development scope does not alter production result
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - id: CONFIG-PRODUCTION
+          status: passed
+      excluded_scopes:
+        - id: CONFIG-DEVELOPMENT
+          exclusion_independently_justified: true
+          historical_status: failed
+    expected:
+      aggregate_status: passed
+      aggregate_scope_ids: [CONFIG-PRODUCTION]
+      excluded_scope_ids: [CONFIG-DEVELOPMENT]
+      historical_failure_preserved: true
+
+  - id: TV-GATE-226
+    title: Unresolved supported configuration inventory prevents passage
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: false
+      scopes:
+        - { id: CONFIG-A, status: passed }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-227
+    title: Multiple configuration labels do not duplicate evaluation instance
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - id: CONFIG-A
+          conditions:
+            - default-configuration
+            - recommended-production-configuration
+          status: passed
+    expected:
+      aggregate_status: passed
+      evaluated_scope_count: 1
+
+  # ============================================================
+  # Authentication mode independence
+  # ============================================================
+
+  - id: TV-GATE-228
+    title: Secure modes cannot compensate for failed authentication mode
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: MODE-A, status: passed }
+        - { id: MODE-B, status: passed }
+        - { id: MODE-C, status: failed }
+        - { id: MODE-D, status: undetermined }
+    expected:
+      aggregate_status: failed
+      scope_statuses:
+        MODE-A: passed
+        MODE-B: passed
+        MODE-C: failed
+        MODE-D: undetermined
+
+  - id: TV-GATE-229
+    title: Failure in one mode does not automatically fail another mode
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: MODE-A, status: failed }
+        - { id: MODE-B, status: passed }
+    expected:
+      aggregate_status: failed
+      scope_statuses:
+        MODE-A: failed
+        MODE-B: passed
+
+  - id: TV-GATE-230
+    title: Unsupported optional mode is not an evaluated mode
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: MODE-A, status: passed }
+      excluded_scopes:
+        - id: MODE-B
+          implemented: false
+          required: false
+          exclusion_independently_justified: true
+    expected:
+      aggregate_status: passed
+      evaluated_scope_count: 1
+
+  - id: TV-GATE-231
+    title: Unverified mode cannot be excluded because another mode passed
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: MODE-A, status: passed }
+        - { id: MODE-B, status: undetermined }
+    expected:
+      aggregate_status: undetermined
+
+  # ============================================================
+  # Component and integrated system aggregation
+  # ============================================================
+
+  - id: TV-GATE-232
+    title: Passed components do not replace unresolved system evaluation
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: COMPONENT-A, status: passed }
+        - { id: COMPONENT-B, status: passed }
+        - { id: SYSTEM-A, status: undetermined }
+    expected:
+      aggregate_status: undetermined
+
+  - id: TV-GATE-233
+    title: Integrated system failure takes precedence over component passage
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: COMPONENT-A, status: passed }
+        - { id: COMPONENT-B, status: passed }
+        - { id: SYSTEM-A, status: failed }
+    expected:
+      aggregate_status: failed
+
+  - id: TV-GATE-234
+    title: Included component failure remains visible despite system passage
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: COMPONENT-A, status: failed }
+        - { id: SYSTEM-A, status: passed }
+    expected:
+      aggregate_status: failed
+      scope_statuses:
+        COMPONENT-A: failed
+        SYSTEM-A: passed
+
+  - id: TV-GATE-235
+    title: Independently verified system result remains scope-specific
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: SYSTEM-A, status: passed }
+      external_scope_results:
+        - { id: COMPONENT-STANDALONE, status: failed }
+    expected:
+      aggregate_status: passed
+      aggregate_scope_ids: [SYSTEM-A]
+      external_failure_preserved: true
+
+  # ============================================================
+  # Hierarchical aggregation
+  # ============================================================
+
+  - id: TV-GATE-236
+    title: Nested aggregation preserves failure precedence
+    kind: hierarchical-gate-aggregation
+    input:
+      root:
+        id: ROOT
+        candidate_scope_resolved: true
+        children:
+          - id: CONFIG-A
+            candidate_scope_resolved: true
+            gates:
+              - { id: A, status: passed }
+              - { id: B, status: failed }
+          - id: CONFIG-B
+            candidate_scope_resolved: true
+            gates:
+              - { id: C, status: passed }
+    expected:
+      aggregate_status: failed
+      scope_statuses:
+        CONFIG-A: failed
+        CONFIG-B: passed
+
+  - id: TV-GATE-237
+    title: Nested unresolved scope prevents aggregate passage
+    kind: hierarchical-gate-aggregation
+    input:
+      root:
+        id: ROOT
+        candidate_scope_resolved: true
+        children:
+          - id: CONFIG-A
+            candidate_scope_resolved: false
+            gates:
+              - { id: A, status: passed }
+          - id: CONFIG-B
+            candidate_scope_resolved: true
+            gates:
+              - { id: B, status: passed }
+    expected:
+      aggregate_status: undetermined
+      scope_statuses:
+        CONFIG-A: undetermined
+        CONFIG-B: passed
+
+  - id: TV-GATE-238
+    title: Nested inapplicable scope does not prevent aggregate passage
+    kind: hierarchical-gate-aggregation
+    input:
+      root:
+        id: ROOT
+        candidate_scope_resolved: true
+        children:
+          - id: CONFIG-A
+            candidate_scope_resolved: true
+            gates:
+              - { id: A, status: not-applicable }
+          - id: CONFIG-B
+            candidate_scope_resolved: true
+            gates:
+              - { id: B, status: passed }
+    expected:
+      aggregate_status: passed
+
+  - id: TV-GATE-239
+    title: Nested and flat aggregation preserve equivalent status
+    kind: hierarchical-aggregation-comparison
+    input:
+      flat:
+        candidate_scope_resolved: true
+        gates:
+          - { id: A, status: passed }
+          - { id: B, status: undetermined }
+          - { id: C, status: failed }
+      hierarchical:
+        id: ROOT
+        candidate_scope_resolved: true
+        children:
+          - id: GROUP-A
+            candidate_scope_resolved: true
+            gates:
+              - { id: A, status: passed }
+              - { id: B, status: undetermined }
+          - id: GROUP-B
+            candidate_scope_resolved: true
+            gates:
+              - { id: C, status: failed }
+    expected:
+      flat_status: failed
+      hierarchical_status: failed
+      equivalent: true
+
+  # ============================================================
+  # Numerical assessment independence
+  # ============================================================
+
+  - id: TV-GATE-240
+    title: High overall score cannot compensate for aggregate failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      overall_observed_score: 98
+      gates:
+        - { id: A, status: passed }
+        - { id: B, status: failed }
+    expected:
+      aggregate_status: failed
+      overall_observed_score: 98
+
+  - id: TV-GATE-241
+    title: Aggregate passage does not increase numerical score
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      overall_observed_score: 65
+      gates:
+        - { id: A, status: passed }
+    expected:
+      aggregate_status: passed
+      overall_observed_score: 65
+
+  - id: TV-GATE-242
+    title: Complete numerical publication may coexist with aggregate failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      publication_status: complete
+      overall_observed_score: 95
+      gates:
+        - { id: A, status: failed }
+    expected:
+      aggregate_status: failed
+      publication_status: complete
+      overall_observed_score: 95
+
+  # ============================================================
+  # Invalid aggregation inputs
+  # ============================================================
+
+  - id: TV-GATE-243
+    title: Unsupported gate status is invalid
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: skipped }
+    expected:
+      validation: invalid
+      error_category: invalid-gate-status
+
+  - id: TV-GATE-244
+    title: Duplicate gate instance identifiers are invalid
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: A, status: passed }
+    expected:
+      validation: invalid
+      error_category: duplicate-gate-instance
+
+  - id: TV-GATE-245
+    title: Conflicting duplicate gate instance results are invalid
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: passed }
+        - { id: A, status: failed }
+    expected:
+      validation: invalid
+      error_category: conflicting-gate-instance-results
+
+  - id: TV-GATE-246
+    title: Same gate definition may have distinct scoped instances
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - id: INSTANCE-A
+          gate_id: GATE-SYNTHETIC
+          gate_revision: 1
+          scope_id: CONFIG-A
+          status: passed
+        - id: INSTANCE-B
+          gate_id: GATE-SYNTHETIC
+          gate_revision: 1
+          scope_id: CONFIG-B
+          status: failed
+    expected:
+      aggregate_status: failed
+      evaluated_instance_count: 2
+
+  - id: TV-GATE-247
+    title: Different identifiers cannot duplicate same gate evaluation instance
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - id: INSTANCE-A
+          gate_id: GATE-SYNTHETIC
+          gate_revision: 1
+          scope_id: CONFIG-A
+          status: passed
+        - id: INSTANCE-B
+          gate_id: GATE-SYNTHETIC
+          gate_revision: 1
+          scope_id: CONFIG-A
+          status: passed
+    expected:
+      validation: invalid
+      error_category: duplicate-gate-instance-identity
+
+  - id: TV-GATE-248
+    title: Result outside candidate inventory requires scope reconciliation
+    kind: candidate-ledger-aggregation
+    input:
+      candidate_scope_resolved: true
+      candidate_gate_ids: [A]
+      results:
+        - { id: A, status: passed }
+        - { id: B, status: failed }
+    expected:
+      validation: invalid
+      error_category: result-outside-candidate-inventory
+      observed_failure_preserved: true
+
+  - id: TV-GATE-249
+    title: Outcome-driven configuration exclusion is invalid
+    kind: scoped-gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      scopes:
+        - { id: CONFIG-A, status: passed }
+      excluded_scopes:
+        - id: CONFIG-B
+          historical_status: failed
+          exclusion_independently_justified: false
+    expected:
+      validation: invalid
+      error_category: unauthorized-scope-exclusion
+
+  - id: TV-GATE-250
+    title: Declared aggregate passage cannot override calculated failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      declared_aggregate_status: passed
+      gates:
+        - { id: A, status: failed }
+    expected:
+      validation: invalid
+      calculated_aggregate_status: failed
+      error_category: inconsistent-aggregate-status
+
+  - id: TV-GATE-251
+    title: Invalid later record must not be hidden by earlier failure
+    kind: gate-aggregation
+    input:
+      candidate_scope_resolved: true
+      gates:
+        - { id: A, status: failed }
+        - { id: B, status: unsupported }
+    expected:
+      validation: invalid
+      error_category: invalid-gate-status
+      observed_failure_preserved: true

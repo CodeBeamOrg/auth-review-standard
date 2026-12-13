@@ -1,0 +1,691 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-GATE-EVIDENCE
+
+title: Security Gate Evidence
+
+description: >
+  Reference test vectors for security gate evidence
+  sufficiency, asymmetric verification requirements,
+  evidence relevance, scope compatibility, conflicting
+  observations, independent verification, lifecycle
+  analysis, concurrency, and remediation verification.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Security gate evidence follows the governing
+# ARS evidence specification.
+#
+# A verified counterexample may establish the
+# existence of a prohibited security condition.
+#
+# Successful observations do not necessarily establish
+# the absence of that condition across the applicable scope.
+#
+# Evidence quantity is not a substitute for sufficiency.
+#
+# Evidence sufficiency depends on the gate definition,
+# applicable threat model, evaluated scope, and required
+# security properties.
+#
+# Synthetic fixtures represent resolved evidence judgments.
+# They do not define universal evidence thresholds.
+#
+# Fixture overrides replace top-level fields.
+# Omitted fields retain their fixture values.
+
+assessment_fixtures:
+
+  - id: FIX-GATE-EVD-PASS
+
+    applicability: applicable
+    failure_condition_state: false
+    evidence_sufficiency: sufficient
+
+    evidence_scope_compatible: true
+    evidence_version_compatible: true
+    evidence_configuration_compatible: true
+
+    required_verification_scope_satisfied: true
+
+    unresolved_material_conflict: false
+
+  - id: FIX-GATE-EVD-FAIL
+
+    applicability: applicable
+    failure_condition_state: true
+    evidence_sufficiency: sufficient
+
+    evidence_scope_compatible: true
+    evidence_version_compatible: true
+    evidence_configuration_compatible: true
+
+    verified_counterexample_present: true
+
+    unresolved_material_conflict: false
+
+  - id: FIX-GATE-EVD-UNKNOWN
+
+    applicability: applicable
+    failure_condition_state: unknown
+    evidence_sufficiency: insufficient
+
+    unresolved_material_conflict: false
+
+vectors:
+
+  # ============================================================
+  # Evidence asymmetry
+  # ============================================================
+
+  - id: TV-GATE-128
+    title: One sufficient counterexample may establish gate failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verified_counterexample_count: 1
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-129
+    title: One successful observation does not establish general passage
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      successful_observation_count: 1
+      required_verification_scope_satisfied: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-130
+    title: Successful observations do not cancel verified counterexample
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      successful_observation_count: 999
+      verified_counterexample_count: 1
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-131
+    title: Large test count cannot replace required verification scope
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      successful_test_count: 10000
+      required_verification_scope_satisfied: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-132
+    title: Sufficient targeted verification may establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      successful_test_count: 1
+      required_verification_scope_satisfied: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-133
+    title: Absence of reported vulnerabilities does not establish passage
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      reported_vulnerability_count: 0
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-134
+    title: Unrelated functional failure does not establish gate failure
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      failed_functional_test_count: 1
+      gate_failure_condition_established: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-135
+    title: Incomplete broader verification does not invalidate confirmed violation
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      required_verification_scope_satisfied: false
+    expected:
+      gate_status: failed
+      broader_verification_complete: false
+
+  # ============================================================
+  # Evidence types and verification approaches
+  # ============================================================
+
+  - id: TV-GATE-136
+    title: Sufficient implementation analysis may establish failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - implementation-analysis
+      exploit_executed: false
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-137
+    title: Sufficient implementation analysis may establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      verification_methods:
+        - implementation-analysis
+      runtime_tests_executed: false
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-138
+    title: Sufficient behavioral verification may establish failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - behavioral-verification
+      source_access: unavailable
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-139
+    title: Sufficient behavioral verification may establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      verification_methods:
+        - behavioral-verification
+      source_access: unavailable
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-140
+    title: Formal analysis may establish failure within its valid assumptions
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - formal-analysis
+      analysis_assumptions_verified: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-141
+    title: Formal analysis may establish passage within its valid assumptions
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      verification_methods:
+        - formal-analysis
+      analysis_assumptions_verified: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-142
+    title: Unverified formal assumptions prevent unsupported passage
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      verification_methods:
+        - formal-analysis
+      analysis_assumptions_verified: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-143
+    title: Documentation claim alone cannot establish unverified security behavior
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      verification_methods:
+        - documentation-inspection
+      security_behavior_claimed: true
+      security_behavior_verified: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-144
+    title: Existing test artifact is not equivalent to test execution
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      test_artifact_present: true
+      test_execution_status: not-attempted
+    expected:
+      gate_status: undetermined
+      execution_claim_allowed: false
+
+  - id: TV-GATE-145
+    title: Blocked verification does not establish security failure
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      test_execution_status: blocked
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Evidence scope and compatibility
+  # ============================================================
+
+  - id: TV-GATE-146
+    title: Evidence from evaluated version may establish passage
+    fixture: FIX-GATE-EVD-PASS
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-147
+    title: Incompatible product version cannot establish current passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      evidence_version_compatible: false
+    expected:
+      gate_status: undetermined
+      incompatible_evidence_excluded: true
+
+  - id: TV-GATE-148
+    title: Historical vulnerability alone does not establish current failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      evidence_version_compatible: false
+    expected:
+      gate_status: undetermined
+      historical_finding_preserved: true
+
+  - id: TV-GATE-149
+    title: Verified unchanged implementation may support evidence reuse
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      evidence_reused: true
+      relevant_behavior_unchanged_verified: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-150
+    title: Version similarity alone cannot establish evidence compatibility
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      evidence_reused: true
+      product_version_similarity: high
+      relevant_behavior_unchanged_verified: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-151
+    title: Evidence from incompatible configuration cannot establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      evidence_configuration_compatible: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-152
+    title: Failure in another configuration is not automatically current failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      evidence_configuration_compatible: false
+    expected:
+      gate_status: undetermined
+      other_configuration_finding_preserved: true
+
+  - id: TV-GATE-153
+    title: Evidence from unrelated component cannot establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      evidence_scope_compatible: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-154
+    title: Component evidence does not automatically establish system outcome
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      component_verification_complete: true
+      integrated_system_verification_complete: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-155
+    title: Verified compatibility permits evidence reuse across equivalent scopes
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      evidence_reused: true
+      scope_equivalence_verified: true
+    expected:
+      gate_status: passed
+
+  # ============================================================
+  # Conflicting and complementary evidence
+  # ============================================================
+
+  - id: TV-GATE-156
+    title: Unresolved material contradiction prevents passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      evidence_sufficiency: conflicting
+      unresolved_material_conflict: true
+    expected:
+      gate_status: undetermined
+      conflict_preserved: true
+
+  - id: TV-GATE-157
+    title: Unresolved material contradiction may prevent confirmed failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      evidence_sufficiency: conflicting
+      unresolved_material_conflict: true
+    expected:
+      gate_status: undetermined
+      potential_finding_preserved: true
+
+  - id: TV-GATE-158
+    title: Successful normal behavior does not contradict verified exceptional failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      successful_normal_observations_present: true
+      observations_mutually_exclusive: false
+    expected:
+      gate_status: failed
+      material_conflict_established: false
+
+  - id: TV-GATE-159
+    title: Product security claim does not cancel verified contrary behavior
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      contrary_product_claim_present: true
+      counterexample_validity_established: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-160
+    title: Evidence majority cannot independently resolve material contradiction
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      evidence_sufficiency: conflicting
+      unresolved_material_conflict: true
+      supporting_observation_count: 100
+      contrary_observation_count: 1
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-161
+    title: Newer evidence does not automatically invalidate older compatible evidence
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      newer_successful_observation_present: true
+      original_counterexample_invalidated: false
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-162
+    title: Resolved material contradiction may establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      historical_material_conflict_present: true
+      material_conflict_resolved: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-163
+    title: Resolved material contradiction may establish failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      historical_material_conflict_present: true
+      material_conflict_resolved: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-164
+    title: Complementary evidence may jointly establish sufficient verification
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      individually_sufficient_evidence_count: 0
+      complementary_evidence_count: 3
+      combined_evidence_sufficient: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-165
+    title: Repeated copies of insufficient evidence remain insufficient
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      duplicated_evidence_count: 100
+      distinct_evidence_source_count: 1
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Independence and external assurance
+  # ============================================================
+
+  - id: TV-GATE-166
+    title: Applicable independent assessment may establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      verification_methods:
+        - independent-assurance-review
+      independent_assessment_scope_compatible: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-167
+    title: Applicable independent assessment may establish failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - independent-assurance-review
+      independent_assessment_scope_compatible: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-168
+    title: Unrelated independent assessment cannot establish passage
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      independent_assessment_present: true
+      independent_assessment_scope_compatible: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-169
+    title: Repeated analysis by same reviewer is not independent verification
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      reviewer_count: 1
+      review_pass_count: 5
+    expected:
+      gate_status: undetermined
+      independent_reviewer_count: 1
+
+  - id: TV-GATE-170
+    title: Multiple reviewers using same evidence do not guarantee sufficiency
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      independent_reviewer_count: 5
+      distinct_evidence_source_count: 1
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-171
+    title: Independent verification strengthens evidence without numerical bonus
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      independent_verification_present: true
+      overall_observed_score: 90
+    expected:
+      gate_status: passed
+      overall_observed_score: 90
+
+  # ============================================================
+  # Lifecycle and concurrency verification
+  # ============================================================
+
+  - id: TV-GATE-172
+    title: Successful steady-state behavior does not establish lifecycle safety
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      steady_state_verified: true
+      lifecycle_verification_required: true
+      lifecycle_verified: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-173
+    title: Verified lifecycle violation establishes gate failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - lifecycle-analysis
+      lifecycle_security_violation_verified: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-174
+    title: Sequential success does not establish required concurrency safety
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      sequential_behavior_verified: true
+      concurrency_verification_required: true
+      concurrency_verified: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-175
+    title: Verified concurrent security violation establishes gate failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - concurrency-testing
+      concurrent_security_violation_verified: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-176
+    title: Concurrency safety may be established through sufficient analysis
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      verification_methods:
+        - implementation-analysis
+        - formal-analysis
+      concurrency_tests_executed: false
+      required_concurrency_properties_verified: true
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-177
+    title: Normal operation does not establish required failure-condition safety
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      normal_operation_verified: true
+      failure_condition_verification_required: true
+      failure_conditions_verified: false
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-178
+    title: Verified security violation during dependency failure fails gate
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      verification_methods:
+        - failure-condition-testing
+      failure_condition_security_violation_verified: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-179
+    title: Availability failure alone does not establish security boundary violation
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      availability_failure_verified: true
+      security_boundary_preserved: true
+    expected:
+      gate_status: passed
+      availability_finding_preserved: true
+
+  # ============================================================
+  # Remediation and evidence invalidation
+  # ============================================================
+
+  - id: TV-GATE-180
+    title: Remediation claim does not override current verified failure
+    fixture: FIX-GATE-EVD-FAIL
+    overrides:
+      remediation_claimed: true
+      remediation_verified: false
+      original_failure_evidence_still_applicable: true
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-181
+    title: Unverified remediation in new version remains undetermined
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      historical_gate_status: failed
+      remediation_claimed: true
+      remediation_verified: false
+      original_failure_evidence_still_applicable: false
+    expected:
+      gate_status: undetermined
+      historical_failure_preserved: true
+
+  - id: TV-GATE-182
+    title: Verified remediation and sufficient current verification establish passage
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      historical_gate_status: failed
+      remediation_verified: true
+      required_verification_scope_satisfied: true
+    expected:
+      gate_status: passed
+      historical_failure_preserved: true
+
+  - id: TV-GATE-183
+    title: Correction of known counterexample alone may not establish passage
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      historical_gate_status: failed
+      known_counterexample_resolved: true
+      required_verification_scope_satisfied: false
+    expected:
+      gate_status: undetermined
+      known_finding_remediation_preserved: true
+
+  - id: TV-GATE-184
+    title: Invalidated evidence cannot continue establishing passage
+    fixture: FIX-GATE-EVD-UNKNOWN
+    overrides:
+      historical_gate_status: passed
+      previous_evidence_invalidated: true
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Invalid evidence records
+  # ============================================================
+
+  - id: TV-GATE-185
+    title: Fabricated test execution claim is invalid
+    fixture: FIX-GATE-EVD-PASS
+    overrides:
+      test_execution_status: not-attempted
+      declared_test_execution_status: passed
+    expected:
+      validation: invalid
+      error_category: unsupported-execution-claim
+
+  - id: TV-GATE-186
+    title: Duplicate evidence identifiers with conflicting records are invalid
+    kind: evidence-record-validation
+    input:
+      evidence_records:
+        - id: EVID-001
+          observation: security-boundary-preserved
+        - id: EVID-001
+          observation: security-boundary-violated
+    expected:
+      validation: invalid
+      error_category: conflicting-evidence-identifier
+
+  - id: TV-GATE-187
+    title: Unresolved supporting evidence reference is invalid
+    kind: evidence-record-validation
+    input:
+      evidence_records:
+        - id: EVID-001
+          observation: security-boundary-preserved
+      gate_evidence_references:
+        - EVID-002
+    expected:
+      validation: invalid
+      error_category: unresolved-evidence-reference

@@ -1,0 +1,1105 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-OVERALL-ASSESSMENT
+
+title: Overall Assessment
+
+description: >
+  Reference test vectors for technical domain aggregation,
+  product assessment aggregation, overall assessment weighting,
+  verification propagation, uncertainty propagation,
+  and independent assessment result boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Default assessment weights:
+#
+# Technical Assessment: 0.85
+# Product Assessment:   0.15
+#
+# Technical domains have equal relative weights unless
+# explicitly overridden by the governing standard version.
+#
+# Core and Extended domain classifications do not
+# independently modify domain weights.
+#
+# Confirmed Not Applicable components are excluded.
+# Unverified applicable components retain their weights.
+#
+# Component verification coverage is expressed as a
+# percentage on the 0-100 scale.
+#
+# Component scores represent observed satisfaction.
+#
+# Parent observed scores must preserve verified weight.
+#
+# Security gates and independent assessment views do not
+# independently modify the overall numerical score.
+#
+# Emerging criteria are excluded from the baseline score
+# and assessed through Future Readiness.
+#
+# Intermediate calculations remain unrounded.
+# Published scores use one decimal place.
+#
+# Fixtures use synthetic assessment results and do not
+# represent evaluations of actual products.
+
+vectors:
+
+  # ============================================================
+  # Technical domain aggregation
+  # ============================================================
+
+  - id: TV-SCR-336
+    title: Six fully satisfied technical domains
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: applicable, score: 100 }
+        - { id: ATH, applicability: applicable, score: 100 }
+        - { id: STM, applicability: applicable, score: 100 }
+        - { id: AZN, applicability: applicable, score: 100 }
+        - { id: PFD, applicability: applicable, score: 100 }
+        - { id: INF, applicability: applicable, score: 100 }
+    expected:
+      technical_score: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-337
+    title: Six unsatisfied technical domains
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: applicable, score: 0 }
+        - { id: ATH, applicability: applicable, score: 0 }
+        - { id: STM, applicability: applicable, score: 0 }
+        - { id: AZN, applicability: applicable, score: 0 }
+        - { id: PFD, applicability: applicable, score: 0 }
+        - { id: INF, applicability: applicable, score: 0 }
+    expected:
+      technical_score: 0
+      formatted_score: "0.0"
+
+  - id: TV-SCR-338
+    title: Technical domains use equal relative weights
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: applicable, score: 92 }
+        - { id: ATH, applicability: applicable, score: 96 }
+        - { id: STM, applicability: applicable, score: 94 }
+        - { id: AZN, applicability: applicable, score: 88 }
+        - { id: PFD, applicability: applicable, score: 80 }
+        - { id: INF, applicability: applicable, score: 90 }
+    expected:
+      technical_score: 90
+      formatted_score: "90.0"
+
+  - id: TV-SCR-339
+    title: Extended domains retain equal weighting
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: applicable, score: 100 }
+        - { id: ATH, applicability: applicable, score: 100 }
+        - { id: STM, applicability: applicable, score: 100 }
+        - { id: AZN, applicability: applicable, score: 100 }
+        - { id: PFD, applicability: applicable, score: 0 }
+        - { id: INF, applicability: applicable, score: 0 }
+    expected:
+      technical_score: { numerator: 400, denominator: 6 }
+      formatted_score: "66.7"
+
+  - id: TV-SCR-340
+    title: Core domains do not receive preferential weighting
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: applicable, score: 0 }
+        - { id: ATH, applicability: applicable, score: 0 }
+        - { id: STM, applicability: applicable, score: 0 }
+        - { id: AZN, applicability: applicable, score: 0 }
+        - { id: PFD, applicability: applicable, score: 100 }
+        - { id: INF, applicability: applicable, score: 100 }
+    expected:
+      technical_score: { numerator: 200, denominator: 6 }
+      formatted_score: "33.3"
+
+  - id: TV-SCR-341
+    title: Domain criterion count does not determine domain weight
+    kind: technical-aggregation
+    input:
+      domains:
+        - id: ATH
+          applicability: applicable
+          score: 100
+          applicable_criterion_count: 200
+        - id: STM
+          applicability: applicable
+          score: 50
+          applicable_criterion_count: 20
+    expected:
+      technical_score: 75
+      effective_domain_weights:
+        ATH: 0.5
+        STM: 0.5
+
+  - id: TV-SCR-342
+    title: Inapplicable domains are excluded before normalization
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: not-applicable, score: null }
+        - { id: ATH, applicability: applicable, score: 100 }
+        - { id: STM, applicability: applicable, score: 80 }
+        - { id: AZN, applicability: not-applicable, score: null }
+        - { id: PFD, applicability: not-applicable, score: null }
+        - { id: INF, applicability: applicable, score: 90 }
+    expected:
+      technical_score: 90
+      applicable_domain_count: 3
+      effective_domain_weights:
+        ATH: { numerator: 1, denominator: 3 }
+        STM: { numerator: 1, denominator: 3 }
+        INF: { numerator: 1, denominator: 3 }
+
+  - id: TV-SCR-343
+    title: Specialized product may have one applicable technical domain
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: not-applicable, score: null }
+        - { id: ATH, applicability: applicable, score: 90 }
+        - { id: STM, applicability: not-applicable, score: null }
+        - { id: AZN, applicability: not-applicable, score: null }
+        - { id: PFD, applicability: not-applicable, score: null }
+        - { id: INF, applicability: not-applicable, score: null }
+    expected:
+      technical_score: 90
+      applicable_domain_count: 1
+      effective_domain_weights:
+        ATH: 1
+
+  - id: TV-SCR-344
+    title: All inapplicable domains produce no technical score
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: IDN, applicability: not-applicable, score: null }
+        - { id: ATH, applicability: not-applicable, score: null }
+        - { id: STM, applicability: not-applicable, score: null }
+        - { id: AZN, applicability: not-applicable, score: null }
+        - { id: PFD, applicability: not-applicable, score: null }
+        - { id: INF, applicability: not-applicable, score: null }
+    expected:
+      technical_score: null
+      applicable_domain_count: 0
+
+  - id: TV-SCR-345
+    title: Domain ordering does not affect technical aggregation
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: STM, applicability: applicable, score: 80 }
+        - { id: INF, applicability: applicable, score: 90 }
+        - { id: ATH, applicability: applicable, score: 100 }
+    expected:
+      technical_score: 90
+
+  # ============================================================
+  # Product assessment aggregation
+  # ============================================================
+
+  - id: TV-SCR-346
+    title: Product assessment areas have equal relative weights
+    kind: product-aggregation
+    input:
+      areas:
+        - { id: PRA.01, applicability: applicable, score: 90 }
+        - { id: PRA.02, applicability: applicable, score: 95 }
+        - { id: PRA.03, applicability: applicable, score: 85 }
+        - { id: PRA.04, applicability: applicable, score: 100 }
+        - { id: PRA.05, applicability: applicable, score: 90 }
+        - { id: PRA.06, applicability: applicable, score: 80 }
+        - { id: PRA.07, applicability: applicable, score: 95 }
+        - { id: PRA.08, applicability: applicable, score: 85 }
+    expected:
+      product_score: 90
+      formatted_score: "90.0"
+
+  - id: TV-SCR-347
+    title: Fully satisfied product assessment
+    kind: product-aggregation
+    input:
+      areas:
+        - { id: PRA.01, applicability: applicable, score: 100 }
+        - { id: PRA.02, applicability: applicable, score: 100 }
+        - { id: PRA.03, applicability: applicable, score: 100 }
+        - { id: PRA.04, applicability: applicable, score: 100 }
+        - { id: PRA.05, applicability: applicable, score: 100 }
+        - { id: PRA.06, applicability: applicable, score: 100 }
+        - { id: PRA.07, applicability: applicable, score: 100 }
+        - { id: PRA.08, applicability: applicable, score: 100 }
+    expected:
+      product_score: 100
+
+  - id: TV-SCR-348
+    title: Product area criterion count does not determine area weight
+    kind: product-aggregation
+    input:
+      areas:
+        - id: PRA.01
+          applicability: applicable
+          score: 100
+          applicable_criterion_count: 40
+        - id: PRA.04
+          applicability: applicable
+          score: 50
+          applicable_criterion_count: 10
+    expected:
+      product_score: 75
+      effective_area_weights:
+        PRA.01: 0.5
+        PRA.04: 0.5
+
+  - id: TV-SCR-349
+    title: Inapplicable product areas do not reduce satisfaction
+    kind: product-aggregation
+    input:
+      areas:
+        - { id: PRA.01, applicability: applicable, score: 90 }
+        - { id: PRA.02, applicability: applicable, score: 100 }
+        - { id: PRA.03, applicability: not-applicable, score: null }
+    expected:
+      product_score: 95
+      applicable_area_count: 2
+
+  - id: TV-SCR-350
+    title: Product assessment remains outside technical dimensions
+    kind: assessment-classification
+    input:
+      assessment_type: product
+      area: PRA.04
+      score: 100
+    expected:
+      technical_contribution: null
+      product_assessment_eligible: true
+      technical_dimension: null
+
+  # ============================================================
+  # Overall assessment weighting
+  # ============================================================
+
+  - id: TV-SCR-351
+    title: Maximum technical and product satisfaction
+    kind: overall-aggregation
+    input:
+      technical_score: 100
+      product_score: 100
+    expected:
+      overall_score: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-352
+    title: Minimum technical and product satisfaction
+    kind: overall-aggregation
+    input:
+      technical_score: 0
+      product_score: 0
+    expected:
+      overall_score: 0
+      formatted_score: "0.0"
+
+  - id: TV-SCR-353
+    title: Technical assessment contributes eighty-five percent
+    kind: overall-aggregation
+    input:
+      technical_score: 100
+      product_score: 0
+    expected:
+      overall_score: 85
+
+  - id: TV-SCR-354
+    title: Product assessment contributes fifteen percent
+    kind: overall-aggregation
+    input:
+      technical_score: 0
+      product_score: 100
+    expected:
+      overall_score: 15
+
+  - id: TV-SCR-355
+    title: Mixed assessment scores use declared weights
+    kind: overall-aggregation
+    input:
+      technical_score: 90
+      product_score: 95
+    expected:
+      technical_contribution: 76.5
+      product_contribution: 14.25
+      overall_score: 90.75
+      formatted_score: "90.8"
+
+  - id: TV-SCR-356
+    title: Equal assessment scores preserve common satisfaction
+    kind: overall-aggregation
+    input:
+      technical_score: 80
+      product_score: 80
+    expected:
+      overall_score: 80
+
+  - id: TV-SCR-357
+    title: Product quality cannot numerically replace technical quality
+    kind: overall-aggregation
+    input:
+      technical_score: 50
+      product_score: 100
+    expected:
+      overall_score: 57.5
+
+  - id: TV-SCR-358
+    title: Strong technical assessment retains declared contribution
+    kind: overall-aggregation
+    input:
+      technical_score: 95
+      product_score: 50
+    expected:
+      overall_score: 88.25
+      formatted_score: "88.3"
+
+  - id: TV-SCR-359
+    title: Overall score preserves intermediate precision
+    kind: overall-aggregation
+    input:
+      technical_score: 91.24
+      product_score: 91.34
+    expected:
+      overall_score: 91.255
+      formatted_score: "91.3"
+
+  - id: TV-SCR-360
+    title: Parent aggregation must not use rounded child scores
+    kind: overall-aggregation
+    input:
+      technical_score: 90.04
+      product_score: 90.44
+      displayed_technical_score: "90.0"
+      displayed_product_score: "90.4"
+    expected:
+      overall_score: 90.1
+      formatted_score: "90.1"
+
+  # ============================================================
+  # Verification coverage propagation
+  # ============================================================
+
+  - id: TV-SCR-361
+    title: Complete component verification produces complete overall verification
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 90
+        verification_coverage: 100
+      product:
+        observed_score: 95
+        verification_coverage: 100
+    expected:
+      weighted_verification_coverage: 100
+      observed_score: 90.75
+      lower_bound: 90.75
+      upper_bound: 90.75
+
+  - id: TV-SCR-362
+    title: Partial technical verification preserves verified weight
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 90
+        verification_coverage: 80
+      product:
+        observed_score: 100
+        verification_coverage: 100
+    expected:
+      weighted_verification_coverage: 83
+      observed_score: { numerator: 7620, denominator: 83 }
+      lower_bound: 76.2
+      upper_bound: 93.2
+      formatted_score: "91.8"
+
+  - id: TV-SCR-363
+    title: Partial product verification preserves unverified product weight
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 90
+        verification_coverage: 100
+      product:
+        observed_score: 100
+        verification_coverage: 50
+    expected:
+      weighted_verification_coverage: 92.5
+      observed_score: { numerator: 3360, denominator: 37 }
+      lower_bound: 84
+      upper_bound: 91.5
+      formatted_score: "90.8"
+
+  - id: TV-SCR-364
+    title: Equal component coverage preserves relative assessment weights
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 90
+        verification_coverage: 50
+      product:
+        observed_score: 100
+        verification_coverage: 50
+    expected:
+      weighted_verification_coverage: 50
+      observed_score: 91.5
+      lower_bound: 45.75
+      upper_bound: 95.75
+
+  - id: TV-SCR-365
+    title: Unverified technical assessment retains eighty-five percent uncertainty
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: null
+        verification_coverage: 0
+      product:
+        observed_score: 100
+        verification_coverage: 100
+    expected:
+      weighted_verification_coverage: 15
+      observed_score: 100
+      lower_bound: 15
+      upper_bound: 100
+
+  - id: TV-SCR-366
+    title: Unverified product assessment retains fifteen percent uncertainty
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 100
+        verification_coverage: 100
+      product:
+        observed_score: null
+        verification_coverage: 0
+    expected:
+      weighted_verification_coverage: 85
+      observed_score: 100
+      lower_bound: 85
+      upper_bound: 100
+
+  - id: TV-SCR-367
+    title: No verified component produces no observed score
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: null
+        verification_coverage: 0
+      product:
+        observed_score: null
+        verification_coverage: 0
+    expected:
+      weighted_verification_coverage: 0
+      observed_score: null
+      lower_bound: 0
+      upper_bound: 100
+
+  - id: TV-SCR-368
+    title: Verified zero remains part of overall verification
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 0
+        verification_coverage: 100
+      product:
+        observed_score: null
+        verification_coverage: 0
+    expected:
+      weighted_verification_coverage: 85
+      observed_score: 0
+      lower_bound: 0
+      upper_bound: 15
+
+  - id: TV-SCR-369
+    title: Domain-level verification uses effective domain weights
+    kind: technical-coverage
+    input:
+      domains:
+        - id: ATH
+          applicability: applicable
+          observed_score: 100
+          verification_coverage: 100
+        - id: STM
+          applicability: applicable
+          observed_score: 50
+          verification_coverage: 50
+    expected:
+      weighted_verification_coverage: 75
+      observed_score: { numerator: 250, denominator: 3 }
+      lower_bound: 62.5
+      upper_bound: 87.5
+
+  - id: TV-SCR-370
+    title: Unverified domain cannot be removed from technical assessment
+    kind: technical-coverage
+    input:
+      domains:
+        - id: ATH
+          applicability: applicable
+          observed_score: 100
+          verification_coverage: 100
+        - id: STM
+          applicability: applicable
+          observed_score: null
+          verification_coverage: 0
+    expected:
+      weighted_verification_coverage: 50
+      observed_score: 100
+      lower_bound: 50
+      upper_bound: 100
+
+  - id: TV-SCR-371
+    title: Count-based coverage uses atomic criterion counts
+    kind: overall-count-coverage
+    input:
+      technical:
+        applicable_count: 90
+        verified_count: 81
+        examined_count: 85
+      product:
+        applicable_count: 10
+        verified_count: 5
+        examined_count: 8
+    expected:
+      applicable_count: 100
+      verified_count: 86
+      examined_count: 93
+      count_based_verification_coverage: 86
+      assessment_coverage: 93
+
+  - id: TV-SCR-372
+    title: Count-based coverage is not an average of component percentages
+    kind: overall-count-coverage
+    input:
+      technical:
+        applicable_count: 100
+        verified_count: 100
+        examined_count: 100
+      product:
+        applicable_count: 10
+        verified_count: 0
+        examined_count: 0
+    expected:
+      count_based_verification_coverage:
+        numerator: 1000
+        denominator: 11
+      formatted_coverage: "90.9"
+
+  # ============================================================
+  # Hierarchical uncertainty propagation
+  # ============================================================
+
+  - id: TV-SCR-373
+    title: Parent uncertainty preserves component-specific bounds
+    kind: overall-bounds
+    input:
+      technical:
+        lower_bound: 80
+        upper_bound: 90
+      product:
+        lower_bound: 90
+        upper_bound: 100
+    expected:
+      lower_bound: 81.5
+      upper_bound: 91.5
+
+  - id: TV-SCR-374
+    title: Narrower technical bounds remain preserved
+    kind: overall-bounds
+    input:
+      technical:
+        lower_bound: 80
+        upper_bound: 85
+      product:
+        lower_bound: 100
+        upper_bound: 100
+    expected:
+      lower_bound: 83
+      upper_bound: 87.25
+      formatted_lower_bound: "83.0"
+      formatted_upper_bound: "87.3"
+
+  - id: TV-SCR-375
+    title: Exact component bounds produce exact overall bounds
+    kind: overall-bounds
+    input:
+      technical:
+        lower_bound: 90
+        upper_bound: 90
+      product:
+        lower_bound: 95
+        upper_bound: 95
+    expected:
+      lower_bound: 90.75
+      upper_bound: 90.75
+      uncertainty_width: 0
+
+  - id: TV-SCR-376
+    title: Zero-width overall bounds do not establish complete verification
+    kind: overall-bounds
+    input:
+      technical:
+        lower_bound: 80
+        upper_bound: 80
+        verification_coverage: 80
+      product:
+        lower_bound: 100
+        upper_bound: 100
+        verification_coverage: 100
+    expected:
+      lower_bound: 83
+      upper_bound: 83
+      uncertainty_width: 0
+      weighted_verification_coverage: 83
+      verification_complete: false
+
+  - id: TV-SCR-377
+    title: Unrestricted component uncertainty propagates to overall bounds
+    kind: overall-bounds
+    input:
+      technical:
+        lower_bound: 0
+        upper_bound: 100
+      product:
+        lower_bound: 0
+        upper_bound: 100
+    expected:
+      lower_bound: 0
+      upper_bound: 100
+
+  # ============================================================
+  # Assessment scope boundaries
+  # ============================================================
+
+  - id: TV-SCR-378
+    title: Unresolved technical applicability prevents unconditional overall score
+    kind: overall-scope
+    input:
+      technical:
+        applicability: undetermined
+        observed_score: null
+      product:
+        applicability: applicable
+        observed_score: 100
+    expected:
+      unconditional_score_available: false
+      overall_score: null
+
+  - id: TV-SCR-379
+    title: Unresolved product applicability prevents unconditional overall score
+    kind: overall-scope
+    input:
+      technical:
+        applicability: applicable
+        observed_score: 100
+      product:
+        applicability: undetermined
+        observed_score: null
+    expected:
+      unconditional_score_available: false
+      overall_score: null
+
+  - id: TV-SCR-380
+    title: Product assessment alone does not establish authentication product score
+    kind: overall-scope
+    input:
+      technical:
+        applicability: not-applicable
+        observed_score: null
+      product:
+        applicability: applicable
+        observed_score: 100
+    expected:
+      overall_score: null
+      product_score: 100
+      reason: no-applicable-technical-assessment
+
+  - id: TV-SCR-381
+    title: Missing product assessment cannot silently become technical-only score
+    kind: overall-scope
+    input:
+      technical:
+        applicability: applicable
+        observed_score: 90
+      product:
+        applicability: applicable
+        observed_score: null
+        verification_coverage: 0
+    expected:
+      final_overall_score: null
+      technical_score: 90
+      product_weight_preserved: true
+
+  # ============================================================
+  # Broad capability coverage independence
+  # ============================================================
+
+  - id: TV-SCR-382
+    title: Broad capability coverage does not modify overall satisfaction
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      broad_capability_coverage: 30
+    expected:
+      overall_score: 90
+      broad_capability_coverage: 30
+
+  - id: TV-SCR-383
+    title: Broad product capability does not independently increase overall score
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      broad_capability_coverage: 100
+    expected:
+      overall_score: 90
+      broad_capability_coverage: 100
+
+  - id: TV-SCR-384
+    title: Specialized and broad products may share profile-relative scores
+    kind: independent-assessment-results
+    input:
+      assessments:
+        - id: A
+          technical_score: 90
+          product_score: 90
+          broad_capability_coverage: 25
+        - id: B
+          technical_score: 90
+          product_score: 90
+          broad_capability_coverage: 90
+    expected:
+      overall_scores:
+        A: 90
+        B: 90
+      broad_capability_coverage:
+        A: 25
+        B: 90
+      direct_scope_comparability_established: false
+
+  - id: TV-SCR-385
+    title: Confirmed absent out-of-profile capability affects breadth only
+    kind: broad-capability-aggregation
+    input:
+      capabilities:
+        - id: CAP-A
+          profile_applicability: applicable
+          broad_catalog_applicability: applicable
+          score: 100
+        - id: CAP-B
+          profile_applicability: not-applicable
+          broad_catalog_applicability: applicable
+          score: 0
+    expected:
+      profile_capability_score: 100
+      broad_capability_score: 50
+
+  - id: TV-SCR-386
+    title: Unknown broad capability is not confirmed absence
+    kind: broad-capability-aggregation
+    input:
+      capabilities:
+        - id: CAP-A
+          profile_applicability: applicable
+          broad_catalog_applicability: applicable
+          score: 100
+        - id: CAP-B
+          profile_applicability: not-applicable
+          broad_catalog_applicability: applicable
+          score: null
+    expected:
+      profile_capability_score: 100
+      broad_observed_score: 100
+      broad_verification_coverage: 50
+      broad_lower_bound: 50
+      broad_upper_bound: 100
+
+  # ============================================================
+  # Future readiness independence
+  # ============================================================
+
+  - id: TV-SCR-387
+    title: Emerging capability does not increase baseline score
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      future_readiness_score: 100
+    expected:
+      overall_score: 90
+      future_readiness_score: 100
+
+  - id: TV-SCR-388
+    title: Missing emerging capability does not reduce baseline score
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      future_readiness_score: 0
+    expected:
+      overall_score: 90
+      future_readiness_score: 0
+
+  - id: TV-SCR-389
+    title: Unknown future readiness does not invalidate baseline satisfaction
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      future_readiness_score: null
+    expected:
+      overall_score: 90
+      future_readiness_score: null
+
+  - id: TV-SCR-390
+    title: Established and advanced criteria remain eligible for baseline scoring
+    kind: maturity-classification
+    input:
+      criteria:
+        - { id: A, maturity: baseline, score: 100 }
+        - { id: B, maturity: established, score: 75 }
+        - { id: C, maturity: advanced, score: 50 }
+        - { id: D, maturity: emerging, score: 0 }
+    expected:
+      baseline_eligible_criteria: [A, B, C]
+      future_readiness_eligible_criteria: [D]
+      baseline_score: 75
+      future_readiness_score: 0
+
+  # ============================================================
+  # Cross-domain assessment independence
+  # ============================================================
+
+  - id: TV-SCR-391
+    title: Cross-domain security view does not add scoring weight
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      cross_domain_views:
+        security: 95
+    expected:
+      overall_score: 90
+      additional_weight: 0
+
+  - id: TV-SCR-392
+    title: Multiple assessment views do not multiply criterion contribution
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      cross_domain_views:
+        security: 95
+        privacy: 80
+        zero-trust: 75
+        enterprise-readiness: 85
+    expected:
+      overall_score: 90
+      additional_weight: 0
+
+  - id: TV-SCR-393
+    title: Standards alignment is not an additional overall score component
+    kind: independent-assessment-results
+    input:
+      technical_score: 90
+      product_score: 90
+      cross_domain_views:
+        standards-alignment: 100
+    expected:
+      overall_score: 90
+      additional_weight: 0
+
+  # ============================================================
+  # Security gate independence
+  # ============================================================
+
+  - id: TV-SCR-394
+    title: Passed security gates do not increase numerical satisfaction
+    kind: security-gate-independence
+    input:
+      technical_score: 90
+      product_score: 90
+      security_gate_status: passed
+    expected:
+      overall_score: 90
+      security_gate_status: passed
+
+  - id: TV-SCR-395
+    title: Failed security gate does not introduce arbitrary numerical cap
+    kind: security-gate-independence
+    input:
+      technical_score: 95
+      product_score: 95
+      security_gate_status: failed
+    expected:
+      overall_score: 95
+      security_gate_status: failed
+      unqualified_favorable_security_conclusion_allowed: false
+
+  - id: TV-SCR-396
+    title: Undetermined security gate remains independently visible
+    kind: security-gate-independence
+    input:
+      technical_score: 95
+      product_score: 95
+      security_gate_status: undetermined
+    expected:
+      overall_score: 95
+      security_gate_status: undetermined
+      unqualified_favorable_security_conclusion_allowed: false
+
+  - id: TV-SCR-397
+    title: Confirmed critical finding remains visible outside predefined gates
+    kind: security-gate-independence
+    input:
+      technical_score: 90
+      product_score: 90
+      security_gate_status: passed
+      unresolved_critical_security_findings: 1
+    expected:
+      overall_score: 90
+      security_gate_status: passed
+      unqualified_favorable_security_conclusion_allowed: false
+
+  # ============================================================
+  # Invalid aggregation inputs
+  # ============================================================
+
+  - id: TV-SCR-398
+    title: Duplicate technical domain cannot multiply contribution
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: ATH, applicability: applicable, score: 100 }
+        - { id: ATH, applicability: applicable, score: 100 }
+    expected:
+      validation: invalid
+      error_category: duplicate-domain
+
+  - id: TV-SCR-399
+    title: Product assessment cannot appear as seventh technical domain
+    kind: technical-aggregation
+    input:
+      domains:
+        - { id: ATH, applicability: applicable, score: 100 }
+        - { id: PRA, applicability: applicable, score: 100 }
+    expected:
+      validation: invalid
+      error_category: invalid-technical-domain
+
+  - id: TV-SCR-400
+    title: Duplicate product area cannot multiply contribution
+    kind: product-aggregation
+    input:
+      areas:
+        - { id: PRA.01, applicability: applicable, score: 100 }
+        - { id: PRA.01, applicability: applicable, score: 100 }
+    expected:
+      validation: invalid
+      error_category: duplicate-product-area
+
+  - id: TV-SCR-401
+    title: Technical score cannot exceed normalized scale
+    kind: overall-aggregation
+    input:
+      technical_score: 101
+      product_score: 100
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-402
+    title: Product score cannot be negative
+    kind: overall-aggregation
+    input:
+      technical_score: 100
+      product_score: -1
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-403
+    title: Zero verification cannot support an observed score
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 100
+        verification_coverage: 0
+      product:
+        observed_score: 100
+        verification_coverage: 100
+    expected:
+      validation: invalid
+      error_category: score-without-verification
+
+  - id: TV-SCR-404
+    title: Positive verification requires an observed score
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: null
+        verification_coverage: 50
+      product:
+        observed_score: 100
+        verification_coverage: 100
+    expected:
+      validation: invalid
+      error_category: missing-observed-score
+
+  - id: TV-SCR-405
+    title: Verification coverage cannot exceed one hundred percent
+    kind: overall-coverage
+    input:
+      technical:
+        observed_score: 100
+        verification_coverage: 101
+      product:
+        observed_score: 100
+        verification_coverage: 100
+    expected:
+      validation: invalid
+      error_category: coverage-out-of-range
+
+  - id: TV-SCR-406
+    title: Reviewer cannot override standard assessment weights
+    kind: overall-weight-validation
+    input:
+      weights:
+        technical: 0.5
+        product: 0.5
+      governing_standard_version: "0.1.0"
+      authorized_weight_override: false
+    expected:
+      validation: invalid
+      error_category: unauthorized-weight-override
+
+  - id: TV-SCR-407
+    title: Declared default assessment weights are valid
+    kind: overall-weight-validation
+    input:
+      weights:
+        technical: 0.85
+        product: 0.15
+      governing_standard_version: "0.1.0"
+    expected:
+      validation: valid

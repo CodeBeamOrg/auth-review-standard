@@ -1,0 +1,607 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-SCORE-NORMALIZATION
+
+title: Score Normalization and Numerical Precision
+
+description: >
+  Reference test vectors for score normalization,
+  numerical precision, presentation rounding,
+  uncertainty bounds, and threshold evaluation.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Atomic scores are normalized using:
+#
+# normalized_score = atomic_score / 4 * 100
+#
+# Intermediate calculations retain sufficient precision.
+#
+# Published scores use one decimal place with
+# round-half-up rounding.
+#
+# Lower uncertainty bounds are rounded downward.
+# Upper uncertainty bounds are rounded upward.
+#
+# Threshold decisions use unrounded values.
+#
+# Decimal strings in precision-sensitive fixtures
+# represent exact decimal inputs.
+#
+# Formatted outputs are strings to preserve
+# presentation precision and trailing zeroes.
+
+vectors:
+
+  # ============================================================
+  # Atomic score normalization
+  # ============================================================
+
+  - id: TV-SCR-042
+    title: Normalize zero satisfaction
+    kind: normalization
+    input:
+      atomic_score: 0
+    expected:
+      normalized_score: 0
+      formatted_score: "0.0"
+
+  - id: TV-SCR-043
+    title: Normalize limited satisfaction
+    kind: normalization
+    input:
+      atomic_score: 1
+    expected:
+      normalized_score: 25
+      formatted_score: "25.0"
+
+  - id: TV-SCR-044
+    title: Normalize partial satisfaction
+    kind: normalization
+    input:
+      atomic_score: 2
+    expected:
+      normalized_score: 50
+      formatted_score: "50.0"
+
+  - id: TV-SCR-045
+    title: Normalize substantial satisfaction
+    kind: normalization
+    input:
+      atomic_score: 3
+    expected:
+      normalized_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-046
+    title: Normalize full satisfaction
+    kind: normalization
+    input:
+      atomic_score: 4
+    expected:
+      normalized_score: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-047
+    title: Unassigned atomic score remains unassigned
+    kind: normalization
+    input:
+      atomic_score: null
+    expected:
+      normalized_score: null
+      formatted_score: null
+
+  # ============================================================
+  # Invalid normalization inputs
+  # ============================================================
+
+  - id: TV-SCR-048
+    title: Negative atomic score cannot be normalized
+    kind: normalization
+    input:
+      atomic_score: -1
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-049
+    title: Atomic score above maximum cannot be normalized
+    kind: normalization
+    input:
+      atomic_score: 5
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-050
+    title: Fractional atomic score cannot be normalized
+    kind: normalization
+    input:
+      atomic_score: 3.5
+    expected:
+      validation: invalid
+      error_category: invalid-score-type
+
+  - id: TV-SCR-051
+    title: Numeric string is not an atomic score
+    kind: normalization
+    input:
+      atomic_score: "3"
+    expected:
+      validation: invalid
+      error_category: invalid-score-type
+
+  - id: TV-SCR-052
+    title: Boolean is not an atomic score
+    kind: normalization
+    input:
+      atomic_score: false
+    expected:
+      validation: invalid
+      error_category: invalid-score-type
+
+  # ============================================================
+  # Presentation rounding
+  # ============================================================
+
+  - id: TV-SCR-053
+    title: Preserve trailing decimal zero
+    kind: presentation-rounding
+    input:
+      value: "91"
+    expected:
+      formatted_score: "91.0"
+
+  - id: TV-SCR-054
+    title: Preserve existing presentation precision
+    kind: presentation-rounding
+    input:
+      value: "91.2"
+    expected:
+      formatted_score: "91.2"
+
+  - id: TV-SCR-055
+    title: Round downward below midpoint
+    kind: presentation-rounding
+    input:
+      value: "91.2499"
+    expected:
+      formatted_score: "91.2"
+
+  - id: TV-SCR-056
+    title: Round upward at exact midpoint
+    kind: presentation-rounding
+    input:
+      value: "91.25"
+    expected:
+      formatted_score: "91.3"
+
+  - id: TV-SCR-057
+    title: Round upward above midpoint
+    kind: presentation-rounding
+    input:
+      value: "91.2501"
+    expected:
+      formatted_score: "91.3"
+
+  - id: TV-SCR-058
+    title: Round arbitrary high precision value
+    kind: presentation-rounding
+    input:
+      value: "91.284729"
+    expected:
+      formatted_score: "91.3"
+
+  - id: TV-SCR-059
+    title: Round small positive value to displayed zero
+    kind: presentation-rounding
+    input:
+      value: "0.0499"
+    expected:
+      formatted_score: "0.0"
+
+  - id: TV-SCR-060
+    title: Round minimum midpoint upward
+    kind: presentation-rounding
+    input:
+      value: "0.05"
+    expected:
+      formatted_score: "0.1"
+
+  - id: TV-SCR-061
+    title: Round value below maximum without exceeding maximum
+    kind: presentation-rounding
+    input:
+      value: "99.95"
+    expected:
+      formatted_score: "100.0"
+
+  - id: TV-SCR-062
+    title: Preserve exact maximum
+    kind: presentation-rounding
+    input:
+      value: "100"
+    expected:
+      formatted_score: "100.0"
+
+  - id: TV-SCR-063
+    title: Preserve exact minimum
+    kind: presentation-rounding
+    input:
+      value: "0"
+    expected:
+      formatted_score: "0.0"
+
+  - id: TV-SCR-064
+    title: Midpoint rounding must not use round-half-even
+    kind: presentation-rounding
+    input:
+      value: "92.45"
+    expected:
+      formatted_score: "92.5"
+
+  - id: TV-SCR-065
+    title: Reject negative normalized value
+    kind: presentation-rounding
+    input:
+      value: "-0.01"
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-066
+    title: Reject normalized value above maximum
+    kind: presentation-rounding
+    input:
+      value: "100.01"
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  # ============================================================
+  # Intermediate calculation precision
+  # ============================================================
+
+  - id: TV-SCR-067
+    title: Preserve repeating decimal during aggregation
+    kind: precision-preservation
+    input:
+      groups:
+        - scores: [100, 100, 75]
+          weight: "0.6"
+        - scores: [100]
+          weight: "0.4"
+    expected:
+      group_scores:
+        - numerator: 275
+          denominator: 3
+        - numerator: 100
+          denominator: 1
+      exact_score:
+        numerator: 95
+        denominator: 1
+      formatted_score: "95.0"
+
+  - id: TV-SCR-068
+    title: Premature group rounding must not alter final score
+    kind: precision-preservation
+    input:
+      groups:
+        - scores: [100, 100, 75]
+          weight: "0.8"
+        - scores: [100]
+          weight: "0.2"
+    expected:
+      exact_score:
+        numerator: 280
+        denominator: 3
+      formatted_score: "93.3"
+
+  - id: TV-SCR-069
+    title: Preserve exact midpoint through weighted aggregation
+    kind: precision-preservation
+    input:
+      groups:
+        - scores: [100, 75]
+          weight: "0.9"
+        - scores: [75]
+          weight: "0.1"
+    expected:
+      exact_score:
+        numerator: 345
+        denominator: 4
+      formatted_score: "86.3"
+
+  - id: TV-SCR-070
+    title: Do not round group results before final aggregation
+    kind: precision-preservation
+    input:
+      groups:
+        - scores: [100, 100, 75]
+          weight: "0.3"
+        - scores: [100]
+          weight: "0.7"
+    expected:
+      exact_score:
+        numerator: 195
+        denominator: 2
+      formatted_score: "97.5"
+
+  - id: TV-SCR-071
+    title: Equivalent weight distributions preserve exact result
+    kind: precision-preservation
+    input:
+      groups:
+        - scores: [100, 75]
+          weight: "0.5"
+        - scores: [100, 75]
+          weight: "0.5"
+    expected:
+      exact_score:
+        numerator: 175
+        denominator: 2
+      formatted_score: "87.5"
+
+  - id: TV-SCR-072
+    title: Preserve precision across unequal group sizes
+    kind: precision-preservation
+    input:
+      groups:
+        - scores: [100, 100, 75]
+          weight: "0.5"
+        - scores: [100, 75]
+          weight: "0.5"
+    expected:
+      exact_score:
+        numerator: 1075
+        denominator: 12
+      formatted_score: "89.6"
+
+  # ============================================================
+  # Uncertainty bound rounding
+  # ============================================================
+
+  - id: TV-SCR-073
+    title: Round uncertainty bounds outward
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "81.234"
+      upper_bound: "95.678"
+    expected:
+      formatted_lower_bound: "81.2"
+      formatted_upper_bound: "95.7"
+
+  - id: TV-SCR-074
+    title: Lower bound must not be rounded upward
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "81.29"
+      upper_bound: "95.6"
+    expected:
+      formatted_lower_bound: "81.2"
+      formatted_upper_bound: "95.6"
+
+  - id: TV-SCR-075
+    title: Upper bound must not be rounded downward
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "81.2"
+      upper_bound: "95.61"
+    expected:
+      formatted_lower_bound: "81.2"
+      formatted_upper_bound: "95.7"
+
+  - id: TV-SCR-076
+    title: Preserve bounds already at presentation precision
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "81.2"
+      upper_bound: "95.7"
+    expected:
+      formatted_lower_bound: "81.2"
+      formatted_upper_bound: "95.7"
+
+  - id: TV-SCR-077
+    title: Narrow uncertainty range must not collapse through rounding
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "91.21"
+      upper_bound: "91.24"
+    expected:
+      formatted_lower_bound: "91.2"
+      formatted_upper_bound: "91.3"
+
+  - id: TV-SCR-078
+    title: Preserve full uncertainty range
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "0"
+      upper_bound: "100"
+    expected:
+      formatted_lower_bound: "0.0"
+      formatted_upper_bound: "100.0"
+
+  - id: TV-SCR-079
+    title: Preserve exact representable point range
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "91.2"
+      upper_bound: "91.2"
+    expected:
+      formatted_lower_bound: "91.2"
+      formatted_upper_bound: "91.2"
+
+  - id: TV-SCR-080
+    title: Non-representable point range uses outward rounding
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "91.234"
+      upper_bound: "91.234"
+    expected:
+      formatted_lower_bound: "91.2"
+      formatted_upper_bound: "91.3"
+
+  - id: TV-SCR-081
+    title: Outward rounding remains within normalized scale
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "0.001"
+      upper_bound: "99.999"
+    expected:
+      formatted_lower_bound: "0.0"
+      formatted_upper_bound: "100.0"
+
+  - id: TV-SCR-082
+    title: Reject inverted uncertainty bounds
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "95"
+      upper_bound: "90"
+    expected:
+      validation: invalid
+      error_category: invalid-uncertainty-range
+
+  - id: TV-SCR-083
+    title: Reject uncertainty range outside normalized scale
+    kind: uncertainty-rounding
+    input:
+      lower_bound: "-1"
+      upper_bound: "100"
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  # ============================================================
+  # Threshold evaluation
+  # ============================================================
+
+  - id: TV-SCR-084
+    title: Exact weighted verification threshold is satisfied
+    kind: threshold-evaluation
+    input:
+      value: "90"
+      minimum: "90"
+    expected:
+      threshold_satisfied: true
+      formatted_value: "90.0"
+
+  - id: TV-SCR-085
+    title: Rounded weighted verification value cannot satisfy threshold
+    kind: threshold-evaluation
+    input:
+      value: "89.9999"
+      minimum: "90"
+    expected:
+      threshold_satisfied: false
+      formatted_value: "90.0"
+
+  - id: TV-SCR-086
+    title: Value above threshold satisfies threshold
+    kind: threshold-evaluation
+    input:
+      value: "90.0001"
+      minimum: "90"
+    expected:
+      threshold_satisfied: true
+      formatted_value: "90.0"
+
+  - id: TV-SCR-087
+    title: Rounded count-based coverage cannot satisfy threshold
+    kind: threshold-evaluation
+    input:
+      value: "79.99"
+      minimum: "80"
+    expected:
+      threshold_satisfied: false
+      formatted_value: "80.0"
+
+  - id: TV-SCR-088
+    title: Rounded material area coverage cannot satisfy threshold
+    kind: threshold-evaluation
+    input:
+      value: "74.99"
+      minimum: "75"
+    expected:
+      threshold_satisfied: false
+      formatted_value: "75.0"
+
+  - id: TV-SCR-089
+    title: Rounded applicability coverage is not complete resolution
+    kind: threshold-evaluation
+    input:
+      value: "99.9999"
+      minimum: "100"
+    expected:
+      threshold_satisfied: false
+      formatted_value: "100.0"
+
+  - id: TV-SCR-090
+    title: Rounded security-critical coverage is not complete verification
+    kind: threshold-evaluation
+    input:
+      value: "99.95"
+      minimum: "100"
+    expected:
+      threshold_satisfied: false
+      formatted_value: "100.0"
+
+  - id: TV-SCR-091
+    title: Exact complete coverage satisfies full coverage threshold
+    kind: threshold-evaluation
+    input:
+      value: "100"
+      minimum: "100"
+    expected:
+      threshold_satisfied: true
+      formatted_value: "100.0"
+
+  - id: TV-SCR-092
+    title: Undefined coverage cannot establish threshold satisfaction
+    kind: threshold-evaluation
+    input:
+      value: null
+      minimum: "90"
+    expected:
+      threshold_satisfied: null
+      formatted_value: null
+
+  # ============================================================
+  # Presentation does not establish numerical equivalence
+  # ============================================================
+
+  - id: TV-SCR-093
+    title: Identical displayed values may represent distinct exact scores
+    kind: numerical-comparison
+    input:
+      left: "91.26"
+      right: "91.34"
+    expected:
+      exact_relation: less-than
+      formatted_left: "91.3"
+      formatted_right: "91.3"
+
+  - id: TV-SCR-094
+    title: Exact numerical equality is preserved
+    kind: numerical-comparison
+    input:
+      left: "91.2500"
+      right: "91.25"
+    expected:
+      exact_relation: equal
+      formatted_left: "91.3"
+      formatted_right: "91.3"
+
+  - id: TV-SCR-095
+    title: Numerical ordering remains independent of displayed equality
+    kind: numerical-comparison
+    input:
+      left: "91.34"
+      right: "91.26"
+    expected:
+      exact_relation: greater-than
+      formatted_left: "91.3"
+      formatted_right: "91.3"

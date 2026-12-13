@@ -1,0 +1,848 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-VOC-LIFECYCLE
+
+title: Vocabulary Lifecycle
+
+description: >
+  Reference test vectors for vocabulary lifecycle
+  metadata, status transitions, revision integrity,
+  identifier stability, semantic evolution,
+  deprecation, retirement, release compatibility,
+  and historical assessment reproducibility.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    vocabulary: "0.1.0"
+
+# Lifecycle fixtures are synthetic.
+#
+# Lifecycle transition validation is distinct from
+# structural schema validation.
+#
+# Approval and semantic compatibility inputs represent
+# independently established review findings.
+#
+# A validator must not infer semantic compatibility
+# solely from revision numbers or textual similarity.
+#
+# Historical catalog versions remain independently
+# identifiable and immutable after publication.
+#
+# Lifecycle transitions do not establish product
+# assessment outcomes.
+
+entry_fixtures:
+
+  - id: FIX-VOC-LFC-001
+    category: CAP
+    entry:
+      key: synthetic-access-invalidation
+      revision: 1
+      title: Synthetic Access Invalidation
+      status: draft
+      definition: >
+        The ability to prevent subsequent acceptance
+        of invalidated access under defined conditions.
+
+  - id: FIX-VOC-LFC-002
+    category: CAP
+    entry:
+      key: synthetic-access-invalidation
+      revision: 3
+      title: Synthetic Access Invalidation
+      status: active
+      definition: >
+        The ability to prevent subsequent acceptance
+        of invalidated access under defined conditions.
+
+  - id: FIX-VOC-LFC-003
+    category: CAP
+    entry:
+      key: synthetic-access-invalidation
+      revision: 4
+      title: Synthetic Access Invalidation
+      status: deprecated
+      definition: >
+        The ability to prevent subsequent acceptance
+        of invalidated access under defined conditions.
+      lifecycle:
+        reason: Replaced by a more precise concept.
+        effective_version: "0.2.0"
+
+  - id: FIX-VOC-LFC-004
+    category: CAP
+    entry:
+      key: synthetic-access-invalidation
+      revision: 5
+      title: Synthetic Access Invalidation
+      status: retired
+      definition: >
+        The ability to prevent subsequent acceptance
+        of invalidated access under defined conditions.
+      lifecycle:
+        reason: Migration to replacement concept completed.
+        effective_version: "0.3.0"
+
+vectors:
+
+  # ============================================================
+  # Lifecycle metadata
+  # ============================================================
+
+  - id: TV-VOC-193
+    title: Draft entry does not require retirement metadata
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-001
+    expected:
+      validation: valid
+
+  - id: TV-VOC-194
+    title: Active entry is structurally valid without lifecycle metadata
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-002
+    expected:
+      validation: valid
+      approval_established: false
+
+  - id: TV-VOC-195
+    title: Deprecated entry requires lifecycle metadata
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-003
+    remove_fields: [lifecycle]
+    expected:
+      validation: invalid
+      error_category: missing-lifecycle-metadata
+
+  - id: TV-VOC-196
+    title: Retired entry requires lifecycle metadata
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-004
+    remove_fields: [lifecycle]
+    expected:
+      validation: invalid
+      error_category: missing-lifecycle-metadata
+
+  - id: TV-VOC-197
+    title: Deprecation reason is required
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-003
+    overrides:
+      lifecycle:
+        effective_version: "0.2.0"
+    expected:
+      validation: invalid
+      error_category: missing-lifecycle-reason
+
+  - id: TV-VOC-198
+    title: Retirement reason must not be empty
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-004
+    overrides:
+      lifecycle:
+        reason: ""
+        effective_version: "0.3.0"
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-reason
+
+  - id: TV-VOC-199
+    title: Whitespace-only lifecycle reason is invalid
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-003
+    overrides:
+      lifecycle:
+        reason: "   "
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-reason
+
+  - id: TV-VOC-200
+    title: Explicit lifecycle version is structurally valid
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-003
+    expected:
+      validation: valid
+
+  - id: TV-VOC-201
+    title: Invalid lifecycle version format is rejected
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-003
+    overrides:
+      lifecycle:
+        reason: Replaced by another concept.
+        effective_version: next-release
+    expected:
+      validation: invalid
+      error_category: invalid-version-format
+
+  - id: TV-VOC-202
+    title: Replacement guidance may be provided
+    kind: lifecycle-schema-validation
+    fixture: FIX-VOC-LFC-003
+    overrides:
+      lifecycle:
+        reason: Replaced by a more precise concept.
+        effective_version: "0.2.0"
+        replacement_guidance: >
+          Review the replacement definition before
+          migrating affected criteria.
+    expected:
+      validation: valid
+
+  # ============================================================
+  # Lifecycle transitions
+  # ============================================================
+
+  - id: TV-VOC-203
+    title: Draft entry may become Candidate
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: draft
+      next_status: candidate
+      candidate_requirements_satisfied: true
+    expected:
+      validation: valid
+
+  - id: TV-VOC-204
+    title: Candidate may return to Draft
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: candidate
+      next_status: draft
+    expected:
+      validation: valid
+
+  - id: TV-VOC-205
+    title: Approved Candidate may become Active
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: candidate
+      next_status: active
+      mandatory_validation_completed: true
+      mandatory_validation_passed: true
+      semantic_review_completed: true
+      approval_recorded: true
+    expected:
+      validation: valid
+
+  - id: TV-VOC-206
+    title: Draft cannot bypass Candidate review
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: draft
+      next_status: active
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  - id: TV-VOC-207
+    title: Candidate cannot become Active with incomplete validation
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: candidate
+      next_status: active
+      mandatory_validation_completed: false
+      semantic_review_completed: true
+      approval_recorded: true
+    expected:
+      validation: invalid
+      error_category: incomplete-activation-validation
+
+  - id: TV-VOC-208
+    title: Candidate cannot become Active with failed validation
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: candidate
+      next_status: active
+      mandatory_validation_completed: true
+      mandatory_validation_passed: false
+      semantic_review_completed: true
+      approval_recorded: true
+    expected:
+      validation: invalid
+      error_category: failed-activation-validation
+
+  - id: TV-VOC-209
+    title: Structural validation cannot replace semantic review
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: candidate
+      next_status: active
+      mandatory_validation_completed: true
+      mandatory_validation_passed: true
+      semantic_review_completed: false
+      approval_recorded: true
+    expected:
+      validation: invalid
+      error_category: incomplete-semantic-review
+
+  - id: TV-VOC-210
+    title: Active transition requires recorded approval
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: candidate
+      next_status: active
+      mandatory_validation_completed: true
+      mandatory_validation_passed: true
+      semantic_review_completed: true
+      approval_recorded: false
+    expected:
+      validation: invalid
+      error_category: missing-activation-approval
+
+  - id: TV-VOC-211
+    title: Active entry may become Deprecated
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: active
+      next_status: deprecated
+      lifecycle_metadata_valid: true
+      affected_references_reviewed: true
+    expected:
+      validation: valid
+
+  - id: TV-VOC-212
+    title: Deprecated entry may become Retired
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: deprecated
+      next_status: retired
+      lifecycle_metadata_valid: true
+      incompatible_active_references_remaining: false
+    expected:
+      validation: valid
+
+  - id: TV-VOC-213
+    title: Active entry cannot silently return to Draft
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: active
+      next_status: draft
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  - id: TV-VOC-214
+    title: Active entry cannot silently return to Candidate
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: active
+      next_status: candidate
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  - id: TV-VOC-215
+    title: Direct retirement cannot bypass deprecation history
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: active
+      next_status: retired
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  - id: TV-VOC-216
+    title: Deprecated entry cannot silently become Active
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: deprecated
+      next_status: active
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  - id: TV-VOC-217
+    title: Retired entry cannot be reactivated
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: retired
+      next_status: active
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  - id: TV-VOC-218
+    title: Retired entry cannot return to Draft
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: retired
+      next_status: draft
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-transition
+
+  # ============================================================
+  # Revision integrity
+  # ============================================================
+
+  - id: TV-VOC-219
+    title: Unchanged entry may retain its revision
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 3
+      record_changed: false
+    expected:
+      validation: valid
+
+  - id: TV-VOC-220
+    title: Changed entry requires higher revision
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 4
+      record_changed: true
+    expected:
+      validation: valid
+
+  - id: TV-VOC-221
+    title: Changed entry cannot retain previous revision
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 3
+      record_changed: true
+    expected:
+      validation: invalid
+      error_category: revision-not-incremented
+
+  - id: TV-VOC-222
+    title: Revision rollback is invalid
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 2
+      record_changed: true
+    expected:
+      validation: invalid
+      error_category: revision-regression
+
+  - id: TV-VOC-223
+    title: Revision gaps between catalog releases are permitted
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 6
+      record_changed: true
+    expected:
+      validation: valid
+
+  - id: TV-VOC-224
+    title: Lifecycle status change requires higher revision
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 3
+      previous_status: active
+      next_status: deprecated
+      record_changed: true
+    expected:
+      validation: invalid
+      error_category: revision-not-incremented
+
+  - id: TV-VOC-225
+    title: Unchanged entry need not change revision when catalog changes
+    kind: revision-validation
+    input:
+      previous_catalog_version: "0.1.0"
+      next_catalog_version: "0.2.0"
+      previous_revision: 3
+      next_revision: 3
+      record_changed: false
+    expected:
+      validation: valid
+
+  - id: TV-VOC-226
+    title: Higher revision does not establish semantic compatibility
+    kind: revision-validation
+    input:
+      previous_revision: 3
+      next_revision: 4
+      record_changed: true
+      semantic_compatibility: undetermined
+    expected:
+      revision_validation: valid
+      semantic_compatibility_established: false
+      release_approval_established: false
+
+  # ============================================================
+  # Identifier stability and semantic evolution
+  # ============================================================
+
+  - id: TV-VOC-227
+    title: Editorial clarification may preserve canonical identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      previous_revision: 3
+      next_revision: 4
+      change_classification: editorial
+      semantic_compatibility: equivalent
+    expected:
+      validation: valid
+      new_identifier_required: false
+
+  - id: TV-VOC-228
+    title: Display title improvement may preserve identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      change_classification: display-title
+      semantic_compatibility: equivalent
+    expected:
+      validation: valid
+      new_identifier_required: false
+
+  - id: TV-VOC-229
+    title: Additional explanatory example may preserve identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      change_classification: explanatory-example
+      semantic_compatibility: equivalent
+    expected:
+      validation: valid
+      new_identifier_required: false
+
+  - id: TV-VOC-230
+    title: Material semantic expansion requires new identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      change_classification: material-semantic-expansion
+      semantic_compatibility: broader
+    expected:
+      validation: invalid
+      new_identifier_required: true
+      error_category: incompatible-identifier-reuse
+
+  - id: TV-VOC-231
+    title: Material semantic restriction requires new identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      change_classification: material-semantic-restriction
+      semantic_compatibility: narrower
+    expected:
+      validation: invalid
+      new_identifier_required: true
+      error_category: incompatible-identifier-reuse
+
+  - id: TV-VOC-232
+    title: New semantic concept may receive distinct identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-immediate-invalidation"
+      change_classification: new-semantic-concept
+      semantic_compatibility: narrower
+      previous_identifier_preserved: true
+    expected:
+      validation: valid
+
+  - id: TV-VOC-233
+    title: Approved identifier cannot be silently renamed
+    kind: identifier-evolution-validation
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-revocation"
+      previous_status: active
+      previous_identifier_preserved: false
+    expected:
+      validation: invalid
+      error_category: approved-identifier-removed
+
+  - id: TV-VOC-234
+    title: Category relocation changes qualified identifier
+    kind: identifier-evolution-validation
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "RSP:synthetic-access-invalidation"
+      previous_status: active
+      previous_identifier_preserved: false
+    expected:
+      validation: invalid
+      error_category: approved-identifier-removed
+
+  - id: TV-VOC-235
+    title: Retired identifier cannot be reused for unrelated concept
+    kind: identifier-evolution-validation
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      previous_status: retired
+      next_status: active
+      semantic_compatibility: non-equivalent
+    expected:
+      validation: invalid
+      error_category: retired-identifier-reuse
+
+  - id: TV-VOC-236
+    title: Unresolved semantic compatibility prevents approval
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "CAP:synthetic-access-invalidation"
+      next_identifier: "CAP:synthetic-access-invalidation"
+      semantic_compatibility: undetermined
+    expected:
+      validation: incomplete
+      release_approval_established: false
+
+  # ============================================================
+  # Deprecation and retirement boundaries
+  # ============================================================
+
+  - id: TV-VOC-237
+    title: Deprecation does not require a replacement when none exists
+    kind: deprecation-validation
+    input:
+      reason: Concept is no longer needed.
+      replacement_available: false
+      affected_references_reviewed: true
+      migration_guidance_required: false
+    expected:
+      validation: valid
+
+  - id: TV-VOC-238
+    title: Deprecation requires review of affected references
+    kind: deprecation-validation
+    input:
+      reason: Replaced by a more precise concept.
+      replacement_available: true
+      affected_references_reviewed: false
+    expected:
+      validation: incomplete
+      release_approval_established: false
+
+  - id: TV-VOC-239
+    title: Replacement may require criterion migration
+    kind: deprecation-validation
+    input:
+      replacement_available: true
+      semantic_equivalence: false
+      affected_criterion_count: 3
+    expected:
+      automatic_migration_allowed: false
+      criterion_review_required: true
+
+  - id: TV-VOC-240
+    title: Retired entry remains available for historical resolution
+    kind: lifecycle-reference-resolution
+    input:
+      entry_status: retired
+      reference_context: historical-assessment
+      applicable_catalog_version_resolved: true
+    expected:
+      reference_resolved: true
+      historical_use_permitted: true
+
+  - id: TV-VOC-241
+    title: Retired entry cannot support new Active criterion
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: retired
+      criterion_status: active
+      reference_context: new-definition
+    expected:
+      validation: invalid
+      error_category: incompatible-vocabulary-status
+
+  - id: TV-VOC-242
+    title: Draft entry cannot support released Active criterion
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: draft
+      criterion_status: active
+      reference_context: released-definition
+    expected:
+      validation: invalid
+      error_category: incompatible-vocabulary-status
+
+  - id: TV-VOC-243
+    title: Candidate entry cannot silently support Active criterion
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: candidate
+      criterion_status: active
+      reference_context: released-definition
+    expected:
+      validation: invalid
+      error_category: incompatible-vocabulary-status
+
+  - id: TV-VOC-244
+    title: Draft criterion may reference Draft vocabulary during development
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: draft
+      criterion_status: draft
+      reference_context: development
+    expected:
+      development_reference_permitted: true
+      release_compatibility_established: false
+
+  - id: TV-VOC-245
+    title: Deprecated entry requires explicit compatibility review
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: deprecated
+      criterion_status: active
+      reference_context: existing-definition
+      compatibility_review_completed: false
+    expected:
+      validation: incomplete
+      release_compatibility_established: false
+
+  - id: TV-VOC-246
+    title: Reviewed deprecated reference may remain temporarily compatible
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: deprecated
+      criterion_status: active
+      reference_context: existing-definition
+      compatibility_review_completed: true
+      compatibility_confirmed: true
+      governing_release_policy_permits: true
+      migration_guidance_available: true
+    expected:
+      validation: valid
+      migration_warning_required: true
+
+  - id: TV-VOC-247
+    title: Deprecated entry is not permitted in new Active definition
+    kind: lifecycle-reference-compatibility
+    input:
+      entry_status: deprecated
+      criterion_status: active
+      reference_context: new-definition
+    expected:
+      validation: invalid
+      error_category: deprecated-vocabulary-reference
+
+  - id: TV-VOC-248
+    title: Retirement cannot leave incompatible Active references
+    kind: lifecycle-transition-validation
+    input:
+      previous_status: deprecated
+      next_status: retired
+      lifecycle_metadata_valid: true
+      incompatible_active_references_remaining: true
+    expected:
+      validation: invalid
+      error_category: incompatible-active-references
+
+  # ============================================================
+  # Historical reproducibility
+  # ============================================================
+
+  - id: TV-VOC-249
+    title: Historical assessment resolves its original catalog version
+    kind: historical-catalog-resolution
+    input:
+      assessment_catalog_version: "0.1.0"
+      latest_catalog_version: "0.3.0"
+      available_catalog_versions:
+        - "0.1.0"
+        - "0.2.0"
+        - "0.3.0"
+    expected:
+      validation: valid
+      resolved_catalog_version: "0.1.0"
+
+  - id: TV-VOC-250
+    title: Latest catalog cannot silently replace missing historical catalog
+    kind: historical-catalog-resolution
+    input:
+      assessment_catalog_version: "0.1.0"
+      latest_catalog_version: "0.3.0"
+      available_catalog_versions:
+        - "0.2.0"
+        - "0.3.0"
+    expected:
+      validation: incomplete
+      resolved_catalog_version: null
+      historical_reproducibility_established: false
+      automatic_version_substitution_applied: false
+
+  - id: TV-VOC-251
+    title: Published catalog cannot change under same version
+    kind: catalog-version-integrity
+    input:
+      previous_catalog_version: "0.1.0"
+      next_catalog_version: "0.1.0"
+      previous_catalog_published: true
+      canonical_content_changed: true
+    expected:
+      validation: invalid
+      error_category: published-version-mutation
+
+  - id: TV-VOC-252
+    title: Changed catalog may receive a new version
+    kind: catalog-version-integrity
+    input:
+      previous_catalog_version: "0.1.0"
+      next_catalog_version: "0.2.0"
+      previous_catalog_published: true
+      canonical_content_changed: true
+      previous_version_preserved: true
+    expected:
+      version_integrity_validation: valid
+      release_approval_established: false
+
+  - id: TV-VOC-253
+    title: Vocabulary evolution does not automatically recalculate historical score
+    kind: historical-assessment-boundary
+    input:
+      historical_score: 91.3
+      historical_catalog_version: "0.1.0"
+      new_catalog_version: "0.2.0"
+      reassessment_performed: false
+    expected:
+      historical_score: 91.3
+      automatic_score_recalculation_applied: false
+
+  - id: TV-VOC-254
+    title: New vocabulary assessment remains distinct from historical assessment
+    kind: historical-assessment-boundary
+    input:
+      historical_assessment_id: SYNTHETIC-ASSESSMENT-001
+      historical_catalog_version: "0.1.0"
+      reassessment_id: SYNTHETIC-ASSESSMENT-002
+      reassessment_catalog_version: "0.2.0"
+      reassessment_performed: true
+    expected:
+      historical_assessment_preserved: true
+      distinct_assessment_records_required: true
+
+  - id: TV-VOC-255
+    title: Identical numerical scores do not establish version compatibility
+    kind: historical-assessment-boundary
+    input:
+      first_score: 91.3
+      second_score: 91.3
+      first_catalog_version: "0.1.0"
+      second_catalog_version: "0.2.0"
+      methodology_compatibility_verified: false
+    expected:
+      direct_comparability_established: false
+
+  - id: TV-VOC-256
+    title: Historical vocabulary resolution does not approve current use
+    kind: historical-assessment-boundary
+    input:
+      historical_entry_status: active
+      current_entry_status: retired
+      historical_reference_resolved: true
+    expected:
+      historical_use_permitted: true
+      new_active_reference_permitted: false

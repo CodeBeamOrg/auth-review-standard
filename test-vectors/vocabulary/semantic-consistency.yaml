@@ -1,0 +1,785 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-VOC-SEMANTIC-CONSISTENCY
+
+title: Vocabulary Semantic Consistency
+
+description: >
+  Reference test vectors for vocabulary definition integrity,
+  category consistency, semantic uniqueness, technology
+  neutrality, product independence, terminology mapping,
+  external reference interpretation, and assessment boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    vocabulary: "0.1.0"
+
+# Semantic review vectors require interpretation.
+#
+# They are not exclusively deterministic schema tests.
+#
+# Mapping decision vectors consume independently
+# established semantic review findings.
+#
+# Mapping direction is always:
+#
+# Product concept relative to ARS concept.
+#
+# Equivalent terminology does not independently establish
+# capability availability or criterion satisfaction.
+#
+# Synthetic vocabulary concepts are isolated test fixtures.
+#
+# Expected semantic findings are reference expectations
+# rather than evidence of completed review.
+
+concept_fixtures:
+
+  - id: FIX-VOC-SEM-001
+    category: CAP
+    key: synthetic-access-invalidation
+    definition: >
+      The ability to prevent subsequent acceptance
+      of invalidated access under defined conditions.
+
+  - id: FIX-VOC-SEM-002
+    category: MEC
+    key: synthetic-revocation-list
+    definition: >
+      A mechanism that maintains information about
+      invalidated security material for use during
+      subsequent validation.
+
+  - id: FIX-VOC-SEM-003
+    category: SEC
+    key: synthetic-invalidation-integrity
+    definition: >
+      The property that invalidated authority cannot
+      be accepted beyond its applicable invalidation
+      guarantees.
+
+  - id: FIX-VOC-SEM-004
+    category: RSP
+    key: synthetic-access-validation
+    definition: >
+      Responsibility for determining whether presented
+      access material remains acceptable under the
+      applicable validation requirements.
+
+  - id: FIX-VOC-SEM-005
+    category: THR
+    key: synthetic-stale-access
+    definition: >
+      The possibility that obsolete access authority
+      remains accepted after a relevant security
+      state change.
+
+  - id: FIX-VOC-SEM-006
+    category: TAG
+    key: synthetic-access-management
+    definition: >
+      A classification label for assessment content
+      concerning access management.
+
+vectors:
+
+  # ============================================================
+  # Definition integrity
+  # ============================================================
+
+  - id: TV-VOC-257
+    title: Outcome-based capability definition is meaningful
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-258
+    title: Circular definition is not meaningful
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    overrides:
+      definition: >
+        Access invalidation is the ability to
+        perform access invalidation.
+    expected:
+      semantic_validation: invalid
+      error_category: circular-definition
+
+  - id: TV-VOC-259
+    title: Marketing language does not define a capability
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    overrides:
+      definition: >
+        The most advanced and powerful access
+        invalidation technology available.
+    expected:
+      semantic_validation: invalid
+      error_category: non-descriptive-definition
+
+  - id: TV-VOC-260
+    title: Unrelated definition is inconsistent with concept
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    overrides:
+      definition: >
+        The ability to customize the appearance
+        of a login interface.
+    expected:
+      semantic_validation: invalid
+      error_category: concept-definition-mismatch
+
+  - id: TV-VOC-261
+    title: Explicit semantic limitations improve concept boundaries
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    input:
+      limitations:
+        - Does not prescribe an invalidation mechanism.
+        - Does not independently guarantee immediate invalidation.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-262
+    title: Limitation cannot contradict the defining outcome
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    input:
+      limitations:
+        - The capability never prevents acceptance of invalidated access.
+    expected:
+      semantic_validation: invalid
+      error_category: contradictory-definition
+
+  - id: TV-VOC-263
+    title: Example must remain consistent with definition
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    input:
+      examples:
+        - Rejecting invalidated access during subsequent validation.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-264
+    title: Non-example may clarify insufficient behavior
+    kind: definition-semantic-review
+    fixture: FIX-VOC-SEM-001
+    input:
+      non_examples:
+        - Removing local client state while server acceptance remains unchanged.
+    expected:
+      semantic_validation: valid
+
+  # ============================================================
+  # Category integrity
+  # ============================================================
+
+  - id: TV-VOC-265
+    title: Functional ability belongs to capability category
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-001
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-266
+    title: Implementation approach belongs to mechanism category
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-002
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-267
+    title: Security guarantee belongs to security property category
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-003
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-268
+    title: Responsibility is distinct from implementation mechanism
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-004
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-269
+    title: Potential adverse condition belongs to threat category
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-005
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-270
+    title: Classification label belongs to tag category
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-006
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-271
+    title: Mechanism definition cannot be classified as capability without review
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-002
+    overrides:
+      category: CAP
+    expected:
+      semantic_validation: invalid
+      error_category: vocabulary-category-mismatch
+
+  - id: TV-VOC-272
+    title: Threat definition cannot be classified as security property
+    kind: category-semantic-review
+    fixture: FIX-VOC-SEM-005
+    overrides:
+      category: SEC
+    expected:
+      semantic_validation: invalid
+      error_category: vocabulary-category-mismatch
+
+  # ============================================================
+  # Semantic uniqueness
+  # ============================================================
+
+  - id: TV-VOC-273
+    title: Different keys do not guarantee distinct concepts
+    kind: semantic-uniqueness-review
+    input:
+      first:
+        category: CAP
+        key: synthetic-invalidation
+        definition: >
+          The ability to prevent acceptance of
+          invalidated access.
+
+      second:
+        category: CAP
+        key: synthetic-access-invalidation
+        definition: >
+          The ability to prevent acceptance of
+          invalidated access.
+    expected:
+      duplicate_concept_detected: true
+      semantic_review_required: true
+
+  - id: TV-VOC-274
+    title: Different wording may describe equivalent concepts
+    kind: semantic-uniqueness-review
+    input:
+      same_category: true
+      distinct_identifiers: true
+      independently_established_relationship: equivalent
+      distinct_semantic_purpose_established: false
+    expected:
+      duplicate_concept_detected: true
+      consolidation_review_required: true
+
+  - id: TV-VOC-275
+    title: Similar titles do not establish duplicate concepts
+    kind: semantic-uniqueness-review
+    input:
+      same_category: true
+      similar_titles: true
+      independently_established_relationship: non-equivalent
+    expected:
+      duplicate_concept_detected: false
+
+  - id: TV-VOC-276
+    title: Related concepts may retain independent identifiers
+    kind: semantic-uniqueness-review
+    input:
+      same_category: true
+      independently_established_relationship: related
+      distinct_semantic_purpose_established: true
+    expected:
+      duplicate_concept_detected: false
+
+  - id: TV-VOC-277
+    title: Broader and narrower concepts may coexist
+    kind: semantic-uniqueness-review
+    input:
+      same_category: true
+      independently_established_relationship: narrower
+      distinct_semantic_purpose_established: true
+    expected:
+      duplicate_concept_detected: false
+
+  - id: TV-VOC-278
+    title: Cross-category concepts may share descriptive terminology
+    kind: semantic-uniqueness-review
+    input:
+      first_category: CAP
+      second_category: SEC
+      identical_display_titles: true
+      distinct_category_semantics_established: true
+    expected:
+      duplicate_concept_detected: false
+
+  - id: TV-VOC-279
+    title: Unresolved semantic overlap requires further review
+    kind: semantic-uniqueness-review
+    input:
+      same_category: true
+      distinct_identifiers: true
+      independently_established_relationship: undetermined
+    expected:
+      semantic_validation: incomplete
+      automatic_consolidation_allowed: false
+
+  - id: TV-VOC-280
+    title: Duplicate detection does not authorize identifier deletion
+    kind: semantic-consolidation-boundary
+    input:
+      duplicate_concept_detected: true
+      both_identifiers_published: true
+      affected_references_reviewed: false
+    expected:
+      consolidation_review_required: true
+      automatic_identifier_removal_allowed: false
+
+  # ============================================================
+  # Technology neutrality
+  # ============================================================
+
+  - id: TV-VOC-281
+    title: General capability must not prescribe database deletion
+    kind: technology-neutrality-review
+    fixture: FIX-VOC-SEM-001
+    overrides:
+      definition: >
+        The ability to delete a session record
+        from a relational database.
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-mechanism-restriction
+
+  - id: TV-VOC-282
+    title: General capability must not prescribe token format
+    kind: technology-neutrality-review
+    fixture: FIX-VOC-SEM-001
+    overrides:
+      definition: >
+        The ability to revoke a JWT using
+        a JWT revocation list.
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-mechanism-restriction
+
+  - id: TV-VOC-283
+    title: General security property must not prescribe persistence model
+    kind: technology-neutrality-review
+    fixture: FIX-VOC-SEM-003
+    overrides:
+      definition: >
+        The property of maintaining all invalidated
+        access records in a relational database.
+    expected:
+      semantic_validation: invalid
+      error_category: outcome-mechanism-confusion
+
+  - id: TV-VOC-284
+    title: Mechanism-specific definition may identify its defining mechanism
+    kind: technology-neutrality-review
+    fixture: FIX-VOC-SEM-002
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-285
+    title: Protocol-specific concept may preserve normative boundaries
+    kind: technology-neutrality-review
+    input:
+      concept_scope: protocol-specific
+      protocol_specific_requirements_present: true
+      requirements_define_concept: true
+      normative_basis_verified: true
+    expected:
+      technology_neutrality_validation: valid
+
+  - id: TV-VOC-286
+    title: Illustrative technology examples do not restrict general capability
+    kind: technology-neutrality-review
+    fixture: FIX-VOC-SEM-001
+    input:
+      examples:
+        - Validation against invalidation records.
+        - Validation against current security state versions.
+      examples_are_exhaustive: false
+    expected:
+      semantic_validation: valid
+      implementation_restriction_established: false
+
+  - id: TV-VOC-287
+    title: Product popularity does not define security property
+    kind: technology-neutrality-review
+    input:
+      category: SEC
+      definition: >
+        The security property provided by the
+        most widely adopted implementation.
+    expected:
+      semantic_validation: invalid
+      error_category: popularity-based-definition
+
+  - id: TV-VOC-288
+    title: Architectural classification does not establish security superiority
+    kind: technology-neutrality-review
+    input:
+      category: MEC
+      definition: >
+        A stateless validation mechanism that
+        is inherently more secure than all
+        stateful validation mechanisms.
+    expected:
+      semantic_validation: invalid
+      error_category: unsupported-security-generalization
+
+  # ============================================================
+  # Product independence
+  # ============================================================
+
+  - id: TV-VOC-289
+    title: General concept must not require proprietary API
+    kind: product-independence-review
+    fixture: FIX-VOC-SEM-001
+    overrides:
+      definition: >
+        The ability to invoke the invalidation
+        API provided by Synthetic Product A.
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-product-dependency
+
+  - id: TV-VOC-290
+    title: Product terminology may appear as illustrative alias
+    kind: product-independence-review
+    input:
+      product_specific_alias_present: true
+      alias_scope_documented: true
+      general_definition_product_independent: true
+      alias_establishes_automatic_equivalence: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-291
+    title: Product-specific extension cannot silently redefine ARS concept
+    kind: product-independence-review
+    input:
+      product_specific_definition_present: true
+      approved_ars_definition_modified: true
+      separate_extension_namespace_used: false
+    expected:
+      semantic_validation: invalid
+      error_category: unauthorized-semantic-redefinition
+
+  - id: TV-VOC-292
+    title: Product naming differences do not establish missing capability
+    kind: product-independence-review
+    input:
+      ars_term_used_by_product: false
+      equivalent_product_behavior_verified: true
+    expected:
+      terminology_based_capability_exclusion_allowed: false
+      capability_eligible_for_assessment: true
+
+  - id: TV-VOC-293
+    title: Product naming similarity does not establish capability
+    kind: product-independence-review
+    input:
+      ars_term_used_by_product: true
+      equivalent_product_behavior_verified: false
+    expected:
+      capability_availability_established: false
+
+  - id: TV-VOC-294
+    title: Product reputation does not establish terminology correctness
+    kind: product-independence-review
+    input:
+      product_industry_reputation: established
+      semantic_mapping_verified: false
+    expected:
+      semantic_mapping_established: false
+
+  # ============================================================
+  # Product terminology mapping
+  # ============================================================
+
+  - id: TV-VOC-295
+    title: Equivalent concepts may establish equivalent mapping
+    kind: terminology-mapping-decision
+    input:
+      product_concept: Synthetic Product Access Withdrawal
+      ars_concept: "CAP:synthetic-access-invalidation"
+      semantic_review_completed: true
+      established_relationship: equivalent
+    expected:
+      mapping: equivalent
+
+  - id: TV-VOC-296
+    title: Product concept with restricted scope maps as narrower
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: true
+      established_relationship: narrower
+    expected:
+      mapping: narrower
+      complete_ars_concept_coverage_established: false
+
+  - id: TV-VOC-297
+    title: Product concept with additional scope maps as broader
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: true
+      established_relationship: broader
+    expected:
+      mapping: broader
+      additional_scope_requires_separate_assessment: true
+
+  - id: TV-VOC-298
+    title: Partial common semantic scope maps as overlapping
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: true
+      established_relationship: overlapping
+    expected:
+      mapping: overlapping
+      complete_equivalence_established: false
+
+  - id: TV-VOC-299
+    title: Semantic association without scope equivalence maps as related
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: true
+      established_relationship: related
+    expected:
+      mapping: related
+      complete_equivalence_established: false
+
+  - id: TV-VOC-300
+    title: Verified semantic incompatibility maps as non-equivalent
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: true
+      established_relationship: non-equivalent
+    expected:
+      mapping: non-equivalent
+
+  - id: TV-VOC-301
+    title: Insufficient semantic evidence produces undetermined mapping
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: true
+      established_relationship: undetermined
+    expected:
+      mapping: undetermined
+
+  - id: TV-VOC-302
+    title: Unperformed semantic review cannot establish equivalence
+    kind: terminology-mapping-decision
+    input:
+      semantic_review_completed: false
+      proposed_relationship: equivalent
+    expected:
+      mapping: undetermined
+
+  - id: TV-VOC-303
+    title: Identical terminology does not establish equivalent mapping
+    kind: terminology-mapping-decision
+    input:
+      identical_names: true
+      semantic_review_completed: false
+    expected:
+      mapping: undetermined
+
+  - id: TV-VOC-304
+    title: Distinct terminology may establish equivalent mapping
+    kind: terminology-mapping-decision
+    input:
+      identical_names: false
+      semantic_review_completed: true
+      established_relationship: equivalent
+    expected:
+      mapping: equivalent
+
+  - id: TV-VOC-305
+    title: Mapping direction must remain explicit
+    kind: terminology-mapping-direction
+    input:
+      mapping_direction: product-relative-to-ars
+      established_relationship: narrower
+      reverse_mapping_requested: true
+    expected:
+      original_mapping: narrower
+      reverse_mapping: broader
+
+  - id: TV-VOC-306
+    title: Equivalent mapping remains equivalent when direction is reversed
+    kind: terminology-mapping-direction
+    input:
+      mapping_direction: product-relative-to-ars
+      established_relationship: equivalent
+      reverse_mapping_requested: true
+    expected:
+      original_mapping: equivalent
+      reverse_mapping: equivalent
+
+  - id: TV-VOC-307
+    title: Multiple product concepts may contribute to one ARS concept
+    kind: terminology-mapping-boundary
+    input:
+      product_concept_count: 2
+      ars_concept_count: 1
+      collective_semantic_equivalence_verified: true
+    expected:
+      collective_mapping: equivalent
+      automatic_scoring_contribution_count: 0
+
+  - id: TV-VOC-308
+    title: Single product concept may map to multiple ARS concepts
+    kind: terminology-mapping-boundary
+    input:
+      product_concept_count: 1
+      ars_concept_count: 3
+      individual_mappings_reviewed: false
+    expected:
+      multiple_mappings_permitted: true
+      automatic_mapping_approval_allowed: false
+
+  # ============================================================
+  # External reference interpretation
+  # ============================================================
+
+  - id: TV-VOC-309
+    title: External terminology mapping requires semantic review
+    kind: reference-semantic-review
+    input:
+      reference_resolved: true
+      reference_version_resolved: true
+      external_term_identified: true
+      semantic_review_completed: false
+    expected:
+      reference_resolution: valid
+      semantic_validation: incomplete
+
+  - id: TV-VOC-310
+    title: External definition may have narrower scope than ARS concept
+    kind: reference-semantic-review
+    input:
+      reference_resolved: true
+      semantic_review_completed: true
+      external_concept_relative_to_ars: narrower
+      mapping_preserves_scope_difference: true
+    expected:
+      semantic_validation: valid
+      complete_equivalence_established: false
+
+  - id: TV-VOC-311
+    title: External mapping must not misrepresent normative requirement
+    kind: reference-semantic-review
+    input:
+      reference_resolved: true
+      external_requirement_scope_verified: true
+      ars_mapping_expands_normative_scope: true
+      expansion_disclosed_as_ars_methodology: false
+    expected:
+      semantic_validation: invalid
+      error_category: normative-scope-misrepresentation
+
+  - id: TV-VOC-312
+    title: ARS-defined concept need not claim external normative origin
+    kind: reference-semantic-review
+    input:
+      concept_defined_by_ars: true
+      external_normative_reference_available: false
+      external_normative_claim_made: false
+    expected:
+      missing_normative_reference_error: false
+
+  - id: TV-VOC-313
+    title: Reference mapping does not establish product conformance
+    kind: reference-inference-boundary
+    input:
+      vocabulary_reference_verified: true
+      product_implementation_verified: false
+    expected:
+      product_conformance_established: false
+
+  - id: TV-VOC-314
+    title: New reference version requires interpretation review
+    kind: reference-semantic-review
+    input:
+      previous_reference_version: "1.0"
+      next_reference_version: "2.0"
+      semantic_compatibility_reviewed: false
+    expected:
+      semantic_validation: incomplete
+      automatic_mapping_approval_allowed: false
+
+  # ============================================================
+  # Assessment boundaries
+  # ============================================================
+
+  - id: TV-VOC-315
+    title: Equivalent terminology does not establish implemented capability
+    kind: semantic-inference-boundary
+    input:
+      terminology_mapping: equivalent
+      implementation_presence_verified: false
+    expected:
+      implemented_capability_fact: unknown
+      criterion_score: null
+
+  - id: TV-VOC-316
+    title: Non-equivalent terminology does not prove missing capability
+    kind: semantic-inference-boundary
+    input:
+      terminology_mapping: non-equivalent
+      alternative_product_capabilities_examined: false
+    expected:
+      implemented_capability_fact: unknown
+      automatic_zero_score_applied: false
+
+  - id: TV-VOC-317
+    title: Undetermined terminology does not establish non-applicability
+    kind: semantic-inference-boundary
+    input:
+      terminology_mapping: undetermined
+      independent_applicability_facts_available: false
+    expected:
+      automatic_applicability_exclusion_allowed: false
+
+  - id: TV-VOC-318
+    title: Broader product concept does not receive automatic bonus
+    kind: semantic-inference-boundary
+    input:
+      terminology_mapping: broader
+      additional_atomic_criteria_verified: false
+    expected:
+      automatic_scoring_bonus_applied: false
+
+  - id: TV-VOC-319
+    title: Equivalent terminology does not establish security gate success
+    kind: semantic-inference-boundary
+    input:
+      terminology_mapping: equivalent
+      gate_failure_condition_verified: false
+    expected:
+      automatic_gate_pass_allowed: false
+
+  - id: TV-VOC-320
+    title: Semantic review success does not establish complete catalog validation
+    kind: semantic-validation-boundary
+    input:
+      semantic_review_completed: true
+      semantic_review_passed: true
+      structural_validation_completed: false
+      reference_validation_completed: false
+      lifecycle_validation_completed: false
+    expected:
+      semantic_validation: valid
+      overall_validation: incomplete
+      publication_approval_established: false

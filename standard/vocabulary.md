@@ -388,6 +388,79 @@ The absence of a successful implementation must not independently remove an appl
 
 A delegated responsibility must identify the responsible external component and the evaluated product's remaining obligations.
 
+### Canonical Identifier Validation and Resolution
+
+Canonical identifier validation MUST distinguish syntactic validity from catalog membership.
+
+A syntactically valid identifier MUST NOT be considered a resolved vocabulary reference unless the corresponding entry exists within the applicable versioned vocabulary catalog.
+
+Canonical key validation MUST require a complete string match. Leading, trailing, or embedded characters outside the permitted canonical key grammar MUST cause validation failure.
+
+Canonical identifiers MUST be case-sensitive.
+
+Validators MUST NOT silently normalize, trim, lowercase, transliterate, or otherwise modify invalid canonical identifiers.
+
+A validator MAY suggest a correction, provided that the original identifier remains invalid until explicitly corrected.
+
+Unqualified vocabulary references MUST be used only where the governing field establishes an unambiguous vocabulary category.
+
+The existence of an unqualified key in only one vocabulary category MUST NOT independently establish category context.
+
+Identical canonical keys MAY exist in different vocabulary categories. Their qualified identifiers MUST remain distinct.
+
+Canonical keys MUST remain unique within their category and applicable catalog version.
+
+Different titles, definitions, revisions, aliases, or lifecycle states MUST NOT permit duplicate canonical keys within the same catalog version.
+
+Aliases MAY support discovery, terminology interpretation, and human-readable mapping. Aliases MUST NOT independently resolve as canonical machine-readable references.
+
+Vocabulary reference resolution MUST NOT imply semantic equivalence between distinct entries.
+
+An unresolved or invalid vocabulary reference MUST result in validation failure rather than an applicability, satisfaction, or security assessment outcome.
+
+### Vocabulary Entry Validation and Responsibility Boundaries
+
+Vocabulary entries MUST conform to the governing version of the vocabulary schema.
+
+Each entry MUST contain a canonical key, positive integer revision, nonempty title, lifecycle status, and nonempty definition.
+
+Optional collections MUST satisfy their declared structural constraints when present.
+
+An omitted optional collection MUST NOT be interpreted as an incomplete vocabulary entry solely because the collection is absent.
+
+Canonical identifier restrictions MUST NOT unnecessarily restrict descriptive text, human-readable titles, examples, or terminology aliases.
+
+Revision values MUST follow the integer semantics of the governing schema.
+
+Vocabulary category ownership MUST be established by the containing vocabulary catalog.
+
+Structural validation MUST remain distinct from catalog reference resolution, semantic validation, lifecycle compatibility review, and publication approval.
+
+A structurally valid definition MUST NOT automatically be considered meaningful, accurate, category-compatible, or semantically approved.
+
+Semantic review MUST consider whether a definition:
+
+- Describes the intended concept.
+- Belongs to its declared vocabulary category.
+- Establishes meaningful boundaries.
+- Avoids circular or misleading definitions.
+- Preserves technology neutrality where applicable.
+- Remains consistent with related vocabulary entries.
+
+A declared Candidate or Active status MUST NOT independently establish that the required approval process has been completed.
+
+Vocabulary entries MUST NOT independently define numerical weights, satisfaction scores, criterion applicability, mandatory assessment requirements, critical verification requirements, or Security Gate outcomes.
+
+The presence of a vocabulary entry MUST NOT independently establish that the represented capability, mechanism, or security property is required for an assessed product.
+
+Vocabulary metadata, including aliases, examples, limitations, tags, relationships, and external reference mappings, MUST NOT introduce implicit assessment behavior.
+
+Structural validation, deterministic semantic checks, interpretive semantic review, and publication approval MUST remain independently traceable.
+
+An unperformed validation or review activity MUST NOT be represented as successful.
+
+Validation and approval claims MUST identify the governing catalog and schema versions.
+
 ## 6. Capability Vocabulary
 
 ### 6.1. Capability Semantics
@@ -1317,6 +1390,118 @@ This relationship identifies a possible contribution.
 
 It does not establish replay resistance without verification of the applicable implementation.
 
+### 16.5. Relationship Identity and Uniqueness
+
+A vocabulary relationship is identified by its source qualified identifier, relationship type, and target qualified identifier.
+
+Different explanatory rationales MUST NOT create distinct relationships when the source, relationship type, and target are identical.
+
+Duplicate relationship declarations within the same source entry MUST be rejected.
+
+Distinct relationship types MAY connect the same vocabulary entries where each relationship has a meaningful and independently justified interpretation.
+
+Structural relationship uniqueness MUST remain distinguishable from semantic relationship uniqueness.
+
+### 16.6. Hierarchical Graph Normalization
+
+Broader-than and narrower-than relationships MUST be interpreted within a common hierarchical graph.
+
+For hierarchical graph validation:
+
+- A broader-than relationship establishes an edge from the broader concept to the narrower concept.
+- A narrower-than relationship establishes an edge from its target to its source.
+- Equivalent reciprocal hierarchy declarations represent the same normalized hierarchical edge.
+- Direct, indirect, and self-referencing hierarchical cycles MUST be rejected.
+
+Hierarchical graph validation MUST consider relationships across the applicable vocabulary catalogs.
+
+A vocabulary concept MAY have multiple broader concepts where the relationships remain semantically consistent.
+
+The vocabulary hierarchy MUST NOT be restricted to a single-parent tree without an independently established semantic requirement.
+
+Nonhierarchical relationships MUST NOT participate in hierarchical cycle detection.
+
+Acyclic graph structure does not independently establish semantic correctness.
+
+### 16.7. Nonhierarchical Relationships
+
+Nonhierarchical relationship cycles MUST NOT be considered invalid solely because they form a cycle.
+
+Reciprocal related-to relationships MAY be valid.
+
+Relationships connecting capabilities, mechanisms, responsibilities, security properties, and threats MAY form meaningful nonhierarchical graphs.
+
+Self-referencing or otherwise redundant relationships MUST be reviewed for meaningful semantic contribution.
+
+A relationship MUST NOT be approved solely because its source and target exist.
+
+### 16.8. Replacement Relationship Integrity
+
+Replacement relationships MUST originate from Deprecated or Retired vocabulary entries.
+
+Replacement targets MUST resolve within the applicable versioned vocabulary catalog.
+
+Replacement graphs MUST NOT contain direct, indirect, or self-referencing cycles.
+
+Historical replacement chains MAY be preserved.
+
+Replacement target resolution MUST remain distinguishable from compatibility with current release requirements.
+
+A replacement relationship MUST NOT independently establish semantic equivalence.
+
+Validators and reviewers MUST NOT silently substitute a replacement identifier into a historical or current assessment definition.
+
+Replacement guidance, semantic compatibility, and affected references MUST be reviewed before migration.
+
+### 16.9. Relationship Semantics and Category Boundaries
+
+Cross-category relationships MAY be established where their meaning is consistent with the source and target definitions.
+
+Relationship validation MUST consider:
+
+- The meaning of the source concept.
+- The meaning of the target concept.
+- The declared relationship type.
+- The direction of the relationship.
+- Relevant category boundaries.
+- The relationship rationale where provided.
+
+A relationship between distinct vocabulary categories MUST NOT erase the semantic distinction between those categories.
+
+Category compatibility MUST NOT be inferred solely from structural validity.
+
+A mechanism that supports a security property MUST NOT automatically be classified as that security property.
+
+A responsibility associated with a capability MUST NOT automatically establish that the capability is implemented.
+
+### 16.10. Relationship Inference Boundaries
+
+Vocabulary relationships provide semantic context and interpretation guidance.
+
+They MUST NOT independently establish:
+
+- Product responsibility allocation.
+- Capability availability.
+- Implementation presence.
+- Security property satisfaction.
+- Threat mitigation effectiveness.
+- Standards conformance.
+- Criterion applicability.
+- Numerical satisfaction scores.
+- Security Gate outcomes.
+
+An implemented-by relationship identifies an illustrative implementation approach rather than a mandatory implementation requirement.
+
+A supports relationship identifies a potential contribution rather than a demonstrated guarantee.
+
+A mitigates relationship identifies a potential reduction of a threat rather than proof of effective mitigation or threat elimination.
+
+Hierarchical relationships MUST NOT automatically transfer criterion satisfaction, evidence sufficiency, applicability facts, or numerical scores between concepts.
+
+Multiple relationships associated with the same evaluated outcome MUST NOT introduce additional scoring contributions.
+
+All product-specific conclusions MUST be established through the applicable ARS assessment and evidence methodologies.
+
 ## 17. Product Terminology Mapping
 
 ### 17.1. Mapping Purpose
@@ -1657,6 +1842,129 @@ Released assessments must retain the vocabulary version applicable to their crit
 
 Vocabulary updates must not silently modify historical applicability or scoring decisions.
 
+### 21.6. Lifecycle Transition Rules
+
+Vocabulary lifecycle transitions MUST follow the governing lifecycle model.
+
+The normal lifecycle transitions are:
+
+| Current Status | Permitted Next Status |
+|---|---|
+| Draft | Candidate |
+| Candidate | Draft, Active |
+| Active | Deprecated |
+| Deprecated | Retired |
+| Retired | None |
+
+An entry MAY retain its existing lifecycle status while receiving an appropriate revision.
+
+Candidate entries MAY return to Draft for further development.
+
+Transition to Active MUST require completion of applicable mandatory validation, semantic review, and recorded approval.
+
+An Active entry MUST NOT silently return to Draft or Candidate.
+
+Deprecated and Retired entries MUST NOT be silently reactivated.
+
+Where urgent withdrawal is necessary, deprecation and retirement MAY occur within the same catalog release, provided that both transitions are explicitly recorded and applicable reference compatibility requirements are satisfied.
+
+### 21.7. Revision Integrity
+
+Vocabulary entry revisions MUST be positive integers.
+
+A changed entry MUST receive a revision greater than its previously published revision.
+
+Changes to lifecycle status constitute entry changes.
+
+Revision values MUST NOT regress.
+
+Revision gaps between published catalog versions MAY occur.
+
+An unchanged vocabulary entry MAY retain its revision across multiple catalog versions.
+
+An increase in revision MUST NOT independently establish semantic compatibility, validation success, or publication approval.
+
+### 21.8. Semantic Compatibility and Identifier Preservation
+
+Approved canonical identifiers MUST remain stable.
+
+Editorial clarification, display title improvements, additional examples, and other semantically compatible changes MAY preserve an existing identifier.
+
+A materially different concept MUST receive a distinct canonical identifier.
+
+Material expansion or restriction of a concept MUST NOT silently alter the historical meaning of an approved identifier.
+
+A change of vocabulary category constitutes a change of qualified identifier.
+
+Approved identifiers MUST NOT be silently renamed, relocated, removed, or reused.
+
+Where semantic compatibility cannot be established, the proposed change MUST remain unresolved until reviewed.
+
+Semantic compatibility MUST be determined from the meaning and interpretation of the affected concepts rather than textual similarity alone.
+
+### 21.9. Deprecation and Migration
+
+Deprecation MUST identify the reason for withdrawing a vocabulary entry from unrestricted current use.
+
+Affected criterion definitions, applicability expressions, relationships, and other references MUST be reviewed.
+
+A replacement entry SHOULD be identified where an appropriate replacement exists.
+
+The absence of a suitable replacement MUST NOT prevent justified deprecation.
+
+Replacement guidance MUST identify material semantic differences where applicable.
+
+Existing Active criteria MAY temporarily retain Deprecated vocabulary references where:
+
+- Compatibility has been explicitly reviewed.
+- Continued use is permitted by the governing release policy.
+- Relevant interpretation limitations are preserved.
+- Appropriate migration guidance is available.
+
+New Active criterion definitions MUST NOT introduce Deprecated vocabulary references.
+
+Deprecated vocabulary references retained in current releases MUST remain identifiable.
+
+### 21.10. Retirement and Historical Preservation
+
+Retired vocabulary entries MUST NOT be used in new released criterion definitions.
+
+Retirement MUST NOT leave incompatible Active references within the applicable release.
+
+Retired identifiers MUST remain reserved and MUST NOT be reassigned to unrelated concepts.
+
+Historical definitions, revisions, lifecycle information, and replacement relationships MUST remain recoverable through their applicable versioned catalogs.
+
+Retirement MUST NOT independently invalidate a historical assessment that correctly used the entry under an earlier governing release.
+
+Historical reference resolution MUST remain distinguishable from approval for current use.
+
+### 21.11. Published Catalog Integrity
+
+Published vocabulary catalog versions MUST remain immutable.
+
+Changes to published canonical catalog content MUST be distributed through a distinct catalog version.
+
+Previously published versions MUST remain independently identifiable.
+
+Historical assessments MUST resolve vocabulary definitions using their originally recorded catalog versions.
+
+A missing historical catalog version MUST NOT be silently replaced with a newer version.
+
+Where the original governing catalog cannot be resolved, the resulting reproducibility limitation MUST be reported.
+
+### 21.12. Assessment Evolution Boundaries
+
+Vocabulary changes MUST NOT automatically modify historical applicability decisions, evidence interpretations, criterion satisfaction outcomes, numerical scores, or Security Gate conclusions.
+
+A reassessment under a different vocabulary or standard version MUST remain distinguishable from the original assessment.
+
+Numerical similarity between assessments MUST NOT independently establish methodological compatibility.
+
+Cross-version comparisons MUST follow the applicable ARS scoring and comparison requirements.
+
+Historical reproducibility MUST remain independent of current vocabulary approval.
+
 ## 22. Vocabulary Validation
 
 ### 22.1. Structural Validation
@@ -1747,6 +2055,172 @@ Where a criterion evaluates specification conformance, the applicable specificat
 ARS must not redefine external normative terminology in a manner that changes the applicable specification requirements.
 
 External mappings must follow the Industry Reference Catalog.
+
+## Semantic Consistency and Product Terminology Mapping
+
+### Definition Integrity
+
+Vocabulary definitions MUST describe meaningful and identifiable concepts.
+
+Definitions MUST NOT rely exclusively on circular descriptions, promotional language, product reputation, or unsupported claims of technical superiority.
+
+Definitions, limitations, examples, and non-examples MUST remain semantically consistent.
+
+A limitation MUST NOT contradict the defining meaning of its vocabulary entry.
+
+Examples MUST illustrate the represented concept without silently introducing additional mandatory requirements.
+
+### Category Integrity
+
+Vocabulary entries MUST preserve the semantic boundaries of their declared categories.
+
+Capabilities, mechanisms, responsibilities, security properties, threats, actors, lifecycle operations, verification methods, configuration conditions, assessment scenarios, and classification tags MUST NOT be treated as interchangeable concepts.
+
+Similar terminology across categories MAY be retained where distinct category-specific meanings are established.
+
+Category assignment MUST be evaluated according to the represented concept rather than its title alone.
+
+### Semantic Uniqueness
+
+Distinct canonical identifiers MUST represent independently meaningful concepts.
+
+Different wording or identifiers MUST NOT independently establish semantic uniqueness.
+
+Potentially duplicate concepts SHOULD be identified through semantic review.
+
+Broader, narrower, overlapping, and related concepts MAY retain independent identifiers where their distinct purposes are justified.
+
+Unresolved semantic overlap MUST NOT result in automatic consolidation.
+
+Consolidation of previously published entries MUST follow the applicable lifecycle, identifier preservation, and migration requirements.
+
+### Technology Neutrality
+
+General vocabulary concepts MUST NOT prescribe particular technologies, implementation mechanisms, persistence models, programming languages, frameworks, or architectural approaches without a defining semantic requirement.
+
+Technology-specific, mechanism-specific, and protocol-specific concepts MAY retain the characteristics necessary to define those concepts accurately.
+
+Technology neutrality MUST NOT weaken applicable normative requirements.
+
+Illustrative implementation examples MUST NOT be interpreted as exhaustive lists of permitted implementations unless the concept is explicitly defined by such a restriction.
+
+Architectural classification, technology adoption, and implementation popularity MUST NOT independently establish security superiority.
+
+### Product Independence
+
+General ARS vocabulary definitions MUST remain independent of individual products and vendors.
+
+Product-specific terminology MAY be recorded as contextual interpretation guidance where its scope and limitations are identified.
+
+Product terminology MUST NOT silently redefine approved ARS concepts.
+
+The absence of ARS terminology within a product MUST NOT independently establish the absence of a corresponding capability, mechanism, responsibility, or security property.
+
+The presence of matching terminology MUST NOT independently establish implementation presence, semantic equivalence, or criterion satisfaction.
+
+### Product Terminology Mapping
+
+Product terminology mapping MUST identify the relationship between a product-specific concept and an applicable ARS vocabulary concept.
+
+The mapping direction MUST be explicit.
+
+Unless otherwise stated, the relationship describes the product concept relative to the ARS concept.
+
+Supported mapping outcomes are:
+
+| Outcome | Meaning |
+|---|---|
+| Equivalent | The concepts have equivalent meaning within the evaluated scope. |
+| Narrower | The product concept represents a proper subset of the ARS concept. |
+| Broader | The product concept includes the ARS concept and additional semantic scope. |
+| Overlapping | The concepts share some semantic scope without complete containment. |
+| Related | The concepts have a meaningful association without established equivalence or containment. |
+| Non-Equivalent | The concepts have been determined not to be equivalent within the evaluated scope. |
+| Undetermined | Available evidence is insufficient to establish the appropriate relationship. |
+
+Non-Equivalent MUST NOT be used as a substitute for Undetermined.
+
+Where a more specific semantic relationship can be established, that relationship SHOULD be recorded instead of a generic Non-Equivalent outcome.
+
+Mapping outcomes MUST be established through interpretation of definitions, documented behavior, relevant implementation characteristics, and applicable evidence.
+
+Identical names MUST NOT independently establish equivalent mapping.
+
+Different names MUST NOT independently prevent equivalent mapping.
+
+A product concept MAY map to multiple ARS concepts.
+
+Multiple product concepts MAY collectively map to a single ARS concept.
+
+Collective mappings MUST identify the relevant contributions, boundaries, and limitations.
+
+### Mapping Traceability
+
+A product terminology mapping SHOULD record:
+
+- The product and applicable product version.
+- The original product terminology.
+- The applicable ARS qualified identifier.
+- The governing vocabulary catalog version.
+- The mapping direction and outcome.
+- The evaluated semantic scope.
+- Supporting evidence.
+- Relevant limitations and unresolved differences.
+- The review method.
+
+A mapping established for one product version or assessment scope MUST NOT automatically be generalized to another.
+
+### External Reference Interpretation
+
+Vocabulary mappings to external references MUST preserve the meaning, version, scope, and limitations of the referenced concepts.
+
+A resolved external reference MUST NOT independently establish semantic equivalence.
+
+ARS-defined extensions of externally defined concepts MUST remain distinguishable from external normative requirements.
+
+An ARS-defined concept MUST NOT be assigned an artificial normative reference solely to create the appearance of industry alignment.
+
+Changes to external reference versions MUST be reviewed where they may affect vocabulary interpretation.
+
+### Semantic Review and Validation Boundaries
+
+Semantic review MUST remain distinguishable from structural validation, deterministic reference validation, lifecycle validation, and publication approval.
+
+Interpretive semantic review MAY be performed by qualified human reviewers or AI agents.
+
+The review method, rationale, supporting evidence, and relevant limitations MUST remain traceable.
+
+An unperformed semantic review MUST NOT be represented as successful.
+
+Semantic uncertainty MUST remain visible and MUST NOT be resolved through unsupported assumptions.
+
+Semantic review success MUST NOT independently establish complete catalog validation.
+
+### Assessment Inference Boundaries
+
+Vocabulary definitions and terminology mappings provide interpretation context for assessment.
+
+They MUST NOT independently establish:
+
+- Capability availability.
+- Implementation presence.
+- Responsibility allocation.
+- Criterion applicability.
+- Evidence sufficiency.
+- Security property satisfaction.
+- Standards conformance.
+- Numerical satisfaction scores.
+- Security Gate outcomes.
+
+Equivalent terminology mapping MUST NOT be interpreted as verified implementation equivalence.
+
+Non-Equivalent terminology mapping MUST NOT independently establish that the corresponding ARS capability is absent.
+
+Undetermined terminology mapping MUST NOT independently establish non-applicability.
+
+Broader product terminology MUST NOT introduce automatic scoring bonuses.
+
+Product-specific assessment outcomes MUST be established through the applicable ARS assessment methodologies.
 
 ## 25. Specification Status
 

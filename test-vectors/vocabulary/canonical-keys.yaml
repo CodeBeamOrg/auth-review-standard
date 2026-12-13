@@ -1,0 +1,734 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-VOC-CANONICAL-KEYS
+
+title: Vocabulary Canonical Keys
+
+description: >
+  Reference test vectors for canonical vocabulary key
+  validation, qualified identifiers, category resolution,
+  scoped uniqueness, alias handling, reference resolution,
+  and identifier preservation.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Canonical vocabulary keys follow:
+#
+# ^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$
+#
+# Qualified identifiers follow:
+#
+# CATEGORY:canonical-key
+#
+# Canonical identifiers are case-sensitive.
+#
+# Validators must not silently normalize invalid identifiers.
+#
+# Syntax validity does not establish catalog membership.
+#
+# Identical unqualified keys may exist in distinct categories.
+#
+# Aliases are descriptive metadata rather than canonical
+# machine-readable identifiers.
+#
+# Synthetic catalog fixtures are isolated test data.
+# Their entries do not establish production vocabulary records.
+
+catalog_fixtures:
+
+  - id: FIX-VOC-CAT-001
+    catalogs:
+      RSP:
+        - key: synthetic-validation
+          status: active
+
+        - key: synthetic-issuance
+          status: active
+
+      CAP:
+        - key: synthetic-validation
+          status: active
+
+        - key: synthetic-authentication
+          status: active
+          aliases:
+            - Synthetic Authentication
+            - legacy-authentication
+
+      MEC:
+        - key: synthetic-token
+          status: active
+
+      SEC:
+        - key: synthetic-integrity
+          status: active
+
+      TAG:
+        - key: synthetic-validation
+          status: active
+
+vectors:
+
+  # ============================================================
+  # Valid canonical key syntax
+  # ============================================================
+
+  - id: TV-VOC-001
+    title: Single lowercase character is valid
+    kind: canonical-key-validation
+    input:
+      key: a
+    expected:
+      validation: valid
+
+  - id: TV-VOC-002
+    title: Lowercase word is valid
+    kind: canonical-key-validation
+    input:
+      key: authentication
+    expected:
+      validation: valid
+
+  - id: TV-VOC-003
+    title: Hyphen-separated lowercase words are valid
+    kind: canonical-key-validation
+    input:
+      key: password-authentication
+    expected:
+      validation: valid
+
+  - id: TV-VOC-004
+    title: Digits following initial letter are valid
+    kind: canonical-key-validation
+    input:
+      key: oauth2
+    expected:
+      validation: valid
+
+  - id: TV-VOC-005
+    title: Numeric segment after hyphen is valid
+    kind: canonical-key-validation
+    input:
+      key: oauth-2
+    expected:
+      validation: valid
+
+  - id: TV-VOC-006
+    title: Multiple alphanumeric segments are valid
+    kind: canonical-key-validation
+    input:
+      key: sha-256-integrity
+    expected:
+      validation: valid
+
+  - id: TV-VOC-007
+    title: Lowercase protocol abbreviation is valid
+    kind: canonical-key-validation
+    input:
+      key: jwt
+    expected:
+      validation: valid
+
+  - id: TV-VOC-008
+    title: Numeric segment may contain leading zero
+    kind: canonical-key-validation
+    input:
+      key: synthetic-01
+    expected:
+      validation: valid
+
+  # ============================================================
+  # Invalid canonical key syntax
+  # ============================================================
+
+  - id: TV-VOC-009
+    title: Empty key is invalid
+    kind: canonical-key-validation
+    input:
+      key: ""
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-010
+    title: Null key is invalid
+    kind: canonical-key-validation
+    input:
+      key: null
+    expected:
+      validation: invalid
+      error_category: invalid-key-type
+
+  - id: TV-VOC-011
+    title: Numeric value is not a canonical key
+    kind: canonical-key-validation
+    input:
+      key: 123
+    expected:
+      validation: invalid
+      error_category: invalid-key-type
+
+  - id: TV-VOC-012
+    title: Boolean value is not a canonical key
+    kind: canonical-key-validation
+    input:
+      key: true
+    expected:
+      validation: invalid
+      error_category: invalid-key-type
+
+  - id: TV-VOC-013
+    title: Collection is not a canonical key
+    kind: canonical-key-validation
+    input:
+      key: [authentication, validation]
+    expected:
+      validation: invalid
+      error_category: invalid-key-type
+
+  - id: TV-VOC-014
+    title: Uppercase key is invalid
+    kind: canonical-key-validation
+    input:
+      key: JWT
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-015
+    title: PascalCase key is invalid
+    kind: canonical-key-validation
+    input:
+      key: PasswordAuthentication
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-016
+    title: CamelCase key is invalid
+    kind: canonical-key-validation
+    input:
+      key: passwordAuthentication
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-017
+    title: Underscore separator is invalid
+    kind: canonical-key-validation
+    input:
+      key: password_authentication
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-018
+    title: Whitespace separator is invalid
+    kind: canonical-key-validation
+    input:
+      key: password authentication
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-019
+    title: Leading whitespace is invalid
+    kind: canonical-key-validation
+    input:
+      key: " authentication"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-020
+    title: Trailing whitespace is invalid
+    kind: canonical-key-validation
+    input:
+      key: "authentication "
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-021
+    title: Leading hyphen is invalid
+    kind: canonical-key-validation
+    input:
+      key: "-authentication"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-022
+    title: Trailing hyphen is invalid
+    kind: canonical-key-validation
+    input:
+      key: authentication-
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-023
+    title: Consecutive hyphens are invalid
+    kind: canonical-key-validation
+    input:
+      key: password--authentication
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-024
+    title: Leading digit is invalid
+    kind: canonical-key-validation
+    input:
+      key: 2fa
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-025
+    title: Numeric-only string is invalid
+    kind: canonical-key-validation
+    input:
+      key: "123"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-026
+    title: Period separator is invalid
+    kind: canonical-key-validation
+    input:
+      key: oauth2.0
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-027
+    title: Slash separator is invalid
+    kind: canonical-key-validation
+    input:
+      key: authentication/validation
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-028
+    title: Non-ASCII letter is invalid in canonical key
+    kind: canonical-key-validation
+    input:
+      key: doğrulama
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-029
+    title: Qualified identifier is not an unqualified canonical key
+    kind: canonical-key-validation
+    input:
+      key: "CAP:authentication"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-030
+    title: Embedded newline is invalid
+    kind: canonical-key-validation
+    input:
+      key: "authentication\nvalidation"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-031
+    title: Trailing newline is invalid
+    kind: canonical-key-validation
+    input:
+      key: "authentication\n"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  # ============================================================
+  # Qualified identifier syntax
+  # ============================================================
+
+  - id: TV-VOC-032
+    title: Responsibility qualified identifier is valid
+    kind: qualified-identifier-validation
+    input:
+      identifier: "RSP:synthetic-validation"
+    expected:
+      validation: valid
+      category: RSP
+      key: synthetic-validation
+
+  - id: TV-VOC-033
+    title: All registered vocabulary category prefixes are valid
+    kind: qualified-identifier-validation-batch
+    input:
+      identifiers:
+        - "RSP:synthetic-entry"
+        - "CAP:synthetic-entry"
+        - "MEC:synthetic-entry"
+        - "SEC:synthetic-entry"
+        - "THR:synthetic-entry"
+        - "ACT:synthetic-entry"
+        - "LFC:synthetic-entry"
+        - "VFM:synthetic-entry"
+        - "CFG:synthetic-entry"
+        - "SCN:synthetic-entry"
+        - "TAG:synthetic-entry"
+    expected:
+      validation: valid
+      valid_identifier_count: 11
+
+  - id: TV-VOC-034
+    title: Unknown category prefix is invalid
+    kind: qualified-identifier-validation
+    input:
+      identifier: "XYZ:synthetic-entry"
+    expected:
+      validation: invalid
+      error_category: unknown-vocabulary-category
+
+  - id: TV-VOC-035
+    title: Lowercase category prefix is invalid
+    kind: qualified-identifier-validation
+    input:
+      identifier: "cap:synthetic-entry"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-036
+    title: Missing category prefix is invalid
+    kind: qualified-identifier-validation
+    input:
+      identifier: ":synthetic-entry"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-037
+    title: Missing key is invalid
+    kind: qualified-identifier-validation
+    input:
+      identifier: "CAP:"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-038
+    title: Multiple category separators are invalid
+    kind: qualified-identifier-validation
+    input:
+      identifier: "CAP:MEC:synthetic-entry"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-039
+    title: Invalid key remains invalid when qualified
+    kind: qualified-identifier-validation
+    input:
+      identifier: "CAP:SyntheticEntry"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-040
+    title: Unqualified key is invalid in qualified identifier field
+    kind: qualified-identifier-validation
+    input:
+      identifier: synthetic-entry
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  # ============================================================
+  # Catalog membership and category resolution
+  # ============================================================
+
+  - id: TV-VOC-041
+    title: Existing qualified reference resolves successfully
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:synthetic-authentication"
+    expected:
+      validation: valid
+      resolved_identifier: "CAP:synthetic-authentication"
+
+  - id: TV-VOC-042
+    title: Valid identifier syntax does not establish catalog membership
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:synthetic-unknown"
+    expected:
+      validation: invalid
+      error_category: unresolved-vocabulary-reference
+
+  - id: TV-VOC-043
+    title: Existing key in another category does not resolve reference
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "SEC:synthetic-token"
+    expected:
+      validation: invalid
+      error_category: unresolved-vocabulary-reference
+
+  - id: TV-VOC-044
+    title: Contextual category resolves unqualified key
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: synthetic-validation
+      expected_category: RSP
+      reference_form: unqualified
+    expected:
+      validation: valid
+      resolved_identifier: "RSP:synthetic-validation"
+
+  - id: TV-VOC-045
+    title: Same key resolves independently in another category
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: synthetic-validation
+      expected_category: CAP
+      reference_form: unqualified
+    expected:
+      validation: valid
+      resolved_identifier: "CAP:synthetic-validation"
+
+  - id: TV-VOC-046
+    title: Unqualified reference without category context is invalid
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: synthetic-validation
+      reference_form: unqualified
+    expected:
+      validation: invalid
+      error_category: missing-category-context
+
+  - id: TV-VOC-047
+    title: Unique key does not permit implicit category inference
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: synthetic-token
+      reference_form: unqualified
+    expected:
+      validation: invalid
+      error_category: missing-category-context
+
+  - id: TV-VOC-048
+    title: Qualified reference must satisfy expected category
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "MEC:synthetic-token"
+      expected_category: CAP
+    expected:
+      validation: invalid
+      error_category: vocabulary-category-mismatch
+
+  - id: TV-VOC-049
+    title: Qualified reference with compatible category resolves
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "MEC:synthetic-token"
+      expected_category: MEC
+    expected:
+      validation: valid
+      resolved_identifier: "MEC:synthetic-token"
+
+  - id: TV-VOC-050
+    title: Tag reference cannot replace capability reference
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "TAG:synthetic-validation"
+      expected_category: CAP
+    expected:
+      validation: invalid
+      error_category: vocabulary-category-mismatch
+
+  # ============================================================
+  # Canonical key uniqueness
+  # ============================================================
+
+  - id: TV-VOC-051
+    title: Distinct keys in same category are valid
+    kind: vocabulary-key-uniqueness
+    input:
+      entries:
+        - { category: CAP, key: synthetic-a }
+        - { category: CAP, key: synthetic-b }
+    expected:
+      validation: valid
+
+  - id: TV-VOC-052
+    title: Duplicate keys in same category are invalid
+    kind: vocabulary-key-uniqueness
+    input:
+      entries:
+        - { category: CAP, key: synthetic-a }
+        - { category: CAP, key: synthetic-a }
+    expected:
+      validation: invalid
+      error_category: duplicate-vocabulary-key
+
+  - id: TV-VOC-053
+    title: Identical keys in distinct categories are valid
+    kind: vocabulary-key-uniqueness
+    input:
+      entries:
+        - { category: CAP, key: synthetic-a }
+        - { category: RSP, key: synthetic-a }
+        - { category: TAG, key: synthetic-a }
+    expected:
+      validation: valid
+      distinct_identifier_count: 3
+
+  - id: TV-VOC-054
+    title: Different titles do not permit duplicate canonical key
+    kind: vocabulary-key-uniqueness
+    input:
+      entries:
+        - category: CAP
+          key: synthetic-a
+          title: Synthetic A
+
+        - category: CAP
+          key: synthetic-a
+          title: Alternative Synthetic A
+    expected:
+      validation: invalid
+      error_category: duplicate-vocabulary-key
+
+  - id: TV-VOC-055
+    title: Different revisions cannot coexist as duplicate current entries
+    kind: vocabulary-key-uniqueness
+    input:
+      entries:
+        - { category: CAP, key: synthetic-a, revision: 1 }
+        - { category: CAP, key: synthetic-a, revision: 2 }
+    expected:
+      validation: invalid
+      error_category: duplicate-vocabulary-key
+
+  - id: TV-VOC-056
+    title: Retired entry retains its canonical identifier
+    kind: vocabulary-key-uniqueness
+    input:
+      entries:
+        - category: CAP
+          key: synthetic-a
+          status: retired
+
+        - category: CAP
+          key: synthetic-a
+          status: active
+    expected:
+      validation: invalid
+      error_category: duplicate-vocabulary-key
+
+  # ============================================================
+  # Alias and normalization boundaries
+  # ============================================================
+
+  - id: TV-VOC-057
+    title: Canonical reference remains valid when aliases exist
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:synthetic-authentication"
+    expected:
+      validation: valid
+      resolved_identifier: "CAP:synthetic-authentication"
+
+  - id: TV-VOC-058
+    title: Human-readable alias is not a canonical reference
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:Synthetic Authentication"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-059
+    title: Syntactically valid alias does not become canonical identifier
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:legacy-authentication"
+    expected:
+      validation: invalid
+      error_category: unresolved-vocabulary-reference
+
+  - id: TV-VOC-060
+    title: Validator must not silently lowercase identifier
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:SYNTHETIC-AUTHENTICATION"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+      automatic_normalization_applied: false
+
+  - id: TV-VOC-061
+    title: Validator must not silently trim identifier
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:synthetic-authentication "
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+      automatic_normalization_applied: false
+
+  - id: TV-VOC-062
+    title: Validator must not silently replace separators
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:synthetic_authentication"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+      automatic_normalization_applied: false
+
+  - id: TV-VOC-063
+    title: Suggested correction does not establish reference validity
+    kind: vocabulary-reference-resolution
+    fixture: FIX-VOC-CAT-001
+    input:
+      reference: "CAP:synthetic-authenticatio"
+    expected:
+      validation: invalid
+      error_category: unresolved-vocabulary-reference
+      automatic_reference_replacement_applied: false
+
+  - id: TV-VOC-064
+    title: Invalid reference cannot become an applicability exclusion
+    kind: applicability-reference-validation
+    fixture: FIX-VOC-CAT-001
+    input:
+      expression:
+        type: implemented-capability
+        value: synthetic-unknown
+    expected:
+      validation: invalid
+      error_category: unresolved-vocabulary-reference
+      applicability_outcome: null

@@ -1,0 +1,1126 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-HIERARCHICAL-WEIGHTING
+
+title: Hierarchical Weighting
+
+description: >
+  Reference test vectors for hierarchical score
+  aggregation, relative sibling weights, applicability
+  normalization, effective criterion weights, and
+  preservation of uncertainty across assessment levels.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# These fixtures isolate hierarchical weighting behavior.
+#
+# Equal relative sibling weights are used unless an
+# explicit weight is declared.
+#
+# Not Applicable nodes are excluded from normalization.
+# Applicable but unverified nodes retain their weights.
+#
+# Undetermined applicability prevents unconditional
+# finalization of the affected weight distribution.
+#
+# Leaf scores are already normalized to the 0-100 scale.
+#
+# Relative weights are represented as positive values.
+# Effective weights are normalized fractions.
+#
+# Intermediate calculations must not be rounded.
+# Published numerical scores use one decimal place.
+#
+# Node identifiers are synthetic fixture identifiers,
+# not active ARS taxonomy or criterion identifiers.
+
+vectors:
+
+  # ============================================================
+  # Equal sibling weighting
+  # ============================================================
+
+  - id: TV-SCR-096
+    title: Single applicable child receives full weight
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 75 }
+    expected:
+      effective_weights:
+        A: 1
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-097
+    title: Two applicable children receive equal weights
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: applicable, score: 50 }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0.5
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-098
+    title: Three applicable children receive equal weights
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: applicable, score: 75 }
+        - { id: C, applicability: applicable, score: 50 }
+    expected:
+      effective_weights:
+        A: { numerator: 1, denominator: 3 }
+        B: { numerator: 1, denominator: 3 }
+        C: { numerator: 1, denominator: 3 }
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-099
+    title: Confirmed zero retains equal sibling weight
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: applicable, score: 0 }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0.5
+      observed_score: 50
+      formatted_score: "50.0"
+
+  - id: TV-SCR-100
+    title: Equal sibling weighting is independent of input order
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: C, applicability: applicable, score: 50 }
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: applicable, score: 75 }
+    expected:
+      observed_score: 75
+      formatted_score: "75.0"
+
+  # ============================================================
+  # Explicit relative weights
+  # ============================================================
+
+  - id: TV-SCR-101
+    title: Normalize explicitly declared relative weights
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 3 }
+        - { id: B, applicability: applicable, score: 50, weight: 1 }
+    expected:
+      effective_weights:
+        A: 0.75
+        B: 0.25
+      observed_score: 87.5
+      formatted_score: "87.5"
+
+  - id: TV-SCR-102
+    title: Proportional relative weights produce equivalent results
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 30 }
+        - { id: B, applicability: applicable, score: 50, weight: 10 }
+    expected:
+      effective_weights:
+        A: 0.75
+        B: 0.25
+      observed_score: 87.5
+      formatted_score: "87.5"
+
+  - id: TV-SCR-103
+    title: Relative weights need not sum to one
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 2 }
+        - { id: B, applicability: applicable, score: 75, weight: 3 }
+        - { id: C, applicability: applicable, score: 50, weight: 5 }
+    expected:
+      effective_weights:
+        A: 0.2
+        B: 0.3
+        C: 0.5
+      observed_score: 67.5
+      formatted_score: "67.5"
+
+  - id: TV-SCR-104
+    title: Equal explicit weights reproduce default weighting
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 5 }
+        - { id: B, applicability: applicable, score: 50, weight: 5 }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0.5
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-105
+    title: Fractional relative weights preserve proportions
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 0.25 }
+        - { id: B, applicability: applicable, score: 50, weight: 0.75 }
+    expected:
+      effective_weights:
+        A: 0.25
+        B: 0.75
+      observed_score: 62.5
+      formatted_score: "62.5"
+
+  # ============================================================
+  # Not Applicable normalization
+  # ============================================================
+
+  - id: TV-SCR-106
+    title: Exclude confirmed inapplicable child from weighting
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 75 }
+        - { id: B, applicability: not-applicable, score: null }
+    expected:
+      effective_weights:
+        A: 1
+        B: 0
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-107
+    title: Normalize remaining equal weights after exclusion
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: not-applicable, score: null }
+        - { id: C, applicability: applicable, score: 50 }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0
+        C: 0.5
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-108
+    title: Preserve relative proportions after exclusion
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 2 }
+        - { id: B, applicability: not-applicable, score: null, weight: 5 }
+        - { id: C, applicability: applicable, score: 50, weight: 3 }
+    expected:
+      effective_weights:
+        A: 0.4
+        B: 0
+        C: 0.6
+      observed_score: 70
+      formatted_score: "70.0"
+
+  - id: TV-SCR-109
+    title: All inapplicable children produce no score
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: not-applicable, score: null }
+        - { id: B, applicability: not-applicable, score: null }
+    expected:
+      effective_weights:
+        A: 0
+        B: 0
+      applicability: not-applicable
+      observed_score: null
+      formatted_score: null
+
+  - id: TV-SCR-110
+    title: Empty child collection produces no numerical result
+    kind: sibling-weighting
+    input:
+      children: []
+    expected:
+      effective_weights: {}
+      observed_score: null
+      formatted_score: null
+
+  # ============================================================
+  # Unverified applicable children
+  # ============================================================
+
+  - id: TV-SCR-111
+    title: Unverified child retains its effective weight
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: applicable, score: null }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0.5
+      observed_score: 100
+      weighted_verification_coverage: 50
+      lower_bound: 50
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-112
+    title: Unknown satisfaction remains distinct from confirmed zero
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 0 }
+        - { id: B, applicability: applicable, score: null }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0.5
+      observed_score: 0
+      weighted_verification_coverage: 50
+      lower_bound: 0
+      upper_bound: 50
+      formatted_score: "0.0"
+
+  - id: TV-SCR-113
+    title: Unverified child retains explicitly declared weight
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: 1 }
+        - { id: B, applicability: applicable, score: null, weight: 3 }
+    expected:
+      effective_weights:
+        A: 0.25
+        B: 0.75
+      observed_score: 100
+      weighted_verification_coverage: 25
+      lower_bound: 25
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-114
+    title: All applicable children unverified produce no observed score
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: null }
+        - { id: B, applicability: applicable, score: null }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0.5
+      observed_score: null
+      weighted_verification_coverage: 0
+      lower_bound: 0
+      upper_bound: 100
+      formatted_score: null
+
+  - id: TV-SCR-115
+    title: Inapplicable and unverified children remain distinct
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 75 }
+        - { id: B, applicability: not-applicable, score: null }
+        - { id: C, applicability: applicable, score: null }
+    expected:
+      effective_weights:
+        A: 0.5
+        B: 0
+        C: 0.5
+      observed_score: 75
+      weighted_verification_coverage: 50
+      lower_bound: 37.5
+      upper_bound: 87.5
+      formatted_score: "75.0"
+
+  # ============================================================
+  # Undetermined applicability
+  # ============================================================
+
+  - id: TV-SCR-116
+    title: Unresolved applicability prevents final weight distribution
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: undetermined, score: null }
+    expected:
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  - id: TV-SCR-117
+    title: Unresolved child must not be treated as inapplicable
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: not-applicable, score: null }
+        - { id: B, applicability: undetermined, score: null }
+    expected:
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  - id: TV-SCR-118
+    title: Confirmed applicable children do not resolve unknown sibling weights
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: B, applicability: applicable, score: 50 }
+        - { id: C, applicability: undetermined, score: null }
+    expected:
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  # ============================================================
+  # Hierarchical weighting
+  # ============================================================
+
+  - id: TV-SCR-119
+    title: Topic weight is independent of atomic criterion count
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: TOPIC-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+          - id: TOPIC-B
+            children:
+              - { id: B1, applicability: applicable, score: 50 }
+              - { id: B2, applicability: applicable, score: 50 }
+              - { id: B3, applicability: applicable, score: 50 }
+    expected:
+      node_scores:
+        TOPIC-A: 100
+        TOPIC-B: 50
+      effective_leaf_weights:
+        A1: 0.5
+        B1: { numerator: 1, denominator: 6 }
+        B2: { numerator: 1, denominator: 6 }
+        B3: { numerator: 1, denominator: 6 }
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-120
+    title: Subdomain weight is independent of topic count
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: SUB-A
+            children:
+              - id: TOPIC-A
+                children:
+                  - { id: A1, applicability: applicable, score: 100 }
+          - id: SUB-B
+            children:
+              - id: TOPIC-B
+                children:
+                  - { id: B1, applicability: applicable, score: 50 }
+              - id: TOPIC-C
+                children:
+                  - { id: C1, applicability: applicable, score: 50 }
+              - id: TOPIC-D
+                children:
+                  - { id: D1, applicability: applicable, score: 50 }
+    expected:
+      node_scores:
+        SUB-A: 100
+        SUB-B: 50
+      effective_leaf_weights:
+        A1: 0.5
+        B1: { numerator: 1, denominator: 6 }
+        C1: { numerator: 1, denominator: 6 }
+        D1: { numerator: 1, denominator: 6 }
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-121
+    title: Domain weight is independent of subdomain count
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: DOMAIN-A
+            children:
+              - id: SUB-A
+                children:
+                  - { id: A1, applicability: applicable, score: 100 }
+          - id: DOMAIN-B
+            children:
+              - id: SUB-B
+                children:
+                  - { id: B1, applicability: applicable, score: 50 }
+              - id: SUB-C
+                children:
+                  - { id: C1, applicability: applicable, score: 50 }
+    expected:
+      node_scores:
+        DOMAIN-A: 100
+        DOMAIN-B: 50
+      effective_leaf_weights:
+        A1: 0.5
+        B1: 0.25
+        C1: 0.25
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-122
+    title: Explicit weights multiply across hierarchy levels
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            weight: 3
+            children:
+              - { id: A1, applicability: applicable, score: 100, weight: 2 }
+              - { id: A2, applicability: applicable, score: 50, weight: 1 }
+          - id: GROUP-B
+            weight: 1
+            children:
+              - { id: B1, applicability: applicable, score: 0 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.5
+        A2: 0.25
+        B1: 0.25
+      observed_score: 62.5
+      formatted_score: "62.5"
+
+  - id: TV-SCR-123
+    title: Hierarchical weighting preserves total effective weight
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: 100 }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 100 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.25
+        A2: 0.25
+        B1: 0.5
+      total_effective_weight: 1
+      observed_score: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-124
+    title: Adding equally satisfied distinct criteria preserves parent score
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: 100 }
+              - { id: A3, applicability: applicable, score: 100 }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 50 }
+    expected:
+      node_scores:
+        GROUP-A: 100
+        GROUP-B: 50
+      effective_leaf_weights:
+        A1: { numerator: 1, denominator: 6 }
+        A2: { numerator: 1, denominator: 6 }
+        A3: { numerator: 1, denominator: 6 }
+        B1: 0.5
+      observed_score: 75
+      formatted_score: "75.0"
+
+  # ============================================================
+  # Hierarchical applicability normalization
+  # ============================================================
+
+  - id: TV-SCR-125
+    title: Inapplicable leaf is excluded within its parent only
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: not-applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 50 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.5
+        A2: 0
+        B1: 0.5
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-126
+    title: Entirely inapplicable branch is excluded
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: not-applicable, score: null }
+              - { id: A2, applicability: not-applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 75 }
+    expected:
+      node_applicability:
+        GROUP-A: not-applicable
+        GROUP-B: applicable
+      effective_leaf_weights:
+        A1: 0
+        A2: 0
+        B1: 1
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-127
+    title: Excluded branch does not alter remaining relative proportions
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            weight: 2
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+          - id: GROUP-B
+            weight: 5
+            children:
+              - { id: B1, applicability: not-applicable, score: null }
+          - id: GROUP-C
+            weight: 3
+            children:
+              - { id: C1, applicability: applicable, score: 50 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.4
+        B1: 0
+        C1: 0.6
+      observed_score: 70
+      formatted_score: "70.0"
+
+  - id: TV-SCR-128
+    title: Entirely inapplicable hierarchy produces no score
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: not-applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: not-applicable, score: null }
+    expected:
+      applicability: not-applicable
+      observed_score: null
+      weighted_verification_coverage: null
+      formatted_score: null
+
+  # ============================================================
+  # Hierarchical evidence uncertainty
+  # ============================================================
+
+  - id: TV-SCR-129
+    title: Partially verified branch retains original weight
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 50 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.25
+        A2: 0.25
+        B1: 0.5
+      weighted_verification_coverage: 75
+      observed_score:
+        numerator: 200
+        denominator: 3
+      lower_bound: 50
+      upper_bound: 75
+      formatted_score: "66.7"
+
+  - id: TV-SCR-130
+    title: Entirely unverified branch is not excluded
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: null }
+              - { id: A2, applicability: applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 75 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.25
+        A2: 0.25
+        B1: 0.5
+      weighted_verification_coverage: 50
+      observed_score: 75
+      lower_bound: 37.5
+      upper_bound: 87.5
+      formatted_score: "75.0"
+
+  - id: TV-SCR-131
+    title: Observed parent score uses verified effective leaf weights
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: null }
+              - { id: A3, applicability: applicable, score: null }
+              - { id: A4, applicability: applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 0 }
+    expected:
+      effective_leaf_weights:
+        A1: 0.125
+        A2: 0.125
+        A3: 0.125
+        A4: 0.125
+        B1: 0.5
+      weighted_verification_coverage: 62.5
+      observed_score: 20
+      lower_bound: 12.5
+      upper_bound: 50
+      formatted_score: "20.0"
+
+  - id: TV-SCR-132
+    title: Inapplicable and unverified branches have different effects
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: not-applicable, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: null }
+          - id: GROUP-C
+            children:
+              - { id: C1, applicability: applicable, score: 100 }
+    expected:
+      effective_leaf_weights:
+        A1: 0
+        B1: 0.5
+        C1: 0.5
+      weighted_verification_coverage: 50
+      observed_score: 100
+      lower_bound: 50
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-133
+    title: Unresolved descendant prevents unconditional final weighting
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: undetermined, score: null }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 50 }
+    expected:
+      weight_resolution: undetermined
+      final_effective_leaf_weights: null
+      unconditional_score_available: false
+
+  # ============================================================
+  # Product Assessment hierarchy
+  # ============================================================
+
+  - id: TV-SCR-134
+    title: Product Assessment areas retain equal relative weights
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: PRODUCT-ASSESSMENT
+        children:
+          - id: AREA-A
+            children:
+              - id: TOPIC-A
+                children:
+                  - { id: A1, applicability: applicable, score: 100 }
+          - id: AREA-B
+            children:
+              - id: TOPIC-B
+                children:
+                  - { id: B1, applicability: applicable, score: 50 }
+                  - { id: B2, applicability: applicable, score: 50 }
+                  - { id: B3, applicability: applicable, score: 50 }
+    expected:
+      node_scores:
+        AREA-A: 100
+        AREA-B: 50
+      effective_leaf_weights:
+        A1: 0.5
+        B1: { numerator: 1, denominator: 6 }
+        B2: { numerator: 1, denominator: 6 }
+        B3: { numerator: 1, denominator: 6 }
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-135
+    title: Product Assessment does not require dimension weighting
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: PRODUCT-ASSESSMENT
+        children:
+          - id: AREA-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+          - id: AREA-B
+            children:
+              - { id: B1, applicability: applicable, score: 75 }
+          - id: AREA-C
+            children:
+              - { id: C1, applicability: applicable, score: 50 }
+    expected:
+      observed_score: 75
+      formatted_score: "75.0"
+
+  # ============================================================
+  # Core and Extended domain neutrality
+  # ============================================================
+
+  - id: TV-SCR-136
+    title: Core and Extended classifications do not alter weights
+    kind: sibling-weighting
+    input:
+      children:
+        - id: IDN
+          domain_group: core
+          applicability: applicable
+          score: 100
+        - id: INF
+          domain_group: extended
+          applicability: applicable
+          score: 50
+    expected:
+      effective_weights:
+        IDN: 0.5
+        INF: 0.5
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-137
+    title: All six applicable technical domains receive equal default weights
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: IDN, applicability: applicable, score: 100 }
+        - { id: ATH, applicability: applicable, score: 75 }
+        - { id: STM, applicability: applicable, score: 100 }
+        - { id: AZN, applicability: applicable, score: 75 }
+        - { id: PFD, applicability: applicable, score: 50 }
+        - { id: INF, applicability: applicable, score: 100 }
+    expected:
+      effective_weights:
+        IDN: { numerator: 1, denominator: 6 }
+        ATH: { numerator: 1, denominator: 6 }
+        STM: { numerator: 1, denominator: 6 }
+        AZN: { numerator: 1, denominator: 6 }
+        PFD: { numerator: 1, denominator: 6 }
+        INF: { numerator: 1, denominator: 6 }
+      observed_score:
+        numerator: 250
+        denominator: 3
+      formatted_score: "83.3"
+
+  - id: TV-SCR-138
+    title: Inapplicable domain is excluded without group preference
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: IDN, applicability: applicable, score: 100 }
+        - { id: ATH, applicability: applicable, score: 75 }
+        - { id: STM, applicability: applicable, score: 100 }
+        - { id: AZN, applicability: applicable, score: 75 }
+        - { id: PFD, applicability: not-applicable, score: null }
+        - { id: INF, applicability: applicable, score: 50 }
+    expected:
+      effective_weights:
+        IDN: 0.2
+        ATH: 0.2
+        STM: 0.2
+        AZN: 0.2
+        PFD: 0
+        INF: 0.2
+      observed_score: 80
+      formatted_score: "80.0"
+
+  # ============================================================
+  # Weight validation
+  # ============================================================
+
+  - id: TV-SCR-139
+    title: Negative relative weight is invalid
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: -1 }
+        - { id: B, applicability: applicable, score: 50, weight: 2 }
+    expected:
+      validation: invalid
+      error_category: invalid-relative-weight
+
+  - id: TV-SCR-140
+    title: Zero relative weight must not silently exclude a criterion
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 0, weight: 0 }
+        - { id: B, applicability: applicable, score: 100, weight: 1 }
+    expected:
+      validation: invalid
+      error_category: invalid-relative-weight
+
+  - id: TV-SCR-141
+    title: Boolean value is not a relative weight
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: true }
+        - { id: B, applicability: applicable, score: 50, weight: 1 }
+    expected:
+      validation: invalid
+      error_category: invalid-weight-type
+
+  - id: TV-SCR-142
+    title: Numeric string must not be silently coerced into weight
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100, weight: "2" }
+        - { id: B, applicability: applicable, score: 50, weight: 1 }
+    expected:
+      validation: invalid
+      error_category: invalid-weight-type
+
+  - id: TV-SCR-143
+    title: Duplicate sibling identifiers are invalid
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: applicable, score: 100 }
+        - { id: A, applicability: applicable, score: 50 }
+    expected:
+      validation: invalid
+      error_category: duplicate-node-identifier
+
+  - id: TV-SCR-144
+    title: Same atomic criterion cannot occupy multiple primary branches
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, criterion_id: FIX-001, applicability: applicable, score: 100 }
+          - id: GROUP-B
+            children:
+              - { id: B1, criterion_id: FIX-001, applicability: applicable, score: 100 }
+    expected:
+      validation: invalid
+      error_category: duplicate-criterion-placement
+
+  - id: TV-SCR-145
+    title: Inapplicable node must not carry satisfaction score
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: not-applicable, score: 100 }
+        - { id: B, applicability: applicable, score: 50 }
+    expected:
+      validation: invalid
+      error_category: score-on-inapplicable-criterion
+
+  - id: TV-SCR-146
+    title: Unresolved applicability must not carry satisfaction score
+    kind: sibling-weighting
+    input:
+      children:
+        - { id: A, applicability: undetermined, score: 100 }
+        - { id: B, applicability: applicable, score: 50 }
+    expected:
+      validation: invalid
+      error_category: unresolved-applicability
+
+  # ============================================================
+  # Hierarchical precision preservation
+  # ============================================================
+
+  - id: TV-SCR-147
+    title: Preserve exact effective weights through multiple levels
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: 75 }
+              - { id: A3, applicability: applicable, score: 50 }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 100 }
+          - id: GROUP-C
+            children:
+              - { id: C1, applicability: applicable, score: 50 }
+    expected:
+      effective_leaf_weights:
+        A1: { numerator: 1, denominator: 9 }
+        A2: { numerator: 1, denominator: 9 }
+        A3: { numerator: 1, denominator: 9 }
+        B1: { numerator: 1, denominator: 3 }
+        C1: { numerator: 1, denominator: 3 }
+      total_effective_weight: 1
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-148
+    title: Repeating parent score must not be rounded before aggregation
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            weight: 4
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: 100 }
+              - { id: A3, applicability: applicable, score: 75 }
+          - id: GROUP-B
+            weight: 1
+            children:
+              - { id: B1, applicability: applicable, score: 100 }
+    expected:
+      effective_leaf_weights:
+        A1: { numerator: 4, denominator: 15 }
+        A2: { numerator: 4, denominator: 15 }
+        A3: { numerator: 4, denominator: 15 }
+        B1: 0.2
+      observed_score:
+        numerator: 280
+        denominator: 3
+      formatted_score: "93.3"
+
+  - id: TV-SCR-149
+    title: Fully satisfied hierarchy produces exact maximum score
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            weight: 7
+            children:
+              - { id: A1, applicability: applicable, score: 100 }
+              - { id: A2, applicability: applicable, score: 100 }
+              - { id: A3, applicability: applicable, score: 100 }
+          - id: GROUP-B
+            weight: 4
+            children:
+              - { id: B1, applicability: applicable, score: 100 }
+    expected:
+      total_effective_weight: 1
+      weighted_verification_coverage: 100
+      observed_score: 100
+      lower_bound: 100
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-150
+    title: Fully verified non-satisfaction produces exact minimum score
+    kind: hierarchical-weighting
+    input:
+      root:
+        id: ROOT
+        children:
+          - id: GROUP-A
+            children:
+              - { id: A1, applicability: applicable, score: 0 }
+              - { id: A2, applicability: applicable, score: 0 }
+          - id: GROUP-B
+            children:
+              - { id: B1, applicability: applicable, score: 0 }
+    expected:
+      total_effective_weight: 1
+      weighted_verification_coverage: 100
+      observed_score: 0
+      lower_bound: 0
+      upper_bound: 0
+      formatted_score: "0.0"

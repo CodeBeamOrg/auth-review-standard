@@ -1,0 +1,976 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-VOC-RELATIONSHIPS
+
+title: Vocabulary Relationships
+
+description: >
+  Reference test vectors for vocabulary relationship
+  structure, target resolution, relationship uniqueness,
+  hierarchical consistency, replacement integrity,
+  cross-category semantics, and assessment inference
+  boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    vocabulary: "0.1.0"
+
+# Relationship fixtures are synthetic and isolated.
+#
+# Structural validation evaluates relationship objects
+# against the governing vocabulary schema.
+#
+# Graph fixtures use qualified identifiers as nodes.
+#
+# Graph edges represent relationships declared by
+# their source vocabulary entries.
+#
+# Broader-than and narrower-than relationships are
+# normalized into a common broader-to-narrower graph.
+#
+# Reciprocal declarations of the same semantic
+# hierarchy edge are permitted.
+#
+# Hierarchical cycles and replacement cycles are invalid.
+#
+# Nonhierarchical cycles are not automatically invalid.
+#
+# Relationships do not establish product assessment facts.
+
+catalog_fixtures:
+
+  - id: FIX-VOC-REL-001
+    entries:
+      - id: "CAP:synthetic-access-control"
+        status: active
+
+      - id: "CAP:synthetic-resource-control"
+        status: active
+
+      - id: "CAP:synthetic-object-control"
+        status: active
+
+      - id: "CAP:synthetic-invalidation"
+        status: active
+
+      - id: "MEC:synthetic-revocation-list"
+        status: active
+
+      - id: "MEC:synthetic-state-version"
+        status: active
+
+      - id: "SEC:synthetic-invalidation-integrity"
+        status: active
+
+      - id: "SEC:synthetic-access-integrity"
+        status: active
+
+      - id: "THR:synthetic-stale-access"
+        status: active
+
+      - id: "RSP:synthetic-access-management"
+        status: active
+
+      - id: "CAP:synthetic-legacy-control"
+        status: deprecated
+
+      - id: "CAP:synthetic-retired-control"
+        status: retired
+
+      - id: "CAP:synthetic-draft-control"
+        status: draft
+
+vectors:
+
+  # ============================================================
+  # Relationship object structure
+  # ============================================================
+
+  - id: TV-VOC-129
+    title: Minimal relationship object is valid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: related-to
+        target: "CAP:synthetic-resource-control"
+    expected:
+      validation: valid
+
+  - id: TV-VOC-130
+    title: Relationship rationale is optional descriptive metadata
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: supports
+        target: "SEC:synthetic-access-integrity"
+        rationale: May contribute to access integrity.
+    expected:
+      validation: valid
+
+  - id: TV-VOC-131
+    title: Missing relationship type is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        target: "CAP:synthetic-resource-control"
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: type
+
+  - id: TV-VOC-132
+    title: Missing relationship target is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: related-to
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: target
+
+  - id: TV-VOC-133
+    title: All supported relationship types are structurally valid
+    kind: relationship-type-validation-batch
+    input:
+      types:
+        - broader-than
+        - narrower-than
+        - related-to
+        - supports
+        - implemented-by
+        - mitigates
+        - threatens
+        - replaced-by
+    expected:
+      validation: valid
+      valid_type_count: 8
+
+  - id: TV-VOC-134
+    title: Unsupported relationship type is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: equivalent-to
+        target: "CAP:synthetic-resource-control"
+    expected:
+      validation: invalid
+      error_category: invalid-relationship-type
+
+  - id: TV-VOC-135
+    title: Relationship type is case-sensitive
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: Supports
+        target: "SEC:synthetic-access-integrity"
+    expected:
+      validation: invalid
+      error_category: invalid-relationship-type
+
+  - id: TV-VOC-136
+    title: Unqualified relationship target is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: related-to
+        target: synthetic-resource-control
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-137
+    title: Unknown target category is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: supports
+        target: "XYZ:synthetic-access-integrity"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-identifier
+
+  - id: TV-VOC-138
+    title: Null relationship target is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: supports
+        target: null
+    expected:
+      validation: invalid
+      error_category: invalid-target-type
+
+  - id: TV-VOC-139
+    title: Whitespace-only rationale is invalid
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: supports
+        target: "SEC:synthetic-access-integrity"
+        rationale: "   "
+    expected:
+      validation: invalid
+      error_category: invalid-rationale
+
+  - id: TV-VOC-140
+    title: Relationship cannot contain numerical weight
+    kind: relationship-schema-validation
+    input:
+      relationship:
+        type: supports
+        target: "SEC:synthetic-access-integrity"
+        weight: 5
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: weight
+
+  # ============================================================
+  # Relationship collection validation
+  # ============================================================
+
+  - id: TV-VOC-141
+    title: Omitted optional relationship collection is valid
+    kind: relationship-collection-validation
+    input: {}
+    expected:
+      validation: valid
+
+  - id: TV-VOC-142
+    title: Empty declared relationship collection is invalid
+    kind: relationship-collection-validation
+    input:
+      relationships: []
+    expected:
+      validation: invalid
+      error_category: empty-optional-collection
+
+  - id: TV-VOC-143
+    title: Null relationship collection is invalid
+    kind: relationship-collection-validation
+    input:
+      relationships: null
+    expected:
+      validation: invalid
+      error_category: invalid-collection-type
+
+  - id: TV-VOC-144
+    title: Exact duplicate relationship objects are invalid
+    kind: relationship-collection-validation
+    input:
+      relationships:
+        - type: supports
+          target: "SEC:synthetic-access-integrity"
+
+        - type: supports
+          target: "SEC:synthetic-access-integrity"
+    expected:
+      validation: invalid
+      error_category: duplicate-collection-item
+
+  - id: TV-VOC-145
+    title: Different rationales do not create distinct semantic edges
+    kind: relationship-collection-validation
+    input:
+      relationships:
+        - type: supports
+          target: "SEC:synthetic-access-integrity"
+          rationale: First explanation.
+
+        - type: supports
+          target: "SEC:synthetic-access-integrity"
+          rationale: Second explanation.
+    expected:
+      structural_validation: valid
+      catalog_validation: invalid
+      error_category: duplicate-relationship-edge
+
+  - id: TV-VOC-146
+    title: Different targets establish distinct relationship edges
+    kind: relationship-collection-validation
+    input:
+      relationships:
+        - type: supports
+          target: "SEC:synthetic-access-integrity"
+
+        - type: supports
+          target: "SEC:synthetic-invalidation-integrity"
+    expected:
+      validation: valid
+      distinct_edge_count: 2
+
+  - id: TV-VOC-147
+    title: Different relationship types may connect the same target
+    kind: relationship-collection-validation
+    input:
+      relationships:
+        - type: related-to
+          target: "SEC:synthetic-access-integrity"
+
+        - type: supports
+          target: "SEC:synthetic-access-integrity"
+    expected:
+      structural_validation: valid
+      distinct_edge_count: 2
+      semantic_approval_established: false
+
+  # ============================================================
+  # Relationship target resolution
+  # ============================================================
+
+  - id: TV-VOC-148
+    title: Existing relationship target resolves
+    kind: relationship-reference-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "MEC:synthetic-revocation-list"
+      type: supports
+      target: "SEC:synthetic-invalidation-integrity"
+    expected:
+      validation: valid
+      target_resolved: true
+
+  - id: TV-VOC-149
+    title: Missing relationship target is invalid
+    kind: relationship-reference-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "MEC:synthetic-revocation-list"
+      type: supports
+      target: "SEC:synthetic-unknown-property"
+    expected:
+      validation: invalid
+      error_category: unresolved-relationship-target
+
+  - id: TV-VOC-150
+    title: Existing key in another category does not resolve target
+    kind: relationship-reference-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-invalidation"
+      type: implemented-by
+      target: "CAP:synthetic-revocation-list"
+    expected:
+      validation: invalid
+      error_category: unresolved-relationship-target
+
+  - id: TV-VOC-151
+    title: Unknown source identifier is invalid
+    kind: relationship-reference-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "MEC:synthetic-unknown-mechanism"
+      type: supports
+      target: "SEC:synthetic-access-integrity"
+    expected:
+      validation: invalid
+      error_category: unresolved-relationship-source
+
+  - id: TV-VOC-152
+    title: Target existence does not establish release compatibility
+    kind: relationship-reference-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-access-control"
+      type: related-to
+      target: "CAP:synthetic-draft-control"
+    expected:
+      target_resolved: true
+      release_compatibility_established: false
+
+  # ============================================================
+  # Hierarchical graph consistency
+  # ============================================================
+
+  - id: TV-VOC-153
+    title: Single broader relationship is acyclic
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+    expected:
+      validation: valid
+      hierarchical_cycle_detected: false
+
+  - id: TV-VOC-154
+    title: Single narrower relationship is acyclic
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-resource-control"
+          type: narrower-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: valid
+      hierarchical_cycle_detected: false
+
+  - id: TV-VOC-155
+    title: Consistent reciprocal hierarchy declarations are valid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: narrower-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: valid
+      normalized_hierarchy_edge_count: 1
+      hierarchical_cycle_detected: false
+
+  - id: TV-VOC-156
+    title: Direct broader-than cycle is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: broader-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-157
+    title: Direct narrower-than cycle is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: narrower-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: narrower-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-158
+    title: Mixed hierarchy directions may establish a contradiction
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-access-control"
+          type: narrower-than
+          target: "CAP:synthetic-resource-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-159
+    title: Multilevel hierarchy without cycle is valid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: broader-than
+          target: "CAP:synthetic-object-control"
+    expected:
+      validation: valid
+      hierarchical_cycle_detected: false
+
+  - id: TV-VOC-160
+    title: Indirect hierarchy cycle is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: broader-than
+          target: "CAP:synthetic-object-control"
+
+        - source: "CAP:synthetic-object-control"
+          type: broader-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-161
+    title: Mixed broader and narrower indirect cycle is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-object-control"
+          type: narrower-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-object-control"
+          type: broader-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-162
+    title: Self-referencing broader relationship is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-163
+    title: Self-referencing narrower relationship is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: narrower-than
+          target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: hierarchical-relationship-cycle
+
+  - id: TV-VOC-164
+    title: Multiple hierarchical parents are not automatically invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-object-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: broader-than
+          target: "CAP:synthetic-object-control"
+    expected:
+      graph_validation: valid
+      hierarchical_cycle_detected: false
+      semantic_approval_established: false
+
+  # ============================================================
+  # Nonhierarchical graph behavior
+  # ============================================================
+
+  - id: TV-VOC-165
+    title: Reciprocal related-to relationships are permitted
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-invalidation"
+          type: related-to
+          target: "RSP:synthetic-access-management"
+
+        - source: "RSP:synthetic-access-management"
+          type: related-to
+          target: "CAP:synthetic-invalidation"
+    expected:
+      graph_validation: valid
+      prohibited_cycle_detected: false
+
+  - id: TV-VOC-166
+    title: Nonhierarchical cycle does not create hierarchy cycle
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-invalidation"
+          type: implemented-by
+          target: "MEC:synthetic-revocation-list"
+
+        - source: "MEC:synthetic-revocation-list"
+          type: supports
+          target: "CAP:synthetic-invalidation"
+    expected:
+      graph_validation: valid
+      hierarchical_cycle_detected: false
+
+  - id: TV-VOC-167
+    title: Related-to edge does not create reverse hierarchy edge
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-access-control"
+          type: broader-than
+          target: "CAP:synthetic-resource-control"
+
+        - source: "CAP:synthetic-resource-control"
+          type: related-to
+          target: "CAP:synthetic-access-control"
+    expected:
+      graph_validation: valid
+      hierarchical_cycle_detected: false
+
+  - id: TV-VOC-168
+    title: Self-related concept has no meaningful semantic distinction
+    kind: relationship-semantic-review
+    input:
+      source: "CAP:synthetic-invalidation"
+      type: related-to
+      target: "CAP:synthetic-invalidation"
+    expected:
+      structural_validation: valid
+      semantic_validation: invalid
+      error_category: meaningless-self-relationship
+
+  # ============================================================
+  # Replacement relationships
+  # ============================================================
+
+  - id: TV-VOC-169
+    title: Deprecated entry may declare replacement
+    kind: replacement-relationship-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-legacy-control"
+      target: "CAP:synthetic-access-control"
+    expected:
+      validation: valid
+
+  - id: TV-VOC-170
+    title: Retired entry may retain replacement reference
+    kind: replacement-relationship-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-retired-control"
+      target: "CAP:synthetic-access-control"
+    expected:
+      validation: valid
+
+  - id: TV-VOC-171
+    title: Active entry cannot declare replaced-by relationship
+    kind: replacement-relationship-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-access-control"
+      target: "CAP:synthetic-resource-control"
+    expected:
+      validation: invalid
+      error_category: invalid-replacement-source-status
+
+  - id: TV-VOC-172
+    title: Draft entry cannot declare replaced-by relationship
+    kind: replacement-relationship-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-draft-control"
+      target: "CAP:synthetic-access-control"
+    expected:
+      validation: invalid
+      error_category: invalid-replacement-source-status
+
+  - id: TV-VOC-173
+    title: Missing replacement target is invalid
+    kind: replacement-relationship-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      source: "CAP:synthetic-legacy-control"
+      target: "CAP:synthetic-unknown-control"
+    expected:
+      validation: invalid
+      error_category: unresolved-relationship-target
+
+  - id: TV-VOC-174
+    title: Self-replacement is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-legacy-control"
+          type: replaced-by
+          target: "CAP:synthetic-legacy-control"
+    expected:
+      validation: invalid
+      error_category: replacement-relationship-cycle
+
+  - id: TV-VOC-175
+    title: Circular replacement chain is invalid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-legacy-control"
+          type: replaced-by
+          target: "CAP:synthetic-retired-control"
+
+        - source: "CAP:synthetic-retired-control"
+          type: replaced-by
+          target: "CAP:synthetic-legacy-control"
+    expected:
+      validation: invalid
+      error_category: replacement-relationship-cycle
+
+  - id: TV-VOC-176
+    title: Historical acyclic replacement chain is valid
+    kind: relationship-graph-validation
+    fixture: FIX-VOC-REL-001
+    input:
+      edges:
+        - source: "CAP:synthetic-retired-control"
+          type: replaced-by
+          target: "CAP:synthetic-legacy-control"
+
+        - source: "CAP:synthetic-legacy-control"
+          type: replaced-by
+          target: "CAP:synthetic-access-control"
+    expected:
+      graph_validation: valid
+      replacement_cycle_detected: false
+
+  - id: TV-VOC-177
+    title: Replacement does not independently establish equivalence
+    kind: relationship-inference-boundary
+    input:
+      relationship:
+        source: "CAP:synthetic-legacy-control"
+        type: replaced-by
+        target: "CAP:synthetic-access-control"
+      semantic_equivalence_verified: false
+    expected:
+      semantic_equivalence_established: false
+      automatic_reference_replacement_allowed: false
+
+  # ============================================================
+  # Cross-category semantic relationships
+  # ============================================================
+
+  - id: TV-VOC-178
+    title: Capability may identify illustrative mechanism
+    kind: relationship-semantic-review
+    input:
+      source: "CAP:synthetic-invalidation"
+      type: implemented-by
+      target: "MEC:synthetic-revocation-list"
+      rationale: >
+        The mechanism may provide access invalidation
+        when correctly implemented and enforced.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-179
+    title: Mechanism may support a security property
+    kind: relationship-semantic-review
+    input:
+      source: "MEC:synthetic-state-version"
+      type: supports
+      target: "SEC:synthetic-invalidation-integrity"
+      rationale: >
+        Validation of the current security state version
+        may contribute to invalidation enforcement.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-180
+    title: Security property may mitigate a threat
+    kind: relationship-semantic-review
+    input:
+      source: "SEC:synthetic-invalidation-integrity"
+      type: mitigates
+      target: "THR:synthetic-stale-access"
+      rationale: >
+        Effective invalidation enforcement may reduce
+        acceptance of obsolete access state.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-181
+    title: Threat may threaten a security property
+    kind: relationship-semantic-review
+    input:
+      source: "THR:synthetic-stale-access"
+      type: threatens
+      target: "SEC:synthetic-access-integrity"
+      rationale: >
+        Acceptance of obsolete access state may violate
+        the integrity of access decisions.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-182
+    title: Responsibility may relate to a capability
+    kind: relationship-semantic-review
+    input:
+      source: "RSP:synthetic-access-management"
+      type: related-to
+      target: "CAP:synthetic-invalidation"
+      rationale: >
+        The capability may contribute to fulfilling
+        the responsibility.
+    expected:
+      semantic_validation: valid
+
+  - id: TV-VOC-183
+    title: Mechanism and security property are not automatically hierarchical
+    kind: relationship-semantic-review
+    input:
+      source: "MEC:synthetic-revocation-list"
+      type: broader-than
+      target: "SEC:synthetic-invalidation-integrity"
+      rationale: >
+        The mechanism is assumed to contain the
+        security property because it may support it.
+    expected:
+      structural_validation: valid
+      semantic_validation: invalid
+      error_category: invalid-semantic-hierarchy
+
+  - id: TV-VOC-184
+    title: Relationship direction must preserve intended meaning
+    kind: relationship-semantic-review
+    input:
+      source: "THR:synthetic-stale-access"
+      type: mitigates
+      target: "SEC:synthetic-invalidation-integrity"
+      rationale: >
+        Acceptance of stale access is claimed to
+        mitigate invalidation integrity.
+    expected:
+      structural_validation: valid
+      semantic_validation: invalid
+      error_category: invalid-relationship-semantics
+
+  # ============================================================
+  # Assessment inference boundaries
+  # ============================================================
+
+  - id: TV-VOC-185
+    title: Mechanism relationship does not establish capability availability
+    kind: relationship-inference-boundary
+    input:
+      relationship:
+        source: "CAP:synthetic-invalidation"
+        type: implemented-by
+        target: "MEC:synthetic-revocation-list"
+      mechanism_presence_verified: true
+      capability_behavior_verified: false
+    expected:
+      capability_availability_established: false
+
+  - id: TV-VOC-186
+    title: Supporting mechanism does not establish security effectiveness
+    kind: relationship-inference-boundary
+    input:
+      relationship:
+        source: "MEC:synthetic-state-version"
+        type: supports
+        target: "SEC:synthetic-invalidation-integrity"
+      mechanism_presence_verified: true
+      security_property_verified: false
+    expected:
+      security_property_satisfaction_established: false
+
+  - id: TV-VOC-187
+    title: Threat mitigation relationship does not establish threat elimination
+    kind: relationship-inference-boundary
+    input:
+      relationship:
+        source: "SEC:synthetic-invalidation-integrity"
+        type: mitigates
+        target: "THR:synthetic-stale-access"
+      mitigation_effectiveness_verified: false
+    expected:
+      threat_mitigation_established: false
+      threat_elimination_established: false
+
+  - id: TV-VOC-188
+    title: Hierarchy does not automatically transfer criterion satisfaction
+    kind: relationship-inference-boundary
+    input:
+      relationship:
+        source: "CAP:synthetic-access-control"
+        type: broader-than
+        target: "CAP:synthetic-resource-control"
+      source_criterion_score: 4
+      target_criterion_verified: false
+    expected:
+      target_criterion_score: null
+      automatic_score_inheritance_applied: false
+
+  - id: TV-VOC-189
+    title: Relationship does not independently activate applicability
+    kind: relationship-inference-boundary
+    input:
+      relationship:
+        source: "RSP:synthetic-access-management"
+        type: related-to
+        target: "CAP:synthetic-invalidation"
+      source_responsibility_verified: true
+      target_capability_fact: unknown
+    expected:
+      target_capability_fact: unknown
+      automatic_applicability_fact_created: false
+
+  - id: TV-VOC-190
+    title: Illustrative mechanisms are not mandatory implementation requirements
+    kind: relationship-inference-boundary
+    input:
+      capability: "CAP:synthetic-invalidation"
+      illustrative_mechanisms:
+        - "MEC:synthetic-revocation-list"
+        - "MEC:synthetic-state-version"
+      product_uses_listed_mechanisms: false
+      alternative_outcome_verified: true
+    expected:
+      listed_mechanism_required: false
+      alternative_outcome_eligible_for_assessment: true
+
+  - id: TV-VOC-191
+    title: Multiple supporting relationships do not create additional scoring credit
+    kind: relationship-inference-boundary
+    input:
+      capability: "CAP:synthetic-invalidation"
+      supporting_mechanism_count: 2
+      verified_atomic_criterion_count: 1
+    expected:
+      scoring_contribution_count: 1
+      relationship_bonus_applied: false
+
+  - id: TV-VOC-192
+    title: Mechanism relationship does not establish standards conformance
+    kind: relationship-inference-boundary
+    input:
+      mechanism_identified: true
+      related_specification_identified: true
+      normative_requirements_verified: false
+    expected:
+      standards_conformance_established: false
+      automatic_conformance_credit_applied: false

@@ -778,6 +778,37 @@ Reviewers must not narrow uncertainty ranges through unsupported expectations.
 
 A bounded but unresolved criterion must not automatically count as fully verified.
 
+### Criterion-Specific Uncertainty Bounds
+
+Unassigned satisfaction MUST NOT automatically imply that every value within the normalized scoring scale remains possible.
+
+When sufficiently evidenced constraints establish narrower satisfaction bounds for an applicable criterion, those bounds MAY be propagated into parent assessments.
+
+For each applicable criterion:
+
+- A verified satisfaction score establishes identical lower and upper satisfaction bounds.
+- An unverified criterion without established constraints retains the full normalized satisfaction range.
+- An unverified criterion with sufficiently evidenced constraints MAY retain narrower satisfaction bounds.
+
+For a fixed and resolved applicability set, aggregate uncertainty bounds are calculated as:
+
+- Lower Bound = sum of each effective criterion weight multiplied by its lower satisfaction bound.
+- Upper Bound = sum of each effective criterion weight multiplied by its upper satisfaction bound.
+
+Criterion-specific bounds MUST be traceable to evidence and applicable aggregation rules.
+
+Unsupported assumptions, reviewer confidence, product declarations, and anticipated implementation behavior MUST NOT independently narrow uncertainty bounds.
+
+Narrower uncertainty bounds MUST NOT independently increase verification coverage or establish score assignment eligibility.
+
+A zero-width uncertainty interval MUST NOT independently establish verification completeness.
+
+Conditional applicability assumptions MUST remain distinguishable from confirmed applicability decisions.
+
+Publication eligibility MUST be evaluated using unrounded internal values. Display rounding MUST NOT establish threshold satisfaction, complete coverage, or verification completeness.
+
+When an exact result is known, any displayed difference caused solely by outward rounding MUST NOT be interpreted as underlying uncertainty.
+
 ### 12.8. Undetermined Applicability
 
 Where criterion applicability remains unresolved, the assessment may calculate a provisional range for the confirmed applicable scope.
@@ -964,6 +995,53 @@ A technical-only assessment must be reported as a Technical Assessment.
 It must not be represented as a complete Overall Assessment.
 
 Where an assessment component is confirmed entirely non-applicable, the report must identify the reduced assessment scope and corresponding weight normalization.
+
+### Hierarchical Assessment Result Propagation
+
+Hierarchical assessment aggregation MUST preserve the effective weights, verified satisfaction contributions, and uncertainty bounds of its underlying assessment components.
+
+An observed component score MUST NOT be treated as a fully verified component score when its verification coverage is incomplete.
+
+For each applicable child assessment component:
+
+- Effective Weight represents its normalized contribution to the parent assessment.
+- Verification Fraction represents the proportion of its effective assessment weight supported by sufficient evidence.
+- Observed Score represents satisfaction calculated over its verified assessment weight.
+- Lower and Upper Bounds represent its established satisfaction constraints.
+
+Parent weighted verification coverage is calculated as the sum of each child component's effective weight multiplied by its verification fraction.
+
+The parent observed score is calculated by dividing the sum of verified satisfaction contributions by the total verified assessment weight.
+
+A verified satisfaction contribution is the product of the child component's effective weight, verification fraction, and observed score.
+
+Components with zero verified weight contribute no verified satisfaction and MUST retain their applicable assessment weight.
+
+When the total verified assessment weight is zero, the parent observed score remains unassigned.
+
+Parent uncertainty bounds MUST preserve established child component bounds through effective-weight aggregation.
+
+Count-based assessment and verification coverage MUST be calculated from the underlying eligible atomic criterion counts rather than by averaging child component coverage percentages.
+
+Repeated evaluation instances MUST NOT independently increase atomic criterion counts or criterion weights.
+
+Intermediate assessment results MUST remain unrounded throughout hierarchical aggregation.
+
+### Overall Assessment Boundaries
+
+The Overall Assessment combines the Technical Assessment and Product Assessment using the weights declared by the governing standard version.
+
+An assessment containing no applicable technical criteria MUST NOT receive an Overall Assessment score solely from Product Assessment results.
+
+An incomplete or unavailable Product Assessment MUST NOT be silently replaced by a Technical Assessment-only result.
+
+Broad Capability Coverage, Future Readiness, Cross-Domain Assessments, and Standards Alignment MUST remain independently reported and MUST NOT introduce additional overall scoring weight.
+
+Emerging criteria MUST NOT contribute to the baseline Overall Assessment unless explicitly reclassified by a subsequent governing standard version.
+
+Security gate outcomes MUST remain independently visible and MUST NOT introduce arbitrary numerical score caps or additional numerical penalties.
+
+Numerical satisfaction MUST NOT override security gate restrictions, critical security findings, publication eligibility requirements, or assessment scope limitations.
 
 ### 15.6. Overall Score Interpretation
 
@@ -1947,6 +2025,100 @@ The number of associated weaknesses must not independently determine product qua
 External reference versions, applicable sections, revisions, and publication status must be maintained through the ARS reference catalog.
 
 ARS does not establish formal certification against these publications.
+
+### Publication Status Determination
+
+Publication status MUST describe the completeness and evidential qualification of an assessment rather than the quality, security, or suitability of the evaluated product.
+
+Publication status MUST be derived from validated assessment results using the following precedence:
+
+1. **Unavailable:** No eligible observed score can be calculated.
+2. **Complete:** All applicable criteria are sufficiently evidenced and assigned satisfaction results, all applicability decisions are resolved, and all applicable publication requirements are satisfied.
+3. **Qualified:** An eligible observed score exists and all minimum publication requirements are satisfied, but the assessment is not complete.
+4. **Provisional:** An eligible observed score exists, but one or more qualification requirements remain unsatisfied or unresolved.
+
+Invalid assessment records MUST be rejected or corrected before publication status is assigned.
+
+Publication requirements MUST be evaluated using unrounded internal values.
+
+All unsatisfied or unresolved qualification requirements MUST remain independently identifiable. A failed requirement MUST NOT conceal other failed requirements.
+
+Material assessment areas MUST be determined by the governing standard, applicable assessment scope, and established materiality rules rather than observed satisfaction results.
+
+An unresolved material assessment area MUST NOT be silently excluded to establish publication eligibility.
+
+When no security-critical criteria are applicable, the security-critical verification requirement is satisfied only when the absence of applicable security-critical criteria has been established. An empty denominator MUST NOT be represented as a verified coverage percentage of 100%.
+
+Security gate outcomes and confirmed critical security findings MUST remain independent from numerical publication status.
+
+A Complete or Qualified assessment MAY contain confirmed security failures, including critical security findings. Such publication status MUST NOT override applicable security conclusion restrictions.
+
+Review depth, reviewer type, model capability, reasoning effort, agent count, and reviewer confidence MUST NOT independently establish publication eligibility or modify publication thresholds.
+
+Publication status applies only to the assessment scope for which it was calculated. Complete baseline assessment publication MUST NOT imply complete verification of independent assessment views, emerging criteria, or broad capability coverage.
+
+Publication status MUST be recalculated when applicable evidence, satisfaction results, applicability decisions, assessment scope, or governing standard requirements change.
+
+Publication status MUST NOT be represented as security certification, regulatory compliance, or an unconditional production-readiness determination.
+
+### Configuration and Evaluation Instance Aggregation
+
+A criterion may require independent assessment across multiple evaluation instances.
+
+The aggregation model MUST be declared by the criterion specification and MUST NOT be selected according to observed satisfaction results.
+
+#### Single Instance
+
+The `single-instance` aggregation model uses the satisfaction result of exactly one declared evaluation instance.
+
+The selected instance MUST be established independently of its satisfaction result.
+
+#### Minimum Satisfaction
+
+The `minimum-satisfaction` aggregation model uses the lowest satisfaction score among applicable evaluation instances.
+
+Confirmed Not Applicable instances MUST be excluded.
+
+Applicable instances with unassigned satisfaction MUST NOT be silently excluded.
+
+When applicable instances remain unverified, the observed minimum MAY be reported separately from the aggregate satisfaction score.
+
+For a fixed and resolved applicability set containing unverified instances:
+
+- The lower satisfaction bound is zero.
+- The upper satisfaction bound is the lowest verified instance score, or the maximum possible score when no verified instance score exists.
+
+A mathematically determined minimum does not independently establish verification completeness.
+
+An aggregate satisfaction score MUST remain unassigned until the applicable instance verification requirements have been satisfied.
+
+#### Separate Results
+
+The `separate-results` aggregation model preserves independent evaluation instance results.
+
+It MUST NOT implicitly calculate an average, minimum, maximum, or other scalar aggregate score.
+
+A scalar contribution to a parent assessment requires an independently declared aggregation or assessment-scope policy.
+
+Until such a policy is established, separate results MUST remain independently reported and MUST NOT be silently excluded from an applicable parent assessment.
+
+#### Applicability and Empty Results
+
+Unresolved applicability MUST NOT be interpreted as confirmed inapplicability.
+
+An empty candidate instance set MUST NOT independently establish criterion satisfaction or inapplicability.
+
+When all declared candidate instances are confirmed Not Applicable, the criterion produces no satisfaction score.
+
+#### Weight Preservation
+
+Evaluation instance count MUST NOT independently modify the effective weight of an atomic criterion.
+
+Multiple deficient instances MUST remain traceable without multiplying the criterion's numerical weight.
+
+Configuration-specific security findings MUST remain visible independently of numerical aggregation.
+
+Instance-level verification completeness MUST remain distinguishable from criterion-level score availability and assessment-wide verification coverage.
 
 ## 31. Specification Status
 

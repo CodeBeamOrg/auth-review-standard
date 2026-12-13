@@ -1,0 +1,723 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-APP-EXPRESSION-VALIDATION
+
+title: Applicability Expression Validation
+
+description: >
+  Reference test vectors for structural and semantic
+  validation of applicability expressions, including
+  operator constraints, identifier resolution, and
+  validation before logical evaluation.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+fact_sets:
+
+  - id: FS-001
+    facts:
+      - type: profile
+        value: PRF.04
+        state: "true"
+
+      - type: profile
+        value: PRF.01
+        state: "false"
+
+      - type: profile
+        value: PRF.05
+        state: unknown
+
+vectors:
+
+  # ============================================================
+  # Valid expression controls
+  # ============================================================
+
+  - id: TV-APP-035
+    title: Valid universal expression
+    fact_set: FS-001
+    expression:
+      universal: true
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-036
+    title: Valid registered profile condition
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.04
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-037
+    title: Valid condition without a corresponding fact
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.02
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-038
+    title: Valid nested expression
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - not:
+            type: profile
+            value: PRF.01
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Invalid expression representations
+  # ============================================================
+
+  - id: TV-APP-039
+    title: Null expression
+    fact_set: FS-001
+    expression: null
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-040
+    title: Empty expression object
+    fact_set: FS-001
+    expression: {}
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-041
+    title: Boolean expression
+    fact_set: FS-001
+    expression: true
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-042
+    title: String expression
+    fact_set: FS-001
+    expression: "PRF.04"
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-043
+    title: Numeric expression
+    fact_set: FS-001
+    expression: 1
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-044
+    title: Array used as expression
+    fact_set: FS-001
+    expression:
+      - type: profile
+        value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  # ============================================================
+  # Universal expression validation
+  # ============================================================
+
+  - id: TV-APP-045
+    title: Universal expression with false value
+    fact_set: FS-001
+    expression:
+      universal: false
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-046
+    title: Universal expression with string value
+    fact_set: FS-001
+    expression:
+      universal: "true"
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-047
+    title: Universal expression with null value
+    fact_set: FS-001
+    expression:
+      universal: null
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  # ============================================================
+  # Atomic condition validation
+  # ============================================================
+
+  - id: TV-APP-048
+    title: Atomic condition without type
+    fact_set: FS-001
+    expression:
+      value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-049
+    title: Atomic condition without value
+    fact_set: FS-001
+    expression:
+      type: profile
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-050
+    title: Unsupported condition type
+    fact_set: FS-001
+    expression:
+      type: programming-language
+      value: csharp
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-051
+    title: Empty condition type
+    fact_set: FS-001
+    expression:
+      type: ""
+      value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-052
+    title: Empty condition value
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: ""
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-053
+    title: Null condition value
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: null
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-054
+    title: Numeric condition value
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: 4
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-055
+    title: Array used as atomic condition value
+    fact_set: FS-001
+    expression:
+      type: profile
+      value:
+        - PRF.01
+        - PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-056
+    title: Unexpected atomic condition property
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.04
+      state: "true"
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  # ============================================================
+  # Operator validation
+  # ============================================================
+
+  - id: TV-APP-057
+    title: Unsupported logical operator
+    fact_set: FS-001
+    expression:
+      xor:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.01
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-058
+    title: Empty ALL operands
+    fact_set: FS-001
+    expression:
+      all: []
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-059
+    title: Empty ANY operands
+    fact_set: FS-001
+    expression:
+      any: []
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-060
+    title: ALL with a single operand
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-061
+    title: ANY with a single operand
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-062
+    title: ALL with non-array operands
+    fact_set: FS-001
+    expression:
+      all:
+        type: profile
+        value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-063
+    title: ANY with null operands
+    fact_set: FS-001
+    expression:
+      any: null
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-064
+    title: NOT with null operand
+    fact_set: FS-001
+    expression:
+      not: null
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-065
+    title: NOT with array operand
+    fact_set: FS-001
+    expression:
+      not:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.01
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-066
+    title: ALL containing duplicate operands
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-067
+    title: ANY containing duplicate operands
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.01
+        - type: profile
+          value: PRF.01
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  # ============================================================
+  # Expression form exclusivity
+  # ============================================================
+
+  - id: TV-APP-068
+    title: Universal and atomic condition combined
+    fact_set: FS-001
+    expression:
+      universal: true
+      type: profile
+      value: PRF.04
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-069
+    title: ALL and ANY combined at the same level
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.01
+      any:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.05
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-070
+    title: NOT and atomic condition combined
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.04
+      not:
+        type: profile
+        value: PRF.01
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  # ============================================================
+  # Semantic identifier validation
+  # ============================================================
+
+  - id: TV-APP-071
+    title: Unregistered responsibility identifier
+    fact_set: FS-001
+    expression:
+      type: responsibility
+      value: nonexistent-test-responsibility
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-072
+    title: Unregistered required capability
+    fact_set: FS-001
+    expression:
+      type: required-capability
+      value: nonexistent-test-capability
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-073
+    title: Unregistered implemented capability
+    fact_set: FS-001
+    expression:
+      type: implemented-capability
+      value: nonexistent-test-capability
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-074
+    title: Unregistered mechanism
+    fact_set: FS-001
+    expression:
+      type: mechanism
+      value: nonexistent-test-mechanism
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-075
+    title: Unregistered configuration condition
+    fact_set: FS-001
+    expression:
+      type: configuration
+      value: nonexistent-test-configuration
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-076
+    title: Registered mechanism used as a capability
+    fact_set: FS-001
+    expression:
+      type: implemented-capability
+      value: jwt
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-077
+    title: Registered configuration used as a responsibility
+    fact_set: FS-001
+    expression:
+      type: responsibility
+      value: default-configuration
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-078
+    title: Unregistered role for a registered profile
+    fact_set: FS-001
+    expression:
+      type: role
+      value: PRF.09:nonexistent-test-role
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  # ============================================================
+  # Registered identifiers without corresponding facts
+  # ============================================================
+
+  - id: TV-APP-079
+    title: Registered mechanism with missing fact
+    fact_set: FS-001
+    expression:
+      type: mechanism
+      value: jwt
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-080
+    title: Registered configuration with missing fact
+    fact_set: FS-001
+    expression:
+      type: configuration
+      value: default-configuration
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-081
+    title: Registered role with missing fact
+    fact_set: FS-001
+    expression:
+      type: role
+      value: PRF.09:enforcement
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Validation before logical short-circuiting
+  # ============================================================
+
+  - id: TV-APP-082
+    title: True OR structurally invalid expression
+    fact_set: FS-001
+    expression:
+      any:
+        - universal: true
+        - universal: false
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-083
+    title: False AND structurally invalid expression
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.01
+        - not: null
+    expected:
+      validation: invalid
+      error_category: structural
+      evaluation_performed: false
+
+  - id: TV-APP-084
+    title: True OR unregistered condition
+    fact_set: FS-001
+    expression:
+      any:
+        - universal: true
+        - type: mechanism
+          value: nonexistent-test-mechanism
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-085
+    title: False AND unregistered condition
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.01
+        - type: responsibility
+          value: nonexistent-test-responsibility
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-086
+    title: Invalid condition inside nested expression
+    fact_set: FS-001
+    expression:
+      any:
+        - universal: true
+        - all:
+            - type: profile
+              value: PRF.04
+            - not:
+                type: mechanism
+                value: nonexistent-test-mechanism
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  - id: TV-APP-087
+    title: Negation does not conceal invalid condition
+    fact_set: FS-001
+    expression:
+      not:
+        type: responsibility
+        value: nonexistent-test-responsibility
+    expected:
+      validation: invalid
+      error_category: semantic
+      evaluation_performed: false
+
+  # ============================================================
+  # Valid short-circuit controls
+  # ============================================================
+
+  - id: TV-APP-088
+    title: True OR valid unknown condition
+    fact_set: FS-001
+    expression:
+      any:
+        - universal: true
+        - type: mechanism
+          value: jwt
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-089
+    title: False AND valid unknown condition
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.01
+        - type: mechanism
+          value: jwt
+    expected:
+      validation: valid
+      evaluation_performed: true
+      logical_result: "false"
+      applicability: not-applicable

@@ -1,0 +1,729 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-GATE-EVALUATION
+
+title: Individual Security Gate Evaluation
+
+description: >
+  Reference test vectors for individual security gate
+  evaluation, failure condition resolution, evidence
+  sufficiency, criterion score independence, and
+  security gate status transitions.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Security gate status values:
+#
+# passed
+# failed
+# undetermined
+# not-applicable
+#
+# A security gate is evaluated against its explicitly
+# defined failure condition.
+#
+# Failure condition states:
+#
+# true:  The prohibited security condition exists.
+# false: The prohibited security condition does not exist
+#        within the applicable evaluated scope.
+# unknown: The condition cannot be sufficiently resolved.
+#
+# True and false determinations require sufficient evidence.
+#
+# Atomic criterion satisfaction scores do not independently
+# determine security gate status.
+#
+# Synthetic fixtures do not establish production gate
+# definitions or evaluate actual products.
+#
+# Fixture overrides replace top-level fields.
+# Omitted fields retain their fixture values.
+
+gate_fixtures:
+
+  - id: FIX-GATE-001
+
+    title: Synthetic Security Boundary Gate
+
+    description: >
+      Evaluates whether a prohibited security boundary
+      violation exists within the applicable scope.
+
+    failure_condition: >
+      An operation requiring an established security
+      boundary succeeds without satisfying that boundary.
+
+  - id: FIX-GATE-002
+
+    title: Synthetic Lifecycle Enforcement Gate
+
+    description: >
+      Evaluates whether invalidated security authority
+      remains usable contrary to an applicable
+      enforcement guarantee.
+
+    failure_condition: >
+      Invalidated authority remains usable beyond
+      the applicable invalidation guarantee.
+
+assessment_fixtures:
+
+  - id: FIX-GATE-PASSED
+
+    gate_fixture: FIX-GATE-001
+    applicability: applicable
+    failure_condition_state: false
+    evidence_sufficiency: sufficient
+
+  - id: FIX-GATE-FAILED
+
+    gate_fixture: FIX-GATE-001
+    applicability: applicable
+    failure_condition_state: true
+    evidence_sufficiency: sufficient
+
+  - id: FIX-GATE-UNDETERMINED
+
+    gate_fixture: FIX-GATE-001
+    applicability: applicable
+    failure_condition_state: unknown
+    evidence_sufficiency: insufficient
+
+  - id: FIX-GATE-NOT-APPLICABLE
+
+    gate_fixture: FIX-GATE-001
+    applicability: not-applicable
+    failure_condition_state: unknown
+    evidence_sufficiency: unavailable
+
+vectors:
+
+  # ============================================================
+  # Basic gate status determination
+  # ============================================================
+
+  - id: TV-GATE-001
+    title: Verified absence of failure condition passes gate
+    fixture: FIX-GATE-PASSED
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-002
+    title: Verified failure condition fails gate
+    fixture: FIX-GATE-FAILED
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-003
+    title: Unknown failure condition remains undetermined
+    fixture: FIX-GATE-UNDETERMINED
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-004
+    title: Confirmed inapplicable gate requires no condition result
+    fixture: FIX-GATE-NOT-APPLICABLE
+    expected:
+      gate_status: not-applicable
+
+  - id: TV-GATE-005
+    title: Unresolved applicability prevents gate passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      applicability: undetermined
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-006
+    title: Unresolved applicability prevents unconditional gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      applicability: undetermined
+    expected:
+      gate_status: undetermined
+      observed_failure_condition_preserved: true
+
+  - id: TV-GATE-007
+    title: Unknown applicability and unknown condition remain unresolved
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      applicability: undetermined
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Failure condition evidence sufficiency
+  # ============================================================
+
+  - id: TV-GATE-008
+    title: Partial evidence cannot establish gate passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      evidence_sufficiency: partial
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-009
+    title: Partial evidence cannot establish confirmed gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      evidence_sufficiency: partial
+    expected:
+      gate_status: undetermined
+      potential_security_finding_preserved: true
+
+  - id: TV-GATE-010
+    title: Insufficient evidence cannot establish gate passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      evidence_sufficiency: insufficient
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-011
+    title: Insufficient evidence cannot establish confirmed gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      evidence_sufficiency: insufficient
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-012
+    title: Unavailable evidence cannot establish gate passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      evidence_sufficiency: unavailable
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-013
+    title: Unavailable evidence cannot establish confirmed gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      evidence_sufficiency: unavailable
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-014
+    title: Conflicting evidence prevents unconditional passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      evidence_sufficiency: conflicting
+    expected:
+      gate_status: undetermined
+      evidence_conflict_preserved: true
+
+  - id: TV-GATE-015
+    title: Conflicting evidence prevents unsupported failure determination
+    fixture: FIX-GATE-FAILED
+    overrides:
+      evidence_sufficiency: conflicting
+    expected:
+      gate_status: undetermined
+      evidence_conflict_preserved: true
+
+  - id: TV-GATE-016
+    title: Sufficient evidence of uncertainty does not establish passage
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      evidence_sufficiency: sufficient
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Criterion score independence
+  # ============================================================
+
+  - id: TV-GATE-017
+    title: Maximum related criterion satisfaction does not establish passage
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      related_criterion_scores: [4, 4, 4]
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-018
+    title: Zero related criterion satisfaction does not establish gate failure
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      related_criterion_scores: [0]
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-019
+    title: Partial criterion satisfaction can coexist with passed gate
+    fixture: FIX-GATE-PASSED
+    overrides:
+      related_criterion_scores: [2, 3]
+    expected:
+      gate_status: passed
+      related_criterion_scores: [2, 3]
+
+  - id: TV-GATE-020
+    title: Partial criterion satisfaction can coexist with failed gate
+    fixture: FIX-GATE-FAILED
+    overrides:
+      related_criterion_scores: [2, 3]
+    expected:
+      gate_status: failed
+      related_criterion_scores: [2, 3]
+
+  - id: TV-GATE-021
+    title: Unassigned related score does not invalidate direct gate evidence
+    fixture: FIX-GATE-FAILED
+    overrides:
+      related_criterion_scores: [null]
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-022
+    title: Direct gate passage does not establish full criterion satisfaction
+    fixture: FIX-GATE-PASSED
+    overrides:
+      related_criterion_scores: [null]
+    expected:
+      gate_status: passed
+      related_criterion_scores: [null]
+
+  - id: TV-GATE-023
+    title: Gate failure does not independently assign atomic score
+    fixture: FIX-GATE-FAILED
+    overrides:
+      related_criterion_scores: [null, 2]
+    expected:
+      gate_status: failed
+      related_criterion_scores: [null, 2]
+      automatic_score_assignment: false
+
+  - id: TV-GATE-024
+    title: Gate passage does not independently increase atomic scores
+    fixture: FIX-GATE-PASSED
+    overrides:
+      related_criterion_scores: [1, 2, 3]
+    expected:
+      gate_status: passed
+      related_criterion_scores: [1, 2, 3]
+      automatic_score_increase: false
+
+  # ============================================================
+  # Overall numerical score independence
+  # ============================================================
+
+  - id: TV-GATE-025
+    title: High numerical satisfaction does not prevent gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      overall_observed_score: 98
+    expected:
+      gate_status: failed
+      overall_observed_score: 98
+
+  - id: TV-GATE-026
+    title: Low numerical satisfaction does not prevent gate passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      overall_observed_score: 25
+    expected:
+      gate_status: passed
+      overall_observed_score: 25
+
+  - id: TV-GATE-027
+    title: Gate failure does not introduce arbitrary numerical cap
+    fixture: FIX-GATE-FAILED
+    overrides:
+      overall_observed_score: 95
+    expected:
+      gate_status: failed
+      overall_observed_score: 95
+      automatic_score_cap_applied: false
+
+  - id: TV-GATE-028
+    title: Gate passage does not introduce numerical bonus
+    fixture: FIX-GATE-PASSED
+    overrides:
+      overall_observed_score: 90
+    expected:
+      gate_status: passed
+      overall_observed_score: 90
+      automatic_score_bonus_applied: false
+
+  - id: TV-GATE-029
+    title: Unavailable overall score does not prevent gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      overall_observed_score: null
+    expected:
+      gate_status: failed
+      overall_observed_score: null
+
+  - id: TV-GATE-030
+    title: Unavailable overall score does not prevent gate passage
+    fixture: FIX-GATE-PASSED
+    overrides:
+      overall_observed_score: null
+    expected:
+      gate_status: passed
+      overall_observed_score: null
+
+  # ============================================================
+  # Reviewer and review depth independence
+  # ============================================================
+
+  - id: TV-GATE-031
+    title: High reviewer confidence cannot replace sufficient evidence
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      reviewer_confidence: high
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-032
+    title: Comprehensive review does not automatically pass gate
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      review_depth: comprehensive
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-033
+    title: Quick review may establish verified gate failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      review_depth: quick
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-034
+    title: Quick review may pass gate when evidence is sufficient
+    fixture: FIX-GATE-PASSED
+    overrides:
+      review_depth: quick
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-035
+    title: Human review uses the same gate determination rules
+    fixture: FIX-GATE-PASSED
+    overrides:
+      reviewer_type: human
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-036
+    title: AI review uses the same gate determination rules
+    fixture: FIX-GATE-PASSED
+    overrides:
+      reviewer_type: ai
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-037
+    title: Multiple agents cannot replace sufficient gate evidence
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      independent_agent_count: 5
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Outcome-based evaluation
+  # ============================================================
+
+  - id: TV-GATE-038
+    title: Mechanism classification does not determine gate status
+    kind: gate-comparison
+    input:
+      assessments:
+        - id: A
+          mechanism: stateful-validation
+          applicability: applicable
+          failure_condition_state: false
+          evidence_sufficiency: sufficient
+        - id: B
+          mechanism: stateless-validation
+          applicability: applicable
+          failure_condition_state: false
+          evidence_sufficiency: sufficient
+    expected:
+      gate_statuses:
+        A: passed
+        B: passed
+
+  - id: TV-GATE-039
+    title: Established mechanism does not excuse verified failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      mechanism_classification: established
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-040
+    title: Alternative mechanism may satisfy the same security property
+    fixture: FIX-GATE-PASSED
+    overrides:
+      mechanism_classification: alternative
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-041
+    title: Multiple mechanisms do not independently establish passage
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      implemented_mechanism_count: 5
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-042
+    title: Standards conformance claim does not establish gate passage
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      standards_conformance_claimed: true
+    expected:
+      gate_status: undetermined
+
+  - id: TV-GATE-043
+    title: Independent certification does not excuse verified failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      external_certification_present: true
+    expected:
+      gate_status: failed
+
+  # ============================================================
+  # Lifecycle enforcement conditions
+  # ============================================================
+
+  - id: TV-GATE-044
+    title: Applicable invalidation guarantee is satisfied
+    kind: gate-evaluation
+    input:
+      gate_fixture: FIX-GATE-002
+      applicability: applicable
+      failure_condition_state: false
+      evidence_sufficiency: sufficient
+    expected:
+      gate_status: passed
+
+  - id: TV-GATE-045
+    title: Applicable invalidation guarantee is violated
+    kind: gate-evaluation
+    input:
+      gate_fixture: FIX-GATE-002
+      applicability: applicable
+      failure_condition_state: true
+      evidence_sufficiency: sufficient
+    expected:
+      gate_status: failed
+
+  - id: TV-GATE-046
+    title: Unverified invalidation guarantee remains undetermined
+    kind: gate-evaluation
+    input:
+      gate_fixture: FIX-GATE-002
+      applicability: applicable
+      failure_condition_state: unknown
+      evidence_sufficiency: insufficient
+    expected:
+      gate_status: undetermined
+
+  # ============================================================
+  # Gate status transitions
+  # ============================================================
+
+  - id: TV-GATE-047
+    title: Sufficient additional evidence may establish passage
+    fixture: FIX-GATE-UNDETERMINED
+    kind: gate-transition
+    before: {}
+    after:
+      failure_condition_state: false
+      evidence_sufficiency: sufficient
+    expected:
+      before_status: undetermined
+      after_status: passed
+
+  - id: TV-GATE-048
+    title: Sufficient additional evidence may establish failure
+    fixture: FIX-GATE-UNDETERMINED
+    kind: gate-transition
+    before: {}
+    after:
+      failure_condition_state: true
+      evidence_sufficiency: sufficient
+    expected:
+      before_status: undetermined
+      after_status: failed
+
+  - id: TV-GATE-049
+    title: Evidence invalidation revokes previously established passage
+    fixture: FIX-GATE-PASSED
+    kind: gate-transition
+    before: {}
+    after:
+      failure_condition_state: unknown
+      evidence_sufficiency: unavailable
+    expected:
+      before_status: passed
+      after_status: undetermined
+
+  - id: TV-GATE-050
+    title: Evidence invalidation does not establish remediation
+    fixture: FIX-GATE-FAILED
+    kind: gate-transition
+    before: {}
+    after:
+      failure_condition_state: unknown
+      evidence_sufficiency: unavailable
+    expected:
+      before_status: failed
+      after_status: undetermined
+      remediation_established: false
+      historical_failure_preserved: true
+
+  - id: TV-GATE-051
+    title: Verified remediation may establish gate passage
+    fixture: FIX-GATE-FAILED
+    kind: gate-transition
+    before: {}
+    after:
+      failure_condition_state: false
+      evidence_sufficiency: sufficient
+    expected:
+      before_status: failed
+      after_status: passed
+      historical_failure_preserved: true
+
+  - id: TV-GATE-052
+    title: Newly verified regression may establish gate failure
+    fixture: FIX-GATE-PASSED
+    kind: gate-transition
+    before: {}
+    after:
+      failure_condition_state: true
+      evidence_sufficiency: sufficient
+    expected:
+      before_status: passed
+      after_status: failed
+
+  - id: TV-GATE-053
+    title: Newly applicable gate requires condition evaluation
+    fixture: FIX-GATE-NOT-APPLICABLE
+    kind: gate-transition
+    before: {}
+    after:
+      applicability: applicable
+    expected:
+      before_status: not-applicable
+      after_status: undetermined
+
+  - id: TV-GATE-054
+    title: Independently resolved inapplicability changes gate status
+    fixture: FIX-GATE-PASSED
+    kind: gate-transition
+    before: {}
+    after:
+      applicability: not-applicable
+      failure_condition_state: unknown
+      evidence_sufficiency: unavailable
+    expected:
+      before_status: passed
+      after_status: not-applicable
+
+  # ============================================================
+  # Invalid gate evaluation inputs
+  # ============================================================
+
+  - id: TV-GATE-055
+    title: Unsupported applicability state is invalid
+    fixture: FIX-GATE-PASSED
+    overrides:
+      applicability: skipped
+    expected:
+      validation: invalid
+      error_category: invalid-applicability-state
+
+  - id: TV-GATE-056
+    title: Unsupported failure condition state is invalid
+    fixture: FIX-GATE-PASSED
+    overrides:
+      failure_condition_state: likely
+    expected:
+      validation: invalid
+      error_category: invalid-failure-condition-state
+
+  - id: TV-GATE-057
+    title: Unsupported evidence sufficiency state is invalid
+    fixture: FIX-GATE-PASSED
+    overrides:
+      evidence_sufficiency: trusted
+    expected:
+      validation: invalid
+      error_category: invalid-evidence-sufficiency
+
+  - id: TV-GATE-058
+    title: Missing failure condition state is invalid
+    kind: gate-evaluation
+    input:
+      gate_fixture: FIX-GATE-001
+      applicability: applicable
+      evidence_sufficiency: sufficient
+    expected:
+      validation: invalid
+      error_category: missing-failure-condition-state
+
+  - id: TV-GATE-059
+    title: Unresolved gate fixture reference is invalid
+    kind: gate-evaluation
+    input:
+      gate_fixture: FIX-GATE-UNKNOWN
+      applicability: applicable
+      failure_condition_state: false
+      evidence_sufficiency: sufficient
+    expected:
+      validation: invalid
+      error_category: unresolved-gate-reference
+
+  - id: TV-GATE-060
+    title: Declared passage cannot override verified failure
+    fixture: FIX-GATE-FAILED
+    overrides:
+      declared_gate_status: passed
+    expected:
+      validation: invalid
+      calculated_gate_status: failed
+      error_category: inconsistent-gate-status
+
+  - id: TV-GATE-061
+    title: Declared failure cannot override unresolved evidence
+    fixture: FIX-GATE-UNDETERMINED
+    overrides:
+      declared_gate_status: failed
+    expected:
+      validation: invalid
+      calculated_gate_status: undetermined
+      error_category: inconsistent-gate-status
+
+  - id: TV-GATE-062
+    title: Declared inapplicability cannot override applicable gate
+    fixture: FIX-GATE-PASSED
+    overrides:
+      declared_gate_status: not-applicable
+    expected:
+      validation: invalid
+      calculated_gate_status: passed
+      error_category: inconsistent-gate-status
+
+  - id: TV-GATE-063
+    title: Reviewer cannot disable applicable security gate
+    fixture: FIX-GATE-FAILED
+    overrides:
+      reviewer_gate_disabled: true
+      authorized_gate_exclusion: false
+    expected:
+      validation: invalid
+      error_category: unauthorized-gate-exclusion

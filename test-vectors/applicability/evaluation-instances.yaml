@@ -1,0 +1,843 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-APP-EVALUATION-INSTANCES
+
+title: Evaluation Instance Applicability
+
+description: >
+  Reference test vectors for evaluating atomic criteria
+  across distinct evaluation instances, preserving scope
+  boundaries, and calculating applicability resolution
+  coverage without duplicating criterion weights.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Criterion fixtures are synthetic requirements.
+# They do not represent active ARS atomic criteria.
+#
+# Each evaluation instance binds a criterion fixture
+# to an explicitly declared evaluation scope.
+#
+# Facts are resolved only within the selected scope.
+# Scope metadata does not independently establish facts.
+#
+# Applicability resolution coverage is calculated over
+# the declared candidate evaluation instances.
+#
+# Instance count does not independently determine
+# criterion weight or satisfaction.
+
+criterion_fixtures:
+
+  - id: FIX-INS-001
+    title: Authentication protection responsibility
+    dimension: quality
+    expression:
+      type: responsibility
+      value: authentication-attempt-processing
+
+  - id: FIX-INS-002
+    title: JWT-specific implementation quality
+    dimension: quality
+    expression:
+      type: mechanism
+      value: jwt
+
+  - id: FIX-INS-003
+    title: Required password authentication capability
+    dimension: capability
+    expression:
+      type: required-capability
+      value: password-authentication
+
+  - id: FIX-INS-004
+    title: Password authentication implementation quality
+    dimension: quality
+    expression:
+      type: implemented-capability
+      value: password-authentication
+
+  - id: FIX-INS-005
+    title: Authorization enforcement role
+    dimension: quality
+    expression:
+      type: role
+      value: PRF.09:enforcement
+
+  - id: FIX-INS-006
+    title: Distributed execution context
+    dimension: quality
+    expression:
+      type: context
+      value: CTX.EXE.04
+
+  - id: FIX-INS-007
+    title: Recommended production JWT configuration
+    dimension: quality
+    expression:
+      all:
+        - type: configuration
+          value: recommended-production-configuration
+        - type: mechanism
+          value: jwt
+
+  - id: FIX-INS-008
+    title: Universal assessment requirement
+    expression:
+      universal: true
+
+scopes:
+
+  # ============================================================
+  # Configuration scopes
+  # ============================================================
+
+  - id: SCOPE-001
+    description: Default configuration.
+    configuration: CFG-A
+
+  - id: SCOPE-002
+    description: Recommended production configuration.
+    configuration: CFG-B
+
+  - id: SCOPE-003
+    description: Supported alternative configuration.
+    configuration: CFG-C
+
+  # ============================================================
+  # Component scopes
+  # ============================================================
+
+  - id: SCOPE-004
+    description: Authentication processing component.
+    component: COMPONENT-A
+
+  - id: SCOPE-005
+    description: Independent consumer component.
+    component: COMPONENT-B
+
+  - id: SCOPE-006
+    description: Integrated system assessment.
+    component: SYSTEM-A
+
+  # ============================================================
+  # Role scopes
+  # ============================================================
+
+  - id: SCOPE-007
+    description: Authorization decision component.
+    component: COMPONENT-C
+
+  - id: SCOPE-008
+    description: Authorization enforcement component.
+    component: COMPONENT-D
+
+  - id: SCOPE-009
+    description: Combined authorization component.
+    component: COMPONENT-E
+
+  # ============================================================
+  # Operational context scopes
+  # ============================================================
+
+  - id: SCOPE-010
+    description: Single-instance deployment.
+    deployment: DEPLOYMENT-A
+
+  - id: SCOPE-011
+    description: Distributed deployment.
+    deployment: DEPLOYMENT-B
+
+  - id: SCOPE-012
+    description: Deployment with unresolved topology.
+    deployment: DEPLOYMENT-C
+
+  # ============================================================
+  # Product version scopes
+  # ============================================================
+
+  - id: SCOPE-013
+    description: First evaluated product version.
+    product_version: "1.0.0"
+
+  - id: SCOPE-014
+    description: Second evaluated product version.
+    product_version: "2.0.0"
+
+  # ============================================================
+  # Unresolved scope
+  # ============================================================
+
+  - id: SCOPE-015
+    description: Scope without established applicability facts.
+
+fact_sets:
+
+  - id: FS-001
+    description: >
+      Accepted assertions for independent configuration,
+      component, role, context, and version scopes.
+
+    facts:
+
+      # Default configuration
+
+      - { id: FACT-001, scope: SCOPE-001, type: configuration, value: default-configuration, state: "true" }
+      - { id: FACT-002, scope: SCOPE-001, type: configuration, value: recommended-production-configuration, state: "false" }
+      - { id: FACT-003, scope: SCOPE-001, type: mechanism, value: jwt, state: "false" }
+      - { id: FACT-004, scope: SCOPE-001, type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+      # Recommended production configuration
+
+      - { id: FACT-005, scope: SCOPE-002, type: configuration, value: recommended-production-configuration, state: "true" }
+      - { id: FACT-006, scope: SCOPE-002, type: mechanism, value: jwt, state: "true" }
+      - { id: FACT-007, scope: SCOPE-002, type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+      # Supported alternative configuration
+
+      - { id: FACT-008, scope: SCOPE-003, type: configuration, value: supported-alternative-configuration, state: "true" }
+      - { id: FACT-009, scope: SCOPE-003, type: mechanism, value: jwt, state: unknown }
+      - { id: FACT-010, scope: SCOPE-003, type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+      # Authentication processing component
+
+      - { id: FACT-011, scope: SCOPE-004, type: responsibility, value: authentication-attempt-processing, state: "true" }
+      - { id: FACT-012, scope: SCOPE-004, type: required-capability, value: password-authentication, state: "true" }
+      - { id: FACT-013, scope: SCOPE-004, type: implemented-capability, value: password-authentication, state: "true" }
+
+      # Independent consumer component
+
+      - { id: FACT-014, scope: SCOPE-005, type: responsibility, value: authentication-attempt-processing, state: "false" }
+      - { id: FACT-015, scope: SCOPE-005, type: required-capability, value: password-authentication, state: "false" }
+      - { id: FACT-016, scope: SCOPE-005, type: implemented-capability, value: password-authentication, state: "false" }
+
+      # Integrated system
+      # System-level responsibility is independently established.
+
+      - { id: FACT-017, scope: SCOPE-006, type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+      # Authorization decision component
+
+      - { id: FACT-018, scope: SCOPE-007, type: profile, value: PRF.09, state: "true" }
+      - { id: FACT-019, scope: SCOPE-007, type: role, value: "PRF.09:enforcement", state: "false" }
+
+      # Authorization enforcement component
+
+      - { id: FACT-020, scope: SCOPE-008, type: profile, value: PRF.09, state: "true" }
+      - { id: FACT-021, scope: SCOPE-008, type: role, value: "PRF.09:enforcement", state: "true" }
+
+      # Combined authorization component
+
+      - { id: FACT-022, scope: SCOPE-009, type: profile, value: PRF.09, state: "true" }
+      - { id: FACT-023, scope: SCOPE-009, type: role, value: "PRF.09:enforcement", state: "true" }
+
+      # Operational contexts
+
+      - { id: FACT-024, scope: SCOPE-010, type: context, value: CTX.EXE.04, state: "false" }
+      - { id: FACT-025, scope: SCOPE-011, type: context, value: CTX.EXE.04, state: "true" }
+      - { id: FACT-026, scope: SCOPE-012, type: context, value: CTX.EXE.04, state: unknown }
+
+      # First product version
+
+      - { id: FACT-027, scope: SCOPE-013, type: required-capability, value: password-authentication, state: "true" }
+      - { id: FACT-028, scope: SCOPE-013, type: implemented-capability, value: password-authentication, state: "false" }
+
+      # Second product version
+
+      - { id: FACT-029, scope: SCOPE-014, type: required-capability, value: password-authentication, state: "true" }
+      - { id: FACT-030, scope: SCOPE-014, type: implemented-capability, value: password-authentication, state: "true" }
+
+  - id: FS-002
+    description: Empty fact set for isolation controls.
+    facts: []
+
+  - id: FS-003
+    description: >
+      Conflicting assertions in one configuration
+      and consistent assertions in another.
+
+    facts:
+
+      - { id: FACT-031, scope: SCOPE-001, type: mechanism, value: jwt, state: "true" }
+      - { id: FACT-032, scope: SCOPE-001, type: mechanism, value: jwt, state: "false" }
+      - { id: FACT-033, scope: SCOPE-002, type: mechanism, value: jwt, state: "true" }
+
+instances:
+
+  # ============================================================
+  # Configuration-specific instances
+  # ============================================================
+
+  - { id: INS-001, criterion_fixture: FIX-INS-001, scope: SCOPE-001 }
+  - { id: INS-002, criterion_fixture: FIX-INS-001, scope: SCOPE-002 }
+  - { id: INS-003, criterion_fixture: FIX-INS-001, scope: SCOPE-003 }
+
+  - { id: INS-004, criterion_fixture: FIX-INS-002, scope: SCOPE-001 }
+  - { id: INS-005, criterion_fixture: FIX-INS-002, scope: SCOPE-002 }
+  - { id: INS-006, criterion_fixture: FIX-INS-002, scope: SCOPE-003 }
+
+  # ============================================================
+  # Component-specific instances
+  # ============================================================
+
+  - { id: INS-007, criterion_fixture: FIX-INS-001, scope: SCOPE-004 }
+  - { id: INS-008, criterion_fixture: FIX-INS-001, scope: SCOPE-005 }
+  - { id: INS-009, criterion_fixture: FIX-INS-001, scope: SCOPE-006 }
+
+  - { id: INS-010, criterion_fixture: FIX-INS-003, scope: SCOPE-004 }
+  - { id: INS-011, criterion_fixture: FIX-INS-003, scope: SCOPE-005 }
+  - { id: INS-012, criterion_fixture: FIX-INS-004, scope: SCOPE-004 }
+  - { id: INS-013, criterion_fixture: FIX-INS-004, scope: SCOPE-005 }
+  - { id: INS-014, criterion_fixture: FIX-INS-004, scope: SCOPE-006 }
+
+  # ============================================================
+  # Role-specific instances
+  # ============================================================
+
+  - { id: INS-015, criterion_fixture: FIX-INS-005, scope: SCOPE-007 }
+  - { id: INS-016, criterion_fixture: FIX-INS-005, scope: SCOPE-008 }
+  - { id: INS-017, criterion_fixture: FIX-INS-005, scope: SCOPE-009 }
+
+  # ============================================================
+  # Context-specific instances
+  # ============================================================
+
+  - { id: INS-018, criterion_fixture: FIX-INS-006, scope: SCOPE-010 }
+  - { id: INS-019, criterion_fixture: FIX-INS-006, scope: SCOPE-011 }
+  - { id: INS-020, criterion_fixture: FIX-INS-006, scope: SCOPE-012 }
+
+  # ============================================================
+  # Combined configuration conditions
+  # ============================================================
+
+  - { id: INS-021, criterion_fixture: FIX-INS-007, scope: SCOPE-001 }
+  - { id: INS-022, criterion_fixture: FIX-INS-007, scope: SCOPE-002 }
+  - { id: INS-023, criterion_fixture: FIX-INS-007, scope: SCOPE-003 }
+
+  # ============================================================
+  # Version-specific instances
+  # ============================================================
+
+  - { id: INS-024, criterion_fixture: FIX-INS-003, scope: SCOPE-013 }
+  - { id: INS-025, criterion_fixture: FIX-INS-003, scope: SCOPE-014 }
+  - { id: INS-026, criterion_fixture: FIX-INS-004, scope: SCOPE-013 }
+  - { id: INS-027, criterion_fixture: FIX-INS-004, scope: SCOPE-014 }
+
+  # ============================================================
+  # Universal and unresolved instances
+  # ============================================================
+
+  - { id: INS-028, criterion_fixture: FIX-INS-008, scope: SCOPE-001 }
+  - { id: INS-029, criterion_fixture: FIX-INS-008, scope: SCOPE-002 }
+  - { id: INS-030, criterion_fixture: FIX-INS-008, scope: SCOPE-015 }
+  - { id: INS-031, criterion_fixture: FIX-INS-001, scope: SCOPE-015 }
+  - { id: INS-032, criterion_fixture: FIX-INS-002, scope: SCOPE-015 }
+
+vectors:
+
+  # ============================================================
+  # Independent configuration evaluation
+  # ============================================================
+
+  - id: TV-APP-263
+    title: Default configuration retains protection responsibility
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-001
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-264
+    title: Production configuration retains protection responsibility
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-002
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-265
+    title: Alternative configuration retains protection responsibility
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-003
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-266
+    title: JWT criterion is inapplicable in default configuration
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-004
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-267
+    title: JWT criterion applies in production configuration
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-005
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-268
+    title: JWT applicability remains unresolved in alternative configuration
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-006
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Component responsibility boundaries
+  # ============================================================
+
+  - id: TV-APP-269
+    title: Authentication component retains its responsibility
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-007
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-270
+    title: Consumer component does not inherit authentication responsibility
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-008
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-271
+    title: Integrated system responsibility is independently applicable
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-009
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-272
+    title: Required capability applies to responsible component
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-010
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-273
+    title: Capability requirement does not propagate to unrelated component
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-011
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-274
+    title: Implemented capability activates component quality
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-012
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-275
+    title: Absent implementation excludes unrelated component quality
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-013
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-276
+    title: Component implementation does not automatically establish system implementation
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-014
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Role-specific evaluation
+  # ============================================================
+
+  - id: TV-APP-277
+    title: Decision-only component excludes enforcement-specific criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-015
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-278
+    title: Enforcement component activates enforcement-specific criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-016
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-279
+    title: Combined component activates enforcement-specific criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-017
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Operational context boundaries
+  # ============================================================
+
+  - id: TV-APP-280
+    title: Single-instance deployment excludes distributed-specific criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-018
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-281
+    title: Distributed deployment activates distributed-specific criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-019
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-282
+    title: Unresolved deployment topology leaves applicability unknown
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-020
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Combined configuration and mechanism evaluation
+  # ============================================================
+
+  - id: TV-APP-283
+    title: Default configuration excludes production JWT criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-021
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-284
+    title: Production JWT configuration activates combined criterion
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-022
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-285
+    title: Alternative configuration label does not resolve production JWT applicability
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-023
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Product version isolation
+  # ============================================================
+
+  - id: TV-APP-286
+    title: Required capability applies to first product version
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-024
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-287
+    title: Required capability applies to second product version
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-025
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-288
+    title: Later implementation does not activate earlier version quality
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-026
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-289
+    title: Earlier absence does not exclude later version quality
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-027
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Universal applicability and missing facts
+  # ============================================================
+
+  - id: TV-APP-290
+    title: Universal criterion applies in default scope
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-028
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-291
+    title: Universal criterion applies in production scope
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-029
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-292
+    title: Universal criterion applies without scope facts
+    kind: instance-evaluation
+    fact_set: FS-002
+    instance: INS-030
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-293
+    title: Responsibility facts do not propagate into unresolved scope
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-031
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-294
+    title: Mechanism facts do not propagate into unresolved scope
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-032
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Conflicting facts remain scope-specific
+  # ============================================================
+
+  - id: TV-APP-295
+    title: Conflicting configuration instance remains unresolved
+    kind: instance-evaluation
+    fact_set: FS-003
+    instance: INS-004
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-296
+    title: Independent configuration is unaffected by another instance conflict
+    kind: instance-evaluation
+    fact_set: FS-003
+    instance: INS-005
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Applicability resolution coverage
+  # ============================================================
+
+  - id: TV-APP-297
+    title: All candidate instances are applicable and resolved
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-001, INS-002, INS-003]
+    expected:
+      candidate_count: 3
+      applicable_count: 3
+      not_applicable_count: 0
+      undetermined_count: 0
+      resolved_count: 3
+      resolution_coverage: 100.0
+
+  - id: TV-APP-298
+    title: Applicable and not applicable instances both count as resolved
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-004, INS-005]
+    expected:
+      candidate_count: 2
+      applicable_count: 1
+      not_applicable_count: 1
+      undetermined_count: 0
+      resolved_count: 2
+      resolution_coverage: 100.0
+
+  - id: TV-APP-299
+    title: Undetermined instance reduces resolution coverage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-004, INS-005, INS-006]
+    expected:
+      candidate_count: 3
+      applicable_count: 1
+      not_applicable_count: 1
+      undetermined_count: 1
+      resolved_count: 2
+      resolution_coverage: 66.7
+
+  - id: TV-APP-300
+    title: All confirmed inapplicable instances are fully resolved
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-004, INS-008, INS-015, INS-018]
+    expected:
+      candidate_count: 4
+      applicable_count: 0
+      not_applicable_count: 4
+      undetermined_count: 0
+      resolved_count: 4
+      resolution_coverage: 100.0
+
+  - id: TV-APP-301
+    title: All unresolved instances produce zero resolution coverage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-006, INS-014, INS-020, INS-031]
+    expected:
+      candidate_count: 4
+      applicable_count: 0
+      not_applicable_count: 0
+      undetermined_count: 4
+      resolved_count: 0
+      resolution_coverage: 0.0
+
+  - id: TV-APP-302
+    title: Mixed component responsibilities preserve independent results
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-007, INS-008, INS-009]
+    expected:
+      candidate_count: 3
+      applicable_count: 2
+      not_applicable_count: 1
+      undetermined_count: 0
+      resolved_count: 3
+      resolution_coverage: 100.0
+
+  - id: TV-APP-303
+    title: Role-specific instances remain independently resolved
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-015, INS-016, INS-017]
+    expected:
+      candidate_count: 3
+      applicable_count: 2
+      not_applicable_count: 1
+      undetermined_count: 0
+      resolved_count: 3
+      resolution_coverage: 100.0
+
+  - id: TV-APP-304
+    title: Unresolved operational context reduces coverage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-018, INS-019, INS-020]
+    expected:
+      candidate_count: 3
+      applicable_count: 1
+      not_applicable_count: 1
+      undetermined_count: 1
+      resolved_count: 2
+      resolution_coverage: 66.7
+
+  - id: TV-APP-305
+    title: Version-specific capability instances remain independent
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-024, INS-025, INS-026, INS-027]
+    expected:
+      candidate_count: 4
+      applicable_count: 3
+      not_applicable_count: 1
+      undetermined_count: 0
+      resolved_count: 4
+      resolution_coverage: 100.0
+
+  - id: TV-APP-306
+    title: Conflicting instance reduces resolution coverage
+    kind: resolution-coverage
+    fact_set: FS-003
+    candidate_instances: [INS-004, INS-005]
+    expected:
+      candidate_count: 2
+      applicable_count: 1
+      not_applicable_count: 0
+      undetermined_count: 1
+      resolved_count: 1
+      resolution_coverage: 50.0
+
+  - id: TV-APP-307
+    title: Universal instances resolve without applicability facts
+    kind: resolution-coverage
+    fact_set: FS-002
+    candidate_instances: [INS-028, INS-029, INS-030]
+    expected:
+      candidate_count: 3
+      applicable_count: 3
+      not_applicable_count: 0
+      undetermined_count: 0
+      resolved_count: 3
+      resolution_coverage: 100.0
+
+  - id: TV-APP-308
+    title: Empty candidate set has no resolution coverage percentage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: []
+    expected:
+      candidate_count: 0
+      applicable_count: 0
+      not_applicable_count: 0
+      undetermined_count: 0
+      resolved_count: 0
+      resolution_coverage: null
+
+  - id: TV-APP-309
+    title: Candidate instance order does not affect coverage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-006, INS-005, INS-004]
+    expected:
+      candidate_count: 3
+      applicable_count: 1
+      not_applicable_count: 1
+      undetermined_count: 1
+      resolved_count: 2
+      resolution_coverage: 66.7
+
+  - id: TV-APP-310
+    title: Mixed criteria and scopes preserve instance-based coverage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-001, INS-004, INS-005, INS-006, INS-014]
+    expected:
+      candidate_count: 5
+      applicable_count: 2
+      not_applicable_count: 1
+      undetermined_count: 2
+      resolved_count: 3
+      resolution_coverage: 60.0
+
+  # ============================================================
+  # Candidate instance validation
+  # ============================================================
+
+  - id: TV-APP-311
+    title: Duplicate candidate instance must not inflate coverage
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-004, INS-005, INS-005]
+    expected:
+      validation: invalid
+      error_category: duplicate-instance
+      evaluation_performed: false
+
+  - id: TV-APP-312
+    title: Unknown candidate instance must not be silently excluded
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-004, INS-999]
+    expected:
+      validation: invalid
+      error_category: unresolved-instance-reference
+      evaluation_performed: false
+
+  - id: TV-APP-313
+    title: Unknown evaluation instance must not produce applicability
+    kind: instance-evaluation
+    fact_set: FS-001
+    instance: INS-999
+    expected:
+      validation: invalid
+      error_category: unresolved-instance-reference
+      evaluation_performed: false
+
+  - id: TV-APP-314
+    title: Multiple unresolved instances cannot be excluded from denominator
+    kind: resolution-coverage
+    fact_set: FS-001
+    candidate_instances: [INS-001, INS-006, INS-014, INS-020]
+    expected:
+      candidate_count: 4
+      applicable_count: 1
+      not_applicable_count: 0
+      undetermined_count: 3
+      resolved_count: 1
+      resolution_coverage: 25.0

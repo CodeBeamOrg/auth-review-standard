@@ -1,0 +1,505 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-APP-LOGICAL-OPERATORS
+
+title: Applicability Logical Operators
+
+description: >
+  Reference test vectors for three-valued logical
+  evaluation of applicability expressions.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+fact_sets:
+
+  - id: FS-001
+    facts:
+      - type: profile
+        value: PRF.04
+        state: "true"
+
+      - type: profile
+        value: PRF.01
+        state: "false"
+
+      - type: profile
+        value: PRF.05
+        state: unknown
+
+vectors:
+
+  # ============================================================
+  # Universal applicability
+  # ============================================================
+
+  - id: TV-APP-001
+    title: Universal applicability
+    fact_set: FS-001
+    expression:
+      universal: true
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Atomic conditions
+  # ============================================================
+
+  - id: TV-APP-002
+    title: Confirmed condition
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.04
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-003
+    title: Rejected condition
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.01
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-004
+    title: Unknown condition
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-005
+    title: Missing fact for registered condition
+    fact_set: FS-001
+    expression:
+      type: profile
+      value: PRF.02
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # NOT operator
+  # ============================================================
+
+  - id: TV-APP-006
+    title: Negation of true
+    fact_set: FS-001
+    expression:
+      not:
+        type: profile
+        value: PRF.04
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-007
+    title: Negation of false
+    fact_set: FS-001
+    expression:
+      not:
+        type: profile
+        value: PRF.01
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-008
+    title: Negation of unknown
+    fact_set: FS-001
+    expression:
+      not:
+        type: profile
+        value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # ALL operator
+  # ============================================================
+
+  - id: TV-APP-009
+    title: True AND true
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - not:
+            type: profile
+            value: PRF.01
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-010
+    title: True AND false
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.01
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-011
+    title: True AND unknown
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-012
+    title: False AND true
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.01
+        - type: profile
+          value: PRF.04
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-013
+    title: False AND false
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.01
+        - not:
+            type: profile
+            value: PRF.04
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-014
+    title: False AND unknown
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.01
+        - type: profile
+          value: PRF.05
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-015
+    title: Unknown AND true
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.04
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-016
+    title: Unknown AND false
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.01
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-017
+    title: Unknown AND unknown
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.02
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # ANY operator
+  # ============================================================
+
+  - id: TV-APP-018
+    title: True OR true
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.04
+        - not:
+            type: profile
+            value: PRF.01
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-019
+    title: True OR false
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.01
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-020
+    title: True OR unknown
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.05
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-021
+    title: False OR true
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.01
+        - type: profile
+          value: PRF.04
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-022
+    title: False OR false
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.01
+        - not:
+            type: profile
+            value: PRF.04
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-023
+    title: False OR unknown
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.01
+        - type: profile
+          value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-024
+    title: Unknown OR true
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.04
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-025
+    title: Unknown OR false
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.01
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-026
+    title: Unknown OR unknown
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.02
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Nested expressions
+  # ============================================================
+
+  - id: TV-APP-027
+    title: Nested expression resolving to true
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - any:
+            - type: profile
+              value: PRF.05
+            - not:
+                type: profile
+                value: PRF.01
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  - id: TV-APP-028
+    title: Nested expression resolving to false
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.01
+        - all:
+            - type: profile
+              value: PRF.05
+            - not:
+                type: profile
+                value: PRF.04
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-029
+    title: Nested expression remaining unknown
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - any:
+            - type: profile
+              value: PRF.01
+            - type: profile
+              value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-030
+    title: Double negation of unknown
+    fact_set: FS-001
+    expression:
+      not:
+        not:
+          type: profile
+          value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  # ============================================================
+  # Multi-operand expressions
+  # ============================================================
+
+  - id: TV-APP-031
+    title: ALL with true false and unknown
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.04
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.01
+    expected:
+      logical_result: "false"
+      applicability: not-applicable
+
+  - id: TV-APP-032
+    title: ANY with false unknown and true
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.01
+        - type: profile
+          value: PRF.05
+        - type: profile
+          value: PRF.04
+    expected:
+      logical_result: "true"
+      applicability: applicable
+
+  # ============================================================
+  # Three-valued logical invariants
+  # ============================================================
+
+  - id: TV-APP-033
+    title: Excluded middle with unknown condition
+    fact_set: FS-001
+    expression:
+      any:
+        - type: profile
+          value: PRF.05
+        - not:
+            type: profile
+            value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined
+
+  - id: TV-APP-034
+    title: Contradiction with unknown condition
+    fact_set: FS-001
+    expression:
+      all:
+        - type: profile
+          value: PRF.05
+        - not:
+            type: profile
+            value: PRF.05
+    expected:
+      logical_result: unknown
+      applicability: undetermined

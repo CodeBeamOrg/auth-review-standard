@@ -1,0 +1,1092 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-PUBLICATION-STATUS
+
+title: Publication Status
+
+description: >
+  Reference test vectors for publication eligibility,
+  verification thresholds, assessment completeness,
+  material assessment coverage, security-critical
+  verification, evidence conflicts, and publication
+  status independence from numerical satisfaction.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Publication status describes assessment completeness
+# and evidence sufficiency, not product quality.
+#
+# Qualified publication requires:
+#
+# Weighted verification coverage:       >= 90%
+# Count-based verification coverage:    >= 80%
+# Each material assessment area:        >= 75%
+# Applicability resolution coverage:    = 100%
+# Security-critical verification:       = 100%
+# Unresolved material evidence conflicts:   0
+#
+# Complete publication requires all applicable
+# satisfaction results to be sufficiently evidenced,
+# all applicability decisions resolved, and all
+# material evidence conflicts resolved.
+#
+# All threshold comparisons use unrounded values.
+#
+# Security gate outcomes remain independent from
+# numerical publication status.
+#
+# Synthetic fixtures isolate publication decisions.
+# They do not represent actual product assessments.
+#
+# Fixture overrides replace top-level fields.
+# Omitted fields retain their fixture values.
+#
+# An empty material area collection is permitted
+# only when no material area is applicable.
+#
+# A null security-critical verification coverage
+# is permitted when the applicable critical count
+# is zero and critical applicability is resolved.
+
+assessment_fixtures:
+
+  - id: FIX-PUB-QUALIFIED
+
+    observed_score: 90
+
+    weighted_verification_coverage: 95
+    count_based_verification_coverage: 90
+    assessment_coverage: 95
+    applicability_resolution_coverage: 100
+
+    applicable_criterion_count: 100
+    verified_criterion_count: 90
+
+    security_critical_applicable_count: 10
+    security_critical_verified_count: 10
+    security_critical_verification_coverage: 100
+    security_critical_applicability_resolved: true
+
+    material_areas:
+      - { id: ATH, verification_coverage: 95 }
+      - { id: STM, verification_coverage: 95 }
+      - { id: PRA.06, verification_coverage: 95 }
+
+    material_area_scope_resolved: true
+    unresolved_material_evidence_conflicts: 0
+
+    security_gate_status: passed
+    unresolved_critical_security_findings: 0
+
+  - id: FIX-PUB-COMPLETE
+
+    observed_score: 90
+
+    weighted_verification_coverage: 100
+    count_based_verification_coverage: 100
+    assessment_coverage: 100
+    applicability_resolution_coverage: 100
+
+    applicable_criterion_count: 100
+    verified_criterion_count: 100
+
+    security_critical_applicable_count: 10
+    security_critical_verified_count: 10
+    security_critical_verification_coverage: 100
+    security_critical_applicability_resolved: true
+
+    material_areas:
+      - { id: ATH, verification_coverage: 100 }
+      - { id: STM, verification_coverage: 100 }
+      - { id: PRA.06, verification_coverage: 100 }
+
+    material_area_scope_resolved: true
+    unresolved_material_evidence_conflicts: 0
+
+    security_gate_status: passed
+    unresolved_critical_security_findings: 0
+
+vectors:
+
+  # ============================================================
+  # Basic publication classification
+  # ============================================================
+
+  - id: TV-SCR-408
+    title: Sufficient verification establishes qualified publication
+    fixture: FIX-PUB-QUALIFIED
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-409
+    title: Complete verification establishes complete publication
+    fixture: FIX-PUB-COMPLETE
+    expected:
+      publication_status: complete
+
+  - id: TV-SCR-410
+    title: High satisfaction does not independently establish qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      observed_score: 100
+      weighted_verification_coverage: 85
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - weighted-verification-coverage
+
+  - id: TV-SCR-411
+    title: Low satisfaction does not prevent qualified publication
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      observed_score: 10
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-412
+    title: Verified zero remains a publishable numerical result
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      observed_score: 0
+    expected:
+      publication_status: complete
+
+  - id: TV-SCR-413
+    title: Maximum satisfaction may be completely verified
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      observed_score: 100
+    expected:
+      publication_status: complete
+
+  # ============================================================
+  # Unavailable publication
+  # ============================================================
+
+  - id: TV-SCR-414
+    title: No verified satisfaction produces unavailable publication
+    kind: publication-availability
+    input:
+      observed_score: null
+      applicable_criterion_count: 100
+      verified_criterion_count: 0
+      weighted_verification_coverage: 0
+    expected:
+      publication_status: unavailable
+
+  - id: TV-SCR-415
+    title: Empty applicable assessment has no numerical publication
+    kind: publication-availability
+    input:
+      observed_score: null
+      applicable_criterion_count: 0
+      verified_criterion_count: 0
+      weighted_verification_coverage: null
+    expected:
+      publication_status: unavailable
+
+  - id: TV-SCR-416
+    title: Complete examination without verification remains unavailable
+    kind: publication-availability
+    input:
+      observed_score: null
+      applicable_criterion_count: 100
+      verified_criterion_count: 0
+      assessment_coverage: 100
+      weighted_verification_coverage: 0
+    expected:
+      publication_status: unavailable
+
+  - id: TV-SCR-417
+    title: Mathematical bounds alone do not establish observed score availability
+    kind: publication-availability
+    input:
+      observed_score: null
+      applicable_criterion_count: 10
+      verified_criterion_count: 0
+      weighted_verification_coverage: 0
+      lower_bound: 0
+      upper_bound: 0
+    expected:
+      publication_status: unavailable
+
+  - id: TV-SCR-418
+    title: Limited verified satisfaction permits provisional publication
+    kind: publication-availability
+    input:
+      observed_score: 100
+      applicable_criterion_count: 100
+      verified_criterion_count: 1
+      weighted_verification_coverage: 1
+    expected:
+      publication_status: provisional
+
+  # ============================================================
+  # Weighted verification thresholds
+  # ============================================================
+
+  - id: TV-SCR-419
+    title: Exact weighted verification threshold qualifies
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 90
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-420
+    title: Weighted verification above threshold qualifies
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 90.01
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-421
+    title: Weighted verification below threshold remains provisional
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 89.99
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - weighted-verification-coverage
+
+  - id: TV-SCR-422
+    title: Display rounding cannot establish weighted verification eligibility
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 89.96
+    expected:
+      publication_status: provisional
+      formatted_weighted_verification_coverage: "90.0"
+      unmet_requirements:
+        - weighted-verification-coverage
+
+  - id: TV-SCR-423
+    title: High count coverage cannot compensate for low weighted coverage
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 85
+      count_based_verification_coverage: 99
+      verified_criterion_count: 99
+      assessment_coverage: 100
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - weighted-verification-coverage
+
+  # ============================================================
+  # Count-based verification thresholds
+  # ============================================================
+
+  - id: TV-SCR-424
+    title: Exact count-based verification threshold qualifies
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      count_based_verification_coverage: 80
+      verified_criterion_count: 80
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-425
+    title: Count-based verification below threshold remains provisional
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      count_based_verification_coverage: 79
+      verified_criterion_count: 79
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - count-based-verification-coverage
+
+  - id: TV-SCR-426
+    title: Rounded count-based coverage cannot establish qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      applicable_criterion_count: 10000
+      verified_criterion_count: 7999
+      count_based_verification_coverage: 79.99
+    expected:
+      publication_status: provisional
+      formatted_count_based_verification_coverage: "80.0"
+      unmet_requirements:
+        - count-based-verification-coverage
+
+  - id: TV-SCR-427
+    title: High weighted verification cannot compensate for low count coverage
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 99
+      count_based_verification_coverage: 60
+      verified_criterion_count: 60
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - count-based-verification-coverage
+
+  - id: TV-SCR-428
+    title: Assessment coverage cannot replace verification coverage
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      assessment_coverage: 100
+      count_based_verification_coverage: 70
+      verified_criterion_count: 70
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - count-based-verification-coverage
+
+  # ============================================================
+  # Material assessment area thresholds
+  # ============================================================
+
+  - id: TV-SCR-429
+    title: Exact material area threshold qualifies
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 75 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-430
+    title: One insufficiently verified material domain prevents qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 100 }
+        - { id: STM, verification_coverage: 74 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - material-area-verification-coverage
+      insufficient_material_areas:
+        - STM
+
+  - id: TV-SCR-431
+    title: Material dimension coverage is evaluated independently
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 95 }
+        - { id: "ATH:quality", verification_coverage: 70 }
+        - { id: STM, verification_coverage: 100 }
+    expected:
+      publication_status: provisional
+      insufficient_material_areas:
+        - "ATH:quality"
+
+  - id: TV-SCR-432
+    title: Material product assessment area must satisfy its threshold
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 100 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 60 }
+    expected:
+      publication_status: provisional
+      insufficient_material_areas:
+        - PRA.06
+
+  - id: TV-SCR-433
+    title: Rounded material area coverage cannot establish qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 74.99 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: provisional
+      insufficient_material_areas:
+        - ATH
+
+  - id: TV-SCR-434
+    title: Unknown material area verification prevents qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 100 }
+        - { id: STM, verification_coverage: null }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: provisional
+      insufficient_material_areas:
+        - STM
+
+  - id: TV-SCR-435
+    title: Unresolved material area scope prevents qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_area_scope_resolved: false
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - material-area-scope-resolution
+
+  - id: TV-SCR-436
+    title: Material scenario coverage is evaluated independently
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 100 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: SCENARIO-A, verification_coverage: 65 }
+    expected:
+      publication_status: provisional
+      insufficient_material_areas:
+        - SCENARIO-A
+
+  # ============================================================
+  # Applicability resolution
+  # ============================================================
+
+  - id: TV-SCR-437
+    title: Complete applicability resolution satisfies publication requirement
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      applicability_resolution_coverage: 100
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-438
+    title: Unresolved applicability prevents qualified publication
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      applicability_resolution_coverage: 99
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - applicability-resolution
+
+  - id: TV-SCR-439
+    title: Rounded applicability resolution cannot establish completeness
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      applicability_resolution_coverage: 99.99
+    expected:
+      publication_status: provisional
+      formatted_applicability_resolution_coverage: "100.0"
+      unmet_requirements:
+        - applicability-resolution
+
+  - id: TV-SCR-440
+    title: Conditional assumptions do not resolve actual applicability
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      applicability_resolution_coverage: 95
+      conditional_scenario_resolution_coverage: 100
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - applicability-resolution
+
+  - id: TV-SCR-441
+    title: Complete verification of known scope cannot resolve unknown scope
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      applicability_resolution_coverage: 95
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - applicability-resolution
+
+  # ============================================================
+  # Security-critical verification
+  # ============================================================
+
+  - id: TV-SCR-442
+    title: All applicable security-critical criteria are verified
+    fixture: FIX-PUB-QUALIFIED
+    expected:
+      publication_status: qualified
+      security_critical_verification_complete: true
+
+  - id: TV-SCR-443
+    title: One unverified security-critical criterion prevents qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_critical_verified_count: 9
+      security_critical_verification_coverage: 90
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - security-critical-verification
+
+  - id: TV-SCR-444
+    title: High general verification cannot replace critical verification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 99
+      count_based_verification_coverage: 99
+      verified_criterion_count: 99
+      assessment_coverage: 100
+      security_critical_verified_count: 9
+      security_critical_verification_coverage: 90
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - security-critical-verification
+
+  - id: TV-SCR-445
+    title: Passed gates do not replace security-critical verification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_gate_status: passed
+      security_critical_verified_count: 9
+      security_critical_verification_coverage: 90
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - security-critical-verification
+
+  - id: TV-SCR-446
+    title: Unknown security-critical applicability prevents qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_critical_applicability_resolved: false
+      applicability_resolution_coverage: 99
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - applicability-resolution
+        - security-critical-applicability-resolution
+
+  - id: TV-SCR-447
+    title: Confirmed absence of applicable critical criteria satisfies requirement
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_critical_applicable_count: 0
+      security_critical_verified_count: 0
+      security_critical_verification_coverage: null
+      security_critical_applicability_resolved: true
+    expected:
+      publication_status: qualified
+      security_critical_requirement_satisfied: true
+
+  - id: TV-SCR-448
+    title: Rounded critical coverage cannot establish full verification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      applicable_criterion_count: 20000
+      verified_criterion_count: 18000
+      security_critical_applicable_count: 10000
+      security_critical_verified_count: 9999
+      security_critical_verification_coverage: 99.99
+    expected:
+      publication_status: provisional
+      formatted_security_critical_verification_coverage: "100.0"
+      unmet_requirements:
+        - security-critical-verification
+
+  # ============================================================
+  # Evidence conflict handling
+  # ============================================================
+
+  - id: TV-SCR-449
+    title: No unresolved material evidence conflict permits qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      unresolved_material_evidence_conflicts: 0
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-450
+    title: Material evidence conflict prevents qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      unresolved_material_evidence_conflicts: 1
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - material-evidence-conflict-resolution
+
+  - id: TV-SCR-451
+    title: Multiple material conflicts remain independently blocking
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      unresolved_material_evidence_conflicts: 3
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - material-evidence-conflict-resolution
+
+  - id: TV-SCR-452
+    title: Resolved historical conflicts do not prevent qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      resolved_historical_evidence_conflicts: 5
+      unresolved_material_evidence_conflicts: 0
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-453
+    title: Immaterial disagreement does not independently prevent qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      unresolved_immaterial_evidence_conflicts: 2
+      unresolved_material_evidence_conflicts: 0
+    expected:
+      publication_status: qualified
+
+  # ============================================================
+  # Complete publication requirements
+  # ============================================================
+
+  - id: TV-SCR-454
+    title: Complete publication requires every applicable criterion verified
+    fixture: FIX-PUB-QUALIFIED
+    expected:
+      publication_status: qualified
+      verification_complete: false
+
+  - id: TV-SCR-455
+    title: Nearly complete verification remains qualified rather than complete
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      weighted_verification_coverage: 99.9
+      count_based_verification_coverage: 99
+      verified_criterion_count: 99
+      material_areas:
+        - { id: ATH, verification_coverage: 99.9 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: qualified
+      verification_complete: false
+
+  - id: TV-SCR-456
+    title: Rounded complete coverage does not establish complete publication
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      applicable_criterion_count: 10000
+      verified_criterion_count: 9999
+      count_based_verification_coverage: 99.99
+      weighted_verification_coverage: 99.99
+      material_areas:
+        - { id: ATH, verification_coverage: 99.99 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: qualified
+      verification_complete: false
+      formatted_weighted_verification_coverage: "100.0"
+      formatted_count_based_verification_coverage: "100.0"
+
+  - id: TV-SCR-457
+    title: Exact uncertainty bounds do not establish complete publication
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      observed_score: 90
+      lower_bound: 90
+      upper_bound: 90
+    expected:
+      publication_status: qualified
+      verification_complete: false
+
+  - id: TV-SCR-458
+    title: Complete assessment may establish poor product satisfaction
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      observed_score: 25
+    expected:
+      publication_status: complete
+      verification_complete: true
+
+  # ============================================================
+  # Security conclusion independence
+  # ============================================================
+
+  - id: TV-SCR-459
+    title: Failed security gate can coexist with qualified publication
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_gate_status: failed
+    expected:
+      publication_status: qualified
+      observed_score: 90
+      unqualified_favorable_security_conclusion_allowed: false
+
+  - id: TV-SCR-460
+    title: Failed security gate can coexist with complete publication
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      security_gate_status: failed
+    expected:
+      publication_status: complete
+      observed_score: 90
+      unqualified_favorable_security_conclusion_allowed: false
+
+  - id: TV-SCR-461
+    title: Undetermined gate prohibits unqualified favorable security conclusion
+    kind: security-conclusion-eligibility
+    input:
+      security_gate_status: undetermined
+      observed_score: 100
+    expected:
+      unqualified_favorable_security_conclusion_allowed: false
+
+  - id: TV-SCR-462
+    title: Passed gates do not establish publication qualification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 50
+      security_gate_status: passed
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - weighted-verification-coverage
+
+  - id: TV-SCR-463
+    title: Confirmed critical finding outside gates remains independently blocking
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      security_gate_status: passed
+      unresolved_critical_security_findings: 1
+    expected:
+      publication_status: complete
+      unqualified_favorable_security_conclusion_allowed: false
+
+  - id: TV-SCR-464
+    title: No applicable gates does not independently establish product security
+    kind: security-conclusion-eligibility
+    input:
+      security_gate_status: not-applicable
+      observed_score: 100
+    expected:
+      security_conclusion_established_by_gate_status_alone: false
+
+  - id: TV-SCR-465
+    title: Complete publication is not a security certification
+    fixture: FIX-PUB-COMPLETE
+    expected:
+      publication_status: complete
+      security_certification_established: false
+      production_readiness_established_by_status_alone: false
+
+  # ============================================================
+  # Review depth and reviewer independence
+  # ============================================================
+
+  - id: TV-SCR-466
+    title: Quick review may qualify when all requirements are satisfied
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      review_depth: quick
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-467
+    title: Comprehensive review does not automatically qualify
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      review_depth: comprehensive
+      weighted_verification_coverage: 85
+    expected:
+      publication_status: provisional
+
+  - id: TV-SCR-468
+    title: Human review uses the same publication requirements
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      reviewer_type: human
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-469
+    title: AI review uses the same publication requirements
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      reviewer_type: ai
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-470
+    title: Additional agents cannot replace insufficient verification
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      reviewer_type: ai
+      independent_agent_count: 10
+      weighted_verification_coverage: 80
+    expected:
+      publication_status: provisional
+
+  - id: TV-SCR-471
+    title: High reviewer confidence cannot replace verification thresholds
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      reviewer_confidence: high
+      weighted_verification_coverage: 85
+    expected:
+      publication_status: provisional
+
+  # ============================================================
+  # Independent assessment results
+  # ============================================================
+
+  - id: TV-SCR-472
+    title: Future readiness does not determine baseline publication status
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      future_readiness_verification_coverage: 0
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-473
+    title: Broad capability coverage does not determine baseline publication status
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      broad_capability_verification_coverage: 20
+    expected:
+      publication_status: qualified
+
+  - id: TV-SCR-474
+    title: Complete baseline publication does not complete independent views
+    fixture: FIX-PUB-COMPLETE
+    overrides:
+      future_readiness_verification_coverage: 50
+      broad_capability_verification_coverage: 60
+    expected:
+      publication_status: complete
+      independent_assessments_complete: false
+
+  # ============================================================
+  # Publication status transitions
+  # ============================================================
+
+  - id: TV-SCR-475
+    title: Additional verification may establish qualification
+    fixture: FIX-PUB-QUALIFIED
+    kind: publication-transition
+    before:
+      weighted_verification_coverage: 85
+    after:
+      weighted_verification_coverage: 95
+    expected:
+      before_status: provisional
+      after_status: qualified
+
+  - id: TV-SCR-476
+    title: Evidence invalidation may revoke qualification
+    fixture: FIX-PUB-QUALIFIED
+    kind: publication-transition
+    before:
+      weighted_verification_coverage: 95
+    after:
+      weighted_verification_coverage: 85
+    expected:
+      before_status: qualified
+      after_status: provisional
+
+  - id: TV-SCR-477
+    title: Newly discovered applicability may revoke qualification
+    fixture: FIX-PUB-QUALIFIED
+    kind: publication-transition
+    before:
+      applicability_resolution_coverage: 100
+    after:
+      applicability_resolution_coverage: 99
+    expected:
+      before_status: qualified
+      after_status: provisional
+
+  - id: TV-SCR-478
+    title: Invalidated critical evidence may revoke complete publication
+    fixture: FIX-PUB-COMPLETE
+    kind: publication-transition
+    before: {}
+    after:
+      weighted_verification_coverage: 99
+      count_based_verification_coverage: 99
+      verified_criterion_count: 99
+      security_critical_verified_count: 9
+      security_critical_verification_coverage: 90
+      material_areas:
+        - { id: ATH, verification_coverage: 99 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      before_status: complete
+      after_status: provisional
+
+  - id: TV-SCR-479
+    title: Discovery of verified failure does not independently revoke completeness
+    fixture: FIX-PUB-COMPLETE
+    kind: publication-transition
+    before:
+      observed_score: 95
+      security_gate_status: passed
+    after:
+      observed_score: 90
+      security_gate_status: failed
+    expected:
+      before_status: complete
+      after_status: complete
+      after_unqualified_favorable_security_conclusion_allowed: false
+
+  # ============================================================
+  # Invalid publication inputs
+  # ============================================================
+
+  - id: TV-SCR-480
+    title: Weighted verification cannot exceed one hundred percent
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 101
+    expected:
+      validation: invalid
+      error_category: coverage-out-of-range
+
+  - id: TV-SCR-481
+    title: Negative verification coverage is invalid
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      count_based_verification_coverage: -1
+    expected:
+      validation: invalid
+      error_category: coverage-out-of-range
+
+  - id: TV-SCR-482
+    title: Verified count cannot exceed applicable count
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      verified_criterion_count: 101
+    expected:
+      validation: invalid
+      error_category: invalid-verification-count
+
+  - id: TV-SCR-483
+    title: Critical verified count cannot exceed applicable critical count
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_critical_verified_count: 11
+    expected:
+      validation: invalid
+      error_category: invalid-critical-verification-count
+
+  - id: TV-SCR-484
+    title: Count-based verification must match underlying criterion counts
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      verified_criterion_count: 50
+      count_based_verification_coverage: 100
+    expected:
+      validation: invalid
+      error_category: inconsistent-verification-coverage
+
+  - id: TV-SCR-485
+    title: Critical verification must match underlying critical counts
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      security_critical_verified_count: 9
+      security_critical_verification_coverage: 100
+    expected:
+      validation: invalid
+      error_category: inconsistent-critical-verification-coverage
+
+  - id: TV-SCR-486
+    title: Verified criterion coverage cannot exceed assessment coverage
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      assessment_coverage: 50
+    expected:
+      validation: invalid
+      error_category: verification-exceeds-assessment
+
+  - id: TV-SCR-487
+    title: Negative material evidence conflict count is invalid
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      unresolved_material_evidence_conflicts: -1
+    expected:
+      validation: invalid
+      error_category: invalid-conflict-count
+
+  - id: TV-SCR-488
+    title: Duplicate material area records are invalid
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      material_areas:
+        - { id: ATH, verification_coverage: 100 }
+        - { id: ATH, verification_coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: duplicate-material-area
+
+  - id: TV-SCR-489
+    title: Reviewer cannot lower standard publication thresholds
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 60
+      publication_threshold_overrides:
+        weighted_verification_coverage: 50
+      authorized_threshold_override: false
+    expected:
+      validation: invalid
+      error_category: unauthorized-threshold-override
+
+  - id: TV-SCR-490
+    title: Declared publication status cannot override calculated eligibility
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 50
+      declared_publication_status: complete
+    expected:
+      calculated_publication_status: provisional
+      validation: invalid
+      error_category: inconsistent-publication-status
+
+  # ============================================================
+  # Combined publication requirements
+  # ============================================================
+
+  - id: TV-SCR-491
+    title: All exact qualification thresholds may be satisfied together
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 90
+      count_based_verification_coverage: 80
+      verified_criterion_count: 80
+      material_areas:
+        - { id: ATH, verification_coverage: 75 }
+        - { id: STM, verification_coverage: 100 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: qualified
+      unmet_requirements: []
+
+  - id: TV-SCR-492
+    title: All unmet publication requirements remain independently visible
+    fixture: FIX-PUB-QUALIFIED
+    overrides:
+      weighted_verification_coverage: 85
+      count_based_verification_coverage: 70
+      verified_criterion_count: 70
+      applicability_resolution_coverage: 99
+      security_critical_verified_count: 9
+      security_critical_verification_coverage: 90
+      unresolved_material_evidence_conflicts: 1
+      material_areas:
+        - { id: ATH, verification_coverage: 60 }
+        - { id: STM, verification_coverage: 70 }
+        - { id: PRA.06, verification_coverage: 100 }
+    expected:
+      publication_status: provisional
+      unmet_requirements:
+        - weighted-verification-coverage
+        - count-based-verification-coverage
+        - applicability-resolution
+        - security-critical-verification
+        - material-evidence-conflict-resolution
+        - material-area-verification-coverage
+      insufficient_material_areas:
+        - ATH
+        - STM

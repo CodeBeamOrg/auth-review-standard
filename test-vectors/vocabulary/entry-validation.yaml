@@ -1,0 +1,810 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-VOC-ENTRY-VALIDATION
+
+title: Vocabulary Entry Validation
+
+description: >
+  Reference test vectors for vocabulary entry structure,
+  required fields, data types, revision values, lifecycle
+  status values, descriptive metadata, optional collections,
+  external reference mappings, category ownership, and
+  separation of vocabulary from assessment behavior.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    vocabulary: "0.1.0"
+
+# Structural validation targets the vocabulary schema.
+#
+# Semantic validation targets additional ARS requirements.
+#
+# Passing structural validation does not establish
+# semantic correctness or catalog approval.
+#
+# Fixture overrides replace top-level fields.
+#
+# Fields listed in remove_fields are removed after
+# overrides have been applied.
+#
+# Entry fixtures are validated within a minimal catalog
+# wrapper using their declared category.
+#
+# Synthetic fixtures are not production vocabulary entries.
+#
+# JSON Schema integer validation follows mathematical
+# integer semantics rather than source notation.
+
+entry_fixtures:
+
+  - id: FIX-VOC-ENTRY-001
+    category: CAP
+    entry:
+      key: synthetic-authentication
+      revision: 1
+      title: Synthetic Authentication
+      status: draft
+      definition: >
+        The ability to establish authentication through
+        a supported verification process.
+
+  - id: FIX-VOC-ENTRY-002
+    category: MEC
+    entry:
+      key: synthetic-verification-mechanism
+      revision: 1
+      title: Synthetic Verification Mechanism
+      status: draft
+      definition: >
+        A mechanism used to perform a verification operation.
+      aliases:
+        - Synthetic Verification
+      limitations:
+        - Does not independently establish authentication assurance.
+      examples:
+        - Verification through a supported mechanism.
+      non_examples:
+        - An unsupported verification claim.
+      tags:
+        - synthetic-verification
+
+  - id: FIX-VOC-ENTRY-003
+    category: CAP
+    entry:
+      key: synthetic-retired-capability
+      revision: 3
+      title: Synthetic Retired Capability
+      status: retired
+      definition: >
+        A previously defined capability retained for
+        historical traceability.
+      lifecycle:
+        reason: Replaced by a more precise vocabulary entry.
+        effective_version: "0.2.0"
+
+vectors:
+
+  # ============================================================
+  # Minimal valid entry
+  # ============================================================
+
+  - id: TV-VOC-065
+    title: Minimal vocabulary entry is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    expected:
+      validation: valid
+
+  - id: TV-VOC-066
+    title: Entry with descriptive metadata is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-002
+    expected:
+      validation: valid
+
+  # ============================================================
+  # Required fields
+  # ============================================================
+
+  - id: TV-VOC-067
+    title: Missing canonical key is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    remove_fields: [key]
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: key
+
+  - id: TV-VOC-068
+    title: Missing revision is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    remove_fields: [revision]
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: revision
+
+  - id: TV-VOC-069
+    title: Missing title is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    remove_fields: [title]
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: title
+
+  - id: TV-VOC-070
+    title: Missing status is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    remove_fields: [status]
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: status
+
+  - id: TV-VOC-071
+    title: Missing definition is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    remove_fields: [definition]
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: definition
+
+  # ============================================================
+  # Revision validation
+  # ============================================================
+
+  - id: TV-VOC-072
+    title: Initial revision one is valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: 1
+    expected:
+      validation: valid
+
+  - id: TV-VOC-073
+    title: Higher positive integer revision is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: 12
+    expected:
+      validation: valid
+
+  - id: TV-VOC-074
+    title: Revision zero is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: 0
+    expected:
+      validation: invalid
+      error_category: invalid-revision
+
+  - id: TV-VOC-075
+    title: Negative revision is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: -1
+    expected:
+      validation: invalid
+      error_category: invalid-revision
+
+  - id: TV-VOC-076
+    title: Fractional revision is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: 1.5
+    expected:
+      validation: invalid
+      error_category: invalid-revision-type
+
+  - id: TV-VOC-077
+    title: Mathematical integer expressed with decimal notation is valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: 2.0
+    expected:
+      validation: valid
+
+  - id: TV-VOC-078
+    title: Numeric string is not an integer revision
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: "2"
+    expected:
+      validation: invalid
+      error_category: invalid-revision-type
+
+  - id: TV-VOC-079
+    title: Boolean is not an integer revision
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: true
+    expected:
+      validation: invalid
+      error_category: invalid-revision-type
+
+  - id: TV-VOC-080
+    title: Null revision is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      revision: null
+    expected:
+      validation: invalid
+      error_category: invalid-revision-type
+
+  # ============================================================
+  # Title and definition validation
+  # ============================================================
+
+  - id: TV-VOC-081
+    title: Empty title is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      title: ""
+    expected:
+      validation: invalid
+      error_category: invalid-title
+
+  - id: TV-VOC-082
+    title: Whitespace-only title is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      title: "   "
+    expected:
+      validation: invalid
+      error_category: invalid-title
+
+  - id: TV-VOC-083
+    title: Numeric title is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      title: 123
+    expected:
+      validation: invalid
+      error_category: invalid-title-type
+
+  - id: TV-VOC-084
+    title: Empty definition is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition: ""
+    expected:
+      validation: invalid
+      error_category: invalid-definition
+
+  - id: TV-VOC-085
+    title: Whitespace-only definition is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition: " \n\t "
+    expected:
+      validation: invalid
+      error_category: invalid-definition
+
+  - id: TV-VOC-086
+    title: Null definition is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition: null
+    expected:
+      validation: invalid
+      error_category: invalid-definition-type
+
+  - id: TV-VOC-087
+    title: Object definition is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition:
+        text: Synthetic definition.
+    expected:
+      validation: invalid
+      error_category: invalid-definition-type
+
+  - id: TV-VOC-088
+    title: Multiline descriptive definition is valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition: |
+        The ability to establish authentication.
+
+        The capability does not prescribe a particular
+        authentication mechanism.
+    expected:
+      validation: valid
+
+  - id: TV-VOC-089
+    title: Unicode descriptive text is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      title: Authentication — Vérification
+    expected:
+      validation: valid
+
+  # ============================================================
+  # Lifecycle status syntax
+  # ============================================================
+
+  - id: TV-VOC-090
+    title: Draft status is valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: draft
+    expected:
+      validation: valid
+
+  - id: TV-VOC-091
+    title: Candidate status is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: candidate
+    expected:
+      validation: valid
+      approval_established: false
+
+  - id: TV-VOC-092
+    title: Active status is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: active
+    expected:
+      validation: valid
+      approval_established: false
+
+  - id: TV-VOC-093
+    title: Deprecated status with lifecycle reason is valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: deprecated
+      lifecycle:
+        reason: A more precise term is available.
+    expected:
+      validation: valid
+
+  - id: TV-VOC-094
+    title: Retired entry with lifecycle metadata is valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-003
+    expected:
+      validation: valid
+
+  - id: TV-VOC-095
+    title: Unsupported lifecycle status is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: published
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-status
+
+  - id: TV-VOC-096
+    title: Lifecycle status is case-sensitive
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: Active
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-status
+
+  - id: TV-VOC-097
+    title: Null lifecycle status is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      status: null
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-status
+
+  # ============================================================
+  # Optional descriptive collections
+  # ============================================================
+
+  - id: TV-VOC-098
+    title: Optional collections may be omitted
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-002
+    remove_fields:
+      - aliases
+      - limitations
+      - examples
+      - non_examples
+      - tags
+    expected:
+      validation: valid
+
+  - id: TV-VOC-099
+    title: Multiple distinct aliases are valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      aliases:
+        - Synthetic Authentication
+        - Alternative Authentication Term
+    expected:
+      validation: valid
+
+  - id: TV-VOC-100
+    title: Empty optional alias collection is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      aliases: []
+    expected:
+      validation: invalid
+      error_category: empty-optional-collection
+
+  - id: TV-VOC-101
+    title: Scalar alias is not an alias collection
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      aliases: Alternative Term
+    expected:
+      validation: invalid
+      error_category: invalid-collection-type
+
+  - id: TV-VOC-102
+    title: Duplicate aliases are invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      aliases:
+        - Alternative Term
+        - Alternative Term
+    expected:
+      validation: invalid
+      error_category: duplicate-collection-item
+
+  - id: TV-VOC-103
+    title: Whitespace-only alias is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      aliases:
+        - " "
+    expected:
+      validation: invalid
+      error_category: invalid-collection-item
+
+  - id: TV-VOC-104
+    title: Numeric limitation is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      limitations:
+        - 123
+    expected:
+      validation: invalid
+      error_category: invalid-collection-item
+
+  - id: TV-VOC-105
+    title: Empty examples collection is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      examples: []
+    expected:
+      validation: invalid
+      error_category: empty-optional-collection
+
+  - id: TV-VOC-106
+    title: Null non-example collection is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      non_examples: null
+    expected:
+      validation: invalid
+      error_category: invalid-collection-type
+
+  - id: TV-VOC-107
+    title: Duplicate limitations are invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      limitations:
+        - Does not establish assurance.
+        - Does not establish assurance.
+    expected:
+      validation: invalid
+      error_category: duplicate-collection-item
+
+  # ============================================================
+  # Tag validation
+  # ============================================================
+
+  - id: TV-VOC-108
+    title: Canonical tag key is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      tags:
+        - synthetic-security
+    expected:
+      validation: valid
+      reference_resolution_established: false
+
+  - id: TV-VOC-109
+    title: Noncanonical tag key is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      tags:
+        - SyntheticSecurity
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-110
+    title: Qualified tag is invalid in unqualified tag field
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      tags:
+        - "TAG:synthetic-security"
+    expected:
+      validation: invalid
+      error_category: invalid-canonical-key
+
+  - id: TV-VOC-111
+    title: Duplicate tag keys are invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      tags:
+        - synthetic-security
+        - synthetic-security
+    expected:
+      validation: invalid
+      error_category: duplicate-collection-item
+
+  # ============================================================
+  # External reference mapping structure
+  # ============================================================
+
+  - id: TV-VOC-112
+    title: Minimal external reference mapping is structurally valid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      references:
+        - reference_id: REF-SYNTHETIC-SPEC
+          reference_version: "1.0"
+          relationship: related
+    expected:
+      validation: valid
+      external_reference_verified: false
+
+  - id: TV-VOC-113
+    title: Reference mapping requires explicit version
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      references:
+        - reference_id: REF-SYNTHETIC-SPEC
+          relationship: related
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: reference_version
+
+  - id: TV-VOC-114
+    title: Reference mapping requires relationship
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      references:
+        - reference_id: REF-SYNTHETIC-SPEC
+          reference_version: "1.0"
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+      field: relationship
+
+  - id: TV-VOC-115
+    title: Invalid external reference identifier is rejected
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      references:
+        - reference_id: synthetic-spec
+          reference_version: "1.0"
+          relationship: related
+    expected:
+      validation: invalid
+      error_category: invalid-reference-identifier
+
+  - id: TV-VOC-116
+    title: Unsupported external mapping relationship is invalid
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      references:
+        - reference_id: REF-SYNTHETIC-SPEC
+          reference_version: "1.0"
+          relationship: implemented-by
+    expected:
+      validation: invalid
+      error_category: invalid-reference-relationship
+
+  - id: TV-VOC-117
+    title: Reference version is not restricted to ARS version syntax
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      references:
+        - reference_id: REF-SYNTHETIC-SPEC
+          reference_version: "2026 Edition"
+          relationship: related
+    expected:
+      validation: valid
+
+  - id: TV-VOC-118
+    title: Governing specification is descriptive text
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      governing_specification: Synthetic specification.
+    expected:
+      validation: valid
+      external_reference_verified: false
+
+  # ============================================================
+  # Vocabulary and assessment boundaries
+  # ============================================================
+
+  - id: TV-VOC-119
+    title: Vocabulary entry cannot define numerical weight
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      weight: 5
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: weight
+
+  - id: TV-VOC-120
+    title: Vocabulary entry cannot assign satisfaction score
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      score: 4
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: score
+
+  - id: TV-VOC-121
+    title: Vocabulary entry cannot establish universal applicability
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      mandatory: true
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: mandatory
+
+  - id: TV-VOC-122
+    title: Vocabulary entry cannot independently establish critical verification
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      security_critical: true
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: security_critical
+
+  - id: TV-VOC-123
+    title: Vocabulary entry cannot define security gate outcome
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      gate_status: passed
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: gate_status
+
+  - id: TV-VOC-124
+    title: Vocabulary entry cannot define criterion applicability expression
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      applicability:
+        universal: true
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: applicability
+
+  # ============================================================
+  # Category ownership and validation boundaries
+  # ============================================================
+
+  - id: TV-VOC-125
+    title: Category is owned by containing catalog
+    kind: entry-schema-validation
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      category: CAP
+    expected:
+      validation: invalid
+      error_category: unknown-property
+      field: category
+
+  - id: TV-VOC-126
+    title: Structurally valid entry may still have category mismatch
+    kind: entry-semantic-review
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition: >
+        A classification label used exclusively to
+        organize assessment records.
+    expected:
+      structural_validation: valid
+      semantic_validation: invalid
+      error_category: vocabulary-category-mismatch
+      verification_method: semantic-review
+
+  - id: TV-VOC-127
+    title: Nonempty definition does not establish meaningful semantics
+    kind: entry-semantic-review
+    fixture: FIX-VOC-ENTRY-001
+    overrides:
+      definition: Synthetic authentication is synthetic authentication.
+    expected:
+      structural_validation: valid
+      semantic_validation: invalid
+      error_category: circular-definition
+      verification_method: semantic-review
+
+  - id: TV-VOC-128
+    title: Structural validation does not establish semantic approval
+    kind: entry-validation-boundary
+    fixture: FIX-VOC-ENTRY-001
+    input:
+      structural_validation_performed: true
+      structural_validation_passed: true
+      semantic_review_performed: false
+    expected:
+      structural_validation: valid
+      semantic_review_status: not-executed
+      overall_validation: incomplete
+      approval_established: false

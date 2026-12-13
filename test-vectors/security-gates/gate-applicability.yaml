@@ -1,0 +1,956 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-GATE-APPLICABILITY
+
+title: Security Gate Applicability
+
+description: >
+  Reference test vectors for security gate applicability,
+  responsibility allocation, delegated security operations,
+  assessment boundaries, delivery model independence,
+  configuration scope, and applicability resolution.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Security gates reuse the governing ARS applicability model.
+#
+# Responsibility allocation, capability presence, mechanism
+# selection, and assessment scope are independent facts.
+#
+# Missing required security controls do not establish
+# gate inapplicability.
+#
+# External implementation does not automatically eliminate
+# retained security responsibilities.
+#
+# Scope exclusions require independent justification.
+#
+# Gate applicability must not be derived from observed
+# satisfaction scores or anticipated gate outcomes.
+#
+# Synthetic responsibility fixtures isolate applicability
+# decisions. They are not production gate definitions.
+#
+# Responsibility states in these fixtures represent resolved
+# applicability facts rather than a new expression language.
+#
+# Fixture overrides replace top-level fields.
+# Omitted fields retain their fixture values.
+
+gate_fixtures:
+
+  - id: FIX-GATE-APP-001
+
+    title: Synthetic Authentication Boundary Gate
+
+    description: >
+      Applies when the evaluated scope is responsible
+      for establishing an authenticated identity.
+
+    applicability_basis: responsibility
+
+    required_responsibility: authentication-boundary
+
+    failure_condition: >
+      An authenticated identity is established without
+      satisfying its applicable authentication requirements.
+
+  - id: FIX-GATE-APP-002
+
+    title: Synthetic Validation Enforcement Gate
+
+    description: >
+      Applies when the evaluated scope is responsible
+      for enforcing security validation results.
+
+    applicability_basis: responsibility
+
+    required_responsibility: validation-enforcement
+
+    failure_condition: >
+      An operation requiring successful validation
+      succeeds despite an invalid validation result.
+
+  - id: FIX-GATE-APP-003
+
+    title: Synthetic Security Material Issuance Gate
+
+    description: >
+      Applies when the evaluated scope is responsible
+      for issuing security material.
+
+    applicability_basis: responsibility
+
+    required_responsibility: security-material-issuance
+
+    failure_condition: >
+      Security material is issued without satisfying
+      its applicable issuance security requirements.
+
+  - id: FIX-GATE-APP-004
+
+    title: Synthetic Mechanism-Specific Gate
+
+    description: >
+      Applies when a particular security mechanism
+      is implemented within the evaluated scope.
+
+    applicability_basis: implemented-mechanism
+
+    required_mechanism: synthetic-mechanism-a
+
+    failure_condition: >
+      The implemented mechanism violates an applicable
+      mechanism-specific security requirement.
+
+  - id: FIX-GATE-APP-005
+
+    title: Synthetic Conformance Gate
+
+    description: >
+      Applies when the evaluated scope implements
+      or claims a specified protocol conformance role
+      under the fixture's applicability requirements.
+
+    applicability_basis: conformance
+
+    failure_condition: >
+      An applicable mandatory protocol security
+      requirement is violated.
+
+  - id: FIX-GATE-APP-006
+
+    title: Synthetic Integrated Security Outcome Gate
+
+    description: >
+      Applies when the evaluated integrated system
+      is responsible for an end-to-end security outcome.
+
+    applicability_basis: system-responsibility
+
+    failure_condition: >
+      The integrated system fails to maintain its
+      applicable end-to-end security boundary.
+
+assessment_fixtures:
+
+  - id: FIX-GATE-APP-RESPONSIBLE
+
+    gate_fixture: FIX-GATE-APP-001
+
+    responsibility_state: true
+    required_control_present: true
+
+    applicability_evidence_sufficiency: sufficient
+
+    failure_condition_state: false
+    failure_condition_evidence_sufficiency: sufficient
+
+  - id: FIX-GATE-APP-NOT-RESPONSIBLE
+
+    gate_fixture: FIX-GATE-APP-001
+
+    responsibility_state: false
+
+    applicability_evidence_sufficiency: sufficient
+
+    failure_condition_state: unknown
+    failure_condition_evidence_sufficiency: unavailable
+
+  - id: FIX-GATE-APP-UNKNOWN
+
+    gate_fixture: FIX-GATE-APP-001
+
+    responsibility_state: unknown
+
+    applicability_evidence_sufficiency: insufficient
+
+    failure_condition_state: unknown
+    failure_condition_evidence_sufficiency: unavailable
+
+vectors:
+
+  # ============================================================
+  # Responsibility-based applicability
+  # ============================================================
+
+  - id: TV-GATE-064
+    title: Established security responsibility activates gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-065
+    title: Established absence of responsibility excludes gate
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  - id: TV-GATE-066
+    title: Unknown security responsibility remains unresolved
+    fixture: FIX-GATE-APP-UNKNOWN
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  - id: TV-GATE-067
+    title: Unsupported assertion of responsibility is insufficient
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      applicability_evidence_sufficiency: insufficient
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  - id: TV-GATE-068
+    title: Unsupported denial of responsibility cannot exclude gate
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    overrides:
+      applicability_evidence_sufficiency: insufficient
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  - id: TV-GATE-069
+    title: Conflicting responsibility evidence prevents exclusion
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    overrides:
+      applicability_evidence_sufficiency: conflicting
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+      applicability_conflict_preserved: true
+
+  - id: TV-GATE-070
+    title: Unknown responsibility is not equivalent to absent responsibility
+    fixture: FIX-GATE-APP-UNKNOWN
+    overrides:
+      applicability_evidence_sufficiency: sufficient
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  # ============================================================
+  # Missing and defective security controls
+  # ============================================================
+
+  - id: TV-GATE-071
+    title: Missing required control does not exclude applicable gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      required_control_present: false
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: insufficient
+    expected:
+      applicability: applicable
+      gate_status: undetermined
+
+  - id: TV-GATE-072
+    title: Missing control with verified security violation fails gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      required_control_present: false
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-073
+    title: Defective implementation does not remove responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_state: defective
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-074
+    title: Roadmap implementation does not remove current responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_state: planned
+      required_control_present: false
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: insufficient
+    expected:
+      applicability: applicable
+      gate_status: undetermined
+
+  - id: TV-GATE-075
+    title: Experimental implementation retains applicable security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_state: experimental
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-076
+    title: Deprecated implementation retains responsibility while in scope
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_state: deprecated
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-077
+    title: Unimplemented optional functionality does not activate unrelated gate
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    overrides:
+      optional_capability_implemented: false
+      optional_capability_required: false
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  # ============================================================
+  # Delivery model independence
+  # ============================================================
+
+  - id: TV-GATE-078
+    title: Library may retain authentication security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.01
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-079
+    title: Framework may retain authentication security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.02
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-080
+    title: SDK may retain authentication security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.03
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-081
+    title: Standalone service follows the same responsibility rules
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.04
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-082
+    title: Managed service follows the same responsibility rules
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.05
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-083
+    title: Plugin may retain security responsibility within its extension scope
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.06
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-084
+    title: Integrated distribution follows the same responsibility rules
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.07
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-085
+    title: Framework classification does not activate unrelated responsibility
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    overrides:
+      delivery_model: DLV.02
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  # ============================================================
+  # Delegation and retained responsibility
+  # ============================================================
+
+  - id: TV-GATE-086
+    title: Native implementation retains applicable responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_delivery: native
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-087
+    title: Integrated implementation retains applicable responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_delivery: integrated
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-088
+    title: Delegated implementation does not eliminate retained responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_delivery: delegated
+      external_component_present: true
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-089
+    title: Established external responsibility may exclude component gate
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    overrides:
+      implementation_delivery: delegated
+      external_component_present: true
+      responsibility_allocation_verified: true
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  - id: TV-GATE-090
+    title: External dependency alone cannot establish responsibility exclusion
+    fixture: FIX-GATE-APP-UNKNOWN
+    overrides:
+      external_component_present: true
+      responsibility_allocation_verified: false
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  - id: TV-GATE-091
+    title: Extension readiness does not satisfy retained security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_delivery: extension-ready
+      required_control_present: false
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: insufficient
+    expected:
+      applicability: applicable
+      gate_status: undetermined
+
+  - id: TV-GATE-092
+    title: Custom implementation outside scope cannot establish passage
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_delivery: custom
+      custom_implementation_in_scope: false
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: unavailable
+    expected:
+      applicability: applicable
+      gate_status: undetermined
+
+  - id: TV-GATE-093
+    title: Evaluated custom implementation may satisfy retained responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      implementation_delivery: custom
+      custom_implementation_in_scope: true
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-094
+    title: External component failure does not excuse retained enforcement failure
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      gate_fixture: FIX-GATE-APP-002
+      implementation_delivery: delegated
+      external_component_failed: true
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-095
+    title: Safe handling of external failure may satisfy enforcement gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      gate_fixture: FIX-GATE-APP-002
+      implementation_delivery: delegated
+      external_component_failed: true
+      failure_condition_state: false
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  # ============================================================
+  # Component and integrated system boundaries
+  # ============================================================
+
+  - id: TV-GATE-096
+    title: Resource component need not issue security material
+    fixture: FIX-GATE-APP-NOT-RESPONSIBLE
+    overrides:
+      gate_fixture: FIX-GATE-APP-003
+      component_role: protected-resource
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  - id: TV-GATE-097
+    title: Issuing component retains issuance security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      gate_fixture: FIX-GATE-APP-003
+      component_role: security-material-issuer
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-098
+    title: Validation-only component retains validation enforcement responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      gate_fixture: FIX-GATE-APP-002
+      component_role: validation-enforcer
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-099
+    title: Integrated system responsibility is evaluated independently
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      gate_fixture: FIX-GATE-APP-006
+      assessment_scope_type: integrated-system
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-100
+    title: Component exclusion does not propagate to integrated system
+    kind: scoped-gate-applicability
+    input:
+      assessments:
+        - id: COMPONENT-A
+          gate_fixture: FIX-GATE-APP-003
+          responsibility_state: false
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: unknown
+          failure_condition_evidence_sufficiency: unavailable
+
+        - id: SYSTEM-A
+          gate_fixture: FIX-GATE-APP-003
+          responsibility_state: true
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: false
+          failure_condition_evidence_sufficiency: sufficient
+    expected:
+      applicability:
+        COMPONENT-A: not-applicable
+        SYSTEM-A: applicable
+      gate_statuses:
+        COMPONENT-A: not-applicable
+        SYSTEM-A: passed
+
+  - id: TV-GATE-101
+    title: Component passage does not establish end-to-end system passage
+    kind: scoped-gate-applicability
+    input:
+      assessments:
+        - id: COMPONENT-A
+          gate_fixture: FIX-GATE-APP-002
+          responsibility_state: true
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: false
+          failure_condition_evidence_sufficiency: sufficient
+
+        - id: SYSTEM-A
+          gate_fixture: FIX-GATE-APP-006
+          responsibility_state: true
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: unknown
+          failure_condition_evidence_sufficiency: insufficient
+    expected:
+      applicability:
+        COMPONENT-A: applicable
+        SYSTEM-A: applicable
+      gate_statuses:
+        COMPONENT-A: passed
+        SYSTEM-A: undetermined
+
+  - id: TV-GATE-102
+    title: Integrated security failure remains independently reportable
+    kind: scoped-gate-applicability
+    input:
+      assessments:
+        - id: COMPONENT-A
+          gate_fixture: FIX-GATE-APP-002
+          responsibility_state: true
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: false
+          failure_condition_evidence_sufficiency: sufficient
+
+        - id: SYSTEM-A
+          gate_fixture: FIX-GATE-APP-006
+          responsibility_state: true
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: true
+          failure_condition_evidence_sufficiency: sufficient
+    expected:
+      gate_statuses:
+        COMPONENT-A: passed
+        SYSTEM-A: failed
+
+  # ============================================================
+  # Mechanism-specific applicability
+  # ============================================================
+
+  - id: TV-GATE-103
+    title: Implemented mechanism activates its specific gate
+    kind: mechanism-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-004
+      mechanism_implemented: true
+      applicability_evidence_sufficiency: sufficient
+      failure_condition_state: false
+      failure_condition_evidence_sufficiency: sufficient
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-104
+    title: Verified absence of mechanism excludes mechanism-specific gate
+    kind: mechanism-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-004
+      mechanism_implemented: false
+      applicability_evidence_sufficiency: sufficient
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  - id: TV-GATE-105
+    title: Unknown mechanism presence remains unresolved
+    kind: mechanism-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-004
+      mechanism_implemented: unknown
+      applicability_evidence_sufficiency: insufficient
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  - id: TV-GATE-106
+    title: Defective mechanism remains subject to its specific requirements
+    kind: mechanism-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-004
+      mechanism_implemented: true
+      implementation_state: defective
+      applicability_evidence_sufficiency: sufficient
+      failure_condition_state: true
+      failure_condition_evidence_sufficiency: sufficient
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-107
+    title: Alternative mechanism does not exclude outcome-based gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      mechanism_classification: alternative
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-108
+    title: Absence of preferred mechanism does not remove responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      preferred_mechanism_implemented: false
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  # ============================================================
+  # Protocol conformance applicability
+  # ============================================================
+
+  - id: TV-GATE-109
+    title: Applicable conformance role activates protocol security gate
+    kind: conformance-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-005
+      applicable_protocol_role_implemented: true
+      applicable_conformance_claim_present: true
+      applicability_evidence_sufficiency: sufficient
+      failure_condition_state: false
+      failure_condition_evidence_sufficiency: sufficient
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-110
+    title: Missing explicit claim does not exclude implemented protocol requirements
+    kind: conformance-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-005
+      applicable_protocol_role_implemented: true
+      applicable_conformance_claim_present: false
+      applicability_evidence_sufficiency: sufficient
+      failure_condition_state: true
+      failure_condition_evidence_sufficiency: sufficient
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-111
+    title: Conformance claim activates applicable claimed requirements
+    kind: conformance-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-005
+      applicable_protocol_role_implemented: false
+      applicable_conformance_claim_present: true
+      applicability_evidence_sufficiency: sufficient
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: insufficient
+    expected:
+      applicability: applicable
+      gate_status: undetermined
+
+  - id: TV-GATE-112
+    title: Absent protocol role and claim exclude protocol-specific gate
+    kind: conformance-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-005
+      applicable_protocol_role_implemented: false
+      applicable_conformance_claim_present: false
+      applicability_evidence_sufficiency: sufficient
+    expected:
+      applicability: not-applicable
+      gate_status: not-applicable
+
+  - id: TV-GATE-113
+    title: Unknown protocol applicability cannot establish exclusion
+    kind: conformance-gate-applicability
+    input:
+      gate_fixture: FIX-GATE-APP-005
+      applicable_protocol_role_implemented: unknown
+      applicable_conformance_claim_present: false
+      applicability_evidence_sufficiency: insufficient
+    expected:
+      applicability: undetermined
+      gate_status: undetermined
+
+  # ============================================================
+  # Configuration-specific applicability
+  # ============================================================
+
+  - id: TV-GATE-114
+    title: Default configuration retains applicable security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      configuration_conditions:
+        - default-configuration
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-115
+    title: Recommended production configuration retains responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      configuration_conditions:
+        - recommended-production-configuration
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-116
+    title: Insecure configuration label does not automatically exclude gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      configuration_conditions:
+        - default-configuration
+        - explicitly-insecure-configuration
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-117
+    title: Development configuration label alone does not exclude gate
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      configuration_conditions:
+        - development-configuration
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-118
+    title: Legacy configuration retains applicable security responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      configuration_conditions:
+        - legacy-configuration
+      failure_condition_state: true
+    expected:
+      applicability: applicable
+      gate_status: failed
+
+  - id: TV-GATE-119
+    title: External configuration management does not remove responsibility
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      configuration_conditions:
+        - externally-managed-configuration
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-120
+    title: Configuration-specific responsibility is resolved independently
+    kind: scoped-gate-applicability
+    input:
+      assessments:
+        - id: CONFIG-A
+          gate_fixture: FIX-GATE-APP-001
+          responsibility_state: true
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: false
+          failure_condition_evidence_sufficiency: sufficient
+
+        - id: CONFIG-B
+          gate_fixture: FIX-GATE-APP-001
+          responsibility_state: false
+          applicability_evidence_sufficiency: sufficient
+          failure_condition_state: unknown
+          failure_condition_evidence_sufficiency: unavailable
+    expected:
+      applicability:
+        CONFIG-A: applicable
+        CONFIG-B: not-applicable
+      gate_statuses:
+        CONFIG-A: passed
+        CONFIG-B: not-applicable
+
+  # ============================================================
+  # Evidence access and outcome independence
+  # ============================================================
+
+  - id: TV-GATE-121
+    title: Closed source does not independently establish inapplicability
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      source_access: unavailable
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: unavailable
+    expected:
+      applicability: applicable
+      gate_status: undetermined
+
+  - id: TV-GATE-122
+    title: Behavioral evidence may establish passage without source access
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      source_access: unavailable
+      behavioral_evidence_sufficient: true
+    expected:
+      applicability: applicable
+      gate_status: passed
+
+  - id: TV-GATE-123
+    title: Anticipated gate failure cannot justify applicability exclusion
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      failure_condition_state: true
+      reviewer_requested_exclusion: true
+      independently_justified_exclusion: false
+    expected:
+      validation: invalid
+      error_category: unauthorized-gate-exclusion
+      calculated_applicability: applicable
+      calculated_gate_status: failed
+
+  - id: TV-GATE-124
+    title: High satisfaction cannot justify applicability exclusion
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    overrides:
+      overall_observed_score: 100
+      reviewer_requested_exclusion: true
+      independently_justified_exclusion: false
+    expected:
+      validation: invalid
+      error_category: unauthorized-gate-exclusion
+      calculated_applicability: applicable
+
+  # ============================================================
+  # Applicability resolution and scope changes
+  # ============================================================
+
+  - id: TV-GATE-125
+    title: Newly established responsibility activates previously unresolved gate
+    fixture: FIX-GATE-APP-UNKNOWN
+    kind: gate-applicability-transition
+    before: {}
+    after:
+      responsibility_state: true
+      applicability_evidence_sufficiency: sufficient
+    expected:
+      before_applicability: undetermined
+      after_applicability: applicable
+      after_gate_status: undetermined
+
+  - id: TV-GATE-126
+    title: Verified responsibility exclusion resolves previously unknown gate
+    fixture: FIX-GATE-APP-UNKNOWN
+    kind: gate-applicability-transition
+    before: {}
+    after:
+      responsibility_state: false
+      applicability_evidence_sufficiency: sufficient
+    expected:
+      before_applicability: undetermined
+      after_applicability: not-applicable
+      after_gate_status: not-applicable
+
+  - id: TV-GATE-127
+    title: Changed scope does not erase historical gate failure
+    fixture: FIX-GATE-APP-RESPONSIBLE
+    kind: gate-applicability-transition
+    before:
+      scope_id: SCOPE-A
+      failure_condition_state: true
+    after:
+      scope_id: SCOPE-B
+      responsibility_state: false
+      applicability_evidence_sufficiency: sufficient
+      failure_condition_state: unknown
+      failure_condition_evidence_sufficiency: unavailable
+    expected:
+      before_applicability: applicable
+      before_gate_status: failed
+      after_applicability: not-applicable
+      after_gate_status: not-applicable
+      historical_failure_preserved: true
+      remediation_established: false

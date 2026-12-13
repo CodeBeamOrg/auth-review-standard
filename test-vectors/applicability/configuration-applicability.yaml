@@ -1,0 +1,1072 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-APP-CONFIGURATION-APPLICABILITY
+
+title: Configuration Applicability
+
+description: >
+  Reference test vectors for configuration-specific
+  applicability, overlapping configuration conditions,
+  effective mechanism selection, responsibility boundaries,
+  and security requirements across configuration variants.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Configuration conditions are independent assertions.
+# Multiple configuration conditions may apply to the
+# same evaluation scope.
+#
+# Configuration labels do not independently establish
+# implementation presence, security, or suitability.
+#
+# These fixtures evaluate applicability only.
+# Configuration selection and result aggregation are
+# separate assessment operations.
+#
+# All unscoped facts in a fact set are associated with
+# the evaluation scope selected by the test vector.
+
+scopes:
+
+  - id: SCOPE-001
+    description: Synthetic configuration evaluation scope.
+
+criterion_fixtures:
+
+  # ============================================================
+  # Configuration-specific criteria
+  # ============================================================
+
+  - id: FIX-CFG-001
+    title: Default configuration assessment
+    expression:
+      type: configuration
+      value: default-configuration
+
+  - id: FIX-CFG-002
+    title: Recommended production configuration assessment
+    expression:
+      type: configuration
+      value: recommended-production-configuration
+
+  - id: FIX-CFG-003
+    title: Supported alternative configuration assessment
+    expression:
+      type: configuration
+      value: supported-alternative-configuration
+
+  - id: FIX-CFG-004
+    title: Development configuration assessment
+    expression:
+      type: configuration
+      value: development-configuration
+
+  - id: FIX-CFG-005
+    title: Test configuration assessment
+    expression:
+      type: configuration
+      value: test-configuration
+
+  - id: FIX-CFG-006
+    title: Experimental configuration assessment
+    expression:
+      type: configuration
+      value: experimental-configuration
+
+  - id: FIX-CFG-007
+    title: Legacy configuration assessment
+    expression:
+      type: configuration
+      value: legacy-configuration
+
+  - id: FIX-CFG-008
+    title: Explicitly insecure configuration assessment
+    expression:
+      type: configuration
+      value: explicitly-insecure-configuration
+
+  - id: FIX-CFG-009
+    title: Custom configuration assessment
+    expression:
+      type: configuration
+      value: custom-configuration
+
+  - id: FIX-CFG-010
+    title: Externally managed configuration assessment
+    expression:
+      type: configuration
+      value: externally-managed-configuration
+
+  # ============================================================
+  # Combined configuration conditions
+  # ============================================================
+
+  - id: FIX-CFG-011
+    title: Default and recommended production configuration
+    expression:
+      all:
+        - type: configuration
+          value: default-configuration
+        - type: configuration
+          value: recommended-production-configuration
+
+  - id: FIX-CFG-012
+    title: Default or recommended production configuration
+    expression:
+      any:
+        - type: configuration
+          value: default-configuration
+        - type: configuration
+          value: recommended-production-configuration
+
+  - id: FIX-CFG-013
+    title: Non-development configuration
+    expression:
+      not:
+        type: configuration
+        value: development-configuration
+
+  # ============================================================
+  # Configuration-independent responsibility
+  # ============================================================
+
+  - id: FIX-CFG-014
+    title: Authentication protection responsibility
+    dimension: quality
+    expression:
+      type: responsibility
+      value: authentication-attempt-processing
+
+  # ============================================================
+  # Effective mechanism selection
+  # ============================================================
+
+  - id: FIX-CFG-015
+    title: JWT-specific assessment
+    dimension: quality
+    expression:
+      type: mechanism
+      value: jwt
+
+  - id: FIX-CFG-016
+    title: Opaque token-specific assessment
+    dimension: quality
+    expression:
+      type: mechanism
+      value: opaque-token
+
+  - id: FIX-CFG-017
+    title: Production JWT-specific assessment
+    dimension: quality
+    expression:
+      all:
+        - type: configuration
+          value: recommended-production-configuration
+        - type: mechanism
+          value: jwt
+
+  # ============================================================
+  # Configuration-specific capability assessment
+  # ============================================================
+
+  - id: FIX-CFG-018
+    title: Required password authentication in production
+    dimension: capability
+    expression:
+      all:
+        - type: configuration
+          value: recommended-production-configuration
+        - type: required-capability
+          value: password-authentication
+
+  - id: FIX-CFG-019
+    title: Implemented password authentication in production
+    dimension: quality
+    expression:
+      all:
+        - type: configuration
+          value: recommended-production-configuration
+        - type: implemented-capability
+          value: password-authentication
+
+  # ============================================================
+  # Responsibility in externally managed configurations
+  # ============================================================
+
+  - id: FIX-CFG-020
+    title: Externally managed authentication responsibility
+    dimension: quality
+    expression:
+      all:
+        - type: configuration
+          value: externally-managed-configuration
+        - type: responsibility
+          value: authentication-attempt-processing
+
+  # ============================================================
+  # Universal requirements
+  # ============================================================
+
+  - id: FIX-CFG-021
+    title: Universal assessment requirement
+    expression:
+      universal: true
+
+fact_sets:
+
+  # ============================================================
+  # FS-001 - Default configuration
+  # ============================================================
+
+  - id: FS-001
+    facts:
+      - { type: configuration, value: default-configuration, state: "true" }
+      - { type: configuration, value: recommended-production-configuration, state: "false" }
+
+  # ============================================================
+  # FS-002 - Recommended production configuration
+  # ============================================================
+
+  - id: FS-002
+    facts:
+      - { type: configuration, value: default-configuration, state: "false" }
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+
+  # ============================================================
+  # FS-003 - Overlapping configuration conditions
+  # ============================================================
+
+  - id: FS-003
+    facts:
+      - { type: configuration, value: default-configuration, state: "true" }
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: configuration, value: externally-managed-configuration, state: "true" }
+
+  # ============================================================
+  # FS-004 - Supported alternative configuration
+  # ============================================================
+
+  - id: FS-004
+    facts:
+      - { type: configuration, value: supported-alternative-configuration, state: "true" }
+      - { type: configuration, value: default-configuration, state: "false" }
+      - { type: configuration, value: recommended-production-configuration, state: "false" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-005 - Development configuration
+  # ============================================================
+
+  - id: FS-005
+    facts:
+      - { type: configuration, value: development-configuration, state: "true" }
+      - { type: configuration, value: recommended-production-configuration, state: "false" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-006 - Test configuration
+  # ============================================================
+
+  - id: FS-006
+    facts:
+      - { type: configuration, value: test-configuration, state: "true" }
+      - { type: configuration, value: development-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-007 - Experimental configuration
+  # ============================================================
+
+  - id: FS-007
+    facts:
+      - { type: configuration, value: experimental-configuration, state: "true" }
+      - { type: configuration, value: supported-alternative-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-008 - Legacy configuration
+  # ============================================================
+
+  - id: FS-008
+    facts:
+      - { type: configuration, value: legacy-configuration, state: "true" }
+      - { type: configuration, value: supported-alternative-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-009 - Explicitly insecure configuration
+  # ============================================================
+
+  - id: FS-009
+    facts:
+      - { type: configuration, value: explicitly-insecure-configuration, state: "true" }
+      - { type: configuration, value: development-configuration, state: "true" }
+      - { type: configuration, value: recommended-production-configuration, state: "false" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-010 - Insecure default configuration
+  # ============================================================
+
+  - id: FS-010
+    description: >
+      The evaluated default configuration is also
+      explicitly classified as insecure.
+
+    facts:
+      - { type: configuration, value: default-configuration, state: "true" }
+      - { type: configuration, value: explicitly-insecure-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-011 - Insecure recommended production configuration
+  # ============================================================
+
+  - id: FS-011
+    description: >
+      A configuration recommended for production is
+      independently established to be insecure.
+      The classification does not establish suitability.
+
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: configuration, value: explicitly-insecure-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-012 - Custom configuration
+  # ============================================================
+
+  - id: FS-012
+    facts:
+      - { type: configuration, value: custom-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-013 - Externally managed with retained responsibility
+  # ============================================================
+
+  - id: FS-013
+    facts:
+      - { type: configuration, value: externally-managed-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-014 - Externally managed with delegated responsibility
+  # ============================================================
+
+  - id: FS-014
+    description: >
+      The specific authentication responsibility has
+      been established to be outside the evaluated
+      component's responsibility boundary.
+
+    facts:
+      - { type: configuration, value: externally-managed-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "false" }
+
+  # ============================================================
+  # FS-015 - Externally managed with unresolved responsibility
+  # ============================================================
+
+  - id: FS-015
+    facts:
+      - { type: configuration, value: externally-managed-configuration, state: "true" }
+      - { type: responsibility, value: authentication-attempt-processing, state: unknown }
+
+  # ============================================================
+  # FS-016 - Unknown configuration classification
+  # ============================================================
+
+  - id: FS-016
+    facts:
+      - { type: configuration, value: default-configuration, state: unknown }
+      - { type: configuration, value: recommended-production-configuration, state: unknown }
+      - { type: configuration, value: development-configuration, state: unknown }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+  # ============================================================
+  # FS-017 - Missing configuration facts
+  # ============================================================
+
+  - id: FS-017
+    facts: []
+
+  # ============================================================
+  # FS-018 - Effective JWT configuration
+  # ============================================================
+
+  - id: FS-018
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: mechanism, value: jwt, state: "true" }
+      - { type: mechanism, value: opaque-token, state: "false" }
+
+  # ============================================================
+  # FS-019 - Effective opaque token configuration
+  # ============================================================
+
+  - id: FS-019
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: mechanism, value: jwt, state: "false" }
+      - { type: mechanism, value: opaque-token, state: "true" }
+
+  # ============================================================
+  # FS-020 - Multiple effective mechanisms
+  # ============================================================
+
+  - id: FS-020
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: mechanism, value: jwt, state: "true" }
+      - { type: mechanism, value: opaque-token, state: "true" }
+
+  # ============================================================
+  # FS-021 - Unresolved effective mechanism
+  # ============================================================
+
+  - id: FS-021
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: mechanism, value: jwt, state: unknown }
+
+  # ============================================================
+  # FS-022 - JWT enabled outside production
+  # ============================================================
+
+  - id: FS-022
+    facts:
+      - { type: configuration, value: development-configuration, state: "true" }
+      - { type: configuration, value: recommended-production-configuration, state: "false" }
+      - { type: mechanism, value: jwt, state: "true" }
+
+  # ============================================================
+  # FS-023 - Required but absent production capability
+  # ============================================================
+
+  - id: FS-023
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: required-capability, value: password-authentication, state: "true" }
+      - { type: implemented-capability, value: password-authentication, state: "false" }
+
+  # ============================================================
+  # FS-024 - Optional implemented production capability
+  # ============================================================
+
+  - id: FS-024
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: "true" }
+      - { type: required-capability, value: password-authentication, state: "false" }
+      - { type: implemented-capability, value: password-authentication, state: "true" }
+
+  # ============================================================
+  # FS-025 - Known mechanism with unknown configuration
+  # ============================================================
+
+  - id: FS-025
+    facts:
+      - { type: configuration, value: recommended-production-configuration, state: unknown }
+      - { type: mechanism, value: jwt, state: "true" }
+
+  # ============================================================
+  # FS-026 - Confirmed non-development configuration
+  # ============================================================
+
+  - id: FS-026
+    facts:
+      - { type: configuration, value: development-configuration, state: "false" }
+
+  # ============================================================
+  # FS-027 - Available but disabled mechanism
+  # ============================================================
+
+  - id: FS-027
+    description: >
+      The product supports JWT in another configuration,
+      but JWT is confirmed disabled and unused within
+      the evaluated configuration.
+
+    facts:
+      - { type: mechanism, value: jwt, state: "false" }
+      - { type: mechanism, value: opaque-token, state: "true" }
+
+  # ============================================================
+  # FS-028 - Conflicting configuration classification
+  # ============================================================
+
+  - id: FS-028
+    facts:
+      - { type: configuration, value: default-configuration, state: "true" }
+      - { type: configuration, value: default-configuration, state: "false" }
+      - { type: responsibility, value: authentication-attempt-processing, state: "true" }
+
+vectors:
+
+  # ============================================================
+  # Default and production configurations
+  # ============================================================
+
+  - id: TV-APP-190
+    title: Default configuration activates default criterion
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-191
+    title: Default configuration need not be recommended for production
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-002
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-192
+    title: Production configuration activates production criterion
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-002
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-193
+    title: Production configuration need not be the default
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  # ============================================================
+  # Overlapping configuration conditions
+  # ============================================================
+
+  - id: TV-APP-194
+    title: Overlapping configuration activates default criterion
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-195
+    title: Overlapping configuration activates production criterion
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-002
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-196
+    title: Overlapping configuration activates external management criterion
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-010
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-197
+    title: Default and production conditions may both be true
+    fact_set: FS-003
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-011
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-198
+    title: Default alone satisfies default or production condition
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-012
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-199
+    title: Production alone satisfies default or production condition
+    fact_set: FS-002
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-012
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-200
+    title: Default alone does not satisfy default and production condition
+    fact_set: FS-001
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-011
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  # ============================================================
+  # Supported alternative configurations
+  # ============================================================
+
+  - id: TV-APP-201
+    title: Supported alternative activates alternative criterion
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-003
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-202
+    title: Alternative configuration may be neither default nor production
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-012
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-203
+    title: Alternative configuration retains security responsibility
+    fact_set: FS-004
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Development and test configurations
+  # ============================================================
+
+  - id: TV-APP-204
+    title: Development configuration activates development criterion
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-004
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-205
+    title: Development configuration excludes production-specific criterion
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-002
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-206
+    title: Development label does not remove applicable responsibility
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-207
+    title: Test configuration activates test criterion
+    fact_set: FS-006
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-005
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-208
+    title: Test configuration may also be a development configuration
+    fact_set: FS-006
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-004
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-209
+    title: Test label does not remove applicable responsibility
+    fact_set: FS-006
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Experimental and legacy configurations
+  # ============================================================
+
+  - id: TV-APP-210
+    title: Experimental configuration activates experimental criterion
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-006
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-211
+    title: Experimental configuration may be a supported alternative
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-003
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-212
+    title: Experimental status does not remove security responsibility
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-213
+    title: Legacy configuration activates legacy criterion
+    fact_set: FS-008
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-007
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-214
+    title: Legacy configuration may remain a supported alternative
+    fact_set: FS-008
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-003
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-215
+    title: Legacy status does not remove security responsibility
+    fact_set: FS-008
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Explicitly insecure configurations
+  # ============================================================
+
+  - id: TV-APP-216
+    title: Explicitly insecure configuration activates relevant criterion
+    fact_set: FS-009
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-008
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-217
+    title: Explicitly insecure configuration may be development-only
+    fact_set: FS-009
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-004
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-218
+    title: Insecure classification does not exempt applicable requirements
+    fact_set: FS-009
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-219
+    title: Insecure default remains subject to default assessment
+    fact_set: FS-010
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-220
+    title: Default status does not negate insecure classification
+    fact_set: FS-010
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-008
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-221
+    title: Insecure production recommendation remains subject to assessment
+    fact_set: FS-011
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-002
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-222
+    title: Production recommendation does not negate insecure classification
+    fact_set: FS-011
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-008
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-223
+    title: Insecure production recommendation retains security responsibility
+    fact_set: FS-011
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Custom and externally managed configurations
+  # ============================================================
+
+  - id: TV-APP-224
+    title: Custom configuration activates custom criterion
+    fact_set: FS-012
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-009
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-225
+    title: Custom configuration retains established responsibility
+    fact_set: FS-012
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-226
+    title: External management activates external management criterion
+    fact_set: FS-013
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-010
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-227
+    title: External management does not automatically delegate responsibility
+    fact_set: FS-013
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-020
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-228
+    title: Confirmed responsibility delegation excludes component-specific criterion
+    fact_set: FS-014
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-020
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-229
+    title: Delegation does not remove external management classification
+    fact_set: FS-014
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-010
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-230
+    title: Unknown delegation leaves responsibility criterion unresolved
+    fact_set: FS-015
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-020
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Unknown and missing configuration classifications
+  # ============================================================
+
+  - id: TV-APP-231
+    title: Unknown default classification remains unresolved
+    fact_set: FS-016
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-232
+    title: Unknown production classification remains unresolved
+    fact_set: FS-016
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-002
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-233
+    title: Unknown configuration does not remove known responsibility
+    fact_set: FS-016
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-234
+    title: Missing configuration fact does not establish absence
+    fact_set: FS-017
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-235
+    title: Missing development fact does not establish non-development
+    fact_set: FS-017
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-013
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-236
+    title: Unknown development fact remains unknown under negation
+    fact_set: FS-016
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-013
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-237
+    title: Confirmed non-development condition resolves under negation
+    fact_set: FS-026
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-013
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-238
+    title: Confirmed development condition resolves negatively under negation
+    fact_set: FS-005
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-013
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  # ============================================================
+  # Effective mechanism selection
+  # ============================================================
+
+  - id: TV-APP-239
+    title: Effective JWT mechanism activates JWT-specific criterion
+    fact_set: FS-018
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-015
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-240
+    title: Absent opaque token mechanism excludes mechanism-specific criterion
+    fact_set: FS-018
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-016
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-241
+    title: Effective opaque token mechanism activates its criterion
+    fact_set: FS-019
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-016
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-242
+    title: Absent JWT mechanism excludes JWT-specific criterion
+    fact_set: FS-019
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-015
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-243
+    title: Multiple mechanisms may activate JWT-specific assessment
+    fact_set: FS-020
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-015
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-244
+    title: Multiple mechanisms may activate opaque token-specific assessment
+    fact_set: FS-020
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-016
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-245
+    title: Unknown effective mechanism leaves mechanism criterion unresolved
+    fact_set: FS-021
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-015
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-246
+    title: Product-wide support does not establish effective mechanism presence
+    fact_set: FS-027
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-015
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  # ============================================================
+  # Combined configuration and mechanism conditions
+  # ============================================================
+
+  - id: TV-APP-247
+    title: Production JWT activates combined criterion
+    fact_set: FS-018
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-017
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-248
+    title: Production without JWT excludes combined criterion
+    fact_set: FS-019
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-017
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-249
+    title: Development JWT does not activate production-specific criterion
+    fact_set: FS-022
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-017
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-250
+    title: Development JWT remains subject to general JWT criterion
+    fact_set: FS-022
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-015
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-251
+    title: Unknown mechanism leaves production JWT criterion unresolved
+    fact_set: FS-021
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-017
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-252
+    title: Known JWT does not establish production classification
+    fact_set: FS-025
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-017
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  # ============================================================
+  # Configuration-specific capability conditions
+  # ============================================================
+
+  - id: TV-APP-253
+    title: Required production capability remains applicable when absent
+    fact_set: FS-023
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-018
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-254
+    title: Absent production implementation excludes implementation-specific quality
+    fact_set: FS-023
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-019
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-255
+    title: Optional production capability does not activate requirement-only criterion
+    fact_set: FS-024
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-018
+    expected: { logical_result: "false", applicability: not-applicable }
+
+  - id: TV-APP-256
+    title: Optional production implementation activates implementation quality
+    fact_set: FS-024
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-019
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Conflicting configuration facts
+  # ============================================================
+
+  - id: TV-APP-257
+    title: Conflicting classification remains unresolved
+    fact_set: FS-028
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-001
+    expected: { logical_result: unknown, applicability: undetermined }
+
+  - id: TV-APP-258
+    title: Configuration conflict does not remove independent responsibility
+    fact_set: FS-028
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-014
+    expected: { logical_result: "true", applicability: applicable }
+
+  # ============================================================
+  # Universal requirements
+  # ============================================================
+
+  - id: TV-APP-259
+    title: Universal criterion applies without configuration facts
+    fact_set: FS-017
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-021
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-260
+    title: Explicitly insecure configuration does not exempt universal criterion
+    fact_set: FS-009
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-021
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-261
+    title: Experimental configuration does not exempt universal criterion
+    fact_set: FS-007
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-021
+    expected: { logical_result: "true", applicability: applicable }
+
+  - id: TV-APP-262
+    title: Custom configuration does not exempt universal criterion
+    fact_set: FS-012
+    scope: SCOPE-001
+    criterion_fixture: FIX-CFG-021
+    expected: { logical_result: "true", applicability: applicable }

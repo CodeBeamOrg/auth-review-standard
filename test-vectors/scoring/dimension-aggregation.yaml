@@ -1,0 +1,838 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-DIMENSION-AGGREGATION
+
+title: Dimension Aggregation
+
+description: >
+  Reference test vectors for Capability, Quality,
+  and Experience aggregation, dimension independence,
+  applicability normalization, verification coverage,
+  and uncertainty propagation.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Default dimension weights:
+#
+# Capability: 35%
+# Quality:    45%
+# Experience: 20%
+#
+# Dimension weights are normalized only across
+# confirmed applicable dimensions.
+#
+# Applicable but unverified dimensions retain
+# their effective weights.
+#
+# Dimension scores represent observed scores
+# calculated from sufficiently evidenced criteria.
+#
+# Verification coverage is expressed on a
+# normalized scale from 0 to 100.
+#
+# Parent aggregation must account for verified
+# effective criterion weights, not merely average
+# observed dimension scores.
+#
+# A null score represents unassigned satisfaction.
+#
+# Published scores use one decimal place.
+# Intermediate calculations remain unrounded.
+#
+# Dimension fixtures are synthetic summaries.
+# They do not establish criterion satisfaction.
+
+vectors:
+
+  # ============================================================
+  # Default dimension aggregation
+  # ============================================================
+
+  - id: TV-SCR-151
+    title: All dimensions fully satisfied
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      effective_weights:
+        capability: 0.35
+        quality: 0.45
+        experience: 0.20
+      observed_score: 100
+      weighted_verification_coverage: 100
+      lower_bound: 100
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-152
+    title: All dimensions completely unsatisfied
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 0, coverage: 100 }
+        quality: { applicability: applicable, score: 0, coverage: 100 }
+        experience: { applicability: applicable, score: 0, coverage: 100 }
+    expected:
+      observed_score: 0
+      weighted_verification_coverage: 100
+      lower_bound: 0
+      upper_bound: 0
+      formatted_score: "0.0"
+
+  - id: TV-SCR-153
+    title: Apply default dimension weights
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 75, coverage: 100 }
+        experience: { applicability: applicable, score: 50, coverage: 100 }
+    expected:
+      observed_score: 78.75
+      weighted_verification_coverage: 100
+      formatted_score: "78.8"
+
+  - id: TV-SCR-154
+    title: Quality has greater influence than Capability
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 50, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 75, coverage: 100 }
+    expected:
+      observed_score: 77.5
+      formatted_score: "77.5"
+
+  - id: TV-SCR-155
+    title: Equal dimension scores preserve their common value
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 75, coverage: 100 }
+        quality: { applicability: applicable, score: 75, coverage: 100 }
+        experience: { applicability: applicable, score: 75, coverage: 100 }
+    expected:
+      observed_score: 75
+      formatted_score: "75.0"
+
+  # ============================================================
+  # Dimension independence
+  # ============================================================
+
+  - id: TV-SCR-156
+    title: Full Capability does not imply Quality satisfaction
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 0, coverage: 100 }
+        experience: { applicability: applicable, score: 0, coverage: 100 }
+    expected:
+      dimension_scores:
+        capability: 100
+        quality: 0
+        experience: 0
+      observed_score: 35
+      formatted_score: "35.0"
+
+  - id: TV-SCR-157
+    title: Full Quality does not imply Capability satisfaction
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 0, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 0, coverage: 100 }
+    expected:
+      dimension_scores:
+        capability: 0
+        quality: 100
+        experience: 0
+      observed_score: 45
+      formatted_score: "45.0"
+
+  - id: TV-SCR-158
+    title: Full Experience does not imply technical satisfaction
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 0, coverage: 100 }
+        quality: { applicability: applicable, score: 0, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      dimension_scores:
+        capability: 0
+        quality: 0
+        experience: 100
+      observed_score: 20
+      formatted_score: "20.0"
+
+  - id: TV-SCR-159
+    title: Quality deficiency does not automatically modify other scores
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 25, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      dimension_scores:
+        capability: 100
+        quality: 25
+        experience: 100
+      observed_score: 66.25
+      formatted_score: "66.3"
+
+  - id: TV-SCR-160
+    title: Limited Capability does not automatically reduce Quality
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 25, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      dimension_scores:
+        capability: 25
+        quality: 100
+        experience: 100
+      observed_score: 73.75
+      formatted_score: "73.8"
+
+  - id: TV-SCR-161
+    title: Poor Experience does not automatically reduce technical scores
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 0, coverage: 100 }
+    expected:
+      dimension_scores:
+        capability: 100
+        quality: 100
+        experience: 0
+      observed_score: 80
+      formatted_score: "80.0"
+
+  # ============================================================
+  # Relative dimension influence
+  # ============================================================
+
+  - id: TV-SCR-162
+    title: Ten-point Capability reduction contributes 3.5 points
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 90, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      observed_score: 96.5
+      formatted_score: "96.5"
+
+  - id: TV-SCR-163
+    title: Ten-point Quality reduction contributes 4.5 points
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 90, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      observed_score: 95.5
+      formatted_score: "95.5"
+
+  - id: TV-SCR-164
+    title: Ten-point Experience reduction contributes 2 points
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 90, coverage: 100 }
+    expected:
+      observed_score: 98
+      formatted_score: "98.0"
+
+  # ============================================================
+  # Confirmed dimension inapplicability
+  # ============================================================
+
+  - id: TV-SCR-165
+    title: Normalize Capability and Quality when Experience is inapplicable
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 50, coverage: 100 }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      effective_weights:
+        capability: 0.4375
+        quality: 0.5625
+        experience: 0
+      observed_score: 71.875
+      weighted_verification_coverage: 100
+      formatted_score: "71.9"
+
+  - id: TV-SCR-166
+    title: Normalize Capability and Experience when Quality is inapplicable
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: not-applicable, score: null, coverage: null }
+        experience: { applicability: applicable, score: 50, coverage: 100 }
+    expected:
+      effective_weights:
+        capability: { numerator: 7, denominator: 11 }
+        quality: 0
+        experience: { numerator: 4, denominator: 11 }
+      observed_score:
+        numerator: 900
+        denominator: 11
+      formatted_score: "81.8"
+
+  - id: TV-SCR-167
+    title: Normalize Quality and Experience when Capability is inapplicable
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: not-applicable, score: null, coverage: null }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 50, coverage: 100 }
+    expected:
+      effective_weights:
+        capability: 0
+        quality: { numerator: 9, denominator: 13 }
+        experience: { numerator: 4, denominator: 13 }
+      observed_score:
+        numerator: 1100
+        denominator: 13
+      formatted_score: "84.6"
+
+  - id: TV-SCR-168
+    title: Single applicable Capability dimension receives full weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 75, coverage: 100 }
+        quality: { applicability: not-applicable, score: null, coverage: null }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      effective_weights:
+        capability: 1
+        quality: 0
+        experience: 0
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-169
+    title: Single applicable Quality dimension receives full weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: not-applicable, score: null, coverage: null }
+        quality: { applicability: applicable, score: 75, coverage: 100 }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      effective_weights:
+        capability: 0
+        quality: 1
+        experience: 0
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-170
+    title: Single applicable Experience dimension receives full weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: not-applicable, score: null, coverage: null }
+        quality: { applicability: not-applicable, score: null, coverage: null }
+        experience: { applicability: applicable, score: 75, coverage: 100 }
+    expected:
+      effective_weights:
+        capability: 0
+        quality: 0
+        experience: 1
+      observed_score: 75
+      formatted_score: "75.0"
+
+  - id: TV-SCR-171
+    title: Entirely inapplicable domain has no numerical score
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: not-applicable, score: null, coverage: null }
+        quality: { applicability: not-applicable, score: null, coverage: null }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      applicability: not-applicable
+      effective_weights:
+        capability: 0
+        quality: 0
+        experience: 0
+      observed_score: null
+      weighted_verification_coverage: null
+      lower_bound: null
+      upper_bound: null
+      formatted_score: null
+
+  # ============================================================
+  # Entirely unverified dimensions
+  # ============================================================
+
+  - id: TV-SCR-172
+    title: Unverified Capability retains its weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: null, coverage: 0 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      effective_weights:
+        capability: 0.35
+        quality: 0.45
+        experience: 0.20
+      observed_score: 100
+      weighted_verification_coverage: 65
+      lower_bound: 65
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-173
+    title: Unverified Quality retains its weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: null, coverage: 0 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 55
+      lower_bound: 55
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-174
+    title: Unverified Experience retains its weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: null, coverage: 0 }
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 80
+      lower_bound: 80
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-175
+    title: All applicable dimensions unverified produce no observed score
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: null, coverage: 0 }
+        quality: { applicability: applicable, score: null, coverage: 0 }
+        experience: { applicability: applicable, score: null, coverage: 0 }
+    expected:
+      observed_score: null
+      weighted_verification_coverage: 0
+      lower_bound: 0
+      upper_bound: 100
+      formatted_score: null
+
+  - id: TV-SCR-176
+    title: Confirmed zero and unknown Quality remain distinct
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 0, coverage: 100 }
+        quality: { applicability: applicable, score: null, coverage: 0 }
+        experience: { applicability: applicable, score: 0, coverage: 100 }
+    expected:
+      observed_score: 0
+      weighted_verification_coverage: 55
+      lower_bound: 0
+      upper_bound: 45
+      formatted_score: "0.0"
+
+  # ============================================================
+  # Partial dimension verification
+  # ============================================================
+
+  - id: TV-SCR-177
+    title: Partially verified Quality propagates uncertainty
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 50 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 77.5
+      lower_bound: 77.5
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-178
+    title: Aggregate observed scores using verified effective weights
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 50, coverage: 50 }
+        experience: { applicability: applicable, score: 75, coverage: 100 }
+    expected:
+      verified_effective_weights:
+        capability: 0.35
+        quality: 0.225
+        experience: 0.20
+      weighted_verification_coverage: 77.5
+      observed_score:
+        numerator: 2450
+        denominator: 31
+      lower_bound: 61.25
+      upper_bound: 83.75
+      formatted_score: "79.0"
+
+  - id: TV-SCR-179
+    title: Different dimension coverage values affect observed aggregation
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 50 }
+        quality: { applicability: applicable, score: 75, coverage: 80 }
+        experience: { applicability: applicable, score: 50, coverage: 25 }
+    expected:
+      verified_effective_weights:
+        capability: 0.175
+        quality: 0.36
+        experience: 0.05
+      weighted_verification_coverage: 58.5
+      observed_score:
+        numerator: 9400
+        denominator: 117
+      lower_bound: 47
+      upper_bound: 88.5
+      formatted_score: "80.3"
+
+  - id: TV-SCR-180
+    title: Equal partial coverage preserves relative dimension proportions
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 50 }
+        quality: { applicability: applicable, score: 75, coverage: 50 }
+        experience: { applicability: applicable, score: 50, coverage: 50 }
+    expected:
+      weighted_verification_coverage: 50
+      observed_score: 78.75
+      lower_bound: 39.375
+      upper_bound: 89.375
+      formatted_score: "78.8"
+
+  - id: TV-SCR-181
+    title: Verified zero Quality contributes to denominator
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 0, coverage: 50 }
+        experience: { applicability: applicable, score: null, coverage: 0 }
+    expected:
+      weighted_verification_coverage: 57.5
+      observed_score:
+        numerator: 1400
+        denominator: 23
+      lower_bound: 35
+      upper_bound: 77.5
+      formatted_score: "60.9"
+
+  # ============================================================
+  # Combined applicability and verification
+  # ============================================================
+
+  - id: TV-SCR-182
+    title: Normalize applicability before verification aggregation
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 50, coverage: 50 }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      effective_weights:
+        capability: 0.4375
+        quality: 0.5625
+        experience: 0
+      weighted_verification_coverage: 71.875
+      observed_score:
+        numerator: 1850
+        denominator: 23
+      lower_bound: 57.8125
+      upper_bound: 85.9375
+      formatted_score: "80.4"
+
+  - id: TV-SCR-183
+    title: Inapplicable Experience does not remove unknown Quality weight
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: null, coverage: 0 }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      effective_weights:
+        capability: 0.4375
+        quality: 0.5625
+        experience: 0
+      observed_score: 100
+      weighted_verification_coverage: 43.75
+      lower_bound: 43.75
+      upper_bound: 100
+      formatted_score: "100.0"
+
+  - id: TV-SCR-184
+    title: Single applicable but unverified dimension remains unknown
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: not-applicable, score: null, coverage: null }
+        quality: { applicability: applicable, score: null, coverage: 0 }
+        experience: { applicability: not-applicable, score: null, coverage: null }
+    expected:
+      effective_weights:
+        capability: 0
+        quality: 1
+        experience: 0
+      observed_score: null
+      weighted_verification_coverage: 0
+      lower_bound: 0
+      upper_bound: 100
+      formatted_score: null
+
+  # ============================================================
+  # Undetermined dimension applicability
+  # ============================================================
+
+  - id: TV-SCR-185
+    title: Undetermined Capability prevents final weight normalization
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: undetermined, score: null, coverage: null }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  - id: TV-SCR-186
+    title: Undetermined Quality cannot be excluded
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: undetermined, score: null, coverage: null }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  - id: TV-SCR-187
+    title: Undetermined Experience cannot be excluded
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: undetermined, score: null, coverage: null }
+    expected:
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  - id: TV-SCR-188
+    title: All dimensions undetermined do not establish inapplicability
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: undetermined, score: null, coverage: null }
+        quality: { applicability: undetermined, score: null, coverage: null }
+        experience: { applicability: undetermined, score: null, coverage: null }
+    expected:
+      applicability: undetermined
+      weight_resolution: undetermined
+      final_effective_weights: null
+      unconditional_score_available: false
+
+  # ============================================================
+  # Dimension input validation
+  # ============================================================
+
+  - id: TV-SCR-189
+    title: Inapplicable dimension must not carry a score
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: not-applicable, score: 0, coverage: null }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: score-on-inapplicable-dimension
+
+  - id: TV-SCR-190
+    title: Undetermined dimension must not carry a score
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: undetermined, score: 100, coverage: null }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: unresolved-applicability
+
+  - id: TV-SCR-191
+    title: Zero verification coverage cannot support observed score
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 0 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: inconsistent-verification-coverage
+
+  - id: TV-SCR-192
+    title: Positive scoring verification coverage requires observed score
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: null, coverage: 50 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: inconsistent-verification-coverage
+
+  - id: TV-SCR-193
+    title: Verification coverage cannot exceed one hundred
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 101 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: coverage-out-of-range
+
+  - id: TV-SCR-194
+    title: Verification coverage cannot be negative
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: null, coverage: -1 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: coverage-out-of-range
+
+  - id: TV-SCR-195
+    title: Missing dimension is not implicitly inapplicable
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: missing-dimension
+
+  - id: TV-SCR-196
+    title: Unknown dimension cannot participate in technical aggregation
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+        popularity: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: unsupported-dimension
+
+  - id: TV-SCR-197
+    title: Dimension score cannot exceed normalized scale
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 101, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-198
+    title: Dimension score cannot be negative
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: -1, coverage: 100 }
+        quality: { applicability: applicable, score: 100, coverage: 100 }
+        experience: { applicability: applicable, score: 100, coverage: 100 }
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  # ============================================================
+  # Numerical precision
+  # ============================================================
+
+  - id: TV-SCR-199
+    title: Preserve fractional dimension scores during aggregation
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 93.42, coverage: 100 }
+        quality: { applicability: applicable, score: 91.76, coverage: 100 }
+        experience: { applicability: applicable, score: 87.35, coverage: 100 }
+    expected:
+      observed_score: 91.459
+      weighted_verification_coverage: 100
+      formatted_score: "91.5"
+
+  - id: TV-SCR-200
+    title: Preserve exact midpoint during dimension aggregation
+    kind: dimension-aggregation
+    input:
+      dimensions:
+        capability: { applicability: applicable, score: 100, coverage: 100 }
+        quality: { applicability: applicable, score: 75, coverage: 100 }
+        experience: { applicability: applicable, score: 50, coverage: 100 }
+    expected:
+      observed_score: 78.75
+      formatted_score: "78.8"

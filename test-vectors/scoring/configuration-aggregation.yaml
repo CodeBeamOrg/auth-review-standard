@@ -1,0 +1,967 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-CONFIGURATION-AGGREGATION
+
+title: Configuration Aggregation
+
+description: >
+  Reference test vectors for criterion-level aggregation
+  across configuration-specific evaluation instances,
+  applicability boundaries, uncertainty preservation,
+  and independent configuration reporting.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# Supported aggregation models:
+#
+# single-instance
+# minimum-satisfaction
+# separate-results
+#
+# Instance selection must be established independently
+# of satisfaction scores.
+#
+# Not Applicable instances do not participate in
+# satisfaction aggregation.
+#
+# Applicable but unverified instances must not be
+# silently excluded.
+#
+# Instance count does not increase criterion weight.
+#
+# Scores in these fixtures are normalized to 0-100.
+# A non-null instance score represents sufficiently
+# evidenced satisfaction.
+#
+# Mathematical score certainty and verification
+# completeness are independent properties.
+#
+# Published scores use one decimal place.
+
+vectors:
+
+  # ============================================================
+  # Single-instance aggregation
+  # ============================================================
+
+  - id: TV-SCR-201
+    title: Single applicable instance preserves its score
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 75
+      verification_complete: true
+      formatted_score: "75.0"
+
+  - id: TV-SCR-202
+    title: Single instance preserves confirmed zero
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances:
+        - { id: INS-A, applicability: applicable, score: 0 }
+    expected:
+      aggregate_score: 0
+      verification_complete: true
+      formatted_score: "0.0"
+
+  - id: TV-SCR-203
+    title: Unverified single instance remains unassigned
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances:
+        - { id: INS-A, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 100
+
+  - id: TV-SCR-204
+    title: Inapplicable single instance produces no score
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances:
+        - { id: INS-A, applicability: not-applicable, score: null }
+    expected:
+      applicability: not-applicable
+      aggregate_score: null
+      lower_bound: null
+      upper_bound: null
+
+  - id: TV-SCR-205
+    title: Unresolved single instance prevents final aggregation
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances:
+        - { id: INS-A, applicability: undetermined, score: null }
+    expected:
+      applicability: undetermined
+      aggregate_score: null
+      verification_complete: false
+
+  - id: TV-SCR-206
+    title: Single-instance aggregation rejects multiple instances
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 25 }
+    expected:
+      validation: invalid
+      error_category: invalid-instance-cardinality
+
+  - id: TV-SCR-207
+    title: Single-instance aggregation requires an instance
+    kind: configuration-aggregation
+    input:
+      aggregation: single-instance
+      instances: []
+    expected:
+      validation: invalid
+      error_category: invalid-instance-cardinality
+
+  # ============================================================
+  # Minimum satisfaction
+  # ============================================================
+
+  - id: TV-SCR-208
+    title: Minimum satisfaction selects lowest verified score
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+        - { id: INS-C, applicability: applicable, score: 50 }
+    expected:
+      aggregate_score: 50
+      limiting_instances: [INS-C]
+      verification_complete: true
+      lower_bound: 50
+      upper_bound: 50
+      formatted_score: "50.0"
+
+  - id: TV-SCR-209
+    title: Minimum satisfaction is independent of instance order
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-C, applicability: applicable, score: 50 }
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 50
+      limiting_instances: [INS-C]
+      verification_complete: true
+
+  - id: TV-SCR-210
+    title: Equal instance scores preserve their common value
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+        - { id: INS-C, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 75
+      limiting_instances: [INS-A, INS-B, INS-C]
+      verification_complete: true
+
+  - id: TV-SCR-211
+    title: Multiple limiting instances remain traceable
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 25 }
+        - { id: INS-B, applicability: applicable, score: 100 }
+        - { id: INS-C, applicability: applicable, score: 25 }
+    expected:
+      aggregate_score: 25
+      limiting_instances: [INS-A, INS-C]
+      verification_complete: true
+
+  - id: TV-SCR-212
+    title: Confirmed zero determines minimum satisfaction
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 0 }
+        - { id: INS-C, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 0
+      limiting_instances: [INS-B]
+      verification_complete: true
+      formatted_score: "0.0"
+
+  - id: TV-SCR-213
+    title: Fully satisfied configurations preserve maximum score
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 100 }
+        - { id: INS-C, applicability: applicable, score: 100 }
+    expected:
+      aggregate_score: 100
+      verification_complete: true
+      formatted_score: "100.0"
+
+  - id: TV-SCR-214
+    title: Minimum aggregation supports one applicable instance
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 50 }
+    expected:
+      aggregate_score: 50
+      limiting_instances: [INS-A]
+      verification_complete: true
+
+  # ============================================================
+  # Configuration classification independence
+  # ============================================================
+
+  - id: TV-SCR-215
+    title: Secure production does not compensate for deficient default
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - id: INS-A
+          configuration: default-configuration
+          applicability: applicable
+          score: 25
+        - id: INS-B
+          configuration: recommended-production-configuration
+          applicability: applicable
+          score: 100
+    expected:
+      aggregate_score: 25
+      limiting_instances: [INS-A]
+      verification_complete: true
+
+  - id: TV-SCR-216
+    title: Secure default does not compensate for deficient production
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - id: INS-A
+          configuration: default-configuration
+          applicability: applicable
+          score: 100
+        - id: INS-B
+          configuration: recommended-production-configuration
+          applicability: applicable
+          score: 25
+    expected:
+      aggregate_score: 25
+      limiting_instances: [INS-B]
+      verification_complete: true
+
+  - id: TV-SCR-217
+    title: Supported alternative deficiency remains visible
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - id: INS-A
+          configuration: default-configuration
+          applicability: applicable
+          score: 100
+        - id: INS-B
+          configuration: recommended-production-configuration
+          applicability: applicable
+          score: 100
+        - id: INS-C
+          configuration: supported-alternative-configuration
+          applicability: applicable
+          score: 50
+    expected:
+      aggregate_score: 50
+      limiting_instances: [INS-C]
+
+  - id: TV-SCR-218
+    title: Development label does not override established applicability
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - id: INS-A
+          configuration: recommended-production-configuration
+          applicability: applicable
+          score: 100
+        - id: INS-B
+          configuration: development-configuration
+          applicability: applicable
+          score: 25
+    expected:
+      aggregate_score: 25
+      limiting_instances: [INS-B]
+
+  - id: TV-SCR-219
+    title: Legitimately inapplicable development instance is excluded
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - id: INS-A
+          configuration: recommended-production-configuration
+          applicability: applicable
+          score: 100
+        - id: INS-B
+          configuration: development-configuration
+          applicability: not-applicable
+          score: null
+    expected:
+      aggregate_score: 100
+      limiting_instances: [INS-A]
+      excluded_instances: [INS-B]
+
+  # ============================================================
+  # Applicability boundaries
+  # ============================================================
+
+  - id: TV-SCR-220
+    title: Confirmed inapplicable instance does not reduce minimum
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: not-applicable, score: null }
+    expected:
+      aggregate_score: 75
+      excluded_instances: [INS-B]
+      verification_complete: true
+
+  - id: TV-SCR-221
+    title: All inapplicable instances produce no criterion score
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: not-applicable, score: null }
+        - { id: INS-B, applicability: not-applicable, score: null }
+    expected:
+      applicability: not-applicable
+      aggregate_score: null
+      lower_bound: null
+      upper_bound: null
+
+  - id: TV-SCR-222
+    title: Undetermined applicability prevents unconditional aggregation
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: undetermined, score: null }
+    expected:
+      applicability_resolution_complete: false
+      aggregate_score: null
+      unconditional_score_available: false
+
+  - id: TV-SCR-223
+    title: Inapplicable and undetermined instances remain distinct
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: not-applicable, score: null }
+        - { id: INS-B, applicability: undetermined, score: null }
+    expected:
+      applicability: undetermined
+      aggregate_score: null
+      applicability_resolution_complete: false
+
+  - id: TV-SCR-224
+    title: All unresolved instances do not establish inapplicability
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: undetermined, score: null }
+        - { id: INS-B, applicability: undetermined, score: null }
+    expected:
+      applicability: undetermined
+      aggregate_score: null
+      applicability_resolution_complete: false
+
+  # ============================================================
+  # Minimum satisfaction uncertainty
+  # ============================================================
+
+  - id: TV-SCR-225
+    title: Unknown instance prevents verified minimum assignment
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+        - { id: INS-C, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: 75
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 75
+
+  - id: TV-SCR-226
+    title: Fully satisfied known instances do not resolve unknown minimum
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: 100
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 100
+
+  - id: TV-SCR-227
+    title: Confirmed limited satisfaction restricts upper bound
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 25 }
+        - { id: INS-B, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: 25
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 25
+
+  - id: TV-SCR-228
+    title: All unverified instances preserve full uncertainty
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: null }
+        - { id: INS-B, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: null
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 100
+
+  - id: TV-SCR-229
+    title: Known zero determines mathematical minimum without completing verification
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 0 }
+        - { id: INS-B, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: 0
+      mathematically_determined_score: 0
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 0
+
+  - id: TV-SCR-230
+    title: Known zero does not resolve another instance applicability
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 0 }
+        - { id: INS-B, applicability: undetermined, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: 0
+      applicability_resolution_complete: false
+      verification_complete: false
+
+  - id: TV-SCR-231
+    title: Inapplicable instance does not remove remaining uncertainty
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 50 }
+        - { id: INS-B, applicability: not-applicable, score: null }
+        - { id: INS-C, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      observed_minimum: 50
+      excluded_instances: [INS-B]
+      verification_complete: false
+      lower_bound: 0
+      upper_bound: 50
+
+  - id: TV-SCR-232
+    title: Resolving unknown instance may preserve observed minimum
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 50 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 50
+      verification_complete: true
+      lower_bound: 50
+      upper_bound: 50
+
+  - id: TV-SCR-233
+    title: Resolving unknown instance may reduce observed minimum
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 50 }
+        - { id: INS-B, applicability: applicable, score: 25 }
+    expected:
+      aggregate_score: 25
+      limiting_instances: [INS-B]
+      verification_complete: true
+      lower_bound: 25
+      upper_bound: 25
+
+  # ============================================================
+  # Separate results
+  # ============================================================
+
+  - id: TV-SCR-234
+    title: Separate results preserve independent instance scores
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+        - { id: INS-C, applicability: applicable, score: 50 }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 100 }
+        INS-B: { applicability: applicable, score: 75 }
+        INS-C: { applicability: applicable, score: 50 }
+      verification_complete: true
+
+  - id: TV-SCR-235
+    title: Separate results do not implicitly calculate an average
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 0 }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 100 }
+        INS-B: { applicability: applicable, score: 0 }
+
+  - id: TV-SCR-236
+    title: Equal separate results do not imply scalar aggregation
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 75 }
+        INS-B: { applicability: applicable, score: 75 }
+
+  - id: TV-SCR-237
+    title: Single separate result remains independently reported
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 75 }
+
+  - id: TV-SCR-238
+    title: Separate results preserve unknown satisfaction
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 100 }
+        INS-B: { applicability: applicable, score: null }
+      verification_complete: false
+
+  - id: TV-SCR-239
+    title: Separate results preserve inapplicable instances
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: not-applicable, score: null }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 75 }
+        INS-B: { applicability: not-applicable, score: null }
+
+  - id: TV-SCR-240
+    title: Separate results preserve unresolved applicability
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: undetermined, score: null }
+    expected:
+      aggregate_score: null
+      result_type: separate-results
+      instance_results:
+        INS-A: { applicability: applicable, score: 100 }
+        INS-B: { applicability: undetermined, score: null }
+      applicability_resolution_complete: false
+
+  - id: TV-SCR-241
+    title: All inapplicable separate results produce no satisfaction score
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: not-applicable, score: null }
+        - { id: INS-B, applicability: not-applicable, score: null }
+    expected:
+      applicability: not-applicable
+      aggregate_score: null
+      instance_results:
+        INS-A: { applicability: not-applicable, score: null }
+        INS-B: { applicability: not-applicable, score: null }
+
+  # ============================================================
+  # Criterion weight independence
+  # ============================================================
+
+  - id: TV-SCR-242
+    title: Multiple instances do not multiply criterion weight
+    kind: criterion-weight-preservation
+    input:
+      criterion_weight: 0.2
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+        - { id: INS-C, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 75
+      effective_criterion_weight: 0.2
+      weighted_contribution: 15
+
+  - id: TV-SCR-243
+    title: Single instance preserves the same criterion weight
+    kind: criterion-weight-preservation
+    input:
+      criterion_weight: 0.2
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: 75
+      effective_criterion_weight: 0.2
+      weighted_contribution: 15
+
+  - id: TV-SCR-244
+    title: Multiple deficient instances do not multiply numerical penalty
+    kind: criterion-weight-preservation
+    input:
+      criterion_weight: 0.2
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 25 }
+        - { id: INS-B, applicability: applicable, score: 25 }
+        - { id: INS-C, applicability: applicable, score: 100 }
+    expected:
+      aggregate_score: 25
+      effective_criterion_weight: 0.2
+      weighted_contribution: 5
+      limiting_instances: [INS-A, INS-B]
+
+  - id: TV-SCR-245
+    title: Unverified aggregation retains criterion weight
+    kind: criterion-weight-preservation
+    input:
+      criterion_weight: 0.2
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 75 }
+        - { id: INS-B, applicability: applicable, score: null }
+    expected:
+      aggregate_score: null
+      effective_criterion_weight: 0.2
+      weighted_contribution: null
+      lower_contribution_bound: 0
+      upper_contribution_bound: 15
+
+  - id: TV-SCR-246
+    title: Separate results cannot independently create multiple contributions
+    kind: criterion-weight-preservation
+    input:
+      criterion_weight: 0.2
+      aggregation: separate-results
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 75 }
+    expected:
+      aggregate_score: null
+      effective_criterion_weight: 0.2
+      weighted_contribution: null
+      scalar_aggregation_available: false
+
+  # ============================================================
+  # Aggregation scope validation
+  # ============================================================
+
+  - id: TV-SCR-247
+    title: Single-instance aggregation is valid for assessment scope
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: assessment-scope
+        aggregation: single-instance
+    expected:
+      validation: valid
+
+  - id: TV-SCR-248
+    title: Minimum satisfaction supports all applicable configurations
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: all-applicable-configurations
+        aggregation: minimum-satisfaction
+    expected:
+      validation: valid
+
+  - id: TV-SCR-249
+    title: Separate results support selected configurations
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: selected-configurations
+        aggregation: separate-results
+        conditions:
+          - default-configuration
+          - recommended-production-configuration
+    expected:
+      validation: valid
+
+  - id: TV-SCR-250
+    title: Selected configuration scope requires declared conditions
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: selected-configurations
+        aggregation: minimum-satisfaction
+        conditions: []
+    expected:
+      validation: invalid
+      error_category: missing-configuration-conditions
+
+  - id: TV-SCR-251
+    title: Single-instance aggregation cannot cover all applicable configurations
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: all-applicable-configurations
+        aggregation: single-instance
+    expected:
+      validation: invalid
+      error_category: incompatible-aggregation-scope
+
+  - id: TV-SCR-252
+    title: Single-instance aggregation cannot use selected configuration scope
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: selected-configurations
+        aggregation: single-instance
+        conditions:
+          - recommended-production-configuration
+    expected:
+      validation: invalid
+      error_category: incompatible-aggregation-scope
+
+  - id: TV-SCR-253
+    title: Assessment scope does not accept selection conditions
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: assessment-scope
+        aggregation: minimum-satisfaction
+        conditions:
+          - default-configuration
+    expected:
+      validation: invalid
+      error_category: unexpected-configuration-conditions
+
+  - id: TV-SCR-254
+    title: All applicable configurations cannot be narrowed by selection conditions
+    kind: aggregation-policy-validation
+    input:
+      configuration:
+        scope: all-applicable-configurations
+        aggregation: minimum-satisfaction
+        conditions:
+          - recommended-production-configuration
+    expected:
+      validation: invalid
+      error_category: unexpected-configuration-conditions
+
+  # ============================================================
+  # Invalid aggregation inputs
+  # ============================================================
+
+  - id: TV-SCR-255
+    title: Average aggregation is not implicitly supported
+    kind: configuration-aggregation
+    input:
+      aggregation: average
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 25 }
+    expected:
+      validation: invalid
+      error_category: unsupported-aggregation-model
+
+  - id: TV-SCR-256
+    title: Best-instance aggregation is not supported
+    kind: configuration-aggregation
+    input:
+      aggregation: maximum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: applicable, score: 25 }
+    expected:
+      validation: invalid
+      error_category: unsupported-aggregation-model
+
+  - id: TV-SCR-257
+    title: Duplicate instance identifiers are invalid
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-A, applicability: applicable, score: 25 }
+    expected:
+      validation: invalid
+      error_category: duplicate-instance
+
+  - id: TV-SCR-258
+    title: Inapplicable instance cannot carry a score
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: not-applicable, score: 0 }
+    expected:
+      validation: invalid
+      error_category: score-on-inapplicable-criterion
+
+  - id: TV-SCR-259
+    title: Unresolved applicability cannot carry a score
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 100 }
+        - { id: INS-B, applicability: undetermined, score: 75 }
+    expected:
+      validation: invalid
+      error_category: unresolved-applicability
+
+  - id: TV-SCR-260
+    title: Instance score cannot exceed normalized scale
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: 101 }
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  - id: TV-SCR-261
+    title: Instance score cannot be negative
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances:
+        - { id: INS-A, applicability: applicable, score: -1 }
+    expected:
+      validation: invalid
+      error_category: score-out-of-range
+
+  # ============================================================
+  # Empty candidate sets
+  # ============================================================
+
+  - id: TV-SCR-262
+    title: Empty minimum aggregation cannot establish satisfaction
+    kind: configuration-aggregation
+    input:
+      aggregation: minimum-satisfaction
+      instances: []
+    expected:
+      aggregate_score: null
+      result_type: empty-candidate-set
+      lower_bound: null
+      upper_bound: null
+
+  - id: TV-SCR-263
+    title: Empty separate results preserve absence of candidates
+    kind: configuration-aggregation
+    input:
+      aggregation: separate-results
+      instances: []
+    expected:
+      aggregate_score: null
+      result_type: empty-candidate-set
+      instance_results: {}

@@ -1,0 +1,1190 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-SCR-COVERAGE-AND-UNCERTAINTY
+
+title: Coverage and Uncertainty
+
+description: >
+  Reference test vectors for assessment coverage,
+  applicability resolution, count-based and weighted
+  verification coverage, observed scores, uncertainty
+  bounds, and evidence-related scoring invariants.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+
+# All criterion identifiers are synthetic fixture identifiers.
+#
+# Criterion scores are normalized to the 0-100 scale.
+#
+# A non-null score represents sufficiently evidenced
+# satisfaction.
+#
+# Examined criteria may remain unverified.
+#
+# Confirmed zero is a verified satisfaction result.
+#
+# Relative weights are normalized across applicable
+# criteria when applicability is fully resolved.
+#
+# Not Applicable criteria do not contribute to scoring
+# or applicable criterion coverage denominators.
+#
+# Applicability resolution includes all candidate criteria.
+#
+# Unresolved applicability prevents unconditional
+# finalization of applicable criterion denominators.
+#
+# Unknown satisfaction must not be interpreted as zero.
+#
+# Uncertainty bounds are mathematical bounds,
+# not statistical confidence intervals.
+#
+# Published scores use one decimal place.
+# Published uncertainty bounds are rounded outward.
+#
+# Intermediate calculations remain unrounded.
+
+vectors:
+
+  # ============================================================
+  # Complete verification
+  # ============================================================
+
+  - id: TV-SCR-264
+    title: Fully verified maximum satisfaction
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: applicable, examined: true, score: 100 }
+    expected:
+      applicability_resolution_coverage: 100
+      assessment_coverage: 100
+      count_based_verification_coverage: 100
+      weighted_verification_coverage: 100
+      observed_score: 100
+      lower_bound: 100
+      upper_bound: 100
+
+  - id: TV-SCR-265
+    title: Fully verified non-satisfaction retains complete coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 0 }
+        - { id: B, applicability: applicable, examined: true, score: 0 }
+    expected:
+      applicability_resolution_coverage: 100
+      assessment_coverage: 100
+      count_based_verification_coverage: 100
+      weighted_verification_coverage: 100
+      observed_score: 0
+      lower_bound: 0
+      upper_bound: 0
+
+  - id: TV-SCR-266
+    title: Different verified scores do not reduce coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: applicable, examined: true, score: 25 }
+        - { id: C, applicability: applicable, examined: true, score: 0 }
+    expected:
+      assessment_coverage: 100
+      count_based_verification_coverage: 100
+      weighted_verification_coverage: 100
+      observed_score: { numerator: 125, denominator: 3 }
+      lower_bound: { numerator: 125, denominator: 3 }
+      upper_bound: { numerator: 125, denominator: 3 }
+      formatted_score: "41.7"
+
+  # ============================================================
+  # Assessment and verification independence
+  # ============================================================
+
+  - id: TV-SCR-267
+    title: Examined criterion may remain unverified
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: applicable, examined: true, score: null }
+    expected:
+      assessment_coverage: 100
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 50
+      observed_score: 100
+      lower_bound: 50
+      upper_bound: 100
+
+  - id: TV-SCR-268
+    title: Unexamined criterion reduces assessment coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: applicable, examined: false, score: null }
+    expected:
+      assessment_coverage: 50
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 50
+      observed_score: 100
+      lower_bound: 50
+      upper_bound: 100
+
+  - id: TV-SCR-269
+    title: All examined criteria may remain unverified
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: null }
+        - { id: B, applicability: applicable, examined: true, score: null }
+    expected:
+      assessment_coverage: 100
+      count_based_verification_coverage: 0
+      weighted_verification_coverage: 0
+      observed_score: null
+      lower_bound: 0
+      upper_bound: 100
+
+  - id: TV-SCR-270
+    title: No examination produces zero assessment coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: false, score: null }
+        - { id: B, applicability: applicable, examined: false, score: null }
+    expected:
+      assessment_coverage: 0
+      count_based_verification_coverage: 0
+      weighted_verification_coverage: 0
+      observed_score: null
+      lower_bound: 0
+      upper_bound: 100
+
+  - id: TV-SCR-271
+    title: Examination and verification use independent counts
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: applicable, examined: true, score: 50 }
+        - { id: C, applicability: applicable, examined: true, score: null }
+        - { id: D, applicability: applicable, examined: false, score: null }
+    expected:
+      applicable_count: 4
+      examined_count: 3
+      verified_count: 2
+      assessment_coverage: 75
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 50
+      observed_score: 75
+      lower_bound: 37.5
+      upper_bound: 87.5
+
+  # ============================================================
+  # Count-based and weighted coverage
+  # ============================================================
+
+  - id: TV-SCR-272
+    title: Equal weights produce equal verification coverage metrics
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: applicable, examined: true, score: null }
+    expected:
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 50
+
+  - id: TV-SCR-273
+    title: Verified high-weight criterion increases weighted coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100, weight: 9 }
+        - { id: B, applicability: applicable, examined: true, score: null, weight: 1 }
+    expected:
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 90
+      observed_score: 100
+      lower_bound: 90
+      upper_bound: 100
+
+  - id: TV-SCR-274
+    title: Unverified high-weight criterion reduces weighted coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100, weight: 1 }
+        - { id: B, applicability: applicable, examined: true, score: null, weight: 9 }
+    expected:
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 10
+      observed_score: 100
+      lower_bound: 10
+      upper_bound: 100
+
+  - id: TV-SCR-275
+    title: Verified zero contributes its full verification weight
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 0, weight: 9 }
+        - { id: B, applicability: applicable, examined: true, score: null, weight: 1 }
+    expected:
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 90
+      observed_score: 0
+      lower_bound: 0
+      upper_bound: 10
+
+  - id: TV-SCR-276
+    title: Coverage is independent of verified satisfaction values
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 25, weight: 3 }
+        - { id: B, applicability: applicable, examined: true, score: 75, weight: 2 }
+        - { id: C, applicability: applicable, examined: false, score: null, weight: 5 }
+    expected:
+      assessment_coverage: { numerator: 200, denominator: 3 }
+      count_based_verification_coverage: { numerator: 200, denominator: 3 }
+      weighted_verification_coverage: 50
+      observed_score: 45
+      lower_bound: 22.5
+      upper_bound: 72.5
+
+  # ============================================================
+  # Not Applicable handling
+  # ============================================================
+
+  - id: TV-SCR-277
+    title: Inapplicable criterion is excluded from applicable denominators
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 75 }
+        - { id: B, applicability: not-applicable, examined: false, score: null }
+    expected:
+      candidate_count: 2
+      applicable_count: 1
+      applicability_resolution_coverage: 100
+      assessment_coverage: 100
+      count_based_verification_coverage: 100
+      weighted_verification_coverage: 100
+      observed_score: 75
+      lower_bound: 75
+      upper_bound: 75
+
+  - id: TV-SCR-278
+    title: Inapplicable weight is removed before verification calculation
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100, weight: 2 }
+        - { id: B, applicability: not-applicable, examined: false, score: null, weight: 5 }
+        - { id: C, applicability: applicable, examined: true, score: null, weight: 3 }
+    expected:
+      applicability_resolution_coverage: 100
+      assessment_coverage: 100
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 40
+      observed_score: 100
+      lower_bound: 40
+      upper_bound: 100
+
+  - id: TV-SCR-279
+    title: All inapplicable criteria resolve scope without producing scores
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: not-applicable, examined: false, score: null }
+        - { id: B, applicability: not-applicable, examined: false, score: null }
+    expected:
+      candidate_count: 2
+      applicable_count: 0
+      applicability_resolution_coverage: 100
+      assessment_coverage: null
+      count_based_verification_coverage: null
+      weighted_verification_coverage: null
+      observed_score: null
+      lower_bound: null
+      upper_bound: null
+
+  - id: TV-SCR-280
+    title: Examining an inapplicable criterion does not inflate coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: false, score: null }
+        - { id: B, applicability: not-applicable, examined: true, score: null }
+    expected:
+      applicability_resolution_coverage: 100
+      assessment_coverage: 0
+      count_based_verification_coverage: 0
+      weighted_verification_coverage: 0
+      observed_score: null
+      lower_bound: 0
+      upper_bound: 100
+
+  # ============================================================
+  # Applicability resolution coverage
+  # ============================================================
+
+  - id: TV-SCR-281
+    title: Applicable and inapplicable decisions both resolve applicability
+    kind: applicability-resolution-coverage
+    input:
+      candidates:
+        - { id: A, applicability: applicable }
+        - { id: B, applicability: not-applicable }
+        - { id: C, applicability: undetermined }
+    expected:
+      candidate_count: 3
+      resolved_count: 2
+      unresolved_count: 1
+      applicability_resolution_coverage:
+        numerator: 200
+        denominator: 3
+      formatted_coverage: "66.7"
+
+  - id: TV-SCR-282
+    title: All applicable candidates produce complete resolution
+    kind: applicability-resolution-coverage
+    input:
+      candidates:
+        - { id: A, applicability: applicable }
+        - { id: B, applicability: applicable }
+    expected:
+      applicability_resolution_coverage: 100
+
+  - id: TV-SCR-283
+    title: All inapplicable candidates produce complete resolution
+    kind: applicability-resolution-coverage
+    input:
+      candidates:
+        - { id: A, applicability: not-applicable }
+        - { id: B, applicability: not-applicable }
+    expected:
+      applicability_resolution_coverage: 100
+
+  - id: TV-SCR-284
+    title: All undetermined candidates produce zero resolution coverage
+    kind: applicability-resolution-coverage
+    input:
+      candidates:
+        - { id: A, applicability: undetermined }
+        - { id: B, applicability: undetermined }
+    expected:
+      applicability_resolution_coverage: 0
+
+  - id: TV-SCR-285
+    title: Empty candidate set has no resolution denominator
+    kind: applicability-resolution-coverage
+    input:
+      candidates: []
+    expected:
+      candidate_count: 0
+      resolved_count: 0
+      applicability_resolution_coverage: null
+
+  - id: TV-SCR-286
+    title: Applicability resolution is count-based rather than weight-based
+    kind: applicability-resolution-coverage
+    input:
+      candidates:
+        - { id: A, applicability: applicable, weight: 99 }
+        - { id: B, applicability: undetermined, weight: 1 }
+    expected:
+      applicability_resolution_coverage: 50
+
+  # ============================================================
+  # Unresolved applicability
+  # ============================================================
+
+  - id: TV-SCR-287
+    title: Unknown applicability prevents unconditional score calculation
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: undetermined, examined: false, score: null }
+    expected:
+      applicability_resolution_coverage: 50
+      unconditional_score_available: false
+      final_weighted_verification_coverage: null
+      final_lower_bound: null
+      final_upper_bound: null
+
+  - id: TV-SCR-288
+    title: Examining unresolved criterion does not resolve applicability
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 75 }
+        - { id: B, applicability: undetermined, examined: true, score: null }
+    expected:
+      applicability_resolution_coverage: 50
+      unconditional_score_available: false
+
+  - id: TV-SCR-289
+    title: Unresolved low-weight criterion still prevents finalization
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100, weight: 99 }
+        - { id: B, applicability: undetermined, examined: false, score: null, weight: 1 }
+    expected:
+      applicability_resolution_coverage: 50
+      unconditional_score_available: false
+
+  - id: TV-SCR-290
+    title: Inapplicable and unresolved criteria do not establish empty applicability
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: not-applicable, examined: false, score: null }
+        - { id: B, applicability: undetermined, examined: false, score: null }
+    expected:
+      applicability_resolution_coverage: 50
+      unconditional_score_available: false
+      final_lower_bound: null
+      final_upper_bound: null
+
+  # ============================================================
+  # Conditional applicability scenarios
+  # ============================================================
+
+  - id: TV-SCR-291
+    title: Conditional scenarios preserve alternative applicability outcomes
+    kind: conditional-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: B, applicability: undetermined, examined: false, score: null }
+      scenarios:
+        - id: SCENARIO-A
+          assumptions:
+            B: not-applicable
+        - id: SCENARIO-B
+          assumptions:
+            B: applicable
+    expected:
+      unconditional_score_available: false
+      scenario_results:
+        SCENARIO-A:
+          observed_score: 100
+          weighted_verification_coverage: 100
+          lower_bound: 100
+          upper_bound: 100
+        SCENARIO-B:
+          observed_score: 100
+          weighted_verification_coverage: 50
+          lower_bound: 50
+          upper_bound: 100
+      conditional_envelope:
+        lower_bound: 50
+        upper_bound: 100
+      applicability_resolution_coverage: 50
+
+  - id: TV-SCR-292
+    title: Conditional assumptions do not resolve actual applicability
+    kind: conditional-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 75 }
+        - { id: B, applicability: undetermined, examined: false, score: null }
+      scenarios:
+        - id: SCENARIO-A
+          assumptions:
+            B: not-applicable
+        - id: SCENARIO-B
+          assumptions:
+            B: applicable
+    expected:
+      unconditional_score_available: false
+      scenario_results:
+        SCENARIO-A:
+          lower_bound: 75
+          upper_bound: 75
+        SCENARIO-B:
+          lower_bound: 37.5
+          upper_bound: 87.5
+      conditional_envelope:
+        lower_bound: 37.5
+        upper_bound: 87.5
+      applicability_resolution_coverage: 50
+
+  - id: TV-SCR-293
+    title: Conditional scenario cannot override confirmed applicability
+    kind: conditional-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 75 }
+      scenarios:
+        - id: SCENARIO-A
+          assumptions:
+            A: not-applicable
+    expected:
+      validation: invalid
+      error_category: conflicting-applicability-assumption
+
+  - id: TV-SCR-294
+    title: Scenario without applicable criteria has no numerical bounds
+    kind: conditional-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: undetermined, examined: false, score: null }
+      scenarios:
+        - id: SCENARIO-A
+          assumptions:
+            A: not-applicable
+        - id: SCENARIO-B
+          assumptions:
+            A: applicable
+    expected:
+      unconditional_score_available: false
+      scenario_results:
+        SCENARIO-A:
+          observed_score: null
+          lower_bound: null
+          upper_bound: null
+        SCENARIO-B:
+          observed_score: null
+          lower_bound: 0
+          upper_bound: 100
+      scoreless_scenarios: [SCENARIO-A]
+
+  # ============================================================
+  # Uncertainty boundaries
+  # ============================================================
+
+  - id: TV-SCR-295
+    title: Verified maximum with unknown criteria preserves lower uncertainty
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100, weight: 7 }
+        - { id: B, applicability: applicable, examined: true, score: null, weight: 3 }
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 70
+      lower_bound: 70
+      upper_bound: 100
+      uncertainty_width: 30
+
+  - id: TV-SCR-296
+    title: Verified minimum with unknown criteria preserves upper uncertainty
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 0, weight: 7 }
+        - { id: B, applicability: applicable, examined: true, score: null, weight: 3 }
+    expected:
+      observed_score: 0
+      weighted_verification_coverage: 70
+      lower_bound: 0
+      upper_bound: 30
+      uncertainty_width: 30
+
+  - id: TV-SCR-297
+    title: Intermediate observed score preserves both uncertainty bounds
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 75, weight: 7 }
+        - { id: B, applicability: applicable, examined: true, score: null, weight: 3 }
+    expected:
+      observed_score: 75
+      weighted_verification_coverage: 70
+      lower_bound: 52.5
+      upper_bound: 82.5
+      uncertainty_width: 30
+
+  - id: TV-SCR-298
+    title: Full verification collapses uncertainty interval
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 75, weight: 7 }
+        - { id: B, applicability: applicable, examined: true, score: 50, weight: 3 }
+    expected:
+      observed_score: 67.5
+      weighted_verification_coverage: 100
+      lower_bound: 67.5
+      upper_bound: 67.5
+      uncertainty_width: 0
+
+  - id: TV-SCR-299
+    title: No verified satisfaction preserves full uncertainty
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: null, weight: 7 }
+        - { id: B, applicability: applicable, examined: false, score: null, weight: 3 }
+    expected:
+      observed_score: null
+      weighted_verification_coverage: 0
+      lower_bound: 0
+      upper_bound: 100
+      uncertainty_width: 100
+
+  # ============================================================
+  # Evidence progression
+  # ============================================================
+
+  - id: TV-SCR-300
+    title: Additional positive evidence narrows uncertainty upward
+    kind: evidence-progression
+    input:
+      before:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 75 }
+          - { id: B, applicability: applicable, examined: true, score: null }
+      after:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 75 }
+          - { id: B, applicability: applicable, examined: true, score: 100 }
+    expected:
+      before:
+        observed_score: 75
+        weighted_verification_coverage: 50
+        lower_bound: 37.5
+        upper_bound: 87.5
+      after:
+        observed_score: 87.5
+        weighted_verification_coverage: 100
+        lower_bound: 87.5
+        upper_bound: 87.5
+      uncertainty_narrowed: true
+
+  - id: TV-SCR-301
+    title: Additional negative evidence narrows uncertainty downward
+    kind: evidence-progression
+    input:
+      before:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 75 }
+          - { id: B, applicability: applicable, examined: true, score: null }
+      after:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 75 }
+          - { id: B, applicability: applicable, examined: true, score: 0 }
+    expected:
+      before:
+        observed_score: 75
+        weighted_verification_coverage: 50
+        lower_bound: 37.5
+        upper_bound: 87.5
+      after:
+        observed_score: 37.5
+        weighted_verification_coverage: 100
+        lower_bound: 37.5
+        upper_bound: 37.5
+      uncertainty_narrowed: true
+
+  - id: TV-SCR-302
+    title: Additional examination without verification does not narrow uncertainty
+    kind: evidence-progression
+    input:
+      before:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 100 }
+          - { id: B, applicability: applicable, examined: false, score: null }
+      after:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 100 }
+          - { id: B, applicability: applicable, examined: true, score: null }
+    expected:
+      before:
+        assessment_coverage: 50
+        weighted_verification_coverage: 50
+        lower_bound: 50
+        upper_bound: 100
+      after:
+        assessment_coverage: 100
+        weighted_verification_coverage: 50
+        lower_bound: 50
+        upper_bound: 100
+      uncertainty_narrowed: false
+
+  - id: TV-SCR-303
+    title: Invalidated evidence may increase uncertainty
+    kind: evidence-progression
+    input:
+      before:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 100 }
+          - { id: B, applicability: applicable, examined: true, score: 75 }
+      after:
+        criteria:
+          - { id: A, applicability: applicable, examined: true, score: 100 }
+          - { id: B, applicability: applicable, examined: true, score: null }
+    expected:
+      before:
+        observed_score: 87.5
+        weighted_verification_coverage: 100
+        lower_bound: 87.5
+        upper_bound: 87.5
+      after:
+        observed_score: 100
+        weighted_verification_coverage: 50
+        lower_bound: 50
+        upper_bound: 100
+      uncertainty_increased: true
+
+  # ============================================================
+  # Evidence sufficiency and confidence
+  # ============================================================
+
+  - id: TV-SCR-304
+    title: Sufficient evidence supports assigned satisfaction
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      proposed_score: 75
+    expected:
+      score_assignment_allowed: true
+
+  - id: TV-SCR-305
+    title: Partial evidence does not independently support partial satisfaction
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: partial
+      proposed_score: 50
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  - id: TV-SCR-306
+    title: Insufficient evidence cannot support a zero score
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      proposed_score: 0
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  - id: TV-SCR-307
+    title: Unavailable evidence does not establish non-satisfaction
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: unavailable
+      proposed_score: 0
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  - id: TV-SCR-308
+    title: Unresolved material evidence conflict prevents score assignment
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: conflicting
+      proposed_score: 100
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  - id: TV-SCR-309
+    title: Sufficient evidence may establish complete non-satisfaction
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: sufficient
+      proposed_score: 0
+    expected:
+      score_assignment_allowed: true
+
+  - id: TV-SCR-310
+    title: Confidence is not a numerical score multiplier
+    kind: confidence-independence
+    input:
+      score: 75
+      evidence_sufficiency: sufficient
+      confidence: moderate
+    expected:
+      score: 75
+      confidence: moderate
+
+  - id: TV-SCR-311
+    title: High confidence does not increase assigned satisfaction
+    kind: confidence-independence
+    input:
+      score: 75
+      evidence_sufficiency: sufficient
+      confidence: high
+    expected:
+      score: 75
+      confidence: high
+
+  - id: TV-SCR-312
+    title: High confidence cannot replace sufficient evidence
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      evidence_sufficiency: insufficient
+      confidence: high
+      proposed_score: 100
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  # ============================================================
+  # Evidence source neutrality
+  # ============================================================
+
+  - id: TV-SCR-313
+    title: Source access does not independently modify verified score
+    kind: evidence-source-neutrality
+    input:
+      assessments:
+        - id: ASSESSMENT-A
+          source_access: available
+          evidence_sufficiency: sufficient
+          score: 75
+        - id: ASSESSMENT-B
+          source_access: unavailable
+          evidence_sufficiency: sufficient
+          score: 75
+    expected:
+      scores:
+        ASSESSMENT-A: 75
+        ASSESSMENT-B: 75
+
+  - id: TV-SCR-314
+    title: Unavailable source does not independently establish deficiency
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      source_access: unavailable
+      evidence_sufficiency: insufficient
+      proposed_score: 0
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  - id: TV-SCR-315
+    title: Available source does not independently establish satisfaction
+    kind: evidence-score-eligibility
+    input:
+      applicability: applicable
+      source_access: available
+      evidence_sufficiency: insufficient
+      proposed_score: 100
+    expected:
+      score_assignment_allowed: false
+      assigned_score: null
+
+  # ============================================================
+  # Numerical precision and outward rounding
+  # ============================================================
+
+  - id: TV-SCR-316
+    title: Round uncertainty lower bound downward
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 61.25
+      upper_bound: 83.75
+      decimal_places: 1
+    expected:
+      formatted_lower_bound: "61.2"
+      formatted_upper_bound: "83.8"
+
+  - id: TV-SCR-317
+    title: Preserve exact representable uncertainty boundaries
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 25.5
+      upper_bound: 75.5
+      decimal_places: 1
+    expected:
+      formatted_lower_bound: "25.5"
+      formatted_upper_bound: "75.5"
+
+  - id: TV-SCR-318
+    title: Outward rounding preserves narrow uncertainty interval
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 91.281
+      upper_bound: 91.289
+      decimal_places: 1
+    expected:
+      formatted_lower_bound: "91.2"
+      formatted_upper_bound: "91.3"
+
+  - id: TV-SCR-319
+    title: Repeating fractional bounds are rounded outward
+    kind: uncertainty-formatting
+    input:
+      lower_bound: { numerator: 100, denominator: 3 }
+      upper_bound: { numerator: 200, denominator: 3 }
+      decimal_places: 1
+    expected:
+      formatted_lower_bound: "33.3"
+      formatted_upper_bound: "66.7"
+
+  - id: TV-SCR-320
+    title: Maximum uncertainty preserves scale boundaries
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 0
+      upper_bound: 100
+      decimal_places: 1
+    expected:
+      formatted_lower_bound: "0.0"
+      formatted_upper_bound: "100.0"
+
+  - id: TV-SCR-321
+    title: Exact score may have wider displayed outward bounds
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 91.28
+      upper_bound: 91.28
+      decimal_places: 1
+    expected:
+      formatted_lower_bound: "91.2"
+      formatted_upper_bound: "91.3"
+      exact_uncertainty_width: 0
+
+  - id: TV-SCR-322
+    title: Rounded coverage does not establish complete verification
+    kind: coverage-formatting
+    input:
+      weighted_verification_coverage: 99.96
+      decimal_places: 1
+    expected:
+      formatted_coverage: "100.0"
+      verification_complete: false
+
+  # ============================================================
+  # Invalid coverage inputs
+  # ============================================================
+
+  - id: TV-SCR-323
+    title: Verified criterion must have been examined
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: false, score: 100 }
+    expected:
+      validation: invalid
+      error_category: verified-without-assessment
+
+  - id: TV-SCR-324
+    title: Inapplicable criterion cannot carry satisfaction
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: not-applicable, examined: true, score: 0 }
+    expected:
+      validation: invalid
+      error_category: score-on-inapplicable-criterion
+
+  - id: TV-SCR-325
+    title: Undetermined applicability cannot carry satisfaction
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: undetermined, examined: true, score: 75 }
+    expected:
+      validation: invalid
+      error_category: unresolved-applicability
+
+  - id: TV-SCR-326
+    title: Duplicate criterion records cannot inflate coverage
+    kind: coverage-and-uncertainty
+    input:
+      criteria:
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+        - { id: A, applicability: applicable, examined: true, score: 100 }
+    expected:
+      validation: invalid
+      error_category: duplicate-criterion
+
+  - id: TV-SCR-327
+    title: Empty criterion set produces no coverage or score
+    kind: coverage-and-uncertainty
+    input:
+      criteria: []
+    expected:
+      candidate_count: 0
+      applicable_count: 0
+      applicability_resolution_coverage: null
+      assessment_coverage: null
+      count_based_verification_coverage: null
+      weighted_verification_coverage: null
+      observed_score: null
+      lower_bound: null
+      upper_bound: null
+
+  - id: TV-SCR-328
+    title: Lower uncertainty bound cannot exceed upper bound
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 80
+      upper_bound: 60
+      decimal_places: 1
+    expected:
+      validation: invalid
+      error_category: invalid-uncertainty-interval
+
+  - id: TV-SCR-329
+    title: Uncertainty lower bound cannot be negative
+    kind: uncertainty-formatting
+    input:
+      lower_bound: -1
+      upper_bound: 75
+      decimal_places: 1
+    expected:
+      validation: invalid
+      error_category: bound-out-of-range
+
+  - id: TV-SCR-330
+    title: Uncertainty upper bound cannot exceed normalized scale
+    kind: uncertainty-formatting
+    input:
+      lower_bound: 25
+      upper_bound: 101
+      decimal_places: 1
+    expected:
+      validation: invalid
+      error_category: bound-out-of-range
+
+  # ============================================================
+  # Configuration-specific uncertainty bounds
+  # ============================================================
+
+  - id: TV-SCR-331
+    title: Verified configuration minimum constrains criterion uncertainty
+    kind: bounded-criterion-uncertainty
+    input:
+      criteria:
+        - id: A
+          weight: 0.8
+          applicability: applicable
+          examined: true
+          score: 100
+        - id: B
+          weight: 0.2
+          applicability: applicable
+          examined: true
+          score: null
+          satisfaction_bounds:
+            lower_bound: 0
+            upper_bound: 25
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 80
+      lower_bound: 80
+      upper_bound: 85
+      uncertainty_width: 5
+
+  - id: TV-SCR-332
+    title: Mathematically determined minimum does not establish verification
+    kind: bounded-criterion-uncertainty
+    input:
+      criteria:
+        - id: A
+          weight: 0.8
+          applicability: applicable
+          examined: true
+          score: 100
+        - id: B
+          weight: 0.2
+          applicability: applicable
+          examined: true
+          score: null
+          satisfaction_bounds:
+            lower_bound: 0
+            upper_bound: 0
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 80
+      lower_bound: 80
+      upper_bound: 80
+      uncertainty_width: 0
+      verification_complete: false
+
+  - id: TV-SCR-333
+    title: Bounded and unrestricted unknown satisfaction can coexist
+    kind: bounded-criterion-uncertainty
+    input:
+      criteria:
+        - id: A
+          weight: 0.5
+          applicability: applicable
+          examined: true
+          score: 100
+        - id: B
+          weight: 0.3
+          applicability: applicable
+          examined: true
+          score: null
+          satisfaction_bounds:
+            lower_bound: 0
+            upper_bound: 50
+        - id: C
+          weight: 0.2
+          applicability: applicable
+          examined: false
+          score: null
+    expected:
+      observed_score: 100
+      weighted_verification_coverage: 50
+      lower_bound: 50
+      upper_bound: 85
+      uncertainty_width: 35
+
+  - id: TV-SCR-334
+    title: Unverified bounded criterion retains its complete weight
+    kind: bounded-criterion-uncertainty
+    input:
+      criteria:
+        - id: A
+          weight: 0.4
+          applicability: applicable
+          examined: true
+          score: 75
+        - id: B
+          weight: 0.6
+          applicability: applicable
+          examined: true
+          score: null
+          satisfaction_bounds:
+            lower_bound: 0
+            upper_bound: 25
+    expected:
+      observed_score: 75
+      count_based_verification_coverage: 50
+      weighted_verification_coverage: 40
+      lower_bound: 30
+      upper_bound: 45
+      uncertainty_width: 15
+
+  - id: TV-SCR-335
+    title: Invalid criterion bounds cannot participate in aggregation
+    kind: bounded-criterion-uncertainty
+    input:
+      criteria:
+        - id: A
+          applicability: applicable
+          examined: true
+          score: null
+          satisfaction_bounds:
+            lower_bound: 75
+            upper_bound: 25
+    expected:
+      validation: invalid
+      error_category: invalid-uncertainty-interval

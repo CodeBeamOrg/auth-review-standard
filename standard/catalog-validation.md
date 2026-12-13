@@ -1818,8 +1818,8 @@ Scoring validation establishes consistency between catalog definitions and the g
 | Rule | Requirement | Severity |
 |---|---|---|
 | VAL-SCR-001 | Scoring models MUST use permitted assessment scales. | Error |
-| VAL-SCR-002 | Scoring weights MUST be finite and non-negative. | Error |
-| VAL-SCR-003 | Weight distributions MUST satisfy the applicable normalization requirements. | Error |
+| VAL-SCR-002 | Every relative weight assigned to an element participating in a numerical scoring hierarchy MUST be finite and strictly positive. Weighting configuration validity MUST be established before applicability filtering. | Error |
+| VAL-SCR-003 | Non-empty applicable sibling sets MUST normalize to a total effective sibling weight of 1. Empty applicable sibling sets MUST NOT be normalized. Invalid weighting configurations MUST NOT be repaired through applicability filtering, default substitution, or artificial weight assignment. | Error |
 | VAL-SCR-004 | A criterion MUST NOT contribute multiple times to the same primary aggregate. | Error |
 | VAL-SCR-005 | Unknown results MUST remain distinguishable from zero-valued results. | Error |
 | VAL-SCR-006 | Not Applicable results MUST NOT be treated as satisfied requirements. | Error |
@@ -1833,6 +1833,42 @@ Scoring validation establishes consistency between catalog definitions and the g
 Validation MUST distinguish criterion definitions from evaluated criterion results.
 
 Scoring rules that require assessment results are evaluated when those results are available.
+
+### 18.1. Weighting Configuration Integrity
+
+Validation MUST distinguish relative weights from normalized weights, verified weight, weighted score contributions, and criterion satisfaction scores.
+
+Relative weight validation MUST be performed against the governing weighting configuration before applicability-based exclusions are applied.
+
+Zero-valued relative weights MUST be rejected even where the corresponding element is confirmed as Not Applicable.
+
+A valid numerical score or weighted contribution of zero MUST NOT be rejected solely because relative weights are required to be strictly positive.
+
+For every non-empty applicable sibling set, validation MUST establish that the governing normalization denominator is strictly positive.
+
+An empty applicable sibling set MUST remain distinguishable from a non-empty sibling set with an invalid normalization denominator.
+
+Invalid weighting configurations MUST prevent publication of the affected numerical assessment result.
+
+Weighting configuration defects MUST NOT independently invalidate otherwise established security findings or Security Gate outcomes.
+
+### 18.2. Empty Inventory Integrity
+
+Validation MUST distinguish:
+
+- Empty candidate inventories.
+- Empty resolved applicable inventories.
+- Unresolved applicability inventories.
+- Non-empty applicable inventories without assigned scores.
+- Invalid weighting configurations.
+
+Coverage calculations MUST NOT divide by a zero denominator.
+
+An unavailable or Not Applicable numerical measurement MUST NOT be silently converted into zero or 100 percent.
+
+Applicability Resolution Coverage MUST remain independently evaluated from applicable scoring and verification coverage.
+
+These requirements MUST be applied according to the governing scoring and applicability specifications.
 
 ## 19. Scenario Validation
 

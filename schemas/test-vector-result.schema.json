@@ -325,11 +325,11 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
     },
     "canonicalKey": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])"
     },
     "dateTime": {
       "type": "string",
@@ -337,19 +337,19 @@
     },
     "suiteId": {
       "type": "string",
-      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$"
+      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*(?![\\s\\S])"
     },
     "vectorId": {
       "type": "string",
-      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-(?!0+$)[0-9]{3,}$"
+      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-(?!0+$)[0-9]{3,}(?![\\s\\S])"
     },
     "ruleId": {
       "type": "string",
-      "pattern": "^VAL-[A-Z][A-Z0-9]*-(?!0+$)[0-9]{3,}$"
+      "pattern": "^VAL-[A-Z][A-Z0-9]*-(?!0+$)[0-9]{3,}(?![\\s\\S])"
     },
     "jsonPointer": {
       "type": "string",
-      "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*(?![\\s\\S])"
     },
     "artifactIntegrity": {
       "type": "object",

@@ -269,7 +269,7 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
     },
     "domain": {
       "enum": [
@@ -292,11 +292,11 @@
     },
     "technicalCatalogId": {
       "type": "string",
-      "pattern": "^CAT-(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])$"
+      "pattern": "^CAT-(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])(?![\\s\\S])"
     },
     "productCatalogId": {
       "type": "string",
-      "pattern": "^CAT-PRA-(0[1-9]|[1-9][0-9])$"
+      "pattern": "^CAT-PRA-(0[1-9]|[1-9][0-9])(?![\\s\\S])"
     },
     "catalogId": {
       "oneOf": [
@@ -332,7 +332,7 @@
         },
         "subdomain": {
           "type": "string",
-          "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])$"
+          "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
         }
       }
     },
@@ -349,7 +349,7 @@
         },
         "area": {
           "type": "string",
-          "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])$"
+          "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
         }
       }
     },

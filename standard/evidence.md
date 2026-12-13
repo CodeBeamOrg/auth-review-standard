@@ -1851,6 +1851,18 @@ This document defines the initial ARS evidence and verification methodology.
 
 The evidence taxonomy, evidence evaluation properties, verification procedures, confidence model, coverage requirements, and AI-assisted assessment rules remain subject to independent validation and calibration.
 
-Criterion-specific evidence thresholds, quantitative coverage formulas, confidence aggregation rules, minimum score publication requirements, and detailed review workflows remain to be defined.
+Quantitative coverage calculations, score uncertainty, aggregation requirements, and numerical result publication eligibility are defined in the [Scoring and Aggregation Methodology](scoring.md).
+
+Applicability resolution and its associated coverage requirements are governed by the [Applicability Specification](applicability.md).
+
+Criterion-specific evidence requirements are governed by the [Atomic Criterion Specification](criteria.md) and must be established within individual criterion definitions.
+
+Security-critical verification and Security Gate evidence requirements are governed by the [Security Gates Specification](security-gates.md).
+
+Assessment confidence remains independently reported and must not be interpreted as a numerical score multiplier.
+
+Detailed review execution workflows, criterion-specific evidence calibration, and any future aggregate confidence methodology remain subject to further development and validation.
+
+The existence of defined methodological requirements does not independently establish their correctness, implementation completeness, or successful verification.
 
 The methodology must evolve through documented standard revisions and reproducible assessment experience.

@@ -300,6 +300,48 @@ Weights must be:
 
 Weights must not be modified to obtain a preferred result for an individual product.
 
+### 6.1.1. Valid Relative Weights
+
+Every relative weight assigned to an element participating in a numerical scoring hierarchy MUST be a finite, strictly positive number.
+
+Zero, negative, non-finite, and non-numerical relative weights MUST NOT be accepted as valid weighting configurations.
+
+Where a relative weight is not explicitly assigned, the governing default weighting rule MUST be applied.
+
+An invalid explicitly assigned weight MUST NOT be replaced with a default weight.
+
+Weighting configuration validity MUST be established before applicability filtering and numerical aggregation.
+
+An invalid weighting configuration MUST NOT be made valid by excluding the affected element through applicability filtering.
+
+### 6.1.2. Numerical Participation Boundaries
+
+Requirements intended exclusively for separate reporting, maturity-specific assessment, or other non-contributing purposes MUST be represented through explicitly defined assessment boundaries rather than zero-valued relative weights.
+
+Exclusion from a numerical scoring hierarchy MUST NOT independently establish:
+
+- Non-applicability.
+- Requirement satisfaction.
+- Sufficient verification.
+- Security Gate passage.
+- Absence of security deficiencies.
+
+Applicable security verification and reporting obligations MUST remain effective independently of numerical contribution.
+
+Numerical participation boundaries MUST be defined independently of evaluated products and observed assessment outcomes.
+
+### 6.1.3. Weight and Score Independence
+
+Relative weights MUST remain distinguishable from criterion scores, effective weighted contributions, and verified weight.
+
+A confirmed criterion score of zero remains a valid numerical satisfaction result.
+
+A verified weighted contribution of zero remains valid where established by the applicable scoring rules.
+
+Zero verified weight may result from the absence of assigned criterion scores.
+
+These conditions MUST NOT be interpreted as permitting zero-valued relative weights.
+
 ### 6.2. Hierarchical Weighting
 
 ARS uses hierarchical weighting to prevent criterion quantity from automatically determining assessment importance.
@@ -347,7 +389,11 @@ EffectiveCriterionWeight =
     × NormalizedCriterionWeight
 ```
 
-For a complete technical assessment with resolved applicability, effective criterion weights must sum to 1.
+For a technical assessment with resolved applicability and a non-empty applicable scoring inventory, effective criterion weights MUST sum to 1.
+
+Where the applicable scoring inventory is empty, no effective criterion weight distribution exists.
+
+An empty effective weight distribution MUST NOT be interpreted as a normalized distribution.
 
 Different result views may use different predefined aggregation roots.
 
@@ -355,13 +401,70 @@ Effective weights must therefore be calculated relative to the result being prod
 
 ### 6.5. Non-Applicable Elements
 
-Confirmed non-applicable criteria must be excluded from the applicable scoring denominator.
+Confirmed non-applicable criteria MUST be excluded from the applicable scoring denominator.
 
-A parent element containing no applicable descendants may be excluded from the corresponding aggregation scope.
+A parent element containing no applicable descendants and no unresolved potentially applicable descendants MUST be excluded from the corresponding resolved aggregation scope.
 
-An element must not be excluded merely because its applicable descendants remain unverified.
+An element MUST NOT be excluded merely because its applicable descendants remain unverified.
 
-Remaining applicable sibling weights must be normalized according to the defined weighting model.
+#### 6.5.1. Applicable Sibling Normalization
+
+For a valid weighting configuration and a non-empty set of applicable sibling elements, normalized weights MUST be calculated as:
+
+```text
+NormalizedWeight(i) =
+    RelativeWeight(i)
+    / Sum(RelativeWeight(j), for j in ApplicableSiblings)
+```
+
+All participating relative weights MUST satisfy Section 6.1.1.
+
+Consequently, the total relative weight of a non-empty applicable sibling set MUST be strictly positive.
+
+The resulting normalized sibling weights MUST sum to 1.
+
+A single remaining applicable sibling MUST receive a normalized weight of 1.
+
+#### 6.5.2. Empty Applicable Sibling Sets
+
+Where applicability has been fully resolved and no applicable sibling elements remain, the corresponding aggregation scope MUST be treated as Not Applicable.
+
+No weight normalization MUST be attempted for an empty applicable sibling set.
+
+An empty applicable sibling set MUST NOT produce:
+
+- A zero score.
+- A maximum score.
+- An artificial equal-weight distribution.
+- An artificial verified weight distribution.
+
+The corresponding numerical result and applicable coverage measurements MUST follow Section 11.6.
+
+#### 6.5.3. Invalid Weighting Configurations
+
+A weighting configuration containing an invalid relative weight MUST be rejected for the affected numerical result.
+
+A zero total relative weight for a non-empty applicable sibling set MUST be treated as an invalid weighting configuration or an aggregation integrity failure.
+
+An implementation MUST NOT resolve such a condition by:
+
+- Assigning equal weights.
+- Replacing invalid weights with default weights.
+- Removing applicable elements.
+- Treating the affected elements as Not Applicable.
+- Assigning a zero or maximum numerical score.
+
+Invalid weighting configurations MUST remain distinguishable from valid empty applicable scopes and insufficient verification.
+
+#### 6.5.4. Hierarchy and Result Scope Consistency
+
+The applicable normalization rules MUST be applied consistently at every relevant aggregation level.
+
+These rules apply to Technical Assessment, domain results, dimension results, Product Assessment, Overall Assessment, and other defined numerical assessment views.
+
+A numerical assessment view MUST NOT introduce a different zero-weight interpretation unless explicitly defined by a separate versioned methodology that does not modify primary scoring contributions.
+
+Applicability filtering and weight normalization MUST NOT modify independently established security findings or Security Gate outcomes.
 
 ### 6.6. Undetermined Applicability
 
@@ -646,9 +749,31 @@ High aggregate coverage must not conceal material coverage gaps within an indivi
 
 ### 11.6. Empty Assessment Scope
 
-Where no criteria are applicable within an aggregation scope, the corresponding score and coverage results are Not Applicable.
+Where applicability has been fully resolved and no criteria are applicable within an aggregation scope, the corresponding numerical score, uncertainty range, and applicable assessment and verification coverage measurements MUST be Not Applicable.
 
-Where applicable criteria exist but none have been sufficiently verified, verification coverage is zero and the corresponding Observed Score is unavailable.
+An empty applicable inventory MUST NOT produce a numerical score or coverage percentage of zero or 100.
+
+Where applicable criteria exist but none have assigned scores:
+
+- The Observed Score MUST remain unavailable.
+- Weighted Verification Coverage MUST be zero.
+- Applicable effective weights MUST remain preserved.
+- Score uncertainty MUST follow Section 12.
+
+Count-based verification coverage MUST remain governed by the applicable evidence and verification requirements.
+
+Assessment Coverage MUST remain independently determined from actual examination outcomes.
+
+An empty applicable inventory MUST remain distinguishable from:
+
+- An inventory containing applicable but unverified criteria.
+- An inventory containing unresolved applicability decisions.
+- An invalid weighting configuration.
+- An unavailable numerical result caused by incomplete evidence.
+
+Applicability Resolution Coverage MUST be calculated independently according to Section 11.7.
+
+The absence of a numerical scoring result MUST NOT establish successful security verification or Security Gate passage.
 
 ### 11.7. Applicability Coverage
 
@@ -665,6 +790,38 @@ Resolved applicability includes confirmed Applicable and confirmed Not Applicabl
 The candidate criterion set must be established from the predefined assessment scope.
 
 It must not be artificially expanded or narrowed to manipulate the coverage result.
+
+#### 11.7.1. Empty Candidate Inventory
+
+Where the candidate criterion inventory is empty, Applicability Resolution Coverage MUST be Not Applicable.
+
+No numerical percentage MUST be calculated when the candidate criterion count is zero.
+
+An empty candidate inventory MUST NOT be represented as having zero or 100 percent applicability resolution coverage.
+
+#### 11.7.2. Resolved Non-Applicable Inventory
+
+Where the candidate criterion inventory is non-empty and every candidate has been confirmed as Not Applicable, Applicability Resolution Coverage MUST be 100 percent.
+
+The corresponding applicable numerical scoring inventory remains empty.
+
+Applicability Resolution Coverage MUST NOT be interpreted as criterion satisfaction, verification coverage, or numerical score availability.
+
+#### 11.7.3. Unresolved Candidate Inventory
+
+Where the candidate criterion inventory is non-empty and every applicability decision remains undetermined, Applicability Resolution Coverage MUST be zero.
+
+An inventory containing unresolved applicability decisions MUST NOT be treated as a confirmed empty applicable inventory.
+
+#### 11.7.4. Machine-Readable Representation
+
+A Not Applicable coverage measurement MUST NOT be encoded as a numerical percentage.
+
+Where a machine-readable representation uses nullable numerical fields, the corresponding value MUST be null.
+
+The governing result record MUST preserve the reason for the absence of a numerical value.
+
+A null numerical value MUST NOT independently establish whether the corresponding result is Not Applicable, unavailable, unresolved, or invalid.
 
 ## 12. Score Uncertainty Range
 

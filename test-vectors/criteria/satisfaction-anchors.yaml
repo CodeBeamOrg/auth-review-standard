@@ -68,11 +68,12 @@ fixtures:
           guidance elements are documented.
         "4": All four required configuration
           guidance elements are documented.
-      guidance: >
-        The four independently observable elements
-        are defined by the governing criterion.
-        They are constituent parts of one documentation
-        completeness outcome.
+      guidance:
+        - >
+          The four independently observable elements
+          are defined by the governing criterion.
+          They are constituent parts of one documentation
+          completeness outcome.
 
 vectors:
 
@@ -313,13 +314,11 @@ vectors:
       schema_validation: valid
 
   - id: TV-CRT-151
-    title: Assessment guidance must be textual when provided
+    title: Assessment guidance must be an array of strings when provided
     kind: assessment-schema-validation
     fixture: FIX-CRT-ANC-003
     overrides:
-      /guidance:
-        - First instruction.
-        - Second instruction.
+      /guidance: First instruction.
     expected:
       schema_validation: invalid
 

@@ -309,7 +309,7 @@
     },
     "vocabularyKey": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])"
     },
     "vocabularyKeyList": {
       "type": "array",
@@ -320,15 +320,15 @@
     },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(?![\\s\\S])"
     },
     "technicalCriterionId": {
       "type": "string",
-      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])-(C|Q|E)-(?!000)[0-9]{3}$"
+      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])-(C|Q|E)-(?!000)[0-9]{3}(?![\\s\\S])"
     },
     "productCriterionId": {
       "type": "string",
-      "pattern": "^PRA-(0[1-9]|[1-9][0-9])-(?!000)[0-9]{3}$"
+      "pattern": "^PRA-(0[1-9]|[1-9][0-9])-(?!000)[0-9]{3}(?![\\s\\S])"
     },
     "criterionId": {
       "oneOf": [
@@ -400,7 +400,7 @@
         },
         "subdomain": {
           "type": "string",
-          "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])$"
+          "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
         },
         "topic": {
           "$ref": "#/$defs/vocabularyKey"
@@ -424,7 +424,7 @@
         },
         "area": {
           "type": "string",
-          "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])$"
+          "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
         },
         "topic": {
           "$ref": "#/$defs/vocabularyKey"
@@ -537,7 +537,7 @@
           "then": {
             "properties": {
               "value": {
-                "pattern": "^PRF\\.(0[1-9]|[1-9][0-9])$"
+                "pattern": "^PRF\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
               }
             }
           }
@@ -553,7 +553,7 @@
           "then": {
             "properties": {
               "value": {
-                "pattern": "^PRF\\.(0[1-9]|[1-9][0-9]):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                "pattern": "^PRF\\.(0[1-9]|[1-9][0-9]):[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\\s\\S])"
               }
             }
           }
@@ -569,7 +569,7 @@
           "then": {
             "properties": {
               "value": {
-                "pattern": "^DLV\\.(0[1-9]|[1-9][0-9])$"
+                "pattern": "^DLV\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
               }
             }
           }
@@ -585,7 +585,7 @@
           "then": {
             "properties": {
               "value": {
-                "pattern": "^CTX\\.(EXE|IDN|CON|ISO|INT|STA)\\.(0[1-9]|[1-9][0-9])$"
+                "pattern": "^CTX\\.(EXE|IDN|CON|ISO|INT|STA)\\.(0[1-9]|[1-9][0-9])(?![\\s\\S])"
               }
             }
           }
@@ -1037,7 +1037,7 @@
     },
     "securityGateId": {
       "type": "string",
-      "pattern": "^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+      "pattern": "^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\\s\\S])"
     },
     "securityGateCondition": {
       "type": "object",
@@ -1181,7 +1181,7 @@
     },
     "referenceId": {
       "type": "string",
-      "pattern": "^REF-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
+      "pattern": "^REF-[A-Z0-9]+(?:-[A-Z0-9]+)+(?![\\s\\S])"
     },
     "referenceMapping": {
       "type": "object",

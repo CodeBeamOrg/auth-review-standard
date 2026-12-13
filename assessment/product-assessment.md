@@ -222,17 +222,7 @@ Evaluates the overall structural integrity, design coherence, maintainability, a
 
 The assessment must evaluate whether the product architecture supports its intended responsibilities without introducing unnecessary complexity, inconsistent behavior, or uncontrolled security risks.
 
-The standard does not require:
-
-- Clean Architecture.
-- Domain-Driven Design.
-- Microservices.
-- Modular monoliths.
-- Dependency injection.
-- Object-oriented programming.
-- Functional programming.
-- A particular layering strategy.
-- A particular design pattern.
+The assessment accepts any architecture, programming model, component composition, or deployment topology that supports the evaluated product responsibilities and outcomes.
 
 Architectural approaches must be evaluated according to their actual consequences.
 

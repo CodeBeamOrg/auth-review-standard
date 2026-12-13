@@ -217,47 +217,111 @@ for (const vector of evidenceSuite.vectors) {
   assert(criteria.has(vector.input.criterion) || gates.has(vector.input.criterion), vector.id);
 }
 
-// Fixture weights are already normalized per admissible scenario. These cases
-// isolate the reporting floor and bounds from hierarchy and qualification.
-function summarizeScenario(rows) {
+// Test-only hierarchy evaluator. Fixtures declare sibling weights and atomic
+// outcomes. It exercises the governing propagation without importing a scorer.
+const dimensionWeights = { capability: 35, quality: 45, experience: 20 };
+const relativeWeight = node => Object.hasOwn(node, 'weight')
+  ? node.weight
+  : (node.dimension ? dimensionWeights[node.dimension] : 1);
+const leaves = nodes => nodes.flatMap(node => node.children ? leaves(node.children) : [node]);
+const sum = values => values.reduce((total, value) => total + value, 0);
+const display = value => value === null ? null : Number(value.toFixed(9));
+
+function validateWeights(nodes) {
+  for (const node of nodes) {
+    const weight = relativeWeight(node);
+    if (!Number.isFinite(weight) || weight <= 0) throw new RangeError('invalid-relative-weight');
+    if (node.children) validateWeights(node.children);
+  }
+}
+
+function applicableLeaves(nodes, included) {
+  const satisfiesScope = node => node.applicability !== 'not-applicable'
+    && (node.applicability !== 'undetermined' || included.includes(node.id));
+  const active = nodes.flatMap(node => {
+    if (!satisfiesScope(node)) return [];
+    if (!node.children) return [{ node, below: null }];
+    const below = applicableLeaves(node.children, included);
+    return below.length ? [{ node, below }] : [];
+  });
+  if (!active.length) return [];
+  const denominator = sum(active.map(({ node }) => relativeWeight(node)));
+  if (!Number.isFinite(denominator) || denominator <= 0) throw new RangeError('invalid-weight-denominator');
+  return active.flatMap(({ node, below }) => {
+    const weight = relativeWeight(node) / denominator;
+    return below
+      ? below.map(row => ({ ...row, weight: weight * row.weight, areas: [...(node.areas ?? []), ...row.areas] }))
+      : [{ weight, areas: node.areas ?? [], score: node.score ?? null, critical: node.critical ?? false }];
+  });
+}
+
+function summarize(rows) {
   const scored = rows.filter(row => row.score !== null);
-  const sumWeight = items => items.reduce((total, row) => total + row.weight, 0);
-  const total = sumWeight(rows);
-  assert.equal(total, 100);
-  const weight = sumWeight(scored);
-  const contribution = scored.reduce((sum, row) => sum + row.weight * row.score, 0);
-  const coveredAreas = new Set(scored.flatMap(row => row.areas));
+  const verifiedWeight = sum(scored.map(row => row.weight));
+  const contribution = sum(scored.map(row => row.weight * row.score * 25));
+  const unassignedWeight = sum(rows.filter(row => row.score === null).map(row => row.weight));
   return {
-    observed: weight ? contribution / weight : null,
-    bounds: [contribution / total, (contribution + (total - weight) * 100) / total],
-    representative: weight > total / 2 && scored.length > rows.length / 2
-      && rows.every(row => row.areas.every(area => coveredAreas.has(area))),
+    observed: verifiedWeight > 0 ? contribution / verifiedWeight : null,
+    weighted: rows.length ? verifiedWeight * 100 : null,
+    count: rows.length ? scored.length * 100 / rows.length : null,
+    bounds: rows.length ? [contribution, contribution + unassignedWeight * 100] : null,
+  };
+}
+
+function reportingResult(input) {
+  const { hierarchy, gate, scenarios, material_conflict: materialConflict } = input;
+  validateWeights(hierarchy);
+  const candidates = leaves(hierarchy);
+  const unresolved = candidates.filter(node => node.applicability === 'undetermined').length;
+  const rows = applicableLeaves(hierarchy, []);
+  const confirmed = summarize(rows);
+  const areas = [...new Set(rows.flatMap(row => row.areas))];
+  const coverageByArea = areas.map(area => {
+    const group = rows.filter(row => row.areas.includes(area));
+    return [area, sum(group.filter(row => row.score !== null).map(row => row.weight)) / sum(group.map(row => row.weight))];
+  });
+  const qualified = confirmed.weighted >= 90 && confirmed.count >= 80
+    && coverageByArea.every(([, coverage]) => coverage >= 0.75)
+    && unresolved === 0 && rows.every(row => !row.critical || row.score !== null) && !materialConflict;
+  let status = 'unavailable';
+  if (!rows.length && !unresolved) status = 'not-applicable';
+  if (confirmed.observed !== null) {
+    status = qualified ? (rows.every(row => row.score !== null) ? 'complete' : 'qualified') : 'provisional';
+  }
+
+  let bounds = confirmed.bounds;
+  let boundsScope = unresolved ? 'confirmed-applicable' : 'complete-scope';
+  if (unresolved && scenarios?.complete) {
+    const ranges = scenarios.included.map(included => summarize(applicableLeaves(hierarchy, included)).bounds).filter(Boolean);
+    bounds = ranges.length ? [Math.min(...ranges.map(range => range[0])), Math.max(...ranges.map(range => range[1]))] : null;
+    boundsScope = 'complete-scenario-envelope';
+  }
+  return {
+    status,
+    observed: display(confirmed.observed),
+    weighted: display(confirmed.weighted),
+    count: display(confirmed.count),
+    bounds: bounds?.map(display) ?? null,
+    bounds_scope: bounds ? boundsScope : null,
+    conditional: confirmed.observed !== null && unresolved > 0,
+    missing_areas: coverageByArea.filter(([, coverage]) => coverage === 0).map(([area]) => area),
+    gate,
   };
 }
 
 for (const vector of numericalSuite.vectors) {
-  const { scenarios, scenario_inventory_complete: exhaustive, gate } = vector.input;
-  const results = scenarios.map(summarizeScenario);
-  const confirmed = results[0];
-  const report = exhaustive && confirmed.observed !== null && results.every(result => result.representative);
-  const bounds = exhaustive ? [
-    Math.min(...results.map(result => result.bounds[0])),
-    Math.max(...results.map(result => result.bounds[1])),
-  ] : confirmed.bounds;
-  const round = value => value === null ? null : Number(value.toFixed(9));
-  assert.deepEqual({
-    status: report ? 'provisional' : 'unavailable',
-    observed: round(confirmed.observed),
-    headline: report ? round(confirmed.observed) : null,
-    bounds: bounds.map(round),
-    gate,
-  }, {
-    ...vector.expected,
-    observed: round(vector.expected.observed),
-    headline: round(vector.expected.headline),
-  }, vector.id);
+  const { views = {}, ...input } = vector.input;
+  if (vector.expected.error) {
+    assert.throws(() => reportingResult(input), { message: vector.expected.error }, vector.id);
+    continue;
+  }
+  const result = reportingResult(input);
+  for (const [name, view] of Object.entries(views)) {
+    (result.views ??= {})[name] = reportingResult({ hierarchy: view, gate: input.gate });
+  }
+  assert.deepEqual(result, vector.expected, vector.id);
 }
-console.log(numericalSuite.vectors.length, 'numerical reporting vectors executed;',
+console.log(numericalSuite.vectors.length, 'hierarchical numerical reporting vectors executed;',
   evidenceSuite.vectors.length, 'semantic vectors structurally validated');
 
 

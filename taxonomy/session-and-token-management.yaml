@@ -321,7 +321,7 @@ subdomains:
             configuring, and maintaining representation extensions.
 
         limitations:
-          - Does not prescribe a plugin architecture.
+          - Allows alternative mechanisms for supported extension and integration.
           - Arbitrary source modification does not independently establish extensibility.
           - Extension readiness does not establish implementation of every possible representation.
 

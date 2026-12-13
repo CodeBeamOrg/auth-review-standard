@@ -195,7 +195,7 @@ The validity of the reference vector must remain distinguishable from the validi
 
 ## 8. Executing Reference Vectors
 
-The Identity Model CI check executes the focused [Standard Assessment numerical suite](scoring/standard-assessment.yaml) using normalized scenario weights supplied by the fixtures. It validates the structure and criterion or gate references of the [semantic evidence and scope suite](criteria/standard-assessment.yaml). The semantic cases require reviewer execution under Section 5.2. The pilot check does not execute the entire reference corpus.
+The Identity Model CI check executes the focused [Standard Assessment numerical suite](scoring/standard-assessment.yaml) using relative sibling weights and atomic scores to exercise hierarchical normalization, coverage, fixed-denominator bounds, and qualification. It validates the structure and criterion or gate references of the [semantic evidence and scope suite](criteria/standard-assessment.yaml). The semantic cases require reviewer execution under Section 5.2. The pilot check does not execute the entire reference corpus.
 
 A reference execution process should follow these stages:
 

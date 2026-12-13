@@ -1,5 +1,5 @@
 schema_version: "0.1.0"
-vector_version: "0.1.1"
+vector_version: "0.1.2"
 
 suite_id: TV-SCR-PUBLICATION-STATUS
 
@@ -34,10 +34,9 @@ dependencies:
 # all applicability decisions resolved, and all
 # material evidence conflicts resolved.
 #
-# Provisional eligibility also follows Standard Assessment reporting floor rules.
-# Legacy fixture overrides with unresolved applicability assume the admissible
-# scenario inventory is available and the floor holds in every scenario unless
-# the vector states otherwise. See standard-assessment.yaml for explicit inputs.
+# Every valid observed score remains available. An incomplete, unqualified
+# result is provisional even with sparse coverage or incomplete applicability
+# scenarios. See standard-assessment.yaml for hierarchy and bounds inputs.
 #
 # All threshold comparisons use unrounded values.
 #
@@ -220,7 +219,7 @@ vectors:
       publication_status: unavailable
 
   - id: TV-SCR-418
-    title: Limited verified satisfaction supports only a diagnostic observed score
+    title: Limited verified satisfaction permits a provisional observed score
     kind: publication-availability
     input:
       observed_score: 100
@@ -228,7 +227,7 @@ vectors:
       verified_criterion_count: 1
       weighted_verification_coverage: 1
     expected:
-      publication_status: unavailable
+      publication_status: provisional
 
   # ============================================================
   # Weighted verification thresholds
@@ -428,13 +427,13 @@ vectors:
         - STM
 
   - id: TV-SCR-435
-    title: Unresolved material area scope with incomplete scenarios prevents a headline score
+    title: Unresolved material area scope with incomplete scenarios prevents qualification
     fixture: FIX-PUB-QUALIFIED
     overrides:
       material_area_scope_resolved: false
       scenario_inventory_complete: false
     expected:
-      publication_status: unavailable
+      publication_status: provisional
       unmet_requirements:
         - material-area-scope-resolution
 
@@ -747,7 +746,7 @@ vectors:
       weighted_verification_coverage: 50
       security_gate_status: passed
     expected:
-      publication_status: unavailable
+      publication_status: provisional
       unmet_requirements:
         - weighted-verification-coverage
 
@@ -1046,7 +1045,7 @@ vectors:
       weighted_verification_coverage: 50
       declared_publication_status: complete
     expected:
-      calculated_publication_status: unavailable
+      calculated_publication_status: provisional
       validation: invalid
       error_category: inconsistent-publication-status
 

@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.0
+vector_version: 0.1.1
 suite_id: TV-CRT-STANDARD-ASSESSMENT
 title: Standard Assessment evidence and scope
 description: Focused synthetic regression cases for Standard Assessment.
@@ -36,8 +36,9 @@ vectors:
     input:
       criterion: IDN-01-Q-002
       evidence: >-
-        A model class has an identity field. Registration and a separately distributed effective
-        mapper are unavailable. It is unclear whether the required semantics survive serialization.
+        A representation definition exposes an identity field. The evidence does not establish which
+        implementation is selected or how its separately distributed mapping component preserves
+        identity semantics.
     expected:
       score: null
       evidence: insufficient
@@ -120,9 +121,9 @@ vectors:
     input:
       criterion: IDN-01-C-005
       evidence: >-
-        A compatible maintained third-party plugin supplies scoped references from a separately
-        governed namespace to every required interaction through a supported registration and
-        documented prerequisites.
+        A compatible, community-maintained integration is available for the assessed version. The
+        supported integration contract and documented prerequisites establish that every required
+        interaction receives a usable reference from the separately governed namespace.
     expected:
       score: 4
       delivery: community-provided
@@ -169,8 +170,8 @@ vectors:
       criterion: IDN-01-Q-002
       evidence: >-
         Two supported modes use identical effective mapping, storage, and representation semantics.
-        The relevant equivalence is traced. Their separate authentication resolution paths do not
-        affect this criterion.
+        Inspection traces preservation of the required identity semantics across the relevant
+        interfaces and transformations. Their separate resolution paths do not affect this criterion.
     expected:
       material_instances: 1
       score: 4
@@ -205,9 +206,10 @@ vectors:
     input:
       criterion: IDN-01-E-002
       evidence: >-
-        A competent integrator can select and use the canonical reference from documented
-        prerequisites, a supported example, and feedback traceable through the interface for both
-        successful use and invalid input. Actual task execution did not occur.
+        For the documented prerequisites, a competent integrator can distinguish the canonical
+        reference from display identifiers and determine its namespace and validity interval using
+        supported guidance. A supported example and the interface evidence establish reference use
+        and distinguish success from invalid input in all scoped variants. The workflow was inspected.
     expected:
       score: 4
       workflow: inspected

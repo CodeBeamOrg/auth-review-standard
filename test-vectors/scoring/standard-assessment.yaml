@@ -1,445 +1,603 @@
 schema_version: 0.1.0
-vector_version: 0.1.0
+vector_version: 0.1.1
 suite_id: TV-SCR-STANDARD-ASSESSMENT
 title: Standard Assessment numerical reporting
-description: Focused synthetic regression cases for Standard Assessment.
+description: >-
+  Synthetic deterministic cases using relative sibling weights and atomic anchors. Dimension weights default
+  to 35, 45, and 20. Other sibling weights default to 1. Area labels declare overlapping material views for
+  the fixtures.
 status: draft
 dependencies:
   standard: 0.1.0
 vectors:
   - id: TV-SCR-601
-    title: Provisional assessment below qualification with an undetermined gate
+    title: Sparse hierarchical score uses verified weight while bounds retain unassigned weight
     kind: standard-assessment-report
     execution_model: deterministic
     specification_mappings:
       - document: standard/scoring.md
         version: 0.1.0
-        section: 12.8 and 19.4
+        section: 6, 10-12, and 19
     input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - IDN
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - IDN
-              - Q
-            score: 75
-          - weight: 20
-            areas:
-              - IDN
-              - E
-            score: 0
-          - weight: 10
-            areas:
-              - IDN
-              - Q
-            score: null
-          - weight: 10
-            areas:
-              - IDN
-              - E
-            score: null
       gate: undetermined
-      scenario_inventory_complete: true
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}, {score: null}]}
+            - {dimension: quality, areas: [quality], children: [{score: 2}, {score: null}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}, {score: null}, {score: null}]}
     expected:
       status: provisional
-      observed: 65.625
-      headline: 65.625
+      observed: 71.875
+      weighted: 40
+      count: 28.571428571
       bounds:
-        - 52.5
-        - 72.5
+        - 28.75
+        - 88.75
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas:
+        - experience
       gate: undetermined
   - id: TV-SCR-602
-    title: A failed gate leaves the provisional numerical result unchanged
+    title: A provisional score remains available with a failed gate
     kind: standard-assessment-report
     execution_model: deterministic
     specification_mappings:
       - document: standard/scoring.md
         version: 0.1.0
-        section: 12.8 and 19.4
+        section: 6, 10-12, and 19
     input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - IDN
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - IDN
-              - Q
-            score: 75
-          - weight: 20
-            areas:
-              - IDN
-              - E
-            score: 0
-          - weight: 10
-            areas:
-              - IDN
-              - Q
-            score: null
-          - weight: 10
-            areas:
-              - IDN
-              - E
-            score: null
       gate: failed
-      scenario_inventory_complete: true
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: 3}
+            - {score: null}
     expected:
       status: provisional
-      observed: 65.625
-      headline: 65.625
+      observed: 75
+      weighted: 50
+      count: 50
       bounds:
-        - 52.5
-        - 72.5
+        - 37.5
+        - 87.5
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas: []
       gate: failed
   - id: TV-SCR-603
-    title: Two perfect Capability scores are only diagnostic
+    title: Two perfect Capability results retain unassessed Quality and Experience weight
     kind: standard-assessment-report
     execution_model: deterministic
     specification_mappings:
       - document: standard/scoring.md
         version: 0.1.0
-        section: 12.8 and 19.4
+        section: 6, 10-12, and 19
     input:
-      scenarios:
-        - - weight: 20
-            areas:
-              - C
-            score: 100
-          - weight: 20
-            areas:
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - Q
-            score: null
-          - weight: 30
-            areas:
-              - E
-            score: null
       gate: undetermined
-      scenario_inventory_complete: true
-    expected:
-      status: unavailable
-      observed: 100
-      headline: null
-      bounds:
-        - 40
-        - 100
-      gate: undetermined
-  - id: TV-SCR-604
-    title: Majority coverage cannot substitute for a wholly unassessed Experience area
-    kind: standard-assessment-report
-    execution_model: deterministic
-    specification_mappings:
-      - document: standard/scoring.md
-        version: 0.1.0
-        section: 12.8 and 19.4
-    input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - IDN
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - IDN
-              - Q
-            score: 75
-          - weight: 31
-            areas:
-              - Q
-            score: 0
-          - weight: 9
-            areas:
-              - E
-            score: null
-      gate: undetermined
-      scenario_inventory_complete: true
-    expected:
-      status: unavailable
-      observed: 57.69230769230769
-      headline: null
-      bounds:
-        - 52.5
-        - 61.5
-      gate: undetermined
-  - id: TV-SCR-605
-    title: Equality is insufficient for a majority of effective weight
-    kind: standard-assessment-report
-    execution_model: deterministic
-    specification_mappings:
-      - document: standard/scoring.md
-        version: 0.1.0
-        section: 12.8 and 19.4
-    input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - C
-            score: 100
-          - weight: 20
-            areas:
-              - Q
-            score: 75
-          - weight: 25
-            areas:
-              - Q
-            score: null
-          - weight: 25
-            areas:
-              - C
-            score: null
-      gate: undetermined
-      scenario_inventory_complete: true
-    expected:
-      status: unavailable
-      observed: 90
-      headline: null
-      bounds:
-        - 45
-        - 95
-      gate: undetermined
-  - id: TV-SCR-606
-    title: An unresolved candidate can widen bounds without preventing a conditional result
-    kind: standard-assessment-report
-    execution_model: deterministic
-    specification_mappings:
-      - document: standard/scoring.md
-        version: 0.1.0
-        section: 12.8 and 19.4
-    input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - IDN
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - IDN
-              - Q
-            score: 75
-          - weight: 20
-            areas:
-              - IDN
-              - E
-            score: 0
-          - weight: 10
-            areas:
-              - IDN
-              - Q
-            score: null
-          - weight: 10
-            areas:
-              - IDN
-              - E
-            score: null
-        - - areas:
-              - IDN
-              - C
-            score: 100
-            weight: 27
-          - areas:
-              - IDN
-              - Q
-            score: 75
-            weight: 12
-          - areas:
-              - IDN
-              - Q
-            score: 75
-            weight: 15
-          - areas:
-              - IDN
-              - E
-            score: 0
-            weight: 18
-          - areas:
-              - IDN
-              - Q
-            score: null
-            weight: 9
-          - areas:
-              - IDN
-              - E
-            score: null
-            weight: 9
-          - weight: 10
-            areas:
-              - IDN
-              - Q
-            score: null
-      gate: undetermined
-      scenario_inventory_complete: true
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}, {score: 4}]}
+            - {dimension: quality, areas: [quality], children: [{score: null}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}]}
     expected:
       status: provisional
-      observed: 65.625
-      headline: 65.625
+      observed: 100
+      weighted: 35
+      count: 50
       bounds:
-        - 47.25
-        - 75.25
+        - 35
+        - 100
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas:
+        - quality
+        - experience
+      gate: undetermined
+  - id: TV-SCR-604
+    title: A wholly unassessed material scenario prevents qualification only
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: 4, weight: 23}
+            - {score: 4, weight: 23}
+            - {score: 4, weight: 23}
+            - {score: 4, weight: 23}
+            - {score: null, weight: 8, areas: [material-scenario]}
+    expected:
+      status: provisional
+      observed: 100
+      weighted: 92
+      count: 80
+      bounds:
+        - 92
+        - 100
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas:
+        - material-scenario
+      gate: undetermined
+  - id: TV-SCR-605
+    title: Exactly half coverage yields a provisional observed score
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: 4}
+            - {score: null}
+    expected:
+      status: provisional
+      observed: 100
+      weighted: 50
+      count: 50
+      bounds:
+        - 50
+        - 100
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas: []
+      gate: undetermined
+  - id: TV-SCR-606
+    title: Exhaustive scenarios widen the envelope while leaving the conditional point unchanged
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}, {score: null, id: optional-capability, applicability: undetermined}]}
+            - {dimension: quality, areas: [quality], children: [{score: 3}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}]}
+      scenarios:
+        complete: true
+        included:
+          - []
+          - - optional-capability
+    expected:
+      status: provisional
+      observed: 85.9375
+      weighted: 80
+      count: 66.666666667
+      bounds:
+        - 51.25
+        - 88.75
+      bounds_scope: complete-scenario-envelope
+      conditional: true
+      missing_areas:
+        - experience
       gate: undetermined
   - id: TV-SCR-607
-    title: An unresolved candidate may introduce an entirely unassessed material area
+    title: A potentially applicable unassessed area leaves the conditional score available
     kind: standard-assessment-report
     execution_model: deterministic
     specification_mappings:
       - document: standard/scoring.md
         version: 0.1.0
-        section: 12.8 and 19.4
+        section: 6, 10-12, and 19
     input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - IDN
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - IDN
-              - Q
-            score: 75
-          - weight: 20
-            areas:
-              - IDN
-              - E
-            score: 0
-          - weight: 10
-            areas:
-              - IDN
-              - Q
-            score: null
-          - weight: 10
-            areas:
-              - IDN
-              - E
-            score: null
-        - - areas:
-              - IDN
-              - C
-            score: 100
-            weight: 27
-          - areas:
-              - IDN
-              - Q
-            score: 75
-            weight: 27
-          - areas:
-              - IDN
-              - E
-            score: 0
-            weight: 18
-          - areas:
-              - IDN
-              - Q
-            score: null
-            weight: 9
-          - areas:
-              - IDN
-              - E
-            score: null
-            weight: 9
-          - weight: 10
-            areas:
-              - IDN
-              - NewScenario
-            score: null
       gate: undetermined
-      scenario_inventory_complete: true
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}, {score: null, id: optional-capability, applicability: undetermined, areas: [unresolved-material-scenario]}]}
+            - {dimension: quality, areas: [quality], children: [{score: 3}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}]}
+      scenarios:
+        complete: true
+        included:
+          - []
+          - - optional-capability
     expected:
-      status: unavailable
-      observed: 65.625
-      headline: null
+      status: provisional
+      observed: 85.9375
+      weighted: 80
+      count: 66.666666667
       bounds:
-        - 47.25
-        - 75.25
+        - 51.25
+        - 88.75
+      bounds_scope: complete-scenario-envelope
+      conditional: true
+      missing_areas:
+        - experience
       gate: undetermined
   - id: TV-SCR-608
-    title: Incomplete applicability scenario inventory supports only a diagnostic and conditional bounds
+    title: An unexhausted scenario search retains only confirmed-scope bounds
     kind: standard-assessment-report
     execution_model: deterministic
     specification_mappings:
       - document: standard/scoring.md
         version: 0.1.0
-        section: 12.8 and 19.4
+        section: 6, 10-12, and 19
     input:
-      scenarios:
-        - - weight: 30
-            areas:
-              - IDN
-              - C
-            score: 100
-          - weight: 30
-            areas:
-              - IDN
-              - Q
-            score: 75
-          - weight: 20
-            areas:
-              - IDN
-              - E
-            score: 0
-          - weight: 10
-            areas:
-              - IDN
-              - Q
-            score: null
-          - weight: 10
-            areas:
-              - IDN
-              - E
-            score: null
       gate: undetermined
-      scenario_inventory_complete: false
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}, {score: null, id: optional-capability, applicability: undetermined}]}
+            - {dimension: quality, areas: [quality], children: [{score: 3}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}]}
+      scenarios:
+        complete: false
+        included:
+          - - optional-capability
     expected:
-      status: unavailable
-      observed: 65.625
-      headline: null
+      status: provisional
+      observed: 85.9375
+      weighted: 80
+      count: 66.666666667
       bounds:
-        - 52.5
-        - 72.5
+        - 68.75
+        - 88.75
+      bounds_scope: confirmed-applicable
+      conditional: true
+      missing_areas:
+        - experience
       gate: undetermined
   - id: TV-SCR-609
-    title: High weighted coverage does not compensate for a minority of criterion count
+    title: High weighted coverage and low count coverage remain independently visible
     kind: standard-assessment-report
     execution_model: deterministic
     specification_mappings:
       - document: standard/scoring.md
         version: 0.1.0
-        section: 12.8 and 19.4
+        section: 6, 10-12, and 19
     input:
-      scenarios:
-        - - weight: 70
-            areas:
-              - C
-            score: 0
-          - weight: 10
-            areas:
-              - C
-            score: null
-          - weight: 10
-            areas:
-              - C
-            score: null
-          - weight: 10
-            areas:
-              - C
-            score: null
       gate: undetermined
-      scenario_inventory_complete: true
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}]}
+            - {dimension: quality, areas: [quality], children: [{score: 2}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}, {score: null}, {score: null}, {score: null}, {score: null}, {score: null}, {score: null}, {score: null}]}
+    expected:
+      status: provisional
+      observed: 71.875
+      weighted: 80
+      count: 20
+      bounds:
+        - 57.5
+        - 77.5
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas:
+        - experience
+      gate: undetermined
+  - id: TV-SCR-610
+    title: A conditional observed score exists without enumerating applicability scenarios
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}, {score: null, id: optional-capability, applicability: undetermined}]}
+            - {dimension: quality, areas: [quality], children: [{score: 3}]}
+            - {dimension: experience, areas: [experience], children: [{score: null}]}
+    expected:
+      status: provisional
+      observed: 85.9375
+      weighted: 80
+      count: 66.666666667
+      bounds:
+        - 68.75
+        - 88.75
+      bounds_scope: confirmed-applicable
+      conditional: true
+      missing_areas:
+        - experience
+      gate: undetermined
+  - id: TV-SCR-611
+    title: Applicable positive weight with no assigned criteria has bounds without an observed score
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: quality
+          areas:
+            - quality
+          children:
+            - {score: null}
     expected:
       status: unavailable
-      observed: 0
-      headline: null
+      observed: null
+      weighted: 0
+      count: 0
       bounds:
         - 0
-        - 30
+        - 100
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas:
+        - quality
+      gate: undetermined
+  - id: TV-SCR-612
+    title: A resolved empty applicable inventory is Not Applicable
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: quality
+          areas:
+            - quality
+          children:
+            - {score: null, applicability: not-applicable}
+    expected:
+      status: not-applicable
+      observed: null
+      weighted: null
+      count: null
+      bounds: null
+      bounds_scope: null
+      conditional: false
+      missing_areas: []
+      gate: undetermined
+  - id: TV-SCR-613
+    title: An explicit zero relative weight fails even on an excluded criterion
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: 4}
+            - {score: null, weight: 0, applicability: not-applicable}
+    expected:
+      error: invalid-relative-weight
+  - id: TV-SCR-614
+    title: An overflowing aggregate denominator is invalid despite finite positive inputs
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: quality
+          areas:
+            - quality
+          children:
+            - {score: 4, weight: 1e+308}
+            - {score: null, weight: 1e+308}
+    expected:
+      error: invalid-weight-denominator
+  - id: TV-SCR-615
+    title: An assigned zero satisfaction has verified weight and an observed score of zero
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: 0}
+            - {score: null}
+    expected:
+      status: provisional
+      observed: 0
+      weighted: 50
+      count: 50
+      bounds:
+        - 0
+        - 50
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas: []
+      gate: undetermined
+  - id: TV-SCR-616
+    title: A qualified score remains qualified with a failed gate
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: failed
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: 4, weight: 23}
+            - {score: 4, weight: 23}
+            - {score: 4, weight: 23}
+            - {score: 4, weight: 23}
+            - {score: null, weight: 8}
+    expected:
+      status: qualified
+      observed: 100
+      weighted: 92
+      count: 80
+      bounds:
+        - 92
+        - 100
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas: []
+      gate: failed
+  - id: TV-SCR-617
+    title: A complete score remains complete with an undetermined gate
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - children:
+            - {dimension: capability, areas: [capability], children: [{score: 4}]}
+            - {dimension: quality, areas: [quality], children: [{score: 2}]}
+            - {dimension: experience, areas: [experience], children: [{score: 3}]}
+    expected:
+      status: complete
+      observed: 72.5
+      weighted: 100
+      count: 100
+      bounds:
+        - 72.5
+        - 72.5
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas: []
+      gate: undetermined
+  - id: TV-SCR-618
+    title: An independently scoped dimension stays available when the baseline has no scalar contribution
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 10-12, 19, and Separate Results
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: capability
+          areas:
+            - capability
+          children:
+            - {score: null}
+      views:
+        capability-selected-configuration:
+          - dimension: capability
+            areas: [capability]
+            children: [{score: 4}]
+    expected:
+      status: unavailable
+      observed: null
+      weighted: 0
+      count: 0
+      bounds:
+        - 0
+        - 100
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas:
+        - capability
+      gate: undetermined
+      views:
+        capability-selected-configuration:
+          status: complete
+          observed: 100
+          weighted: 100
+          count: 100
+          bounds:
+            - 100
+            - 100
+          bounds_scope: complete-scope
+          conditional: false
+          missing_areas: []
+          gate: undetermined
+    description: >-
+      An independently reportable configuration result is established. The baseline criterion uses
+      separate-results aggregation without a declared scalar contribution. Its baseline satisfaction remains
+      unassigned.
+  - id: TV-SCR-619
+    title: An entirely unresolved inventory is unavailable rather than confirmed empty
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6, 10-12, and 19
+    input:
+      gate: undetermined
+      hierarchy:
+        - dimension: experience
+          areas:
+            - experience
+          children:
+            - {score: null, id: possibly-applicable, applicability: undetermined}
+    expected:
+      status: unavailable
+      observed: null
+      weighted: null
+      count: null
+      bounds: null
+      bounds_scope: null
+      conditional: false
+      missing_areas: []
+      gate: undetermined
+  - id: TV-SCR-620
+    title: Domain and topic weights survive uneven criterion counts
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6.2-6.5 and Hierarchical Assessment Result Propagation
+    input:
+      gate: undetermined
+      hierarchy:
+        - areas:
+            - identity
+          children:
+            - {dimension: capability, areas: [capability], children: [{children: [{score: 4}, {score: null}]}, {children: [{score: 2}]}]}
+        - areas:
+            - authentication
+          children:
+            - {dimension: quality, areas: [quality], children: [{children: [{score: 0}, {score: null}]}]}
+    expected:
+      status: provisional
+      observed: 40
+      weighted: 62.5
+      count: 60
+      bounds:
+        - 25
+        - 62.5
+      bounds_scope: complete-scope
+      conditional: false
+      missing_areas: []
       gate: undetermined

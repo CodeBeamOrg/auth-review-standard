@@ -1,0 +1,833 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-RELATIONSHIPS
+
+title: Criterion Relationship Definition Integrity
+
+description: >
+  Reference test vectors for criterion relationship structure,
+  reference resolution, relationship semantics, prerequisite
+  integrity, dependency cycles, evidence reuse, cross-domain
+  classification, assessment independence, and relationship
+  evolution.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates relationships between atomic criteria.
+#
+# Relationship validity does not independently establish
+# applicability, satisfaction, evidence sufficiency,
+# or Security Gate outcomes.
+#
+# Criterion identifiers used in fixtures are synthetic.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-REL-001
+    relationships:
+      related:
+        - STM-02-Q-002
+      prerequisites:
+        - STM-01-C-001
+      shared_evidence:
+        - STM-02-Q-003
+      cross_domains:
+        - ATH
+        - AZN
+
+  - id: FIX-CRT-REL-002
+    relationships: {}
+
+  - id: FIX-CRT-REL-003
+    relationships:
+      related:
+        - PRA-01-001
+      shared_evidence:
+        - INF-02-Q-001
+
+  - id: FIX-CRT-REL-004
+    graph:
+      criteria:
+        - STM-02-Q-001
+        - STM-02-Q-002
+        - STM-02-Q-003
+      prerequisites:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002:
+          - STM-02-Q-003
+        STM-02-Q-003: []
+
+vectors:
+
+  # ============================================================
+  # Relationship definition structure
+  # ============================================================
+
+  - id: TV-CRT-449
+    title: Complete relationship definition is structurally valid
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-450
+    title: Empty relationship definition is structurally valid
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-451
+    title: Technical criteria may reference product assessment criteria
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-452
+    title: Related criterion collection must be an array
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /related: STM-02-Q-002
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-453
+    title: Relationship references must use valid criterion identifiers
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /related:
+        - invalid-criterion
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-454
+    title: Duplicate related criterion identifiers are rejected
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /related:
+        - STM-02-Q-002
+        - STM-02-Q-002
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-455
+    title: Duplicate prerequisite identifiers are rejected
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /prerequisites:
+        - STM-01-C-001
+        - STM-01-C-001
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-456
+    title: Relationship definition cannot embed score inheritance
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /inherit_score: true
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Reference resolution and identity integrity
+  # ============================================================
+
+  - id: TV-CRT-457
+    title: Relationship target must resolve in governing catalogs
+    kind: relationship-reference-review
+    input:
+      target_identifier_format_valid: true
+      target_exists_in_governing_catalogs: true
+      dependency_version_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CRT-458
+    title: Unregistered criterion reference is invalid
+    kind: relationship-reference-review
+    input:
+      target_identifier_format_valid: true
+      target_exists_in_governing_catalogs: false
+      governing_catalog_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-criterion-reference
+
+  - id: TV-CRT-459
+    title: Relationship target cannot resolve through unrelated catalog version
+    kind: relationship-reference-review
+    input:
+      target_exists_in_other_catalog_version: true
+      target_exists_in_governing_catalog_version: false
+      governing_catalog_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: incompatible-criterion-reference-version
+
+  - id: TV-CRT-460
+    title: Missing dependency catalog prevents complete reference validation
+    kind: relationship-reference-review
+    input:
+      required_dependency_catalog_available: false
+      target_reference_resolution_completed: false
+      confirmed_reference_defect: false
+    expected:
+      reference_validation: incomplete
+
+  - id: TV-CRT-461
+    title: Criterion cannot reference itself as related
+    kind: relationship-reference-review
+    input:
+      source_criterion: STM-02-Q-001
+      relationship: related
+      target_criterion: STM-02-Q-001
+    expected:
+      semantic_validation: invalid
+      error_category: self-referential-relationship
+
+  - id: TV-CRT-462
+    title: Criterion cannot identify itself as prerequisite
+    kind: relationship-reference-review
+    input:
+      source_criterion: STM-02-Q-001
+      relationship: prerequisites
+      target_criterion: STM-02-Q-001
+    expected:
+      semantic_validation: invalid
+      error_category: self-referential-prerequisite
+
+  - id: TV-CRT-463
+    title: Criterion cannot identify itself as shared evidence target
+    kind: relationship-reference-review
+    input:
+      source_criterion: STM-02-Q-001
+      relationship: shared_evidence
+      target_criterion: STM-02-Q-001
+    expected:
+      semantic_validation: invalid
+      error_category: self-referential-evidence-relationship
+
+  - id: TV-CRT-464
+    title: Multiple relationship types may reference same criterion
+    kind: relationship-reference-review
+    input:
+      same_target_used_in_multiple_relationship_types: true
+      each_relationship_independently_justified: true
+      relationship_semantics_compatible: true
+    expected:
+      semantic_validation: valid
+
+  # ============================================================
+  # Related criterion semantics
+  # ============================================================
+
+  - id: TV-CRT-465
+    title: Meaningfully related criteria may reference each other
+    kind: related-criterion-review
+    input:
+      criteria_assess_distinct_outcomes: true
+      meaningful_semantic_relationship_present: true
+      automatic_assessment_inheritance: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-466
+    title: Related relationship requires meaningful relevance
+    kind: related-criterion-review
+    input:
+      relationship_declared: true
+      meaningful_relationship_present: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-related-criterion
+
+  - id: TV-CRT-467
+    title: Reciprocal related relationships are permitted
+    kind: related-criterion-review
+    input:
+      relationships:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002:
+          - STM-02-Q-001
+      meaningful_relationship_present: true
+    expected:
+      semantic_validation: valid
+      dependency_cycle_detected: false
+
+  - id: TV-CRT-468
+    title: Related relationship does not require reciprocal declaration
+    kind: related-criterion-review
+    input:
+      source_references_target: true
+      target_references_source: false
+      meaningful_relationship_present: true
+    expected:
+      semantic_validation: valid
+      reciprocal_declaration_required: false
+
+  - id: TV-CRT-469
+    title: Related relationship does not establish transitive dependency
+    kind: related-criterion-review
+    input:
+      relationships:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002:
+          - STM-02-Q-003
+    expected:
+      inferred_prerequisite_relationships: []
+      automatic_transitive_relationships: []
+
+  - id: TV-CRT-470
+    title: Related criterion satisfaction cannot transfer automatically
+    kind: related-criterion-review
+    input:
+      related_criterion_fully_satisfied: true
+      current_criterion_independently_evaluated: false
+      definition_transfers_full_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: related-criterion-score-inheritance
+
+  - id: TV-CRT-471
+    title: Related criterion failure cannot automatically establish failure
+    kind: related-criterion-review
+    input:
+      related_criterion_not_satisfied: true
+      current_requirement_violation_not_established: true
+      definition_assigns_zero_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: unrelated-failure-propagation
+
+  - id: TV-CRT-472
+    title: Related relationships cannot create additional scoring weight
+    kind: related-criterion-review
+    input:
+      related_criterion_count: 4
+      definition_increases_primary_criterion_weight: true
+    expected:
+      semantic_validation: invalid
+      error_category: relationship-weight-inflation
+
+  # ============================================================
+  # Prerequisite semantics
+  # ============================================================
+
+  - id: TV-CRT-473
+    title: Meaningful prerequisite relationship is permitted
+    kind: prerequisite-definition-review
+    input:
+      prerequisite_property_necessary_for_dependent_outcome: true
+      prerequisite_relationship_justified: true
+      criterion_assessment_independence_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-474
+    title: Prerequisite must represent genuine requirement dependency
+    kind: prerequisite-definition-review
+    input:
+      prerequisite_declared: true
+      prerequisite_property_necessary_for_dependent_outcome: false
+      independent_dependency_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-prerequisite
+
+  - id: TV-CRT-475
+    title: Shared implementation does not independently establish prerequisite
+    kind: prerequisite-definition-review
+    input:
+      criteria_share_implementation_component: true
+      independent_requirement_dependency_present: false
+      prerequisite_declared_based_only_on_shared_implementation: true
+    expected:
+      semantic_validation: invalid
+      error_category: implementation-based-false-dependency
+
+  - id: TV-CRT-476
+    title: Prerequisite cannot replace explicit applicability condition
+    kind: prerequisite-definition-review
+    input:
+      prerequisite_relationship_declared: true
+      applicability_condition_required: true
+      explicit_applicability_condition_present: false
+      definition_uses_prerequisite_as_implicit_applicability: true
+    expected:
+      semantic_validation: invalid
+      error_category: implicit-applicability-dependency
+
+  - id: TV-CRT-477
+    title: Failed prerequisite may establish dependent requirement limitation
+    kind: prerequisite-assessment-review
+    input:
+      prerequisite_property_violation_verified: true
+      dependent_requirement_necessarily_requires_property: true
+      dependent_satisfaction_anchor_supports_conclusion: true
+      evidence_sufficient_for_dependent_conclusion: true
+    expected:
+      dependent_conclusion_permitted: true
+      automatic_score_inheritance: false
+
+  - id: TV-CRT-478
+    title: Failed prerequisite cannot automatically assign identical score
+    kind: prerequisite-assessment-review
+    input:
+      prerequisite_satisfaction: 0
+      dependent_requirement_effect_not_evaluated: true
+      definition_copies_prerequisite_score: true
+    expected:
+      semantic_validation: invalid
+      error_category: prerequisite-score-inheritance
+
+  - id: TV-CRT-479
+    title: Unresolved prerequisite does not independently establish failure
+    kind: prerequisite-assessment-review
+    input:
+      prerequisite_property_unresolved: true
+      dependent_requirement_violation_not_established: true
+      independent_sufficient_evidence_available: false
+    expected:
+      automatic_non_satisfaction: false
+      dependent_conclusion: unresolved
+
+  - id: TV-CRT-480
+    title: Satisfied prerequisite does not establish dependent satisfaction
+    kind: prerequisite-assessment-review
+    input:
+      prerequisite_fully_satisfied: true
+      additional_dependent_properties_unverified: true
+      definition_assigns_full_dependent_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: prerequisite-satisfaction-substitution
+
+  # ============================================================
+  # Dependency graph integrity
+  # ============================================================
+
+  - id: TV-CRT-481
+    title: Acyclic prerequisite graph is valid
+    kind: prerequisite-graph-validation
+    fixture: FIX-CRT-REL-004
+    expected:
+      graph_validation: valid
+      dependency_cycle_detected: false
+
+  - id: TV-CRT-482
+    title: Direct reciprocal prerequisites create dependency cycle
+    kind: prerequisite-graph-validation
+    input:
+      prerequisites:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002:
+          - STM-02-Q-001
+    expected:
+      graph_validation: invalid
+      dependency_cycle_detected: true
+
+  - id: TV-CRT-483
+    title: Indirect prerequisite cycle is invalid
+    kind: prerequisite-graph-validation
+    fixture: FIX-CRT-REL-004
+    overrides:
+      /prerequisites/STM-02-Q-003:
+        - STM-02-Q-001
+    expected:
+      graph_validation: invalid
+      dependency_cycle_detected: true
+
+  - id: TV-CRT-484
+    title: Cross-domain prerequisite cycles remain invalid
+    kind: prerequisite-graph-validation
+    input:
+      prerequisites:
+        ATH-03-Q-001:
+          - STM-02-Q-001
+        STM-02-Q-001:
+          - AZN-03-Q-001
+        AZN-03-Q-001:
+          - ATH-03-Q-001
+    expected:
+      graph_validation: invalid
+      dependency_cycle_detected: true
+
+  - id: TV-CRT-485
+    title: Multiple prerequisites may form acyclic graph
+    kind: prerequisite-graph-validation
+    input:
+      prerequisites:
+        STM-02-Q-001:
+          - STM-02-Q-002
+          - STM-02-Q-003
+        STM-02-Q-002:
+          - STM-02-Q-004
+        STM-02-Q-003:
+          - STM-02-Q-004
+        STM-02-Q-004: []
+    expected:
+      graph_validation: valid
+      dependency_cycle_detected: false
+
+  - id: TV-CRT-486
+    title: Related edges do not participate in prerequisite cycle detection
+    kind: prerequisite-graph-validation
+    input:
+      prerequisites:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002: []
+      related:
+        STM-02-Q-002:
+          - STM-02-Q-001
+    expected:
+      graph_validation: valid
+      dependency_cycle_detected: false
+
+  - id: TV-CRT-487
+    title: Shared evidence edges do not create prerequisite cycles
+    kind: prerequisite-graph-validation
+    input:
+      prerequisites:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002: []
+      shared_evidence:
+        STM-02-Q-002:
+          - STM-02-Q-001
+    expected:
+      graph_validation: valid
+      dependency_cycle_detected: false
+
+  - id: TV-CRT-488
+    title: Disconnected prerequisite cycle must still be detected
+    kind: prerequisite-graph-validation
+    input:
+      prerequisites:
+        STM-02-Q-001: []
+        STM-02-Q-002:
+          - STM-02-Q-003
+        STM-02-Q-003:
+          - STM-02-Q-002
+    expected:
+      graph_validation: invalid
+      dependency_cycle_detected: true
+
+  # ============================================================
+  # Shared evidence relationships
+  # ============================================================
+
+  - id: TV-CRT-489
+    title: Evidence may support multiple independently defined outcomes
+    kind: shared-evidence-review
+    input:
+      shared_evidence_available: true
+      criteria_assess_distinct_outcomes: true
+      evidence_relevance_independently_established: true
+    expected:
+      evidence_reuse_permitted: true
+      duplicate_scoring_detected: false
+
+  - id: TV-CRT-490
+    title: Shared evidence relationship does not establish sufficiency
+    kind: shared-evidence-review
+    input:
+      shared_evidence_relationship_declared: true
+      target_evidence_requirements_not_evaluated: true
+      definition_assumes_evidence_sufficiency: true
+    expected:
+      semantic_validation: invalid
+      error_category: shared-evidence-sufficiency-presumption
+
+  - id: TV-CRT-491
+    title: Evidence sufficient for one criterion may be insufficient for another
+    kind: shared-evidence-review
+    input:
+      source_evidence_sufficient: true
+      target_requires_additional_security_properties: true
+      additional_properties_unverified: true
+    expected:
+      automatic_target_evidence_sufficiency: false
+      additional_evidence_required: true
+
+  - id: TV-CRT-492
+    title: Evidence reuse requires compatible assessment scope
+    kind: shared-evidence-review
+    input:
+      source_and_target_product_versions_differ: true
+      relevant_behavior_equivalence_established: false
+      definition_automatically_reuses_evidence: true
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-shared-evidence-scope
+
+  - id: TV-CRT-493
+    title: Shared evidence may support both capability and quality outcomes
+    kind: shared-evidence-review
+    input:
+      source_dimension: capability
+      target_dimension: quality
+      outcomes_independently_defined: true
+      evidence_sufficient_for_both_outcomes: true
+    expected:
+      evidence_reuse_permitted: true
+      independent_assessment_required: true
+
+  - id: TV-CRT-494
+    title: Reciprocal shared evidence relationships are permitted
+    kind: shared-evidence-review
+    input:
+      shared_evidence:
+        STM-02-Q-001:
+          - STM-02-Q-002
+        STM-02-Q-002:
+          - STM-02-Q-001
+      evidence_relationships_justified: true
+    expected:
+      semantic_validation: valid
+      dependency_cycle_detected: false
+
+  - id: TV-CRT-495
+    title: Shared evidence cannot multiply independent assurance
+    kind: shared-evidence-review
+    input:
+      unique_evidence_artifact_count: 1
+      referencing_criterion_count: 5
+      definition_counts_five_independent_assurance_sources: true
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-evidence-independence
+
+  - id: TV-CRT-496
+    title: Evidence reuse must preserve original limitations
+    kind: shared-evidence-review
+    input:
+      original_evidence_limitations_present: true
+      evidence_reused_for_other_criterion: true
+      original_limitations_discarded: true
+    expected:
+      semantic_validation: invalid
+      error_category: shared-evidence-limitation-loss
+
+  # ============================================================
+  # Cross-domain relationships
+  # ============================================================
+
+  - id: TV-CRT-497
+    title: Valid technical domain references are accepted
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /cross_domains:
+        - IDN
+        - ATH
+        - STM
+        - AZN
+        - PFD
+        - INF
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-498
+    title: Unknown technical domain reference is rejected
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /cross_domains:
+        - UNKNOWN
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-499
+    title: Duplicate cross-domain references are rejected
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /cross_domains:
+        - ATH
+        - ATH
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-500
+    title: Product assessment is not a technical cross-domain identifier
+    kind: relationship-schema-validation
+    fixture: FIX-CRT-REL-001
+    overrides:
+      /cross_domains:
+        - PRA
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-501
+    title: Cross-domain reference must not duplicate primary domain
+    kind: cross-domain-relationship-review
+    input:
+      primary_domain: STM
+      cross_domains:
+        - STM
+        - ATH
+    expected:
+      semantic_validation: invalid
+      error_category: redundant-primary-domain-reference
+
+  - id: TV-CRT-502
+    title: Product assessment criterion may reference relevant technical domains
+    kind: cross-domain-relationship-review
+    input:
+      assessment_type: product
+      cross_domains:
+        - ATH
+        - INF
+      cross_domain_relevance_established: true
+      primary_product_assessment_classification_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-503
+    title: Cross-domain relationship does not create additional primary classification
+    kind: cross-domain-relationship-review
+    input:
+      primary_domain: STM
+      cross_domains:
+        - ATH
+        - AZN
+      definition_assigns_primary_classification_to_all_domains: true
+    expected:
+      semantic_validation: invalid
+      error_category: multiple-primary-domain-classification
+
+  - id: TV-CRT-504
+    title: Cross-domain relationships cannot duplicate scoring contribution
+    kind: cross-domain-relationship-review
+    input:
+      primary_criterion_count: 1
+      cross_domain_reference_count: 3
+      definition_creates_four_primary_scoring_contributions: true
+    expected:
+      semantic_validation: invalid
+      error_category: cross-domain-score-duplication
+
+  # ============================================================
+  # Assessment independence and evolution
+  # ============================================================
+
+  - id: TV-CRT-505
+    title: Relationships cannot justify duplicate assessed properties
+    kind: relationship-contribution-review
+    input:
+      criteria_assess_same_required_property: true
+      applicable_scope_equivalent: true
+      independent_assessment_outcomes_present: false
+      relationship_declared_as_justification_for_duplicate_scoring: true
+    expected:
+      semantic_validation: invalid
+      error_category: relationship-based-duplicate-scoring
+
+  - id: TV-CRT-506
+    title: Related criteria may independently assess distinct consequences
+    kind: relationship-contribution-review
+    input:
+      same_underlying_defect_affects_multiple_criteria: true
+      criteria_assess_independently_defined_properties: true
+      each_property_violation_sufficiently_demonstrated: true
+    expected:
+      independent_assessment_permitted: true
+      automatic_duplicate_scoring: false
+
+  - id: TV-CRT-507
+    title: Relationship cannot automatically transfer Security Gate outcome
+    kind: relationship-security-review
+    input:
+      related_criterion_gate_failed: true
+      current_gate_condition_not_independently_evaluated: true
+      definition_copies_gate_failure: true
+    expected:
+      semantic_validation: invalid
+      error_category: automatic-gate-outcome-inheritance
+
+  - id: TV-CRT-508
+    title: Relationship cannot suppress independently applicable gate condition
+    kind: relationship-security-review
+    input:
+      prerequisite_criterion_gate_passed: true
+      dependent_criterion_gate_condition_applicable: true
+      definition_waives_dependent_gate_verification: true
+    expected:
+      semantic_validation: invalid
+      error_category: relationship-based-gate-suppression
+
+  - id: TV-CRT-509
+    title: New active relationship must not target retired criterion
+    kind: relationship-lifecycle-review
+    input:
+      source_status: active
+      relationship_newly_introduced: true
+      target_status: retired
+      relationship_used_for_current_assessment: true
+    expected:
+      lifecycle_validation: invalid
+      error_category: retired-criterion-dependency
+
+  - id: TV-CRT-510
+    title: Historical relationships preserve original dependency versions
+    kind: relationship-lifecycle-review
+    input:
+      historical_assessment_present: true
+      target_retired_after_assessment: true
+      original_catalog_version_preserved: true
+      historical_reference_resolution_valid: true
+    expected:
+      historical_relationship_valid: true
+      automatic_historical_invalidation: false
+
+  - id: TV-CRT-511
+    title: Material prerequisite changes require evolution review
+    kind: relationship-evolution-review
+    input:
+      published_prerequisite_relationship_changed: true
+      assessment_semantics_materially_changed: true
+      revision_updated: false
+      dependency_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      dependency_impact_review_required: true
+
+  - id: TV-CRT-512
+    title: Valid relationships do not establish product assessment outcomes
+    kind: relationship-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      graph_validation_passed: true
+      semantic_validation_passed: true
+      product_requirements_evaluated: false
+    expected:
+      relationship_definition_valid: true
+      automatic_applicability_established: false
+      automatic_satisfaction_score_assigned: false
+      automatic_evidence_sufficiency_established: false
+      automatic_security_gate_passage: false
+      additional_primary_scoring_weight: false

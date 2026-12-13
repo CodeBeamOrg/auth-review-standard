@@ -1,0 +1,871 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-TAX-HIERARCHY
+
+title: Taxonomy Hierarchy
+
+description: >
+  Reference test vectors for taxonomy identifier integrity,
+  parent-child consistency, scoped topic uniqueness,
+  qualified topic resolution, cross-taxonomy relationships,
+  catalog inventory integrity, and hierarchy inference
+  boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    taxonomy: "0.1.0"
+
+# Fixtures contain projected taxonomy records.
+#
+# They are not complete taxonomy schema documents.
+#
+# Structural schema validation is covered separately.
+#
+# Topic keys are unique within their immediate parent.
+#
+# Qualified topic identifiers are globally unique
+# within the applicable versioned taxonomy set.
+#
+# Related topic references do not establish containment,
+# applicability, satisfaction, or scoring inheritance.
+#
+# Catalog completeness is evaluated against the
+# declared versioned taxonomy inventory.
+
+fixtures:
+
+  - id: FIX-TAX-HIER-001
+    taxonomies:
+      - taxonomy_id: TAX-IDN
+        assessment_type: technical
+        domain: IDN
+        domain_group: core
+        subdomains:
+          - id: IDN.01
+            topics:
+              - key: synthetic-identification
+              - key: synthetic-validation
+          - id: IDN.02
+            topics:
+              - key: synthetic-lifecycle
+              - key: synthetic-validation
+
+      - taxonomy_id: TAX-ATH
+        assessment_type: technical
+        domain: ATH
+        domain_group: core
+        subdomains:
+          - id: ATH.01
+            topics:
+              - key: synthetic-authentication
+              - key: synthetic-validation
+
+      - taxonomy_id: TAX-INF
+        assessment_type: technical
+        domain: INF
+        domain_group: extended
+        subdomains:
+          - id: INF.01
+            topics:
+              - key: synthetic-deployment
+
+      - taxonomy_id: TAX-PRA
+        assessment_type: product
+        areas:
+          - id: PRA.01
+            topics:
+              - key: synthetic-architecture
+              - key: synthetic-validation
+
+  - id: FIX-TAX-HIER-002
+    expected_taxonomy_ids:
+      - TAX-IDN
+      - TAX-ATH
+      - TAX-STM
+      - TAX-AZN
+      - TAX-PFD
+      - TAX-INF
+      - TAX-PRA
+
+vectors:
+
+  # ============================================================
+  # Taxonomy identifier consistency
+  # ============================================================
+
+  - id: TV-TAX-065
+    title: Identity taxonomy identifier matches domain
+    kind: taxonomy-identity-validation
+    input:
+      taxonomy_id: TAX-IDN
+      assessment_type: technical
+      domain: IDN
+    expected:
+      validation: valid
+
+  - id: TV-TAX-066
+    title: All technical taxonomy identifiers match their domains
+    kind: taxonomy-identity-validation-batch
+    input:
+      pairs:
+        - [TAX-IDN, IDN]
+        - [TAX-ATH, ATH]
+        - [TAX-STM, STM]
+        - [TAX-AZN, AZN]
+        - [TAX-PFD, PFD]
+        - [TAX-INF, INF]
+    expected:
+      validation: valid
+      valid_pair_count: 6
+
+  - id: TV-TAX-067
+    title: Technical taxonomy identifier must match declared domain
+    kind: taxonomy-identity-validation
+    input:
+      taxonomy_id: TAX-IDN
+      assessment_type: technical
+      domain: ATH
+    expected:
+      validation: invalid
+      error_category: taxonomy-domain-mismatch
+
+  - id: TV-TAX-068
+    title: Product taxonomy has independent identifier
+    kind: taxonomy-identity-validation
+    input:
+      taxonomy_id: TAX-PRA
+      assessment_type: product
+    expected:
+      validation: valid
+
+  - id: TV-TAX-069
+    title: Product taxonomy cannot use technical identifier
+    kind: taxonomy-identity-validation
+    input:
+      taxonomy_id: TAX-ATH
+      assessment_type: product
+    expected:
+      validation: invalid
+      error_category: taxonomy-type-mismatch
+
+  - id: TV-TAX-070
+    title: Technical taxonomy cannot use product identifier
+    kind: taxonomy-identity-validation
+    input:
+      taxonomy_id: TAX-PRA
+      assessment_type: technical
+      domain: IDN
+    expected:
+      validation: invalid
+      error_category: taxonomy-type-mismatch
+
+  - id: TV-TAX-071
+    title: Duplicate taxonomy identifiers are invalid
+    kind: taxonomy-uniqueness-validation
+    input:
+      taxonomy_ids:
+        - TAX-IDN
+        - TAX-IDN
+    expected:
+      validation: invalid
+      error_category: duplicate-taxonomy-identifier
+
+  - id: TV-TAX-072
+    title: Distinct taxonomy identifiers remain independent
+    kind: taxonomy-uniqueness-validation
+    input:
+      taxonomy_ids:
+        - TAX-IDN
+        - TAX-ATH
+        - TAX-PRA
+    expected:
+      validation: valid
+      unique_taxonomy_count: 3
+
+  # ============================================================
+  # Parent-child consistency
+  # ============================================================
+
+  - id: TV-TAX-073
+    title: Subdomain belongs to matching technical domain
+    kind: parent-child-validation
+    input:
+      parent: TAX-IDN
+      child: IDN.01
+    expected:
+      validation: valid
+
+  - id: TV-TAX-074
+    title: Subdomain cannot belong to unrelated domain
+    kind: parent-child-validation
+    input:
+      parent: TAX-IDN
+      child: ATH.01
+    expected:
+      validation: invalid
+      error_category: subdomain-parent-mismatch
+
+  - id: TV-TAX-075
+    title: Product area belongs to product assessment
+    kind: parent-child-validation
+    input:
+      parent: TAX-PRA
+      child: PRA.01
+    expected:
+      validation: valid
+
+  - id: TV-TAX-076
+    title: Product area cannot belong to technical taxonomy
+    kind: parent-child-validation
+    input:
+      parent: TAX-IDN
+      child: PRA.01
+    expected:
+      validation: invalid
+      error_category: incompatible-parent-type
+
+  - id: TV-TAX-077
+    title: Technical subdomain cannot belong to product taxonomy
+    kind: parent-child-validation
+    input:
+      parent: TAX-PRA
+      child: IDN.01
+    expected:
+      validation: invalid
+      error_category: incompatible-parent-type
+
+  - id: TV-TAX-078
+    title: Nonconsecutive subdomain identifiers are permitted
+    kind: child-identifier-validation
+    input:
+      parent: TAX-IDN
+      children:
+        - IDN.01
+        - IDN.03
+        - IDN.07
+    expected:
+      validation: valid
+      consecutive_numbering_required: false
+
+  - id: TV-TAX-079
+    title: Subdomain order does not determine identity
+    kind: hierarchy-order-comparison
+    input:
+      first:
+        - IDN.01
+        - IDN.02
+      second:
+        - IDN.02
+        - IDN.01
+    expected:
+      same_identifier_set: true
+      identity_changed: false
+
+  - id: TV-TAX-080
+    title: Display title does not determine parent relationship
+    kind: parent-child-validation
+    input:
+      parent: TAX-IDN
+      child: ATH.01
+      child_title: Identity Model
+    expected:
+      validation: invalid
+      error_category: subdomain-parent-mismatch
+
+  # ============================================================
+  # Subdomain and area uniqueness
+  # ============================================================
+
+  - id: TV-TAX-081
+    title: Distinct subdomains within a domain are valid
+    kind: child-uniqueness-validation
+    input:
+      children:
+        - IDN.01
+        - IDN.02
+    expected:
+      validation: valid
+
+  - id: TV-TAX-082
+    title: Duplicate subdomain identifiers are invalid
+    kind: child-uniqueness-validation
+    input:
+      children:
+        - IDN.01
+        - IDN.01
+    expected:
+      validation: invalid
+      error_category: duplicate-subdomain-identifier
+
+  - id: TV-TAX-083
+    title: Different titles do not distinguish duplicate subdomain identifiers
+    kind: child-record-uniqueness-validation
+    input:
+      children:
+        - id: IDN.01
+          title: Identity Model
+        - id: IDN.01
+          title: Identity Representation
+    expected:
+      validation: invalid
+      error_category: duplicate-subdomain-identifier
+
+  - id: TV-TAX-084
+    title: Different revisions do not permit duplicate current subdomains
+    kind: child-record-uniqueness-validation
+    input:
+      children:
+        - id: IDN.01
+          revision: 1
+        - id: IDN.01
+          revision: 2
+    expected:
+      validation: invalid
+      error_category: duplicate-subdomain-identifier
+
+  - id: TV-TAX-085
+    title: Numeric suffix may be reused across technical domains
+    kind: child-uniqueness-validation
+    input:
+      children:
+        - IDN.01
+        - ATH.01
+        - INF.01
+    expected:
+      validation: valid
+      unique_identifier_count: 3
+
+  - id: TV-TAX-086
+    title: Duplicate product area identifiers are invalid
+    kind: child-uniqueness-validation
+    input:
+      children:
+        - PRA.01
+        - PRA.01
+    expected:
+      validation: invalid
+      error_category: duplicate-area-identifier
+
+  - id: TV-TAX-087
+    title: Product and technical numeric suffixes remain independent
+    kind: child-uniqueness-validation
+    input:
+      children:
+        - IDN.01
+        - PRA.01
+    expected:
+      validation: valid
+      unique_identifier_count: 2
+
+  - id: TV-TAX-088
+    title: Duplicate child identifiers across documents are invalid
+    kind: catalog-child-uniqueness-validation
+    input:
+      documents:
+        - document: synthetic-document-a
+          children: [IDN.01]
+        - document: synthetic-document-b
+          children: [IDN.01]
+    expected:
+      validation: invalid
+      error_category: duplicate-subdomain-identifier
+
+  # ============================================================
+  # Scoped topic uniqueness
+  # ============================================================
+
+  - id: TV-TAX-089
+    title: Distinct topic keys within one parent are valid
+    kind: topic-uniqueness-validation
+    input:
+      parent: IDN.01
+      topic_keys:
+        - synthetic-identification
+        - synthetic-validation
+    expected:
+      validation: valid
+
+  - id: TV-TAX-090
+    title: Duplicate topic keys within one parent are invalid
+    kind: topic-uniqueness-validation
+    input:
+      parent: IDN.01
+      topic_keys:
+        - synthetic-validation
+        - synthetic-validation
+    expected:
+      validation: invalid
+      error_category: duplicate-topic-key
+
+  - id: TV-TAX-091
+    title: Topic keys may be reused under different subdomains
+    kind: qualified-topic-uniqueness-validation
+    input:
+      topics:
+        - parent: IDN.01
+          key: synthetic-validation
+        - parent: IDN.02
+          key: synthetic-validation
+    expected:
+      validation: valid
+      unique_qualified_topic_count: 2
+
+  - id: TV-TAX-092
+    title: Topic keys may be reused across technical domains
+    kind: qualified-topic-uniqueness-validation
+    input:
+      topics:
+        - parent: IDN.01
+          key: synthetic-validation
+        - parent: ATH.01
+          key: synthetic-validation
+    expected:
+      validation: valid
+      unique_qualified_topic_count: 2
+
+  - id: TV-TAX-093
+    title: Technical and product topics may share unqualified keys
+    kind: qualified-topic-uniqueness-validation
+    input:
+      topics:
+        - parent: IDN.01
+          key: synthetic-validation
+        - parent: PRA.01
+          key: synthetic-validation
+    expected:
+      validation: valid
+      unique_qualified_topic_count: 2
+
+  - id: TV-TAX-094
+    title: Different descriptions do not distinguish duplicate topic keys
+    kind: topic-record-uniqueness-validation
+    input:
+      parent: IDN.01
+      topics:
+        - key: synthetic-validation
+          description: First interpretation.
+        - key: synthetic-validation
+          description: Second interpretation.
+    expected:
+      validation: invalid
+      error_category: duplicate-topic-key
+
+  - id: TV-TAX-095
+    title: Different lifecycle states do not permit duplicate topic keys
+    kind: topic-record-uniqueness-validation
+    input:
+      parent: IDN.01
+      topics:
+        - key: synthetic-validation
+          status: active
+        - key: synthetic-validation
+          status: retired
+    expected:
+      validation: invalid
+      error_category: duplicate-topic-key
+
+  - id: TV-TAX-096
+    title: Different revisions do not permit duplicate current topic keys
+    kind: topic-record-uniqueness-validation
+    input:
+      parent: IDN.01
+      topics:
+        - key: synthetic-validation
+          revision: 1
+        - key: synthetic-validation
+          revision: 2
+    expected:
+      validation: invalid
+      error_category: duplicate-topic-key
+
+  # ============================================================
+  # Qualified topic identity
+  # ============================================================
+
+  - id: TV-TAX-097
+    title: Technical qualified topic identifier is constructed from parent and key
+    kind: qualified-topic-construction
+    input:
+      parent: IDN.01
+      key: synthetic-validation
+    expected:
+      qualified_identifier: "IDN.01:synthetic-validation"
+
+  - id: TV-TAX-098
+    title: Product qualified topic identifier uses area identity
+    kind: qualified-topic-construction
+    input:
+      parent: PRA.01
+      key: synthetic-validation
+    expected:
+      qualified_identifier: "PRA.01:synthetic-validation"
+
+  - id: TV-TAX-099
+    title: Domain identifier alone is not a valid topic parent
+    kind: qualified-topic-format-validation
+    input:
+      identifier: "IDN:synthetic-validation"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-100
+    title: Taxonomy identifier is not a valid topic parent
+    kind: qualified-topic-format-validation
+    input:
+      identifier: "TAX-IDN:synthetic-validation"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-101
+    title: Qualified topic key must use canonical format
+    kind: qualified-topic-format-validation
+    input:
+      identifier: "IDN.01:Synthetic_Validation"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-102
+    title: Qualified topic identifier requires topic key
+    kind: qualified-topic-format-validation
+    input:
+      identifier: "IDN.01:"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-103
+    title: Qualified topic identifier requires parent
+    kind: qualified-topic-format-validation
+    input:
+      identifier: ":synthetic-validation"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-104
+    title: Qualified topic identifier cannot contain extra separator
+    kind: qualified-topic-format-validation
+    input:
+      identifier: "IDN.01:synthetic:validation"
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  # ============================================================
+  # Qualified topic reference resolution
+  # ============================================================
+
+  - id: TV-TAX-105
+    title: Existing technical topic reference resolves
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: "IDN.01:synthetic-validation"
+    expected:
+      validation: valid
+      resolved: true
+
+  - id: TV-TAX-106
+    title: Existing product topic reference resolves
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: "PRA.01:synthetic-validation"
+    expected:
+      validation: valid
+      resolved: true
+
+  - id: TV-TAX-107
+    title: Unknown topic under existing parent does not resolve
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: "IDN.01:synthetic-unknown"
+    expected:
+      validation: invalid
+      error_category: unresolved-topic-reference
+
+  - id: TV-TAX-108
+    title: Existing key under another parent does not resolve reference
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: "IDN.02:synthetic-identification"
+    expected:
+      validation: invalid
+      error_category: unresolved-topic-reference
+
+  - id: TV-TAX-109
+    title: Unknown parent does not resolve existing topic key
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: "IDN.99:synthetic-validation"
+    expected:
+      validation: invalid
+      error_category: unresolved-topic-parent
+
+  - id: TV-TAX-110
+    title: Unqualified topic reference cannot use implicit global lookup
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: synthetic-validation
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-111
+    title: Unique unqualified key does not replace required qualification
+    kind: topic-reference-resolution
+    fixture: FIX-TAX-HIER-001
+    input:
+      reference: synthetic-deployment
+    expected:
+      validation: invalid
+      error_category: invalid-qualified-topic-identifier
+
+  - id: TV-TAX-112
+    title: Duplicate matching records prevent unique reference resolution
+    kind: topic-reference-resolution
+    input:
+      reference: "IDN.01:synthetic-validation"
+      available_identifiers:
+        - "IDN.01:synthetic-validation"
+        - "IDN.01:synthetic-validation"
+    expected:
+      validation: invalid
+      error_category: ambiguous-topic-reference
+
+  # ============================================================
+  # Related topic references
+  # ============================================================
+
+  - id: TV-TAX-113
+    title: Related topic may belong to the same subdomain
+    kind: related-topic-validation
+    fixture: FIX-TAX-HIER-001
+    input:
+      source: "IDN.01:synthetic-identification"
+      target: "IDN.01:synthetic-validation"
+    expected:
+      reference_validation: valid
+      semantic_approval_established: false
+
+  - id: TV-TAX-114
+    title: Related topic may belong to another subdomain
+    kind: related-topic-validation
+    fixture: FIX-TAX-HIER-001
+    input:
+      source: "IDN.01:synthetic-identification"
+      target: "IDN.02:synthetic-lifecycle"
+    expected:
+      reference_validation: valid
+      semantic_approval_established: false
+
+  - id: TV-TAX-115
+    title: Related topic may belong to another technical domain
+    kind: related-topic-validation
+    fixture: FIX-TAX-HIER-001
+    input:
+      source: "IDN.01:synthetic-validation"
+      target: "ATH.01:synthetic-validation"
+    expected:
+      reference_validation: valid
+      semantic_approval_established: false
+
+  - id: TV-TAX-116
+    title: Technical topic may reference related product topic
+    kind: related-topic-validation
+    fixture: FIX-TAX-HIER-001
+    input:
+      source: "INF.01:synthetic-deployment"
+      target: "PRA.01:synthetic-architecture"
+    expected:
+      reference_validation: valid
+      assessment_type_changed: false
+
+  - id: TV-TAX-117
+    title: Missing related topic reference is invalid
+    kind: related-topic-validation
+    fixture: FIX-TAX-HIER-001
+    input:
+      source: "IDN.01:synthetic-identification"
+      target: "ATH.01:synthetic-unknown"
+    expected:
+      validation: invalid
+      error_category: unresolved-topic-reference
+
+  - id: TV-TAX-118
+    title: Duplicate related topic references are invalid
+    kind: related-topic-collection-validation
+    input:
+      source: "IDN.01:synthetic-identification"
+      targets:
+        - "IDN.02:synthetic-lifecycle"
+        - "IDN.02:synthetic-lifecycle"
+    expected:
+      validation: invalid
+      error_category: duplicate-related-topic-reference
+
+  - id: TV-TAX-119
+    title: Reciprocal related topic references do not create containment cycles
+    kind: related-topic-graph-validation
+    input:
+      edges:
+        - source: "IDN.01:synthetic-validation"
+          target: "ATH.01:synthetic-validation"
+        - source: "ATH.01:synthetic-validation"
+          target: "IDN.01:synthetic-validation"
+    expected:
+      graph_validation: valid
+      containment_cycle_detected: false
+      semantic_approval_established: false
+
+  - id: TV-TAX-120
+    title: Self-related topic has no independent semantic contribution
+    kind: related-topic-semantic-review
+    input:
+      source: "IDN.01:synthetic-validation"
+      target: "IDN.01:synthetic-validation"
+    expected:
+      semantic_validation: invalid
+      error_category: meaningless-self-reference
+
+  # ============================================================
+  # Versioned taxonomy inventory
+  # ============================================================
+
+  - id: TV-TAX-121
+    title: Complete declared taxonomy inventory is valid
+    kind: taxonomy-inventory-validation
+    fixture: FIX-TAX-HIER-002
+    input:
+      available_taxonomy_ids:
+        - TAX-IDN
+        - TAX-ATH
+        - TAX-STM
+        - TAX-AZN
+        - TAX-PFD
+        - TAX-INF
+        - TAX-PRA
+    expected:
+      validation: valid
+      expected_count: 7
+      resolved_count: 7
+      inventory_complete: true
+
+  - id: TV-TAX-122
+    title: Missing required taxonomy prevents complete inventory
+    kind: taxonomy-inventory-validation
+    fixture: FIX-TAX-HIER-002
+    input:
+      available_taxonomy_ids:
+        - TAX-IDN
+        - TAX-ATH
+        - TAX-STM
+        - TAX-AZN
+        - TAX-PFD
+        - TAX-PRA
+    expected:
+      validation: incomplete
+      inventory_complete: false
+      missing_taxonomy_ids:
+        - TAX-INF
+
+  - id: TV-TAX-123
+    title: Duplicate taxonomy cannot compensate for missing taxonomy
+    kind: taxonomy-inventory-validation
+    fixture: FIX-TAX-HIER-002
+    input:
+      available_taxonomy_ids:
+        - TAX-IDN
+        - TAX-ATH
+        - TAX-STM
+        - TAX-AZN
+        - TAX-PFD
+        - TAX-PRA
+        - TAX-PRA
+    expected:
+      validation: invalid
+      inventory_complete: false
+      duplicate_taxonomy_ids:
+        - TAX-PRA
+      missing_taxonomy_ids:
+        - TAX-INF
+
+  - id: TV-TAX-124
+    title: Inventory completeness is independent of document order
+    kind: taxonomy-inventory-validation
+    fixture: FIX-TAX-HIER-002
+    input:
+      available_taxonomy_ids:
+        - TAX-PRA
+        - TAX-INF
+        - TAX-PFD
+        - TAX-AZN
+        - TAX-STM
+        - TAX-ATH
+        - TAX-IDN
+    expected:
+      validation: valid
+      inventory_complete: true
+
+  # ============================================================
+  # Hierarchy inference boundaries
+  # ============================================================
+
+  - id: TV-TAX-125
+    title: Related topic reference does not transfer applicability
+    kind: hierarchy-inference-boundary
+    input:
+      source_topic: "IDN.01:synthetic-validation"
+      target_topic: "ATH.01:synthetic-validation"
+      related_topic_reference_present: true
+      source_criterion_applicability: applicable
+      target_criterion_applicability: undetermined
+    expected:
+      target_criterion_applicability: undetermined
+      automatic_applicability_inheritance_applied: false
+
+  - id: TV-TAX-126
+    title: Related topic reference does not transfer satisfaction
+    kind: hierarchy-inference-boundary
+    input:
+      related_topic_reference_present: true
+      source_criterion_score: 4
+      target_criterion_verified: false
+    expected:
+      target_criterion_score: null
+      automatic_score_inheritance_applied: false
+
+  - id: TV-TAX-127
+    title: Topic quantity does not determine domain weighting
+    kind: hierarchy-inference-boundary
+    input:
+      first_domain_topic_count: 40
+      second_domain_topic_count: 103
+      explicit_weight_override_present: false
+    expected:
+      topic_count_based_weighting_applied: false
+      relative_domain_weight_ratio: "1:1"
+
+  - id: TV-TAX-128
+    title: Complete taxonomy inventory does not establish complete product assessment
+    kind: hierarchy-inference-boundary
+    input:
+      taxonomy_inventory_complete: true
+      atomic_criterion_catalog_complete: false
+      product_evidence_verified: false
+    expected:
+      taxonomy_inventory_complete: true
+      criterion_catalog_complete: false
+      product_assessment_complete: false
+      automatic_product_score_assigned: false

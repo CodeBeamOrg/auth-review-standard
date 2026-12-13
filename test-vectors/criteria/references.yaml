@@ -1,0 +1,815 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-REFERENCES
+
+title: Criterion External Reference Integrity
+
+description: >
+  Reference test vectors for external reference mapping structure,
+  publication identity, version binding, section resolution,
+  reference role integrity, mapping relationships, normative
+  applicability, verification status, standards conformance,
+  assessment independence, and reference evolution.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates external reference mappings
+# authored as part of atomic criteria.
+#
+# Reference identifiers and publication versions used
+# in structural fixtures are synthetic.
+#
+# Structural validity does not establish publication
+# existence or correct normative interpretation.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-REF-001
+    reference:
+      reference_id: REF-SYNTHETIC-SECURITY
+      version: "1.0"
+      section: "4.2"
+      role: NR
+      relationship: direct
+      applicability: >
+        Applies to components responsible for
+        enforcing the referenced security requirement.
+      verification_status: verified
+
+  - id: FIX-CRT-REF-002
+    reference:
+      reference_id: REF-SYNTHETIC-VERIFICATION
+      version: "2.0"
+      section: "5.1"
+      role: VG
+      relationship: verification
+      applicability: >
+        Applies where the described verification
+        method is relevant to the assessed property.
+      verification_status: verified
+      interpretation: >
+        The publication describes a verification
+        method rather than an implementation requirement.
+      limitations:
+        - Alternative verification methods may be used
+          where evidence sufficiency is preserved.
+
+  - id: FIX-CRT-REF-003
+    reference:
+      reference_id: REF-SYNTHETIC-THREATS
+      version: "2026"
+      section: "T-01"
+      role: RT
+      relationship: contextual
+      applicability: >
+        Provides threat context for the assessed
+        security property.
+      verification_status: unverified
+
+  - id: FIX-CRT-REF-004
+    reference:
+      reference_id: REF-SYNTHETIC-EMERGING
+      version: "draft-01"
+      section: "3"
+      role: EP
+      relationship: derived
+      applicability: >
+        Applies to the emerging practice addressed
+        by the criterion.
+      verification_status: verified
+      limitations:
+        - The publication remains a draft.
+        - The mapping does not establish a baseline
+          normative requirement.
+
+vectors:
+
+  # ============================================================
+  # Reference mapping structure
+  # ============================================================
+
+  - id: TV-CRT-577
+    title: Normative reference mapping is structurally valid
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-578
+    title: Verification guidance mapping is structurally valid
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-579
+    title: Unverified reference mapping is structurally valid
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-580
+    title: Emerging practice mapping is structurally valid
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-004
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-581
+    title: Reference identifier is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /reference_id
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-582
+    title: Publication version is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /version
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-583
+    title: Publication section is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /section
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-584
+    title: Reference role is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /role
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Required fields and supported values
+  # ============================================================
+
+  - id: TV-CRT-585
+    title: Mapping relationship is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /relationship
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-586
+    title: Reference applicability is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /applicability
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-587
+    title: Reference verification status is required
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    remove:
+      - /verification_status
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-588
+    title: Reference identifier must use canonical identifier format
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    overrides:
+      /reference_id: synthetic-security
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-589
+    title: Reference role must use supported classification
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    overrides:
+      /role: certification
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-590
+    title: Mapping relationship must use supported classification
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    overrides:
+      /relationship: automatically-equivalent
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-591
+    title: Reference verification status must use supported value
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    overrides:
+      /verification_status: assumed
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-592
+    title: Reference mapping cannot embed product certification result
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    overrides:
+      /product_certified: true
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Publication identity and version binding
+  # ============================================================
+
+  - id: TV-CRT-593
+    title: Reference must resolve against governing industry reference catalog
+    kind: reference-resolution-review
+    input:
+      reference_identifier_format_valid: true
+      reference_registered_in_governing_catalog: true
+      publication_identity_established: true
+      dependency_version_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CRT-594
+    title: Unregistered reference identifier is invalid
+    kind: reference-resolution-review
+    input:
+      reference_identifier_format_valid: true
+      reference_registered_in_governing_catalog: false
+      governing_catalog_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-industry-reference
+
+  - id: TV-CRT-595
+    title: Publication version cannot contain only whitespace
+    kind: reference-schema-validation
+    fixture: FIX-CRT-REF-001
+    overrides:
+      /version: "   "
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-596
+    title: Floating publication version cannot establish reproducible mapping
+    kind: reference-version-review
+    input:
+      publication_version: latest
+      immutable_publication_version_resolved: false
+      mapping_intended_for_active_criterion: true
+    expected:
+      semantic_validation: invalid
+      error_category: unbound-publication-version
+
+  - id: TV-CRT-597
+    title: Reference must bind to compatible publication version
+    kind: reference-version-review
+    input:
+      referenced_publication_version_available: false
+      different_publication_version_available: true
+      governing_reference_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      automatic_version_substitution_permitted: false
+
+  - id: TV-CRT-598
+    title: Draft publication may have reproducible version binding
+    kind: reference-version-review
+    input:
+      publication_status: draft
+      exact_draft_version_identified: true
+      publication_content_retrievable: true
+      emerging_practice_classification_preserved: true
+    expected:
+      version_binding_valid: true
+      automatic_normative_authority: false
+
+  - id: TV-CRT-599
+    title: Publication locator must resolve within referenced version
+    kind: reference-section-review
+    input:
+      publication_identity_established: true
+      publication_version_established: true
+      referenced_section_exists_in_version: false
+      publication_content_available: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-publication-section
+
+  - id: TV-CRT-600
+    title: Unavailable publication prevents complete mapping verification
+    kind: reference-resolution-review
+    input:
+      publication_identity_established: true
+      publication_content_available: false
+      normative_interpretation_independently_verified: false
+      confirmed_reference_defect: false
+    expected:
+      reference_validation: incomplete
+      mapping_verification_completed: false
+
+  # ============================================================
+  # Reference role integrity
+  # ============================================================
+
+  - id: TV-CRT-601
+    title: Normative role requires applicable normative authority
+    kind: reference-role-review
+    input:
+      declared_role: NR
+      referenced_statement_normative: true
+      normative_requirement_applicable: true
+      governing_catalog_role_compatible: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-602
+    title: Recommended practice cannot be misrepresented as normative requirement
+    kind: reference-role-review
+    input:
+      declared_role: NR
+      referenced_statement_recommendatory: true
+      independent_normative_authority_present: false
+    expected:
+      semantic_validation: invalid
+      error_category: recommendation-normative-conflation
+
+  - id: TV-CRT-603
+    title: Threat classification cannot independently establish normative requirement
+    kind: reference-role-review
+    input:
+      source_describes_security_threat: true
+      source_defines_no_applicable_normative_requirement: true
+      declared_role: NR
+    expected:
+      semantic_validation: invalid
+      error_category: threat-reference-normative-conflation
+
+  - id: TV-CRT-604
+    title: Verification guidance does not independently mandate implementation
+    kind: reference-role-review
+    input:
+      declared_role: VG
+      source_describes_verification_method: true
+      implementation_mechanism_not_normatively_required: true
+      criterion_treats_method_as_mandatory_implementation: true
+    expected:
+      semantic_validation: invalid
+      error_category: verification-implementation-conflation
+
+  - id: TV-CRT-605
+    title: Quality framework may inform product assessment requirement
+    kind: reference-role-review
+    input:
+      declared_role: QF
+      assessment_type: product
+      referenced_quality_practice_relevant: true
+      criterion_rationale_independently_justified: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-606
+    title: Emerging practice cannot silently become baseline obligation
+    kind: reference-role-review
+    input:
+      declared_role: EP
+      publication_status: emerging
+      criterion_maturity: baseline
+      independent_baseline_justification_present: false
+      criterion_treats_emerging_practice_as_mandatory: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-emerging-baseline-promotion
+
+  - id: TV-CRT-607
+    title: Publication may support multiple independently justified reference roles
+    kind: reference-role-review
+    input:
+      same_publication_referenced_multiple_times: true
+      referenced_sections_have_distinct_roles: true
+      each_mapping_independently_justified: true
+      governing_catalog_roles_compatible: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-608
+    title: Publication reputation cannot establish mapping correctness
+    kind: reference-role-review
+    input:
+      publication_internationally_recognized: true
+      referenced_statement_not_examined: true
+      criterion_assumes_normative_mapping_valid: true
+    expected:
+      semantic_validation: invalid
+      error_category: publication-authority-substitution
+
+  # ============================================================
+  # Mapping relationship semantics
+  # ============================================================
+
+  - id: TV-CRT-609
+    title: Direct mapping requires corresponding assessed requirement
+    kind: reference-mapping-review
+    input:
+      relationship: direct
+      referenced_requirement_matches_assessed_property: true
+      applicable_scope_compatible: true
+      material_requirement_conditions_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-610
+    title: Partial mapping must preserve unmapped requirement boundaries
+    kind: reference-mapping-review
+    input:
+      relationship: partial
+      referenced_requirement_covers_subset_of_criterion: true
+      unmapped_properties_identified: true
+      additional_criterion_properties_independently_justified: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-611
+    title: Partial mapping cannot establish complete external requirement coverage
+    kind: reference-mapping-review
+    input:
+      relationship: partial
+      referenced_requirement_only_partially_covered: true
+      criterion_claims_complete_external_requirement_coverage: true
+    expected:
+      semantic_validation: invalid
+      error_category: partial-mapping-overstatement
+
+  - id: TV-CRT-612
+    title: Composite mapping requires justified contribution from each source
+    kind: reference-mapping-review
+    input:
+      relationship: composite
+      multiple_reference_mappings_present: true
+      individual_source_contributions_identified: true
+      combined_requirement_technically_justified: true
+      conflicting_requirements_resolved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-613
+    title: Derived mapping must distinguish source statement from ARS interpretation
+    kind: reference-mapping-review
+    input:
+      relationship: derived
+      criterion_extends_referenced_statement: true
+      derived_requirement_explicitly_identified: true
+      technical_derivation_justified: true
+      external_normative_authority_not_overstated: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-614
+    title: Verification mapping cannot establish direct normative equivalence
+    kind: reference-mapping-review
+    input:
+      relationship: verification
+      source_only_defines_verification_guidance: true
+      criterion_claims_direct_normative_equivalence: true
+    expected:
+      semantic_validation: invalid
+      error_category: verification-mapping-overstatement
+
+  - id: TV-CRT-615
+    title: Contextual mapping does not independently establish requirement authority
+    kind: reference-mapping-review
+    input:
+      relationship: contextual
+      source_provides_relevant_background: true
+      criterion_rationale_independently_justified: true
+      normative_authority_not_inferred: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-616
+    title: Conflicting reference interpretations require explicit resolution
+    kind: reference-mapping-review
+    input:
+      material_reference_conflict_present: true
+      conflicting_requirements_affect_criterion: true
+      conflict_resolution_documented: false
+      criterion_treats_all_mappings_as_compatible: true
+    expected:
+      semantic_validation: invalid
+      error_category: unresolved-reference-interpretation-conflict
+
+  # ============================================================
+  # Normative applicability and conformance
+  # ============================================================
+
+  - id: TV-CRT-617
+    title: Normative mapping must preserve applicable protocol role
+    kind: normative-applicability-review
+    input:
+      source_requirement_role_specific: true
+      criterion_responsibility_matches_source_role: true
+      role_specific_conditions_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-618
+    title: Normative mapping cannot transfer requirements between unrelated roles
+    kind: normative-applicability-review
+    input:
+      source_requirement_applies_to_authority_provider: true
+      criterion_applies_to_unrelated_consumer_role: true
+      independent_requirement_justification_present: false
+    expected:
+      semantic_validation: invalid
+      error_category: normative-responsibility-mismatch
+
+  - id: TV-CRT-619
+    title: Conditional normative requirement must preserve applicability conditions
+    kind: normative-applicability-review
+    input:
+      source_requirement_conditional: true
+      material_source_conditions_preserved: true
+      criterion_applicability_matches_requirement_scope: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-620
+    title: Optional protocol feature cannot become universal normative obligation
+    kind: normative-applicability-review
+    input:
+      source_feature_optional: true
+      feature_not_required_by_applicable_profile: true
+      criterion_claims_universal_normative_obligation: true
+    expected:
+      semantic_validation: invalid
+      error_category: optional-feature-normative-overstatement
+
+  - id: TV-CRT-621
+    title: Functional equivalence does not establish normative conformance
+    kind: normative-conformance-review
+    input:
+      equivalent_functional_outcome_demonstrated: true
+      applicable_mandatory_protocol_requirement_violated: true
+      criterion_claims_protocol_conformance: true
+    expected:
+      semantic_validation: invalid
+      error_category: functional-normative-equivalence-conflation
+
+  - id: TV-CRT-622
+    title: Alternative mechanism may satisfy independent outcome requirement
+    kind: normative-conformance-review
+    input:
+      criterion_assesses_independent_security_outcome: true
+      alternative_mechanism_preserves_required_properties: true
+      applicable_normative_requirements_not_waived: true
+      unsupported_conformance_claim_absent: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-623
+    title: Reference mapping cannot establish external certification
+    kind: normative-conformance-review
+    input:
+      all_criterion_reference_mappings_verified: true
+      external_certification_process_not_completed: true
+      criterion_claims_external_certification: true
+    expected:
+      semantic_validation: invalid
+      error_category: unsupported-certification-claim
+
+  - id: TV-CRT-624
+    title: Partial standards alignment cannot establish complete conformance
+    kind: normative-conformance-review
+    input:
+      subset_of_external_requirements_assessed: true
+      remaining_applicable_requirements_unverified: true
+      complete_external_conformance_claimed: true
+    expected:
+      semantic_validation: invalid
+      error_category: incomplete-conformance-overstatement
+
+  # ============================================================
+  # Verification status and assessment independence
+  # ============================================================
+
+  - id: TV-CRT-625
+    title: Verified mapping requires examination of referenced publication
+    kind: reference-verification-review
+    input:
+      verification_status: verified
+      exact_publication_version_examined: true
+      referenced_section_examined: true
+      mapping_role_and_interpretation_reviewed: true
+      applicable_scope_reviewed: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-626
+    title: Publication existence alone cannot establish verified mapping
+    kind: reference-verification-review
+    input:
+      verification_status: verified
+      publication_existence_confirmed: true
+      referenced_requirement_not_examined: true
+    expected:
+      semantic_validation: invalid
+      error_category: unsupported-reference-verification
+
+  - id: TV-CRT-627
+    title: Secondary summary alone cannot establish normative interpretation
+    kind: reference-verification-review
+    input:
+      verification_status: verified
+      only_secondary_summary_examined: true
+      authoritative_requirement_text_not_examined: true
+      mapping_role: NR
+    expected:
+      semantic_validation: invalid
+      error_category: insufficient-normative-source-verification
+
+  - id: TV-CRT-628
+    title: Active criterion cannot contain unverified reference mapping
+    kind: criterion-reference-schema-review
+    input:
+      criterion_status: active
+      reference_verification_status: unverified
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-629
+    title: Normative basis requires normative reference mapping
+    kind: criterion-reference-schema-review
+    input:
+      basis_types:
+        - normative-requirement
+      reference_roles:
+        - VG
+        - RT
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-630
+    title: Independently defined criterion may have no external references
+    kind: reference-basis-review
+    input:
+      basis_types:
+        - ars-methodology
+      external_reference_count: 0
+      technically_justified_rationale_present: true
+      external_normative_authority_claimed: false
+    expected:
+      semantic_validation: valid
+      external_reference_required: false
+
+  - id: TV-CRT-631
+    title: Reference count cannot independently increase assessment weight
+    kind: reference-contribution-review
+    input:
+      external_reference_count: 10
+      governing_weight_override_present: false
+      criterion_weight_increased_based_only_on_reference_count: true
+    expected:
+      semantic_validation: invalid
+      error_category: reference-count-weight-inflation
+
+  - id: TV-CRT-632
+    title: Verified reference mapping cannot establish product satisfaction
+    kind: reference-assessment-boundary
+    input:
+      reference_mapping_verified: true
+      product_implementation_not_evaluated: true
+      product_behavior_not_verified: true
+    expected:
+      automatic_satisfaction_established: false
+      automatic_evidence_sufficiency_established: false
+      automatic_security_gate_passage: false
+
+  # ============================================================
+  # Reference evolution and validation boundaries
+  # ============================================================
+
+  - id: TV-CRT-633
+    title: Publication update must not silently modify released criterion
+    kind: reference-evolution-review
+    input:
+      referenced_publication_updated: true
+      released_criterion_version_unchanged: true
+      updated_requirement_automatically_applied: true
+    expected:
+      evolution_validation: invalid
+      error_category: silent-reference-version-update
+
+  - id: TV-CRT-634
+    title: Material normative changes require criterion impact review
+    kind: reference-evolution-review
+    input:
+      publication_requirement_materially_changed: true
+      criterion_reference_mapping_affected: true
+      impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      criterion_impact_review_required: true
+
+  - id: TV-CRT-635
+    title: Publication errata must be considered where materially relevant
+    kind: reference-evolution-review
+    input:
+      authoritative_erratum_available: true
+      erratum_materially_affects_referenced_requirement: true
+      mapping_verification_ignores_erratum: true
+    expected:
+      semantic_validation: invalid
+      error_category: material-erratum-omission
+
+  - id: TV-CRT-636
+    title: Superseded publication may remain relevant to historical assessment
+    kind: reference-evolution-review
+    input:
+      publication_superseded_after_assessment: true
+      historical_publication_version_preserved: true
+      original_mapping_preserved: true
+      historical_scope_accurately_reported: true
+    expected:
+      historical_mapping_valid: true
+      automatic_historical_invalidation: false
+
+  - id: TV-CRT-637
+    title: New active mapping to retired reference requires lifecycle compatibility
+    kind: reference-lifecycle-review
+    input:
+      criterion_status: active
+      reference_adoption_status: retired
+      mapping_newly_introduced: true
+      mapping_used_as_current_normative_authority: true
+      governing_transition_exception_present: false
+    expected:
+      lifecycle_validation: invalid
+      error_category: retired-reference-adoption
+
+  - id: TV-CRT-638
+    title: Material mapping interpretation changes require revision review
+    kind: reference-evolution-review
+    input:
+      published_reference_interpretation_changed: true
+      assessed_requirement_semantics_materially_changed: true
+      criterion_revision_updated: false
+      applicability_and_scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      applicability_impact_review_required: true
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-639
+    title: Historical assessments retain original reference dependencies
+    kind: reference-evolution-review
+    input:
+      historical_assessment_present: true
+      reference_catalog_subsequently_updated: true
+      original_reference_catalog_version_preserved: true
+      original_publication_versions_preserved: true
+      original_mapping_interpretations_preserved: true
+    expected:
+      evolution_validation: valid
+      automatic_historical_reinterpretation: false
+
+  - id: TV-CRT-640
+    title: Valid external references do not establish product conformance
+    kind: reference-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      semantic_validation_passed: true
+      mapping_verification_completed: true
+      product_requirements_evaluated: false
+    expected:
+      reference_definition_valid: true
+      automatic_product_satisfaction_established: false
+      automatic_standards_conformance_established: false
+      automatic_external_certification_established: false
+      automatic_security_gate_passage: false
+      additional_primary_scoring_weight: false

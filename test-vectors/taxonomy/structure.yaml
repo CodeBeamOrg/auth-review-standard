@@ -1,0 +1,744 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-TAX-STRUCTURE
+
+title: Taxonomy Structure
+
+description: >
+  Reference test vectors for taxonomy document structure,
+  technical and product assessment separation,
+  domain classification, subdomain and area structure,
+  evaluation topic structure, and dimension guidance.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    taxonomy: "0.1.0"
+
+# Fixtures represent synthetic taxonomy documents.
+#
+# They are not production taxonomy catalogs.
+#
+# Overrides replace the specified field value.
+#
+# Remove operations remove the specified field.
+#
+# Paths use JSON Pointer notation.
+#
+# Each vector operates on an independent fixture copy.
+#
+# Structural validity does not establish semantic
+# correctness or publication approval.
+
+fixtures:
+
+  - id: FIX-TAX-STRUCT-001
+    document:
+      schema_version: "0.1.0"
+      taxonomy_version: "0.1.0"
+      standard_version: "0.1.0"
+      taxonomy_id: TAX-IDN
+      assessment_type: technical
+      domain: IDN
+      domain_group: core
+      title: Identity
+      description: Synthetic identity taxonomy.
+      status: draft
+      subdomains:
+        - id: IDN.01
+          revision: 1
+          title: Synthetic Identity Model
+          status: draft
+          description: Synthetic identity model subdomain.
+          topics:
+            - key: synthetic-identity-identification
+              revision: 1
+              title: Synthetic Identity Identification
+              status: draft
+              description: >
+                Identification of identities within
+                an applicable identity scope.
+              dimension_guidance:
+                capability: Evaluate identification capabilities.
+                quality: Evaluate identification correctness.
+                experience: Evaluate identification usability.
+
+  - id: FIX-TAX-STRUCT-002
+    document:
+      schema_version: "0.1.0"
+      taxonomy_version: "0.1.0"
+      standard_version: "0.1.0"
+      taxonomy_id: TAX-PRA
+      assessment_type: product
+      title: Product Assessment
+      description: Synthetic product assessment taxonomy.
+      status: draft
+      areas:
+        - id: PRA.01
+          revision: 1
+          title: Synthetic Product Architecture
+          status: draft
+          description: Synthetic product assessment area.
+          topics:
+            - key: synthetic-architecture
+              revision: 1
+              title: Synthetic Architecture
+              status: draft
+              description: Product-wide architecture.
+              assessment_guidance:
+                - Evaluate architectural consistency.
+
+  - id: FIX-TAX-STRUCT-003
+    document:
+      schema_version: "0.1.0"
+      taxonomy_version: "0.1.0"
+      standard_version: "0.1.0"
+      taxonomy_id: TAX-INF
+      assessment_type: technical
+      domain: INF
+      domain_group: extended
+      title: Infrastructure
+      description: Synthetic infrastructure taxonomy.
+      status: draft
+      subdomains:
+        - id: INF.01
+          revision: 1
+          title: Synthetic Deployment
+          status: draft
+          description: Synthetic deployment subdomain.
+          topics:
+            - key: synthetic-deployment
+              revision: 1
+              title: Synthetic Deployment
+              status: draft
+              description: Deployment capabilities.
+              dimension_guidance:
+                capability: Evaluate deployment support.
+
+vectors:
+
+  # ============================================================
+  # Valid taxonomy documents
+  # ============================================================
+
+  - id: TV-TAX-001
+    title: Core technical taxonomy is structurally valid
+    fixture: FIX-TAX-STRUCT-001
+    expected:
+      validation: valid
+
+  - id: TV-TAX-002
+    title: Product assessment taxonomy is structurally valid
+    fixture: FIX-TAX-STRUCT-002
+    expected:
+      validation: valid
+
+  - id: TV-TAX-003
+    title: Extended technical taxonomy is structurally valid
+    fixture: FIX-TAX-STRUCT-003
+    expected:
+      validation: valid
+
+  - id: TV-TAX-004
+    title: Optional schema locator may be omitted
+    fixture: FIX-TAX-STRUCT-001
+    expected:
+      validation: valid
+
+  # ============================================================
+  # Required document metadata
+  # ============================================================
+
+  - id: TV-TAX-005
+    title: Schema version is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /schema_version
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-006
+    title: Taxonomy version is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /taxonomy_version
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-007
+    title: Governing standard version is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /standard_version
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-008
+    title: Taxonomy identifier is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /taxonomy_id
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-009
+    title: Assessment type is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /assessment_type
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-010
+    title: Taxonomy title is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /title
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-011
+    title: Taxonomy description is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /description
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-012
+    title: Taxonomy status is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /status
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  # ============================================================
+  # Document field validation
+  # ============================================================
+
+  - id: TV-TAX-013
+    title: Invalid taxonomy identifier is rejected
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /taxonomy_id: TAX-UNKNOWN
+    expected:
+      validation: invalid
+      error_category: invalid-taxonomy-identifier
+
+  - id: TV-TAX-014
+    title: Invalid assessment type is rejected
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /assessment_type: security
+    expected:
+      validation: invalid
+      error_category: invalid-assessment-type
+
+  - id: TV-TAX-015
+    title: Invalid version format is rejected
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /taxonomy_version: latest
+    expected:
+      validation: invalid
+      error_category: invalid-version-format
+
+  - id: TV-TAX-016
+    title: Null standard version is invalid
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /standard_version: null
+    expected:
+      validation: invalid
+      error_category: invalid-field-type
+
+  - id: TV-TAX-017
+    title: Empty taxonomy title is invalid
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /title: ""
+    expected:
+      validation: invalid
+      error_category: invalid-title
+
+  - id: TV-TAX-018
+    title: Invalid lifecycle status is rejected
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /status: published
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-status
+
+  - id: TV-TAX-019
+    title: Unknown document property is invalid
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /custom_property: unsupported
+    expected:
+      validation: invalid
+      error_category: unknown-property
+
+  - id: TV-TAX-020
+    title: Taxonomy cannot define scoring weight
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /weight: 20
+    expected:
+      validation: invalid
+      error_category: unknown-property
+
+  # ============================================================
+  # Technical taxonomy structure
+  # ============================================================
+
+  - id: TV-TAX-021
+    title: Technical taxonomy requires domain
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /domain
+    expected:
+      validation: invalid
+      error_category: missing-domain
+
+  - id: TV-TAX-022
+    title: Technical taxonomy requires domain group
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /domain_group
+    expected:
+      validation: invalid
+      error_category: missing-domain-group
+
+  - id: TV-TAX-023
+    title: Technical taxonomy requires subdomains
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains
+    expected:
+      validation: invalid
+      error_category: missing-subdomains
+
+  - id: TV-TAX-024
+    title: Technical taxonomy cannot contain empty subdomains
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains: []
+    expected:
+      validation: invalid
+      error_category: empty-subdomain-collection
+
+  - id: TV-TAX-025
+    title: Product assessment is not a technical domain
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /domain: PRA
+    expected:
+      validation: invalid
+      error_category: invalid-technical-domain
+
+  - id: TV-TAX-026
+    title: Unsupported domain group is invalid
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /domain_group: optional
+    expected:
+      validation: invalid
+      error_category: invalid-domain-group
+
+  - id: TV-TAX-027
+    title: Core domain cannot be classified as extended
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /domain_group: extended
+    expected:
+      validation: invalid
+      error_category: domain-group-mismatch
+
+  - id: TV-TAX-028
+    title: Extended domain cannot be classified as core
+    fixture: FIX-TAX-STRUCT-003
+    overrides:
+      /domain_group: core
+    expected:
+      validation: invalid
+      error_category: domain-group-mismatch
+
+  - id: TV-TAX-029
+    title: Technical taxonomy cannot declare product areas
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /areas:
+        - id: PRA.01
+          revision: 1
+          title: Synthetic Area
+          status: draft
+          description: Synthetic product area.
+          topics:
+            - key: synthetic-topic
+              revision: 1
+              title: Synthetic Topic
+              status: draft
+              description: Synthetic assessment topic.
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-structure
+
+  # ============================================================
+  # Product assessment structure
+  # ============================================================
+
+  - id: TV-TAX-030
+    title: Product taxonomy requires assessment areas
+    fixture: FIX-TAX-STRUCT-002
+    remove:
+      - /areas
+    expected:
+      validation: invalid
+      error_category: missing-assessment-areas
+
+  - id: TV-TAX-031
+    title: Product taxonomy cannot contain empty areas
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas: []
+    expected:
+      validation: invalid
+      error_category: empty-area-collection
+
+  - id: TV-TAX-032
+    title: Product taxonomy cannot declare technical domain
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /domain: IDN
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-structure
+
+  - id: TV-TAX-033
+    title: Product taxonomy cannot declare domain group
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /domain_group: core
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-structure
+
+  - id: TV-TAX-034
+    title: Product taxonomy cannot declare technical subdomains
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /subdomains: []
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-structure
+
+  - id: TV-TAX-035
+    title: Product taxonomy requires product taxonomy identifier
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /taxonomy_id: TAX-IDN
+    expected:
+      validation: invalid
+      error_category: taxonomy-type-mismatch
+
+  # ============================================================
+  # Subdomain and area structure
+  # ============================================================
+
+  - id: TV-TAX-036
+    title: Subdomain identifier is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains/0/id
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-037
+    title: Subdomain revision is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains/0/revision
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-038
+    title: Subdomain revision must be positive
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/revision: 0
+    expected:
+      validation: invalid
+      error_category: invalid-revision
+
+  - id: TV-TAX-039
+    title: Subdomain revision must be an integer
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/revision: 1.5
+    expected:
+      validation: invalid
+      error_category: invalid-revision
+
+  - id: TV-TAX-040
+    title: Invalid subdomain identifier is rejected
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/id: IDN.00
+    expected:
+      validation: invalid
+      error_category: invalid-subdomain-identifier
+
+  - id: TV-TAX-041
+    title: Subdomain requires evaluation topics
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains/0/topics
+    expected:
+      validation: invalid
+      error_category: missing-topics
+
+  - id: TV-TAX-042
+    title: Subdomain topic collection cannot be empty
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics: []
+    expected:
+      validation: invalid
+      error_category: empty-topic-collection
+
+  - id: TV-TAX-043
+    title: Product area requires product area identifier
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas/0/id: IDN.01
+    expected:
+      validation: invalid
+      error_category: invalid-area-identifier
+
+  - id: TV-TAX-044
+    title: Product area revision must be positive
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas/0/revision: -1
+    expected:
+      validation: invalid
+      error_category: invalid-revision
+
+  - id: TV-TAX-045
+    title: Product area requires evaluation topics
+    fixture: FIX-TAX-STRUCT-002
+    remove:
+      - /areas/0/topics
+    expected:
+      validation: invalid
+      error_category: missing-topics
+
+  # ============================================================
+  # Evaluation topic structure
+  # ============================================================
+
+  - id: TV-TAX-046
+    title: Evaluation topic key is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains/0/topics/0/key
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-047
+    title: Evaluation topic key must use canonical format
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/key: Synthetic_Identity
+    expected:
+      validation: invalid
+      error_category: invalid-topic-key
+
+  - id: TV-TAX-048
+    title: Evaluation topic revision must be positive
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/revision: 0
+    expected:
+      validation: invalid
+      error_category: invalid-revision
+
+  - id: TV-TAX-049
+    title: Evaluation topic description is required
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains/0/topics/0/description
+    expected:
+      validation: invalid
+      error_category: missing-required-field
+
+  - id: TV-TAX-050
+    title: Evaluation topic cannot define satisfaction score
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/score: 4
+    expected:
+      validation: invalid
+      error_category: unknown-property
+
+  - id: TV-TAX-051
+    title: Evaluation topic cannot define applicability
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/applicability:
+        universal: true
+    expected:
+      validation: invalid
+      error_category: unknown-property
+
+  - id: TV-TAX-052
+    title: Evaluation topic cannot define security criticality
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/security_critical: true
+    expected:
+      validation: invalid
+      error_category: unknown-property
+
+  # ============================================================
+  # Technical dimension guidance
+  # ============================================================
+
+  - id: TV-TAX-053
+    title: Technical dimension guidance is optional
+    fixture: FIX-TAX-STRUCT-001
+    remove:
+      - /subdomains/0/topics/0/dimension_guidance
+    expected:
+      validation: valid
+
+  - id: TV-TAX-054
+    title: Guidance may cover only one technical dimension
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/dimension_guidance:
+        quality: Evaluate implementation correctness.
+    expected:
+      validation: valid
+
+  - id: TV-TAX-055
+    title: Declared dimension guidance cannot be empty
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/dimension_guidance: {}
+    expected:
+      validation: invalid
+      error_category: empty-dimension-guidance
+
+  - id: TV-TAX-056
+    title: Unknown evaluation dimension is invalid
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/dimension_guidance:
+        security: Evaluate security.
+    expected:
+      validation: invalid
+      error_category: invalid-evaluation-dimension
+
+  - id: TV-TAX-057
+    title: Dimension guidance must be descriptive text
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/dimension_guidance:
+        quality: 4
+    expected:
+      validation: invalid
+      error_category: invalid-guidance-type
+
+  - id: TV-TAX-058
+    title: Technical topic cannot use product assessment guidance
+    fixture: FIX-TAX-STRUCT-001
+    overrides:
+      /subdomains/0/topics/0/assessment_guidance:
+        - Evaluate product-wide architecture.
+    expected:
+      validation: invalid
+      error_category: incompatible-guidance-type
+
+  # ============================================================
+  # Product assessment guidance
+  # ============================================================
+
+  - id: TV-TAX-059
+    title: Product assessment guidance is optional
+    fixture: FIX-TAX-STRUCT-002
+    remove:
+      - /areas/0/topics/0/assessment_guidance
+    expected:
+      validation: valid
+
+  - id: TV-TAX-060
+    title: Product assessment guidance may contain multiple statements
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas/0/topics/0/assessment_guidance:
+        - Evaluate architectural consistency.
+        - Evaluate documented architectural boundaries.
+    expected:
+      validation: valid
+
+  - id: TV-TAX-061
+    title: Declared product assessment guidance cannot be empty
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas/0/topics/0/assessment_guidance: []
+    expected:
+      validation: invalid
+      error_category: empty-assessment-guidance
+
+  - id: TV-TAX-062
+    title: Product assessment guidance must be a collection
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas/0/topics/0/assessment_guidance: Evaluate architecture.
+    expected:
+      validation: invalid
+      error_category: invalid-guidance-type
+
+  - id: TV-TAX-063
+    title: Product topic cannot declare technical dimension guidance
+    fixture: FIX-TAX-STRUCT-002
+    overrides:
+      /areas/0/topics/0/dimension_guidance:
+        quality: Evaluate architecture.
+    expected:
+      validation: invalid
+      error_category: incompatible-guidance-type
+
+  # ============================================================
+  # Structural validation boundary
+  # ============================================================
+
+  - id: TV-TAX-064
+    title: Structural validity does not establish publication approval
+    fixture: FIX-TAX-STRUCT-001
+    kind: validation-boundary
+    input:
+      semantic_review_completed: false
+      catalog_validation_completed: false
+      approval_recorded: false
+    expected:
+      structural_validation: valid
+      overall_validation: incomplete
+      publication_approval_established: false

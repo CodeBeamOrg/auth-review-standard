@@ -1,0 +1,840 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-VERSION-COMPATIBILITY
+
+title: Catalog Version Compatibility and Evolution Integrity
+
+description: >
+  Reference test vectors for independent version identities,
+  schema compatibility, catalog evolution, criterion revisions,
+  taxonomy and vocabulary evolution, dependency compatibility,
+  historical reproducibility, assessment comparability,
+  migration boundaries, and compatibility validation aggregation.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# Version combinations and compatibility observations
+# used in this suite are synthetic.
+#
+# Version ordering does not independently establish
+# structural or semantic compatibility.
+#
+# Historical reproducibility is distinct from
+# current assessment eligibility.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Independent version identities
+  # ============================================================
+
+  - id: TV-CAT-257
+    title: Standard and schema versions may differ
+    kind: version-identity-review
+    input:
+      standard_version: "0.3.0"
+      schema_version: "0.1.0"
+      schema_version_explicitly_supported: true
+      structural_compatibility_established: true
+    expected:
+      compatibility_validation: valid
+      identical_version_numbers_required: false
+
+  - id: TV-CAT-258
+    title: Matching version numbers do not establish compatibility
+    kind: version-identity-review
+    input:
+      standard_version: "0.2.0"
+      catalog_version: "0.2.0"
+      governing_requirements_compatible: false
+    expected:
+      compatibility_validation: invalid
+      automatic_version_compatibility: false
+
+  - id: TV-CAT-259
+    title: Catalog version may change without schema version change
+    kind: version-identity-review
+    input:
+      previous_catalog_version: "0.1.0"
+      current_catalog_version: "0.2.0"
+      schema_version_unchanged: true
+      catalog_structure_remains_valid: true
+      catalog_evolution_requirements_satisfied: true
+    expected:
+      compatibility_validation: valid
+      schema_version_increment_required: false
+
+  - id: TV-CAT-260
+    title: Criterion revision is independent of catalog version
+    kind: version-identity-review
+    input:
+      catalog_version: "0.3.0"
+      criterion_revision: 7
+      criterion_revision_traceable: true
+      catalog_membership_valid: true
+    expected:
+      compatibility_validation: valid
+      revision_derived_from_catalog_version: false
+
+  - id: TV-CAT-261
+    title: Product version does not determine standard compatibility
+    kind: version-identity-review
+    input:
+      product_version: "2.0.0"
+      standard_version: "0.1.0"
+      applicable_assessment_requirements_available: true
+      product_snapshot_identified: true
+    expected:
+      version_identity_validation: valid
+      matching_product_and_standard_versions_required: false
+
+  - id: TV-CAT-262
+    title: Test vector version does not determine catalog version
+    kind: version-identity-review
+    input:
+      vector_version: "0.2.0"
+      catalog_version: "0.1.0"
+      governing_vector_dependencies_compatible: true
+    expected:
+      compatibility_validation: valid
+      identical_version_numbers_required: false
+
+  - id: TV-CAT-263
+    title: Newer version is not automatically compatible
+    kind: version-identity-review
+    input:
+      requested_dependency_version: "0.1.0"
+      available_dependency_version: "0.2.0"
+      explicit_compatibility_established: false
+      requested_version_unavailable: true
+    expected:
+      requested_dependency_resolved: false
+      automatic_version_substitution_permitted: false
+
+  - id: TV-CAT-264
+    title: Version ordering alone cannot establish semantic compatibility
+    kind: version-compatibility-boundary
+    input:
+      successor_version_is_newer: true
+      semantic_change_review_completed: false
+      confirmed_incompatibility_present: false
+    expected:
+      semantic_compatibility_validation: incomplete
+      automatic_semantic_compatibility: false
+
+  # ============================================================
+  # Schema compatibility
+  # ============================================================
+
+  - id: TV-CAT-265
+    title: Optional property addition may preserve structural compatibility
+    kind: schema-evolution-review
+    input:
+      schema_change: optional-property-addition
+      previously_valid_instances_remain_valid: true
+      existing_property_constraints_unchanged: true
+    expected:
+      backward_structural_compatibility: compatible
+      semantic_compatibility_automatically_established: false
+
+  - id: TV-CAT-266
+    title: Required property addition may break existing instances
+    kind: schema-evolution-review
+    input:
+      schema_change: required-property-addition
+      previously_valid_instance_lacks_new_property: true
+      instance_invalid_under_successor_schema: true
+    expected:
+      backward_structural_compatibility: incompatible
+      breaking_change_identified: true
+
+  - id: TV-CAT-267
+    title: Removing accepted enumeration value breaks affected instances
+    kind: schema-evolution-review
+    input:
+      schema_change: enumeration-value-removal
+      removed_value_previously_permitted: true
+      previously_valid_instance_uses_removed_value: true
+    expected:
+      backward_structural_compatibility: incompatible
+      breaking_change_identified: true
+
+  - id: TV-CAT-268
+    title: Enumeration expansion does not guarantee forward compatibility
+    kind: schema-evolution-review
+    input:
+      schema_change: enumeration-value-addition
+      previous_values_remain_valid: true
+      successor_instance_uses_new_value: true
+      previous_schema_rejects_new_value: true
+    expected:
+      backward_structural_compatibility: compatible
+      forward_structural_compatibility: incompatible
+
+  - id: TV-CAT-269
+    title: Tightened validation constraint may introduce breaking change
+    kind: schema-evolution-review
+    input:
+      schema_change: constraint-tightening
+      previously_valid_instance_rejected: true
+      change_intended_to_improve_validation: true
+    expected:
+      backward_structural_compatibility: incompatible
+      beneficial_change_exempt_from_compatibility_review: false
+
+  - id: TV-CAT-270
+    title: Relaxed schema constraint requires semantic integrity review
+    kind: schema-evolution-review
+    input:
+      schema_change: constraint-relaxation
+      previously_valid_instances_remain_valid: true
+      newly_accepted_instances_violate_governing_specification: true
+    expected:
+      backward_structural_compatibility: compatible
+      normative_consistency_validation: invalid
+
+  - id: TV-CAT-271
+    title: Successful schema migration does not establish semantic preservation
+    kind: schema-migration-review
+    input:
+      migrated_artifact_valid_under_target_schema: true
+      original_requirement_semantics_changed: true
+      semantic_change_not_authorized: true
+    expected:
+      structural_validation: valid
+      migration_integrity_validation: invalid
+
+  - id: TV-CAT-272
+    title: Breaking schema change may be valid when properly governed
+    kind: schema-evolution-review
+    input:
+      breaking_schema_change_identified: true
+      governing_compatibility_policy_satisfied: true
+      migration_requirements_documented: true
+      historical_schema_preserved: true
+      change_approved: true
+    expected:
+      evolution_validation: valid
+      backward_structural_compatibility: incompatible
+
+  # ============================================================
+  # Catalog version evolution
+  # ============================================================
+
+  - id: TV-CAT-273
+    title: New criterion may be introduced through new catalog version
+    kind: catalog-evolution-review
+    input:
+      catalog_version_updated: true
+      new_criterion_identifier_unique: true
+      new_criterion_definition_valid: true
+      previous_published_snapshot_preserved: true
+      scoring_impact_review_completed: true
+    expected:
+      evolution_validation: valid
+
+  - id: TV-CAT-274
+    title: Published catalog version cannot be silently modified
+    kind: catalog-evolution-review
+    input:
+      published_catalog_identifier_unchanged: true
+      published_catalog_version_unchanged: true
+      normative_catalog_content_changed: true
+    expected:
+      evolution_validation: invalid
+      error_category: published-catalog-mutation
+
+  - id: TV-CAT-275
+    title: Catalog version increment does not authorize identifier reassignment
+    kind: catalog-evolution-review
+    input:
+      catalog_version_incremented: true
+      existing_criterion_identifier_reassigned: true
+      replacement_requirement_semantically_unrelated: true
+    expected:
+      evolution_validation: invalid
+      error_category: criterion-identity-reassignment
+
+  - id: TV-CAT-276
+    title: New catalog version must preserve record evolution traceability
+    kind: catalog-evolution-review
+    input:
+      catalog_version_incremented: true
+      previously_published_record_removed: true
+      authorized_lifecycle_or_relocation_record_absent: true
+      successor_inventory_complete: true
+    expected:
+      evolution_validation: invalid
+      error_category: unexplained-record-removal
+
+  - id: TV-CAT-277
+    title: Catalog evolution may change assessment coverage
+    kind: catalog-evolution-review
+    input:
+      new_applicable_criteria_introduced: true
+      existing_criterion_definitions_unchanged: true
+      applicable_assessment_inventory_changed: true
+      coverage_impact_documented: true
+    expected:
+      evolution_validation: valid
+      identical_assessment_coverage_assumed: false
+
+  - id: TV-CAT-278
+    title: Catalog evolution may change effective scoring weights
+    kind: catalog-evolution-review
+    input:
+      criterion_count_changed: true
+      relative_weighting_method_unchanged: true
+      effective_criterion_weights_changed: true
+      scoring_impact_documented: true
+      change_approved: true
+    expected:
+      evolution_validation: valid
+      unchanged_formula_implies_unchanged_weights: false
+
+  - id: TV-CAT-279
+    title: Catalog metadata correction must preserve released snapshot
+    kind: catalog-evolution-review
+    input:
+      published_catalog_metadata_requires_correction: true
+      corrected_snapshot_independently_versioned: true
+      original_snapshot_preserved: true
+      assessment_semantics_unchanged: true
+    expected:
+      evolution_validation: valid
+      original_snapshot_mutation_permitted: false
+
+  - id: TV-CAT-280
+    title: Catalog version increment does not establish complete evolution validity
+    kind: catalog-evolution-review
+    input:
+      successor_catalog_version_identified: true
+      predecessor_catalog_unavailable: true
+      mandatory_evolution_review_incomplete: true
+      confirmed_evolution_defect_present: false
+    expected:
+      evolution_validation: incomplete
+
+  # ============================================================
+  # Criterion revision compatibility
+  # ============================================================
+
+  - id: TV-CAT-281
+    title: Unchanged criterion may retain revision across catalog releases
+    kind: criterion-revision-review
+    input:
+      previous_catalog_version: "0.1.0"
+      current_catalog_version: "0.2.0"
+      criterion_revision_unchanged: true
+      complete_criterion_record_unchanged: true
+    expected:
+      evolution_validation: valid
+      automatic_revision_increment_required: false
+
+  - id: TV-CAT-282
+    title: Material requirement change requires revision update
+    kind: criterion-revision-review
+    input:
+      criterion_identity_preserved: true
+      requirement_materially_changed: true
+      criterion_revision_unchanged: true
+    expected:
+      evolution_validation: invalid
+      error_category: missing-criterion-revision-update
+
+  - id: TV-CAT-283
+    title: Materially different requirement requires new identity
+    kind: criterion-revision-review
+    input:
+      criterion_revision_incremented: true
+      original_assessed_outcome_replaced: true
+      replacement_outcome_semantically_unrelated: true
+      original_identifier_retained: true
+    expected:
+      evolution_validation: invalid
+      new_criterion_identifier_required: true
+
+  - id: TV-CAT-284
+    title: Applicability change must remain traceable
+    kind: criterion-revision-review
+    input:
+      applicability_expression_materially_changed: true
+      criterion_identity_preserved: true
+      criterion_revision_incremented: true
+      applicability_change_documented: true
+      assessment_scope_impact_review_completed: true
+    expected:
+      evolution_validation: valid
+      historical_applicability_automatically_preserved: false
+
+  - id: TV-CAT-285
+    title: Satisfaction anchor change affects assessment comparability
+    kind: criterion-revision-review
+    input:
+      satisfaction_anchors_materially_changed: true
+      criterion_revision_incremented: true
+      change_documented: true
+      historical_score_reassessment_not_performed: true
+    expected:
+      automatic_score_comparability: false
+      historical_score_transfer_permitted: false
+
+  - id: TV-CAT-286
+    title: Minimum evidence change affects verification comparability
+    kind: criterion-revision-review
+    input:
+      minimum_evidence_threshold_increased: true
+      criterion_revision_incremented: true
+      historical_evidence_sufficiency_established_under_old_revision: true
+      historical_evidence_not_reviewed_under_new_revision: true
+    expected:
+      automatic_current_evidence_sufficiency: false
+      historical_evidence_sufficiency_preserved_in_original_context: true
+
+  - id: TV-CAT-287
+    title: Approved classification relocation may preserve criterion identity
+    kind: criterion-revision-review
+    input:
+      technical_classification_changed: true
+      assessed_requirement_identity_preserved: true
+      criterion_revision_incremented: true
+      relocation_approved: true
+      effective_weight_impact_review_completed: true
+    expected:
+      evolution_validation: valid
+      new_criterion_identifier_required: false
+      automatic_score_comparability: false
+
+  - id: TV-CAT-288
+    title: Criterion replacement does not transfer satisfaction automatically
+    kind: criterion-revision-review
+    input:
+      original_criterion_retired: true
+      replacement_criterion_active: true
+      replacement_relationship_valid: true
+      original_satisfaction_score: 4
+      replacement_requirement_not_assessed: true
+    expected:
+      replacement_score_assigned: false
+      historical_score_transfer_permitted: false
+
+  # ============================================================
+  # Taxonomy and vocabulary evolution
+  # ============================================================
+
+  - id: TV-CAT-289
+    title: Taxonomy expansion may preserve existing topic identities
+    kind: taxonomy-version-review
+    input:
+      taxonomy_version_incremented: true
+      new_topic_added: true
+      existing_topic_identities_unchanged: true
+      existing_topic_semantics_unchanged: true
+      taxonomy_evolution_requirements_satisfied: true
+    expected:
+      evolution_validation: valid
+
+  - id: TV-CAT-290
+    title: Taxonomy relocation requires updated scoped references
+    kind: taxonomy-version-review
+    input:
+      topic_parent_scope_changed: true
+      current_scoped_topic_identifier_changed: true
+      active_criterion_references_old_scope: true
+      old_scope_no_longer_resolvable_for_current_use: true
+    expected:
+      compatibility_validation: invalid
+      error_category: stale-taxonomy-reference
+
+  - id: TV-CAT-291
+    title: Vocabulary expansion may preserve existing canonical meanings
+    kind: vocabulary-version-review
+    input:
+      vocabulary_catalog_version_incremented: true
+      new_canonical_key_added: true
+      existing_canonical_meanings_unchanged: true
+      vocabulary_evolution_requirements_satisfied: true
+    expected:
+      evolution_validation: valid
+
+  - id: TV-CAT-292
+    title: Vocabulary semantic reassignment remains invalid after version increment
+    kind: vocabulary-version-review
+    input:
+      vocabulary_catalog_version_incremented: true
+      existing_canonical_key_retained: true
+      key_assigned_materially_different_concept: true
+    expected:
+      evolution_validation: invalid
+      new_canonical_key_required: true
+
+  - id: TV-CAT-293
+    title: Deprecated vocabulary reference may remain during authorized transition
+    kind: vocabulary-version-review
+    input:
+      vocabulary_entry_deprecated: true
+      existing_criterion_reference_present: true
+      transition_policy_permits_existing_reference: true
+      deprecation_documented: true
+    expected:
+      compatibility_validation: valid
+      diagnostic_severity: warning
+
+  - id: TV-CAT-294
+    title: Retired vocabulary entry cannot silently govern current assessment
+    kind: vocabulary-version-review
+    input:
+      vocabulary_entry_retired: true
+      active_criterion_depends_on_entry_for_current_assessment: true
+      authorized_current_use_absent: true
+    expected:
+      compatibility_validation: invalid
+      error_category: incompatible-vocabulary-lifecycle
+
+  - id: TV-CAT-295
+    title: Replacement vocabulary key requires explicit semantic review
+    kind: vocabulary-version-review
+    input:
+      replacement_key_registered: true
+      replacement_relationship_present: true
+      affected_criterion_semantics_not_reviewed: true
+      automatic_reference_rewrite_requested: true
+    expected:
+      migration_validation: incomplete
+      automatic_reference_rewrite_permitted: false
+
+  - id: TV-CAT-296
+    title: Historical taxonomy and vocabulary meanings remain version-bound
+    kind: historical-version-review
+    input:
+      historical_taxonomy_version_preserved: true
+      historical_vocabulary_versions_preserved: true
+      current_versions_have_changed: true
+      historical_assessment_uses_original_definitions: true
+    expected:
+      historical_context_validation: valid
+      current_definitions_override_historical_context: false
+
+  # ============================================================
+  # Dependency compatibility and migration
+  # ============================================================
+
+  - id: TV-CAT-297
+    title: Explicit compatible dependency set supports catalog validation
+    kind: dependency-compatibility-review
+    input:
+      all_required_dependency_versions_identified: true
+      all_required_dependencies_resolved: true
+      structural_compatibility_established: true
+      semantic_compatibility_established: true
+    expected:
+      dependency_compatibility_validation: valid
+
+  - id: TV-CAT-298
+    title: Resolved dependencies may still be mutually incompatible
+    kind: dependency-compatibility-review
+    input:
+      all_required_dependencies_resolved: true
+      dependency_versions_individually_valid: true
+      governing_dependency_requirements_conflict: true
+    expected:
+      dependency_compatibility_validation: invalid
+      error_category: incompatible-dependency-set
+
+  - id: TV-CAT-299
+    title: Same major version does not independently establish compatibility
+    kind: dependency-compatibility-review
+    input:
+      requested_version: "1.2.0"
+      available_version: "1.3.0"
+      same_major_version: true
+      explicit_substitution_authorization_absent: true
+    expected:
+      automatic_dependency_substitution_permitted: false
+
+  - id: TV-CAT-300
+    title: Prerelease dependency requires governing compatibility authorization
+    kind: dependency-compatibility-review
+    input:
+      requested_version: "1.0.0"
+      available_version: "1.0.0-rc.1"
+      exact_requested_version_unavailable: true
+      prerelease_substitution_authorization_absent: true
+    expected:
+      requested_dependency_resolved: false
+      automatic_prerelease_substitution_permitted: false
+
+  - id: TV-CAT-301
+    title: Dependency upgrade requires affected reference review
+    kind: dependency-migration-review
+    input:
+      dependency_version_changed: true
+      target_dependency_available: true
+      affected_structured_references_not_reviewed: true
+      confirmed_reference_defect_present: false
+    expected:
+      migration_validation: incomplete
+      complete_reference_compatibility_established: false
+
+  - id: TV-CAT-302
+    title: Migration may preserve criterion semantics
+    kind: dependency-migration-review
+    input:
+      dependency_versions_updated: true
+      affected_references_resolved: true
+      requirement_semantics_preserved: true
+      applicability_semantics_preserved: true
+      scoring_and_evidence_semantics_preserved: true
+      migration_traceability_complete: true
+    expected:
+      migration_validation: valid
+
+  - id: TV-CAT-303
+    title: Migration cannot conceal changed normative requirements
+    kind: dependency-migration-review
+    input:
+      migrated_catalog_structurally_valid: true
+      dependency_upgrade_changed_normative_requirement: true
+      affected_criterion_revision_unchanged: true
+      semantic_change_not_documented: true
+    expected:
+      migration_validation: invalid
+      error_category: untracked-semantic-change
+
+  - id: TV-CAT-304
+    title: Migration must not overwrite historical authoritative artifacts
+    kind: dependency-migration-review
+    input:
+      migrated_artifact_created: true
+      original_published_artifact_overwritten: true
+      original_version_context_lost: true
+    expected:
+      migration_validation: invalid
+      error_category: historical-artifact-destruction
+
+  # ============================================================
+  # Historical reproducibility and assessment comparability
+  # ============================================================
+
+  - id: TV-CAT-305
+    title: Historical assessment preserves original governing versions
+    kind: historical-reproducibility-review
+    input:
+      original_standard_version_available: true
+      original_schema_versions_available: true
+      original_catalog_versions_available: true
+      original_criterion_revisions_available: true
+      original_scoring_methodology_available: true
+      original_assessment_records_available: true
+    expected:
+      governing_context_reproducible: true
+      automatic_current_assessment_eligibility: false
+
+  - id: TV-CAT-306
+    title: Missing historical artifact limits reproducibility
+    kind: historical-reproducibility-review
+    input:
+      original_standard_version_identified: true
+      original_criterion_catalog_unavailable: true
+      equivalent_current_catalog_available: true
+      original_catalog_content_not_recoverable: true
+    expected:
+      historical_reproducibility: incomplete
+      current_catalog_substitution_permitted: false
+
+  - id: TV-CAT-307
+    title: Historical governing context does not guarantee behavioral replay
+    kind: historical-reproducibility-review
+    input:
+      original_governing_definitions_available: true
+      original_product_environment_unavailable: true
+      historical_behavioral_verification_cannot_be_repeated: true
+    expected:
+      governing_context_reproducible: true
+      full_behavioral_reproduction_established: false
+
+  - id: TV-CAT-308
+    title: Matching standard version does not guarantee comparable assessments
+    kind: assessment-comparability-review
+    input:
+      standard_versions_match: true
+      assessment_profiles_materially_differ: true
+      applicable_criterion_inventories_differ: true
+      common_comparison_scope_not_established: true
+    expected:
+      direct_score_comparability: not-established
+
+  - id: TV-CAT-309
+    title: Different standard versions may support justified comparison
+    kind: assessment-comparability-review
+    input:
+      standard_versions_differ: true
+      compared_requirement_semantics_equivalent: true
+      compared_applicability_scopes_equivalent: true
+      compared_satisfaction_anchors_equivalent: true
+      compared_effective_weights_equivalent: true
+      evidence_requirements_equivalent: true
+      assessment_configurations_compatible: true
+      verification_coverage_compatible: true
+      comparison_scope_explicitly_documented: true
+    expected:
+      direct_comparability_within_documented_scope: established
+
+  - id: TV-CAT-310
+    title: Identical numerical scores do not establish equivalent assessment results
+    kind: assessment-comparability-review
+    input:
+      first_observed_score: 92.4
+      second_observed_score: 92.4
+      governing_criterion_sets_differ: true
+      effective_weights_differ: true
+      comparison_compatibility_not_established: true
+    expected:
+      numerical_equality_established: true
+      direct_score_comparability: not-established
+
+  - id: TV-CAT-311
+    title: Reassessment may reuse compatible historical evidence
+    kind: assessment-migration-review
+    input:
+      target_standard_version_identified: true
+      historical_evidence_available: true
+      evidence_relevance_revalidated: true
+      evidence_freshness_revalidated: true
+      evidence_scope_compatible: true
+      target_minimum_evidence_requirements_satisfied: true
+      target_satisfaction_anchors_applied: true
+    expected:
+      historical_evidence_reuse_permitted: true
+      automatic_historical_score_transfer_permitted: false
+
+  - id: TV-CAT-312
+    title: Reassessment must preserve original published result
+    kind: assessment-migration-review
+    input:
+      original_assessment_published: true
+      reassessment_under_new_standard_completed: true
+      new_assessment_identity_created: true
+      original_assessment_unchanged: true
+      relationship_between_assessments_documented: true
+    expected:
+      assessment_evolution_integrity: valid
+      original_assessment_overwrite_permitted: false
+
+  # ============================================================
+  # Compatibility reporting and validation aggregation
+  # ============================================================
+
+  - id: TV-CAT-313
+    title: Structural compatibility must remain distinct from semantic compatibility
+    kind: compatibility-reporting-review
+    input:
+      structural_compatibility: compatible
+      semantic_compatibility: incompatible
+      semantic_change_confirmed: true
+    expected:
+      structural_compatibility_preserved: true
+      overall_compatibility_established: false
+
+  - id: TV-CAT-314
+    title: Breaking change does not independently establish evolution defect
+    kind: compatibility-reporting-review
+    input:
+      backward_structural_compatibility: incompatible
+      breaking_change_documented: true
+      governing_evolution_policy_satisfied: true
+      migration_and_historical_requirements_satisfied: true
+    expected:
+      evolution_validation: valid
+      backward_structural_compatibility: incompatible
+
+  - id: TV-CAT-315
+    title: Version compatibility decision must preserve governing evidence
+    kind: compatibility-traceability-review
+    input:
+      source_artifact_identity_recorded: true
+      source_version_recorded: true
+      target_artifact_identity_recorded: true
+      target_version_recorded: true
+      compatibility_direction_recorded: true
+      change_scope_recorded: true
+      compatibility_basis_recorded: true
+      limitations_recorded: true
+    expected:
+      compatibility_traceability_valid: true
+
+  - id: TV-CAT-316
+    title: Unreviewed compatibility claim cannot establish release eligibility
+    kind: compatibility-validation-aggregation
+    input:
+      compatibility_claim_present: true
+      required_compatibility_review_not_executed: true
+      confirmed_compatibility_defect_present: false
+    expected:
+      compatibility_validation: incomplete
+      release_eligibility_established: false
+
+  - id: TV-CAT-317
+    title: Confirmed compatibility defect takes precedence over incomplete checks
+    kind: compatibility-validation-aggregation
+    input:
+      compatibility_validation_outcomes:
+        - valid
+        - incomplete
+        - invalid
+    expected:
+      aggregate_compatibility_validation: invalid
+      incomplete_findings_preserved: true
+
+  - id: TV-CAT-318
+    title: Incomplete mandatory evolution review blocks complete validation
+    kind: compatibility-validation-aggregation
+    input:
+      compatibility_validation_outcomes:
+        - valid
+        - valid
+        - incomplete
+      confirmed_evolution_defect_present: false
+    expected:
+      aggregate_compatibility_validation: incomplete
+      complete_evolution_validity_established: false
+
+  - id: TV-CAT-319
+    title: Valid historical assessment does not establish current security posture
+    kind: version-compatibility-boundary
+    input:
+      historical_assessment_valid_in_original_context: true
+      product_changed_since_assessment: true
+      current_product_behavior_not_evaluated: true
+    expected:
+      historical_assessment_context_preserved: true
+      automatic_current_security_assurance: false
+      automatic_current_production_readiness: false
+
+  - id: TV-CAT-320
+    title: Complete compatibility validation does not establish product assessment results
+    kind: version-compatibility-boundary
+    input:
+      all_required_version_bindings_valid: true
+      structural_compatibility_requirements_satisfied: true
+      semantic_compatibility_requirements_satisfied: true
+      evolution_requirements_satisfied: true
+      historical_traceability_requirements_satisfied: true
+      assessment_comparability_impact_documented: true
+      product_behavior_evaluated: false
+    expected:
+      compatibility_validation: valid
+      automatic_product_satisfaction: false
+      automatic_security_gate_passage: false
+      automatic_standards_conformance: false
+      automatic_production_readiness: false
+      automatic_historical_score_transfer: false

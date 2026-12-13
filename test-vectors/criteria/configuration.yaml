@@ -1,0 +1,768 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-CONFIGURATION
+
+title: Criterion Configuration Definition Integrity
+
+description: >
+  Reference test vectors for configuration definition structure,
+  scope selection, configuration condition integrity, aggregation
+  eligibility, effective configuration boundaries, secure defaults,
+  configuration equivalence, security preservation, and assessment
+  contribution integrity.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates configuration definitions
+# authored as part of atomic criteria.
+#
+# Runtime applicability resolution and numerical
+# aggregation are covered by dedicated test suites.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-CFG-001
+    configuration:
+      scope: assessment-scope
+      aggregation: single-instance
+      rationale: >
+        The assessed property is evaluated within
+        one explicitly established configuration instance.
+
+  - id: FIX-CRT-CFG-002
+    configuration:
+      scope: selected-configurations
+      conditions:
+        - default-configuration
+        - recommended-production-configuration
+      aggregation: minimum-satisfaction
+      rationale: >
+        The required security property must be preserved
+        across the selected applicable configurations.
+      limitations:
+        - Conclusions remain restricted to the
+          selected configuration scope.
+
+  - id: FIX-CRT-CFG-003
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >
+        The assessed security invariant must be
+        preserved across all applicable configurations.
+
+  - id: FIX-CRT-CFG-004
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: separate-results
+      rationale: >
+        Configuration-specific guarantees must remain
+        independently visible because a single scalar
+        result would obscure material differences.
+
+vectors:
+
+  # ============================================================
+  # Configuration definition structure
+  # ============================================================
+
+  - id: TV-CRT-385
+    title: Single-instance configuration definition is structurally valid
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-386
+    title: Selected configuration definition is structurally valid
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-387
+    title: All-applicable configuration definition is structurally valid
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-388
+    title: Separate configuration results are structurally valid
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-004
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-389
+    title: Configuration scope is required
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    remove:
+      - /scope
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-390
+    title: Configuration aggregation is required
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    remove:
+      - /aggregation
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-391
+    title: Configuration rationale is required
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    remove:
+      - /rationale
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-392
+    title: Configuration definition cannot embed assessment results
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    overrides:
+      /score: 100
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Scope and condition structure
+  # ============================================================
+
+  - id: TV-CRT-393
+    title: Configuration scope must use supported value
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    overrides:
+      /scope: preferred-configuration
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-394
+    title: Selected configurations require conditions
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    remove:
+      - /conditions
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-395
+    title: Selected configuration conditions cannot be empty
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    overrides:
+      /conditions: []
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-396
+    title: Assessment scope cannot declare selection conditions
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    overrides:
+      /conditions:
+        - default-configuration
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-397
+    title: All-applicable scope cannot declare selection conditions
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-003
+    overrides:
+      /conditions:
+        - recommended-production-configuration
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-398
+    title: Configuration conditions must use canonical keys
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    overrides:
+      /conditions:
+        - Default Configuration
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-399
+    title: Duplicate configuration conditions are rejected
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    overrides:
+      /conditions:
+        - default-configuration
+        - default-configuration
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-400
+    title: Configuration conditions must resolve in configuration vocabulary
+    kind: configuration-reference-review
+    input:
+      expected_category: CFG
+      condition_key_format_valid: true
+      condition_registered_in_expected_category: false
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-configuration-condition
+
+  # ============================================================
+  # Aggregation structure and eligibility
+  # ============================================================
+
+  - id: TV-CRT-401
+    title: Arithmetic mean is not a supported aggregation method
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-003
+    overrides:
+      /aggregation: arithmetic-mean
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-402
+    title: Maximum satisfaction is not a supported aggregation method
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-003
+    overrides:
+      /aggregation: maximum-satisfaction
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-403
+    title: Single-instance aggregation cannot use selected configurations
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    overrides:
+      /aggregation: single-instance
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-404
+    title: Single-instance aggregation cannot use all-applicable scope
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-003
+    overrides:
+      /aggregation: single-instance
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-405
+    title: Assessment scope may use minimum satisfaction
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-001
+    overrides:
+      /aggregation: minimum-satisfaction
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-406
+    title: Selected configurations may retain separate results
+    kind: configuration-schema-validation
+    fixture: FIX-CRT-CFG-002
+    overrides:
+      /aggregation: separate-results
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-407
+    title: Single-instance aggregation requires one resolved instance
+    kind: configuration-aggregation-review
+    input:
+      aggregation: single-instance
+      applicable_evaluation_instance_count: 3
+      independent_instance_selection_rule_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-instance-cardinality
+
+  - id: TV-CRT-408
+    title: Separate results cannot imply undeclared scalar aggregation
+    kind: configuration-aggregation-review
+    input:
+      aggregation: separate-results
+      definition_implicitly_averages_instance_scores: true
+    expected:
+      semantic_validation: invalid
+      error_category: undeclared-configuration-aggregation
+
+  # ============================================================
+  # Configuration scope semantics
+  # ============================================================
+
+  - id: TV-CRT-409
+    title: Configuration scope must align with assessed requirement
+    kind: configuration-scope-review
+    input:
+      scope_matches_required_guarantee: true
+      applicable_responsibility_preserved: true
+      material_configurations_covered: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-410
+    title: Universal configuration guarantee requires complete applicable scope
+    kind: configuration-scope-review
+    input:
+      requirement_applies_across_supported_configurations: true
+      configuration_scope_excludes_material_applicable_configurations: true
+      independent_exclusion_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: incomplete-configuration-scope
+
+  - id: TV-CRT-411
+    title: Configuration-specific requirement may select relevant configurations
+    kind: configuration-scope-review
+    input:
+      requirement_specific_to_selected_configurations: true
+      selected_conditions_match_requirement: true
+      independently_applicable_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-412
+    title: Configuration scope cannot override criterion applicability
+    kind: configuration-scope-review
+    input:
+      criterion_applicability_excludes_configuration: true
+      configuration_selection_attempts_to_force_applicability: true
+    expected:
+      semantic_validation: invalid
+      error_category: configuration-applicability-conflict
+
+  - id: TV-CRT-413
+    title: Unresolved configuration applicability cannot be silently excluded
+    kind: configuration-scope-review
+    input:
+      configuration_applicability_unresolved: true
+      definition_automatically_removes_unresolved_configuration: true
+    expected:
+      semantic_validation: invalid
+      error_category: unresolved-configuration-exclusion
+
+  - id: TV-CRT-414
+    title: Multiple selection conditions may match one configuration
+    kind: configuration-selection-review
+    input:
+      selected_conditions:
+        - default-configuration
+        - recommended-production-configuration
+      one_configuration_matches_both_conditions: true
+      definition_creates_duplicate_evaluation_instances: true
+    expected:
+      semantic_validation: invalid
+      error_category: duplicate-configuration-instance
+
+  - id: TV-CRT-415
+    title: Configuration conditions need not be mutually exclusive
+    kind: configuration-selection-review
+    input:
+      configuration_conditions_overlap: true
+      selection_semantics_defined: true
+      duplicate_instances_prevented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-416
+    title: Configuration selection cannot depend on observed satisfaction
+    kind: configuration-scope-review
+    input:
+      configuration_selection_depends_on_assessment_result: true
+      failing_configurations_excluded: true
+      independent_scope_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: satisfaction-dependent-configuration-selection
+
+  # ============================================================
+  # Defaults and effective configuration
+  # ============================================================
+
+  - id: TV-CRT-417
+    title: Default-specific requirement must include effective default behavior
+    kind: configuration-default-review
+    input:
+      assessed_property: default-configuration-security
+      effective_default_configuration_included: true
+      manual_security_overrides_required_for_default_result: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-418
+    title: Secure alternative cannot substitute for insecure default
+    kind: configuration-default-review
+    input:
+      assessed_property: default-configuration-security
+      effective_default_configuration_insecure: true
+      secure_alternative_available: true
+      definition_evaluates_only_secure_alternative: true
+    expected:
+      semantic_validation: invalid
+      error_category: secure-alternative-default-substitution
+
+  - id: TV-CRT-419
+    title: Recommended configuration is not necessarily effective configuration
+    kind: effective-configuration-review
+    input:
+      documented_recommended_configuration_available: true
+      effective_configuration_unverified: true
+      definition_assumes_documented_configuration_is_effective: true
+    expected:
+      semantic_validation: invalid
+      error_category: documented-effective-configuration-conflation
+
+  - id: TV-CRT-420
+    title: Effective configuration must account for applicable precedence
+    kind: effective-configuration-review
+    input:
+      multiple_configuration_sources_supported: true
+      source_precedence_material_to_behavior: true
+      evidence_definition_requires_effective_value_resolution: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-421
+    title: Configuration source existence cannot establish effective behavior
+    kind: effective-configuration-review
+    input:
+      secure_configuration_value_declared: true
+      effective_value_may_be_overridden: true
+      definition_treats_declared_value_as_sufficient: true
+    expected:
+      semantic_validation: invalid
+      error_category: configuration-declaration-substitution
+
+  - id: TV-CRT-422
+    title: Context-specific overrides must remain within applicable scope
+    kind: effective-configuration-review
+    input:
+      effective_configuration_varies_by_context: true
+      context_specific_overrides_material_to_security: true
+      definition_excludes_context_specific_behavior: true
+    expected:
+      semantic_validation: invalid
+      error_category: effective-configuration-scope-omission
+
+  - id: TV-CRT-423
+    title: Configuration changes may require lifecycle verification
+    kind: effective-configuration-review
+    input:
+      runtime_configuration_changes_supported: true
+      configuration_transition_material_to_required_guarantee: true
+      evidence_requirements_cover_transition_behavior: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-424
+    title: Startup verification cannot establish dynamic configuration guarantees
+    kind: effective-configuration-review
+    input:
+      runtime_configuration_changes_supported: true
+      assessed_property_depends_on_runtime_configuration: true
+      definition_requires_only_startup_configuration_inspection: true
+      transition_behavior_established_by_other_evidence: false
+    expected:
+      semantic_validation: invalid
+      error_category: incomplete-dynamic-configuration-verification
+
+  # ============================================================
+  # Development and production boundaries
+  # ============================================================
+
+  - id: TV-CRT-425
+    title: Isolated development configuration may have distinct requirements
+    kind: configuration-exposure-review
+    input:
+      configuration_intended_for_development: true
+      production_use_effectively_prevented: true
+      criterion_specific_to_production_behavior: true
+      independently_applicable_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-426
+    title: Development label alone cannot establish production isolation
+    kind: configuration-exposure-review
+    input:
+      configuration_label: development-configuration
+      production_use_possible: true
+      definition_excludes_configuration_based_only_on_label: true
+    expected:
+      semantic_validation: invalid
+      error_category: development-label-exemption
+
+  - id: TV-CRT-427
+    title: Explicitly insecure configuration requires exposure evaluation
+    kind: configuration-exposure-review
+    input:
+      explicitly_insecure_configuration_supported: true
+      production_exposure_material_to_requirement: true
+      exposure_and_activation_boundaries_assessed: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-428
+    title: Security warning cannot substitute for required enforcement
+    kind: configuration-exposure-review
+    input:
+      configuration_warning_documented: true
+      independently_required_security_property_violated: true
+      definition_treats_warning_as_full_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: warning-enforcement-substitution
+
+  - id: TV-CRT-429
+    title: Unsupported modification is not automatically supported product behavior
+    kind: configuration-exposure-review
+    input:
+      behavior_requires_unsupported_application_modification: true
+      modification_outside_assessment_scope: true
+      product_retained_responsibilities_preserved: true
+    expected:
+      exclusion_permitted: true
+      automatic_product_deficiency: false
+
+  - id: TV-CRT-430
+    title: Supported extension must not be classified as unsupported modification
+    kind: configuration-exposure-review
+    input:
+      behavior_uses_supported_extension_contract: true
+      integration_within_assessment_scope: true
+      definition_excludes_behavior_as_unsupported: true
+    expected:
+      semantic_validation: invalid
+      error_category: supported-extension-exclusion
+
+  - id: TV-CRT-431
+    title: Experimental status does not waive applicable security guarantees
+    kind: configuration-exposure-review
+    input:
+      configuration_experimental: true
+      configuration_within_assessment_scope: true
+      required_security_property_applicable: true
+      definition_waives_requirement_based_on_experimental_status: true
+    expected:
+      semantic_validation: invalid
+      error_category: experimental-configuration-exemption
+
+  - id: TV-CRT-432
+    title: Legacy configuration remains assessable within declared support scope
+    kind: configuration-exposure-review
+    input:
+      configuration_legacy: true
+      configuration_still_supported: true
+      relevant_requirement_applicable: true
+      configuration_included_in_assessment_scope: true
+    expected:
+      semantic_validation: valid
+
+  # ============================================================
+  # Configuration equivalence and evidence
+  # ============================================================
+
+  - id: TV-CRT-433
+    title: Equivalent configurations may share verification evidence
+    kind: configuration-evidence-review
+    input:
+      configurations_share_relevant_behavior: true
+      required_property_equivalence_established: true
+      material_configuration_differences_reviewed: true
+      evidence_reuse_boundaries_documented: true
+    expected:
+      evidence_reuse_permitted: true
+      mandatory_duplicate_execution: false
+
+  - id: TV-CRT-434
+    title: Shared implementation does not establish configuration equivalence
+    kind: configuration-evidence-review
+    input:
+      configurations_share_implementation_component: true
+      effective_security_behavior_may_differ: true
+      definition_automatically_reuses_verified_result: true
+    expected:
+      semantic_validation: invalid
+      error_category: shared-implementation-equivalence-presumption
+
+  - id: TV-CRT-435
+    title: Material configuration interactions require verification coverage
+    kind: configuration-evidence-review
+    input:
+      configuration_options_interact: true
+      interaction_material_to_required_property: true
+      evidence_definition_covers_only_isolated_options: true
+      interaction_behavior_established_by_other_evidence: false
+    expected:
+      semantic_validation: invalid
+      error_category: missing-configuration-interaction-coverage
+
+  - id: TV-CRT-436
+    title: Exhaustive configuration permutations are not universally required
+    kind: configuration-evidence-review
+    input:
+      configuration_space_contains_many_combinations: true
+      relevant_equivalence_classes_established: true
+      material_interactions_covered: true
+      required_guarantees_sufficiently_demonstrable: true
+    expected:
+      semantic_validation: valid
+      exhaustive_permutation_testing_required: false
+
+  - id: TV-CRT-437
+    title: Unverified configurations cannot inherit full satisfaction
+    kind: configuration-evidence-review
+    input:
+      configuration_verified: false
+      equivalence_to_verified_configuration_established: false
+      definition_assigns_verified_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: unsupported-configuration-satisfaction-transfer
+
+  - id: TV-CRT-438
+    title: Configuration evidence limitations must remain visible
+    kind: configuration-evidence-review
+    input:
+      evidence_covers_restricted_configuration_scope: true
+      limitations_documented: true
+      conclusions_restricted_to_demonstrated_scope: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-439
+    title: Configuration-specific verification methods may differ
+    kind: configuration-evidence-review
+    input:
+      verification_methods_differ_by_configuration: true
+      required_properties_unchanged: true
+      minimum_evidence_threshold_unchanged: true
+      method_differences_independently_justified: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-440
+    title: Configuration limitations cannot redefine required guarantee
+    kind: configuration-evidence-review
+    input:
+      configuration_limitation_documented: true
+      limitation_omits_essential_required_property: true
+      definition_still_permits_full_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: weakened-configuration-requirement
+
+  # ============================================================
+  # Security and assessment contribution boundaries
+  # ============================================================
+
+  - id: TV-CRT-441
+    title: Universal security invariant may require minimum satisfaction
+    kind: configuration-security-review
+    input:
+      requirement_must_hold_across_applicable_configurations: true
+      aggregation: minimum-satisfaction
+      material_configuration_failures_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-442
+    title: Configuration aggregation cannot conceal security gate failure
+    kind: configuration-security-review
+    input:
+      applicable_configuration_gate_failure_confirmed: true
+      other_configurations_passed: true
+      definition_suppresses_failed_gate_result: true
+    expected:
+      semantic_validation: invalid
+      error_category: configuration-gate-failure-suppression
+
+  - id: TV-CRT-443
+    title: Separate results may preserve distinct operational guarantees
+    kind: configuration-aggregation-review
+    input:
+      configurations_provide_materially_different_guarantees: true
+      aggregation: separate-results
+      individual_results_preserved: true
+      implicit_scalar_aggregation_present: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-444
+    title: Configuration count must not multiply criterion weight
+    kind: configuration-contribution-review
+    input:
+      atomic_criterion_count: 1
+      applicable_configuration_count: 5
+      definition_assigns_five_independent_primary_weights: true
+    expected:
+      semantic_validation: invalid
+      error_category: configuration-weight-multiplication
+
+  - id: TV-CRT-445
+    title: Configuration rationale must justify scope and aggregation
+    kind: configuration-definition-review
+    input:
+      rationale_present: true
+      scope_selection_justified: true
+      aggregation_selection_justified: false
+      aggregation_material_to_assessment_result: true
+    expected:
+      semantic_validation: invalid
+      error_category: insufficient-configuration-rationale
+
+  - id: TV-CRT-446
+    title: Unresolved configuration scope requires semantic review
+    kind: configuration-definition-review
+    input:
+      configuration_scope_adequacy_established: false
+      confirmed_definition_defect: false
+      semantic_review_conclusive: false
+    expected:
+      semantic_validation: incomplete
+
+  - id: TV-CRT-447
+    title: Material configuration definition changes require evolution review
+    kind: configuration-evolution-review
+    input:
+      published_configuration_definition_changed: true
+      aggregation_or_scope_semantics_materially_changed: true
+      revision_updated: false
+      scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-448
+    title: Valid configuration definition does not establish product satisfaction
+    kind: configuration-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      semantic_validation_passed: true
+      product_configurations_resolved: false
+      configuration_instances_evaluated: false
+    expected:
+      configuration_definition_valid: true
+      product_configuration_assessment_completed: false
+      automatic_satisfaction_score_assigned: false
+      automatic_security_gate_passage: false
+      automatic_configuration_equivalence_established: false

@@ -1,0 +1,863 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-DEPENDENCY-RESOLUTION
+
+title: Catalog Dependency Resolution Integrity
+
+description: >
+  Reference test vectors for dependency discovery,
+  conditional dependency declarations, vocabulary
+  dependency completeness, exact version resolution,
+  dependency availability, transitive dependency
+  closure, lifecycle compatibility, resolution
+  determinism, and assessment boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# Dependency inventories and resolution observations
+# used in this suite are synthetic.
+#
+# Semantic review inputs describe independently
+# established validation observations.
+#
+# Dependency resolution does not establish product
+# requirement satisfaction.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Mandatory dependency discovery
+  # ============================================================
+
+  - id: TV-CAT-065
+    title: Mandatory catalog dependencies are completely declared
+    kind: dependency-declaration-review
+    input:
+      required_dependencies:
+        - standard
+        - schemas.criterion
+        - taxonomy
+        - vocabulary.VFM
+      declared_dependencies:
+        - standard
+        - schemas.criterion
+        - taxonomy
+        - vocabulary.VFM
+    expected:
+      declaration_validation: valid
+      missing_dependencies: []
+
+  - id: TV-CAT-066
+    title: Standard dependency cannot be inferred from repository location
+    kind: dependency-declaration-review
+    input:
+      standard_dependency_declared: false
+      catalog_stored_in_standard_repository: true
+    expected:
+      declaration_validation: invalid
+      implicit_dependency_resolution_permitted: false
+
+  - id: TV-CAT-067
+    title: Criterion schema dependency must be explicitly identified
+    kind: dependency-declaration-review
+    input:
+      embedded_criteria_present: true
+      criterion_schema_dependency_declared: false
+      local_criterion_schema_available: true
+    expected:
+      declaration_validation: invalid
+      error_category: undeclared-schema-dependency
+
+  - id: TV-CAT-068
+    title: Taxonomy dependency remains mandatory
+    kind: dependency-declaration-review
+    input:
+      criterion_classifications_present: true
+      taxonomy_dependency_declared: false
+      classification_identifiers_known_to_reviewer: true
+    expected:
+      declaration_validation: invalid
+      error_category: undeclared-taxonomy-dependency
+
+  - id: TV-CAT-069
+    title: Vocabulary dependency must identify required categories
+    kind: dependency-discovery-review
+    input:
+      vocabulary_categories_used:
+        - RSP
+        - SEC
+        - VFM
+      vocabulary_categories_declared:
+        - VFM
+    expected:
+      declaration_validation: invalid
+      missing_vocabulary_categories:
+        - RSP
+        - SEC
+
+  - id: TV-CAT-070
+    title: Dependencies must be discovered across all embedded criteria
+    kind: dependency-discovery-review
+    input:
+      criterion_dependencies:
+        - criterion_id: IDN-01-C-001
+          required:
+            - profiles
+        - criterion_id: IDN-01-Q-001
+          required:
+            - security_gates
+            - references
+      declared_dependencies:
+        - profiles
+        - references
+    expected:
+      declaration_validation: invalid
+      missing_dependencies:
+        - security_gates
+
+  - id: TV-CAT-071
+    title: Nested applicability expressions contribute dependencies
+    kind: dependency-discovery-review
+    input:
+      applicability_expression:
+        all:
+          - type: profile
+            value: PRF.07
+          - any:
+              - type: mechanism
+                value: jwt
+              - type: mechanism
+                value: opaque-token
+    expected:
+      discovered_dependencies:
+        - profiles
+        - vocabulary.MEC
+
+  - id: TV-CAT-072
+    title: Negated conditions still require dependency resolution
+    kind: dependency-discovery-review
+    input:
+      applicability_expression:
+        not:
+          type: configuration
+          value: development-configuration
+    expected:
+      discovered_dependencies:
+        - vocabulary.CFG
+
+  # ============================================================
+  # Conditional dependency declarations
+  # ============================================================
+
+  - id: TV-CAT-073
+    title: Profile references require profile dependency
+    kind: dependency-declaration-review
+    input:
+      profile_references_present: true
+      profiles_dependency_declared: false
+    expected:
+      declaration_validation: invalid
+      missing_dependencies:
+        - profiles
+
+  - id: TV-CAT-074
+    title: Profile-qualified role requires profile dependency
+    kind: dependency-discovery-review
+    input:
+      applicability_expression:
+        type: role
+        value: PRF.09:enforcement
+    expected:
+      discovered_dependencies:
+        - profiles
+
+  - id: TV-CAT-075
+    title: External publication mappings require reference catalog dependency
+    kind: dependency-declaration-review
+    input:
+      external_reference_mappings_present: true
+      references_dependency_declared: false
+    expected:
+      declaration_validation: invalid
+      missing_dependencies:
+        - references
+
+  - id: TV-CAT-076
+    title: Conformance claim references require governing registry dependency
+    kind: dependency-declaration-review
+    input:
+      conformance_claim_references_present: true
+      conformance_claims_dependency_declared: false
+    expected:
+      declaration_validation: invalid
+      missing_dependencies:
+        - conformance_claims
+
+  - id: TV-CAT-077
+    title: Security Gate references require Security Gate dependency
+    kind: dependency-declaration-review
+    input:
+      gate_conditions_present: true
+      security_gates_dependency_declared: false
+    expected:
+      declaration_validation: invalid
+      missing_dependencies:
+        - security_gates
+
+  - id: TV-CAT-078
+    title: Concrete scenario references require scenario registry dependency
+    kind: dependency-declaration-review
+    input:
+      concrete_scenario_references_present: true
+      scenarios_dependency_declared: false
+    expected:
+      declaration_validation: invalid
+      missing_dependencies:
+        - scenarios
+
+  - id: TV-CAT-079
+    title: External criterion relationship requires target catalog dependency
+    kind: dependency-declaration-review
+    input:
+      source_catalog: CAT-ATH-06
+      referenced_criterion: STM-04-Q-001
+      authoritative_target_catalog: CAT-STM-04
+      declared_criterion_catalog_dependencies: []
+    expected:
+      declaration_validation: invalid
+      missing_criterion_catalog_dependencies:
+        - CAT-STM-04
+
+  - id: TV-CAT-080
+    title: Unused conditional dependency may be omitted
+    kind: dependency-declaration-review
+    input:
+      dependency_category: security_gates
+      dependency_required_by_catalog_content: false
+      dependency_required_by_governing_policy: false
+      dependency_declared: false
+    expected:
+      declaration_validation: valid
+      missing_dependencies: []
+
+  # ============================================================
+  # Vocabulary dependency completeness
+  # ============================================================
+
+  - id: TV-CAT-081
+    title: Responsibility references require responsibility vocabulary
+    kind: dependency-discovery-review
+    input:
+      referenced_vocabulary_category: RSP
+      vocabulary_reference_present: true
+    expected:
+      discovered_dependencies:
+        - vocabulary.RSP
+
+  - id: TV-CAT-082
+    title: Required and implemented capabilities use capability vocabulary
+    kind: dependency-discovery-review
+    input:
+      applicability_condition_types:
+        - required-capability
+        - implemented-capability
+    expected:
+      discovered_dependencies:
+        - vocabulary.CAP
+
+  - id: TV-CAT-083
+    title: Illustrative mechanisms require mechanism vocabulary
+    kind: dependency-discovery-review
+    input:
+      equivalence:
+        allowed: true
+        illustrative_mechanisms:
+          - stateful-validation
+          - stateless-validation
+    expected:
+      discovered_dependencies:
+        - vocabulary.MEC
+
+  - id: TV-CAT-084
+    title: Security property references require security property vocabulary
+    kind: dependency-discovery-review
+    input:
+      security_property_references_present: true
+    expected:
+      discovered_dependencies:
+        - vocabulary.SEC
+
+  - id: TV-CAT-085
+    title: Threat references require threat vocabulary
+    kind: dependency-discovery-review
+    input:
+      threat_vocabulary_references_present: true
+    expected:
+      discovered_dependencies:
+        - vocabulary.THR
+
+  - id: TV-CAT-086
+    title: Verification path methods contribute verification dependencies
+    kind: dependency-discovery-review
+    input:
+      verification_methods:
+        - implementation-analysis
+        - behavioral-verification
+      verification_paths:
+        - methods:
+            - behavioral-verification
+    expected:
+      discovered_dependencies:
+        - vocabulary.VFM
+
+  - id: TV-CAT-087
+    title: Configuration selection and classification tags require dependencies
+    kind: dependency-discovery-review
+    input:
+      configuration_conditions_present: true
+      classification_tags_present: true
+    expected:
+      discovered_dependencies:
+        - vocabulary.CFG
+        - vocabulary.TAG
+
+  - id: TV-CAT-088
+    title: Natural language mentions do not independently create vocabulary references
+    kind: dependency-discovery-review
+    input:
+      narrative_text_mentions_jwt: true
+      structured_mechanism_reference_present: false
+      governing_specification_requires_reference: false
+    expected:
+      automatic_mechanism_dependency_required: false
+
+  # ============================================================
+  # Exact version resolution
+  # ============================================================
+
+  - id: TV-CAT-089
+    title: Exact declared dependency version resolves successfully
+    kind: dependency-version-resolution
+    input:
+      declared_version: "0.1.0"
+      available_versions:
+        - "0.1.0"
+        - "0.2.0"
+      authoritative_artifact_available: true
+    expected:
+      resolution_outcome: resolved
+      resolved_version: "0.1.0"
+
+  - id: TV-CAT-090
+    title: Newer dependency version cannot silently replace declared version
+    kind: dependency-version-resolution
+    input:
+      declared_version: "0.1.0"
+      available_versions:
+        - "0.2.0"
+      authoritative_inventory_complete: true
+    expected:
+      resolution_outcome: invalid
+      automatic_version_substitution_permitted: false
+
+  - id: TV-CAT-091
+    title: Older dependency version cannot silently replace declared version
+    kind: dependency-version-resolution
+    input:
+      declared_version: "0.2.0"
+      available_versions:
+        - "0.1.0"
+      authoritative_inventory_complete: true
+    expected:
+      resolution_outcome: invalid
+      automatic_version_substitution_permitted: false
+
+  - id: TV-CAT-092
+    title: Compatible patch version does not authorize implicit substitution
+    kind: dependency-version-resolution
+    input:
+      declared_version: "0.1.0"
+      available_versions:
+        - "0.1.1"
+      semantic_compatibility_claimed: true
+      authoritative_inventory_complete: true
+    expected:
+      resolution_outcome: invalid
+      automatic_version_substitution_permitted: false
+
+  - id: TV-CAT-093
+    title: Floating dependency version cannot establish reproducibility
+    kind: dependency-version-resolution
+    input:
+      declared_version: latest
+      immutable_version_binding_present: false
+    expected:
+      resolution_outcome: invalid
+      error_category: floating-dependency-version
+
+  - id: TV-CAT-094
+    title: Prerelease version may resolve exactly
+    kind: dependency-version-resolution
+    input:
+      declared_version: "0.2.0-rc.1"
+      available_versions:
+        - "0.2.0-rc.1"
+        - "0.2.0"
+      authoritative_artifact_available: true
+    expected:
+      resolution_outcome: resolved
+      resolved_version: "0.2.0-rc.1"
+      automatic_release_eligibility: false
+
+  - id: TV-CAT-095
+    title: Independent dependency versions may coexist
+    kind: dependency-compatibility-review
+    input:
+      standard_version: "0.2.0"
+      taxonomy_version: "0.1.0"
+      reference_catalog_version: "0.3.0"
+      all_declared_versions_resolved: true
+      governing_compatibility_established: true
+    expected:
+      compatibility_validation: valid
+      identical_version_numbers_required: false
+
+  - id: TV-CAT-096
+    title: Identical version numbers do not establish compatibility
+    kind: dependency-compatibility-review
+    input:
+      standard_version: "0.1.0"
+      taxonomy_version: "0.1.0"
+      criterion_schema_version: "0.1.0"
+      material_semantic_incompatibility_confirmed: true
+    expected:
+      compatibility_validation: invalid
+
+  # ============================================================
+  # Dependency availability and authoritative identity
+  # ============================================================
+
+  - id: TV-CAT-097
+    title: Missing dependency in complete inventory is invalid
+    kind: dependency-availability-review
+    input:
+      dependency_declared: true
+      requested_dependency_found: false
+      authoritative_inventory_complete: true
+    expected:
+      resolution_outcome: invalid
+      error_category: unresolved-dependency
+
+  - id: TV-CAT-098
+    title: Inaccessible dependency inventory prevents complete resolution
+    kind: dependency-availability-review
+    input:
+      dependency_declared: true
+      authoritative_inventory_accessible: false
+      authoritative_inventory_complete: false
+      confirmed_dependency_defect_present: false
+    expected:
+      resolution_outcome: incomplete
+      dependency_absence_established: false
+
+  - id: TV-CAT-099
+    title: Local authoritative dependency copy may satisfy resolution
+    kind: dependency-availability-review
+    input:
+      remote_repository_available: false
+      local_dependency_copy_available: true
+      exact_declared_version_verified: true
+      artifact_identity_and_integrity_verified: true
+    expected:
+      resolution_outcome: resolved
+      remote_access_required: false
+
+  - id: TV-CAT-100
+    title: Matching filename does not establish dependency identity
+    kind: dependency-identity-review
+    input:
+      dependency_filename_matches: true
+      declared_catalog_identity_matches: false
+      artifact_used_for_resolution: true
+    expected:
+      resolution_outcome: invalid
+      error_category: dependency-identity-mismatch
+
+  - id: TV-CAT-101
+    title: Conflicting artifacts cannot share authoritative version identity
+    kind: dependency-identity-review
+    input:
+      artifact_catalog_identifiers_match: true
+      artifact_versions_match: true
+      artifact_normative_contents_differ: true
+      authoritative_artifact_not_distinguished: true
+    expected:
+      resolution_outcome: invalid
+      error_category: conflicting-dependency-artifacts
+
+  - id: TV-CAT-102
+    title: Equivalent artifact copies do not create conflicting definitions
+    kind: dependency-identity-review
+    input:
+      artifact_catalog_identifiers_match: true
+      artifact_versions_match: true
+      authoritative_content_identity_verified: true
+      artifact_locations_differ: true
+    expected:
+      resolution_outcome: resolved
+      competing_normative_definitions_present: false
+
+  - id: TV-CAT-103
+    title: Artifact integrity mismatch prevents successful resolution
+    kind: dependency-integrity-review
+    input:
+      authoritative_integrity_record_available: true
+      dependency_version_matches: true
+      artifact_integrity_matches: false
+    expected:
+      resolution_outcome: invalid
+      error_category: dependency-integrity-mismatch
+
+  - id: TV-CAT-104
+    title: Unverified artifact identity cannot establish complete resolution
+    kind: dependency-integrity-review
+    input:
+      dependency_file_available: true
+      dependency_version_claim_matches: true
+      authoritative_artifact_identity_unverified: true
+      confirmed_integrity_defect_present: false
+    expected:
+      resolution_outcome: incomplete
+
+  # ============================================================
+  # Direct and transitive dependency closure
+  # ============================================================
+
+  - id: TV-CAT-105
+    title: Direct and transitive dependencies form complete closure
+    kind: dependency-closure-review
+    input:
+      root_catalog: CAT-IDN-01
+      dependency_edges:
+        - from: CAT-IDN-01
+          to: CAT-ATH-01
+        - from: CAT-ATH-01
+          to: CAT-STM-01
+      all_declared_versions_resolved: true
+      all_dependencies_compatible: true
+      all_dependency_declarations_complete: true
+    expected:
+      closure_validation: valid
+      reachable_catalogs:
+        - CAT-ATH-01
+        - CAT-STM-01
+
+  - id: TV-CAT-106
+    title: Missing transitive dependency prevents complete closure
+    kind: dependency-closure-review
+    input:
+      direct_dependencies_resolved: true
+      transitive_dependency_declared: true
+      transitive_dependency_available: false
+      authoritative_inventory_complete: true
+    expected:
+      closure_validation: invalid
+      error_category: unresolved-transitive-dependency
+
+  - id: TV-CAT-107
+    title: Unavailable transitive inventory produces incomplete closure
+    kind: dependency-closure-review
+    input:
+      direct_dependencies_resolved: true
+      transitive_dependency_inventory_accessible: false
+      confirmed_dependency_defect_present: false
+    expected:
+      closure_validation: incomplete
+
+  - id: TV-CAT-108
+    title: Shared transitive dependency is resolved once per artifact identity
+    kind: dependency-closure-review
+    input:
+      dependency_edges:
+        - from: CAT-IDN-01
+          to: CAT-ATH-01
+        - from: CAT-IDN-01
+          to: CAT-STM-01
+        - from: CAT-ATH-01
+          to: CAT-INF-01
+        - from: CAT-STM-01
+          to: CAT-INF-01
+      shared_dependency_versions_match: true
+      all_dependencies_resolved: true
+      all_dependencies_compatible: true
+    expected:
+      closure_validation: valid
+      unique_reachable_catalog_count: 3
+
+  - id: TV-CAT-109
+    title: Conflicting dependency versions require explicit resolution
+    kind: dependency-closure-review
+    input:
+      same_authoritative_catalog_required: true
+      required_versions:
+        - "0.1.0"
+        - "0.2.0"
+      single_authoritative_snapshot_required: true
+      conflict_resolved: false
+    expected:
+      closure_validation: invalid
+      error_category: conflicting-dependency-versions
+
+  - id: TV-CAT-110
+    title: Reciprocal reference dependencies may resolve without recursion failure
+    kind: dependency-closure-review
+    input:
+      dependency_edges:
+        - from: CAT-IDN-01
+          to: CAT-ATH-01
+          relationship: reference-resolution
+        - from: CAT-ATH-01
+          to: CAT-IDN-01
+          relationship: reference-resolution
+      exact_versions_resolved: true
+      all_references_valid: true
+      prerequisite_cycle_present: false
+    expected:
+      closure_validation: valid
+      dependency_cycle_detected: true
+      infinite_recursion_permitted: false
+
+  - id: TV-CAT-111
+    title: Reference dependency cycle does not authorize prerequisite cycle
+    kind: dependency-closure-review
+    input:
+      catalog_reference_cycle_present: true
+      all_catalog_versions_resolved: true
+      criterion_prerequisite_cycle_present: true
+    expected:
+      dependency_resolution_completed: true
+      relationship_validation: invalid
+      complete_catalog_validity_established: false
+
+  - id: TV-CAT-112
+    title: Internal criterion references do not require external self-dependency
+    kind: dependency-discovery-review
+    input:
+      source_catalog: CAT-IDN-01
+      target_catalog: CAT-IDN-01
+      referenced_criterion_present_in_same_snapshot: true
+    expected:
+      external_catalog_dependency_required: false
+      internal_reference_validation_required: true
+
+  # ============================================================
+  # Dependency lifecycle compatibility
+  # ============================================================
+
+  - id: TV-CAT-113
+    title: Active catalog may depend on compatible active definitions
+    kind: dependency-lifecycle-review
+    input:
+      source_status: active
+      dependency_status: active
+      version_compatibility_established: true
+      dependency_approved_for_governing_release: true
+    expected:
+      lifecycle_validation: valid
+
+  - id: TV-CAT-114
+    title: Active catalog cannot rely on unapproved draft dependency
+    kind: dependency-lifecycle-review
+    input:
+      source_status: active
+      dependency_status: draft
+      dependency_required_for_current_assessment: true
+    expected:
+      lifecycle_validation: invalid
+      error_category: incompatible-draft-dependency
+
+  - id: TV-CAT-115
+    title: Active catalog cannot rely on unapproved candidate dependency
+    kind: dependency-lifecycle-review
+    input:
+      source_status: active
+      dependency_status: candidate
+      dependency_required_for_current_assessment: true
+    expected:
+      lifecycle_validation: invalid
+      error_category: incompatible-candidate-dependency
+
+  - id: TV-CAT-116
+    title: Draft catalog may reference draft dependency during development
+    kind: dependency-lifecycle-review
+    input:
+      source_status: draft
+      dependency_status: draft
+      experimental_development_scope: true
+      exact_dependency_version_resolved: true
+    expected:
+      lifecycle_validation: valid
+      official_release_eligibility_established: false
+
+  - id: TV-CAT-117
+    title: Existing deprecated dependency may remain during approved transition
+    kind: dependency-lifecycle-review
+    input:
+      source_status: active
+      dependency_status: deprecated
+      existing_dependency_relationship: true
+      transition_policy_permits_dependency: true
+      deprecation_explicitly_documented: true
+    expected:
+      lifecycle_validation: valid
+      diagnostic_severity: warning
+
+  - id: TV-CAT-118
+    title: Expired deprecation transition cannot authorize current dependency
+    kind: dependency-lifecycle-review
+    input:
+      source_status: active
+      dependency_status: deprecated
+      transition_period_expired: true
+      dependency_required_for_current_assessment: true
+    expected:
+      lifecycle_validation: invalid
+
+  - id: TV-CAT-119
+    title: Retired dependency cannot govern new assessment requirements
+    kind: dependency-lifecycle-review
+    input:
+      source_status: active
+      dependency_status: retired
+      dependency_required_for_current_assessment: true
+      historical_reference_only: false
+    expected:
+      lifecycle_validation: invalid
+      error_category: incompatible-retired-dependency
+
+  - id: TV-CAT-120
+    title: Historical dependency may remain resolvable after retirement
+    kind: dependency-lifecycle-review
+    input:
+      historical_assessment: true
+      dependency_eligible_in_original_release: true
+      dependency_currently_retired: true
+      original_version_and_definition_preserved: true
+    expected:
+      historical_dependency_resolution: valid
+      automatic_historical_invalidation: false
+
+  # ============================================================
+  # Determinism and assessment boundaries
+  # ============================================================
+
+  - id: TV-CAT-121
+    title: Dependency resolution is independent of discovery order
+    kind: dependency-determinism-review
+    input:
+      identical_root_catalog_versions: true
+      identical_authoritative_dependency_inventory: true
+      identical_resolution_policy: true
+      dependency_discovery_order_differs: true
+    expected:
+      identical_resolved_dependency_set_required: true
+      identical_validation_outcome_required: true
+
+  - id: TV-CAT-122
+    title: Reviewer familiarity cannot substitute for dependency resolution
+    kind: dependency-resolution-boundary
+    input:
+      reviewer_familiar_with_dependency: true
+      declared_dependency_version_not_examined: true
+      authoritative_definition_not_resolved: true
+    expected:
+      resolution_completed: false
+      assumed_resolution_permitted: false
+
+  - id: TV-CAT-123
+    title: Unused declared dependency must still be validated
+    kind: dependency-declaration-review
+    input:
+      dependency_declared: true
+      dependency_used_by_current_catalog_content: false
+      declared_dependency_version_resolved: false
+      authoritative_inventory_complete: true
+    expected:
+      declaration_redundancy_detected: true
+      resolution_outcome: invalid
+      silent_dependency_removal_permitted: false
+
+  - id: TV-CAT-124
+    title: Redundant but valid dependency may produce diagnostic
+    kind: dependency-declaration-review
+    input:
+      dependency_declared: true
+      dependency_required_by_content: false
+      dependency_required_by_policy: false
+      dependency_version_resolved: true
+      dependency_compatible: true
+    expected:
+      resolution_outcome: resolved
+      redundant_dependency_detected: true
+      automatic_catalog_invalidation: false
+
+  - id: TV-CAT-125
+    title: Confirmed dependency defect takes precedence over incomplete checks
+    kind: dependency-validation-aggregation
+    input:
+      dependency_outcomes:
+        - resolved
+        - incomplete
+        - invalid
+    expected:
+      aggregate_dependency_validation: invalid
+      incomplete_dependency_findings_preserved: true
+
+  - id: TV-CAT-126
+    title: Incomplete dependency resolution prevents complete validity
+    kind: dependency-validation-aggregation
+    input:
+      dependency_outcomes:
+        - resolved
+        - incomplete
+        - resolved
+    expected:
+      aggregate_dependency_validation: incomplete
+      release_eligibility_established: false
+
+  - id: TV-CAT-127
+    title: Successful resolution does not establish semantic correctness
+    kind: dependency-validation-boundary
+    input:
+      all_dependencies_resolved: true
+      all_dependency_versions_compatible: true
+      referenced_requirement_interpretations_reviewed: false
+    expected:
+      dependency_resolution_completed: true
+      semantic_validation_completed: false
+      complete_catalog_validity_established: false
+
+  - id: TV-CAT-128
+    title: Complete dependency validation does not establish product satisfaction
+    kind: dependency-validation-boundary
+    input:
+      dependency_declarations_valid: true
+      dependency_resolution_completed: true
+      dependency_closure_valid: true
+      dependency_lifecycle_compatible: true
+      product_behavior_evaluated: false
+    expected:
+      dependency_validation: valid
+      automatic_product_satisfaction_established: false
+      automatic_security_gate_passage: false
+      automatic_production_readiness_established: false
+      additional_primary_scoring_weight: false

@@ -1,0 +1,786 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-ATOMICITY
+
+title: Atomic Criterion Semantic Integrity
+
+description: >
+  Reference test vectors for criterion atomicity,
+  requirement independence, meaningful decomposition,
+  semantic duplication, dimension separation,
+  outcome-oriented requirements, measurable satisfaction,
+  and assessment contribution boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# Atomicity is a semantic property.
+#
+# Structural schema validation cannot independently
+# establish that a requirement is atomic.
+#
+# Semantic findings used as inputs are synthetic
+# findings for reference decision-rule testing.
+#
+# Multiple verification methods, conditions,
+# observations, or implementation steps do not
+# independently establish composite requirements.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Fundamental requirement atomicity
+  # ============================================================
+
+  - id: TV-CRT-065
+    title: Single independently assessable requirement is atomic
+    kind: atomicity-review
+    input:
+      independently_assessable_requirement_count: 1
+      meaningful_assessment_outcome: true
+      satisfaction_independently_determinable: true
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-066
+    title: Multiple independent requirements form a composite criterion
+    kind: atomicity-review
+    input:
+      independently_assessable_requirement_count: 3
+      requirements_independently_meaningful: true
+      independent_satisfaction_outcomes: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  - id: TV-CRT-067
+    title: Single sentence does not establish atomicity
+    kind: atomicity-review
+    input:
+      sentence_count: 1
+      independently_assessable_requirement_count: 3
+    expected:
+      atomicity: composite
+
+  - id: TV-CRT-068
+    title: Multiple sentences may describe one atomic requirement
+    kind: atomicity-review
+    input:
+      sentence_count: 3
+      independently_assessable_requirement_count: 1
+      additional_sentences_clarify_requirement: true
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-069
+    title: Conjunction does not independently establish composite requirement
+    kind: atomicity-review
+    input:
+      conjunction_present: true
+      independently_assessable_requirement_count: 1
+      constituent_properties_form_single_outcome: true
+    expected:
+      atomicity: atomic
+      automatic_decomposition_required: false
+
+  - id: TV-CRT-070
+    title: Alternative implementation mechanisms may satisfy one requirement
+    kind: atomicity-review
+    input:
+      implementation_alternative_count: 3
+      independently_assessable_requirement_count: 1
+      alternatives_target_same_required_outcome: true
+    expected:
+      atomicity: atomic
+      mechanism_based_decomposition_required: false
+
+  - id: TV-CRT-071
+    title: Multiple verification methods do not establish composite requirement
+    kind: atomicity-review
+    input:
+      verification_method_count: 4
+      independently_assessable_requirement_count: 1
+      methods_verify_same_requirement: true
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-072
+    title: Unresolved requirement independence prevents atomicity conclusion
+    kind: atomicity-review
+    input:
+      requirement_independence_established: false
+      semantic_review_conclusive: false
+    expected:
+      atomicity: undetermined
+      semantic_validation: incomplete
+
+  # ============================================================
+  # Meaningful requirement decomposition
+  # ============================================================
+
+  - id: TV-CRT-073
+    title: Independent authentication methods may require separate criteria
+    kind: decomposition-review
+    input:
+      requirement: >
+        The product supports password authentication,
+        passkey authentication, and certificate authentication.
+      independently_assessable_requirement_count: 3
+      independent_capability_outcomes_established: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  - id: TV-CRT-074
+    title: Independent token lifecycle guarantees require separation
+    kind: decomposition-review
+    input:
+      requirement: >
+        The product securely issues, validates,
+        renews, and revokes access material.
+      independent_lifecycle_guarantees_established: true
+      satisfaction_can_differ_between_operations: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  - id: TV-CRT-075
+    title: Independent administrative operations may require separate criteria
+    kind: decomposition-review
+    input:
+      operations:
+        - create-identity
+        - disable-identity
+        - delete-identity
+      independent_capability_outcomes_established: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  - id: TV-CRT-076
+    title: Multiple internal steps may implement one atomic guarantee
+    kind: decomposition-review
+    input:
+      implementation_step_count: 5
+      independently_assessable_requirement_count: 1
+      implementation_steps_jointly_establish_outcome: true
+    expected:
+      atomicity: atomic
+      step_based_decomposition_required: false
+
+  - id: TV-CRT-077
+    title: Independent failure consequences support decomposition
+    kind: decomposition-review
+    input:
+      constituent_requirement_count: 2
+      independently_meaningful_failure_consequences: true
+      separate_satisfaction_assessment_possible: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  - id: TV-CRT-078
+    title: Decomposition must preserve original security guarantees
+    kind: decomposition-review
+    input:
+      decomposition_proposed: true
+      original_required_properties_preserved: false
+    expected:
+      decomposition_validation: invalid
+      error_category: requirement-coverage-loss
+
+  - id: TV-CRT-079
+    title: Decomposition must preserve applicable responsibility boundaries
+    kind: decomposition-review
+    input:
+      decomposition_proposed: true
+      original_responsibility_scope_preserved: false
+      responsibility_change_justified: false
+    expected:
+      decomposition_validation: invalid
+      error_category: responsibility-scope-loss
+
+  - id: TV-CRT-080
+    title: Meaningful decomposition preserves independent outcomes
+    kind: decomposition-review
+    input:
+      decomposition_proposed: true
+      independent_outcomes_preserved: true
+      applicability_preserved: true
+      required_properties_preserved: true
+      duplicate_contributions_introduced: false
+    expected:
+      decomposition_validation: valid
+
+  # ============================================================
+  # Security invariants and verification conditions
+  # ============================================================
+
+  - id: TV-CRT-081
+    title: Positive and negative observations may verify one requirement
+    kind: invariant-atomicity-review
+    input:
+      positive_observation_required: true
+      negative_observation_required: true
+      independently_assessable_requirement_count: 1
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-082
+    title: Multiple lifecycle conditions may verify one invariant
+    kind: invariant-atomicity-review
+    input:
+      lifecycle_condition_count: 4
+      all_conditions_verify_same_invariant: true
+      independent_additional_requirements_present: false
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-083
+    title: Multiple concurrency operations may verify one invariant
+    kind: invariant-atomicity-review
+    input:
+      concurrent_operation_count: 3
+      single_state_consistency_invariant: true
+      independent_additional_requirements_present: false
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-084
+    title: Independent security invariants require independent assessment
+    kind: invariant-atomicity-review
+    input:
+      security_invariant_count: 3
+      invariants_independently_meaningful: true
+      invariant_satisfaction_can_differ: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  - id: TV-CRT-085
+    title: Multiple attack variations may verify one security property
+    kind: invariant-atomicity-review
+    input:
+      threat_variation_count: 5
+      same_required_security_property: true
+      independent_security_outcomes_present: false
+    expected:
+      atomicity: atomic
+      threat_count_based_decomposition_required: false
+
+  - id: TV-CRT-086
+    title: Multiple security properties may form an indivisible guarantee
+    kind: invariant-atomicity-review
+    input:
+      constituent_security_property_count: 2
+      independently_meaningful_partial_outcomes: false
+      constituent_properties_jointly_define_required_guarantee: true
+    expected:
+      atomicity: atomic
+
+  - id: TV-CRT-087
+    title: Required security condition cannot be removed to simplify criterion
+    kind: invariant-atomicity-review
+    input:
+      simplification_proposed: true
+      essential_security_condition_removed: true
+    expected:
+      simplification_validation: invalid
+      error_category: security-guarantee-weakening
+
+  - id: TV-CRT-088
+    title: Atomicity does not require weakening a security invariant
+    kind: invariant-atomicity-review
+    input:
+      invariant_requires_multiple_observations: true
+      invariant_independently_assessable: true
+      proposed_reason_for_weakening: simplify-verification
+    expected:
+      atomicity: atomic
+      requirement_weakening_allowed: false
+
+  # ============================================================
+  # Semantic duplication and assessment contribution
+  # ============================================================
+
+  - id: TV-CRT-089
+    title: Identical requirements with identical scope are duplicates
+    kind: criterion-overlap-review
+    input:
+      requirement_semantics_equivalent: true
+      applicability_scope_equivalent: true
+      assessment_dimension_equivalent: true
+      independent_assessment_outcomes: false
+    expected:
+      semantic_duplication: confirmed
+      duplicate_contribution_allowed: false
+
+  - id: TV-CRT-090
+    title: Different wording does not establish criterion independence
+    kind: criterion-overlap-review
+    input:
+      requirement_wording_different: true
+      requirement_semantics_equivalent: true
+      applicability_scope_equivalent: true
+      assessment_dimension_equivalent: true
+    expected:
+      semantic_duplication: confirmed
+
+  - id: TV-CRT-091
+    title: Similar wording may describe independent guarantees
+    kind: criterion-overlap-review
+    input:
+      requirement_wording_similar: true
+      independent_required_outcomes_established: true
+    expected:
+      semantic_duplication: not-established
+      separate_assessment_permitted: true
+
+  - id: TV-CRT-092
+    title: Shared evidence does not establish criterion duplication
+    kind: criterion-overlap-review
+    input:
+      evidence_artifact_shared: true
+      independent_required_outcomes_established: true
+    expected:
+      semantic_duplication: not-established
+      separate_assessment_permitted: true
+
+  - id: TV-CRT-093
+    title: Different evidence does not establish criterion independence
+    kind: criterion-overlap-review
+    input:
+      evidence_artifacts_different: true
+      requirement_semantics_equivalent: true
+      applicability_scope_equivalent: true
+      assessment_dimension_equivalent: true
+    expected:
+      semantic_duplication: confirmed
+
+  - id: TV-CRT-094
+    title: Partial requirement overlap requires boundary review
+    kind: criterion-overlap-review
+    input:
+      semantic_overlap: partial
+      independent_outcomes_established: false
+      assessment_boundaries_documented: false
+    expected:
+      semantic_validation: incomplete
+      boundary_review_required: true
+
+  - id: TV-CRT-095
+    title: Related criteria may assess independent consequences
+    kind: criterion-overlap-review
+    input:
+      semantic_overlap: partial
+      independent_outcomes_established: true
+      assessment_boundaries_documented: true
+      duplicate_contributions_prevented: true
+    expected:
+      semantic_validation: valid
+      separate_assessment_permitted: true
+
+  - id: TV-CRT-096
+    title: Multiple external references do not justify duplicate criteria
+    kind: criterion-overlap-review
+    input:
+      external_reference_count: 4
+      independently_assessable_requirement_count: 1
+      applicability_scope_equivalent: true
+      assessment_dimension_equivalent: true
+    expected:
+      independent_primary_requirement_count: 1
+      reference_based_duplication_allowed: false
+
+  # ============================================================
+  # Assessment dimension independence
+  # ============================================================
+
+  - id: TV-CRT-097
+    title: Capability availability and implementation correctness are distinct
+    kind: dimension-independence-review
+    input:
+      first:
+        dimension: capability
+        assessed_property: authentication-method-availability
+      second:
+        dimension: quality
+        assessed_property: authentication-verification-correctness
+      independent_outcomes_established: true
+    expected:
+      separate_assessment_permitted: true
+
+  - id: TV-CRT-098
+    title: Implementation correctness and integration experience are distinct
+    kind: dimension-independence-review
+    input:
+      first:
+        dimension: quality
+        assessed_property: configuration-enforcement-correctness
+      second:
+        dimension: experience
+        assessed_property: secure-configuration-task-completion
+      independent_outcomes_established: true
+    expected:
+      separate_assessment_permitted: true
+
+  - id: TV-CRT-099
+    title: Capability availability and usability are distinct outcomes
+    kind: dimension-independence-review
+    input:
+      first:
+        dimension: capability
+        assessed_property: account-recovery-availability
+      second:
+        dimension: experience
+        assessed_property: account-recovery-task-completion
+      independent_outcomes_established: true
+    expected:
+      separate_assessment_permitted: true
+
+  - id: TV-CRT-100
+    title: Different dimension labels do not justify duplicate assessment
+    kind: dimension-independence-review
+    input:
+      dimension_labels_different: true
+      assessed_properties_equivalent: true
+      independent_outcomes_established: false
+    expected:
+      semantic_duplication: confirmed
+      duplicate_contribution_allowed: false
+
+  - id: TV-CRT-101
+    title: Security-defined capability may include intrinsic security properties
+    kind: dimension-independence-review
+    input:
+      dimension: capability
+      capability_intrinsically_defined_by_security_property: true
+      security_property_required_for_capability_outcome: true
+    expected:
+      capability_definition_permitted: true
+      intrinsic_security_property_may_be_omitted: false
+
+  - id: TV-CRT-102
+    title: Capability security properties require distinct quality boundaries
+    kind: dimension-independence-review
+    input:
+      intrinsic_capability_security_property_present: true
+      separate_quality_criterion_present: true
+      independent_quality_outcome_established: false
+    expected:
+      boundary_review_required: true
+      automatic_duplicate_contribution_allowed: false
+
+  - id: TV-CRT-103
+    title: One defect may affect independently defined dimensions
+    kind: dimension-independence-review
+    input:
+      underlying_defect_count: 1
+      affected_dimension_count: 2
+      independently_defined_consequences_established: true
+    expected:
+      separate_dimension_assessment_permitted: true
+      duplicate_property_penalty_allowed: false
+
+  - id: TV-CRT-104
+    title: Criterion must not combine independent dimension requirements
+    kind: dimension-independence-review
+    input:
+      independently_assessable_capability_requirement: true
+      independently_assessable_quality_requirement: true
+      independently_assessable_experience_requirement: true
+      combined_into_single_criterion: true
+    expected:
+      atomicity: composite
+      decomposition_required: true
+
+  # ============================================================
+  # Outcome-oriented requirement definition
+  # ============================================================
+
+  - id: TV-CRT-105
+    title: Requirement may define outcome without prescribing implementation
+    kind: outcome-definition-review
+    input:
+      requirement: >
+        Expired access material is rejected within
+        the applicable validation scope.
+      required_outcome_defined: true
+      specific_mechanism_mandated: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-106
+    title: Arbitrary technology preference is not a meaningful requirement
+    kind: outcome-definition-review
+    input:
+      requirement: >
+        The product stores access state in a particular
+        database product.
+      independently_justified_interoperability_requirement: false
+      independent_required_outcome_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-mechanism-preference
+
+  - id: TV-CRT-107
+    title: Applicable mechanism-specific normative requirement is permitted
+    kind: outcome-definition-review
+    input:
+      mechanism_specific_requirement: true
+      applicable_normative_requirement_established: true
+      applicability_scope_defined: true
+      independently_assessable_outcome: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-108
+    title: Supported mechanism may represent an independent capability
+    kind: outcome-definition-review
+    input:
+      mechanism_specific_capability: true
+      independent_interoperability_outcome_established: true
+      applicability_scope_defined: true
+      automatic_quality_bonus_requested: false
+    expected:
+      capability_definition_permitted: true
+
+  - id: TV-CRT-109
+    title: Implementation detail alone does not establish assessment necessity
+    kind: outcome-definition-review
+    input:
+      implementation_detail_present: true
+      independent_assessment_need_established: false
+      independently_meaningful_outcome_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-requirement
+
+  - id: TV-CRT-110
+    title: Equivalent alternatives may satisfy outcome-oriented requirement
+    kind: outcome-definition-review
+    input:
+      implementation_alternatives_present: true
+      required_properties_preserved: true
+      applicable_conditions_preserved: true
+      equivalence_permitted_by_requirement: true
+    expected:
+      semantic_validation: valid
+      separate_mechanism_criteria_required: false
+
+  - id: TV-CRT-111
+    title: Requirement rationale must support the assessed outcome
+    kind: outcome-definition-review
+    input:
+      requirement_defined: true
+      rationale_present: true
+      rationale_semantically_unrelated_to_requirement: true
+    expected:
+      semantic_validation: invalid
+      error_category: inconsistent-requirement-rationale
+
+  - id: TV-CRT-112
+    title: Expected outcomes must not introduce unrelated requirements
+    kind: outcome-definition-review
+    input:
+      primary_requirement_defined: true
+      expected_outcomes_introduce_independent_requirements: true
+    expected:
+      semantic_validation: invalid
+      decomposition_review_required: true
+
+  # ============================================================
+  # Measurability and satisfaction determinability
+  # ============================================================
+
+  - id: TV-CRT-113
+    title: Requirement must define an assessable property
+    kind: measurability-review
+    input:
+      requirement: The product provides excellent security.
+      observable_property_defined: false
+      satisfaction_conditions_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: non-assessable-requirement
+
+  - id: TV-CRT-114
+    title: Qualitative requirement may be independently assessable
+    kind: measurability-review
+    input:
+      numerical_threshold_present: false
+      observable_property_defined: true
+      criterion_specific_satisfaction_conditions_defined: true
+      evidence_requirements_defined: true
+    expected:
+      measurability: established
+      numerical_threshold_required: false
+
+  - id: TV-CRT-115
+    title: Numerical threshold alone does not establish meaningful requirement
+    kind: measurability-review
+    input:
+      numerical_threshold_present: true
+      measured_property_defined: false
+      assessment_conditions_defined: false
+    expected:
+      measurability: not-established
+      semantic_validation: invalid
+
+  - id: TV-CRT-116
+    title: Performance requirement must define relevant operating conditions
+    kind: measurability-review
+    input:
+      performance_requirement_present: true
+      workload_defined: false
+      operational_context_defined: false
+      measurement_boundary_defined: false
+    expected:
+      semantic_validation: incomplete
+      operating_conditions_required: true
+
+  - id: TV-CRT-117
+    title: Context-dependent guarantee may be independently assessable
+    kind: measurability-review
+    input:
+      guarantee_depends_on_operational_context: true
+      applicable_context_defined: true
+      required_guarantee_defined: true
+      verification_conditions_defined: true
+    expected:
+      measurability: established
+
+  - id: TV-CRT-118
+    title: Product claim alone does not define satisfaction conditions
+    kind: measurability-review
+    input:
+      requirement_satisfied_when_product_claims_support: true
+      independently_assessable_outcome_defined: false
+      assessed_property_is_claim_accuracy: false
+    expected:
+      semantic_validation: invalid
+      error_category: circular-satisfaction-definition
+
+  - id: TV-CRT-119
+    title: Requirement may assess documentation as an observable outcome
+    kind: measurability-review
+    input:
+      assessed_property: documentation-completeness
+      required_documentation_content_defined: true
+      satisfaction_conditions_defined: true
+      implementation_correctness_inferred_from_documentation: false
+    expected:
+      measurability: established
+
+  - id: TV-CRT-120
+    title: Reviewer preference cannot define satisfaction
+    kind: measurability-review
+    input:
+      satisfaction_depends_on_reviewer_preference: true
+      independently_defined_assessment_conditions: false
+    expected:
+      semantic_validation: invalid
+      error_category: subjective-satisfaction-definition
+
+  # ============================================================
+  # Granularity, scope, and scoring boundaries
+  # ============================================================
+
+  - id: TV-CRT-121
+    title: Artificial criterion fragmentation is prohibited
+    kind: granularity-review
+    input:
+      original_requirement_count: 1
+      proposed_criterion_count: 5
+      independent_new_outcomes_established: false
+      proposed_reason: increase-assessment-contribution
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-criterion-fragmentation
+
+  - id: TV-CRT-122
+    title: Independent requirements must not be combined to reduce influence
+    kind: granularity-review
+    input:
+      independent_requirement_count: 4
+      proposed_criterion_count: 1
+      proposed_reason: reduce-assessment-contribution
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-criterion-consolidation
+
+  - id: TV-CRT-123
+    title: Multiple supported configurations do not automatically create criteria
+    kind: granularity-review
+    input:
+      supported_configuration_count: 5
+      independently_assessable_requirement_count: 1
+      same_required_outcome_across_configurations: true
+    expected:
+      primary_criterion_count: 1
+      configuration_evaluation_required: true
+      automatic_criterion_duplication_allowed: false
+
+  - id: TV-CRT-124
+    title: Different applicable scopes may justify distinct requirements
+    kind: granularity-review
+    input:
+      applicable_scopes_different: true
+      required_guarantees_materially_different: true
+      independently_meaningful_outcomes_established: true
+      duplicate_assessment_prevented: true
+    expected:
+      separate_criteria_permitted: true
+
+  - id: TV-CRT-125
+    title: Product-specific architecture does not determine criterion count
+    kind: granularity-review
+    input:
+      product_component_count: 8
+      independently_assessable_requirement_count: 1
+      components_jointly_implement_same_outcome: true
+    expected:
+      primary_criterion_count: 1
+      component_count_based_duplication_allowed: false
+
+  - id: TV-CRT-126
+    title: Atomicity review must consider scoring impact of decomposition
+    kind: granularity-review
+    input:
+      decomposition_changes_catalog_structure: true
+      scoring_impact_review_completed: false
+    expected:
+      decomposition_approval_established: false
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-127
+    title: Confirmed composite criterion is a definition defect
+    kind: atomicity-validation-boundary
+    input:
+      structural_validation_passed: true
+      semantic_atomicity_review_completed: true
+      atomicity: composite
+      defect_resolved: false
+    expected:
+      semantic_validation: invalid
+      overall_validation: invalid
+      automatic_product_deficiency_assigned: false
+
+  - id: TV-CRT-128
+    title: Atomic criterion approval does not establish product satisfaction
+    kind: atomicity-validation-boundary
+    input:
+      atomicity: atomic
+      semantic_validation_passed: true
+      product_assessment_executed: false
+    expected:
+      criterion_atomicity_established: true
+      product_assessment_status: not-executed
+      automatic_satisfaction_score_assigned: false

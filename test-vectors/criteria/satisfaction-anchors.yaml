@@ -1,0 +1,781 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-SATISFACTION-ANCHORS
+
+title: Criterion Satisfaction Anchor Integrity
+
+description: >
+  Reference test vectors for assessment model structure,
+  satisfaction anchor completeness, criterion-specific
+  conditions, ordinal consistency, distinguishability,
+  security guarantees, evidence separation, technology
+  neutrality, and assessment decision boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# Structural vectors validate the assessment object
+# against the governing criterion schema.
+#
+# Semantic vectors evaluate independently established
+# synthetic review findings.
+#
+# Satisfaction anchors describe requirement fulfillment,
+# not evidence availability or reviewer confidence.
+#
+# These vectors validate criterion definitions rather
+# than repeating numerical scoring calculations.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-ANC-001
+    assessment:
+      model: binary
+      anchors:
+        "0": Expired access material is accepted.
+        "4": Expired access material is rejected
+          throughout the applicable validation scope.
+
+  - id: FIX-CRT-ANC-002
+    assessment:
+      model: ternary
+      anchors:
+        "0": No applicable administrative workflow
+          provides the required operation.
+        "2": Some but not all applicable administrative
+          workflows provide the required operation.
+        "4": All applicable administrative workflows
+          provide the required operation.
+
+  - id: FIX-CRT-ANC-003
+    assessment:
+      model: ordinal
+      anchors:
+        "0": None of the four required configuration
+          guidance elements are documented.
+        "1": Exactly one required configuration
+          guidance element is documented.
+        "2": Exactly two required configuration
+          guidance elements are documented.
+        "3": Exactly three required configuration
+          guidance elements are documented.
+        "4": All four required configuration
+          guidance elements are documented.
+      guidance: >
+        The four independently observable elements
+        are defined by the governing criterion.
+        They are constituent parts of one documentation
+        completeness outcome.
+
+vectors:
+
+  # ============================================================
+  # Assessment model structure
+  # ============================================================
+
+  - id: TV-CRT-129
+    title: Binary assessment contains required anchors
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-130
+    title: Ternary assessment contains required anchors
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-131
+    title: Ordinal assessment contains required anchors
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-132
+    title: Assessment model is required
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    remove:
+      - /model
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-133
+    title: Satisfaction anchors are required
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    remove:
+      - /anchors
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-134
+    title: Unsupported assessment model is rejected
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /model: continuous
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-135
+    title: Assessment model must use canonical value
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /model: Binary
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-136
+    title: Assessment object rejects unsupported score property
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /score: 4
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Anchor completeness and permitted values
+  # ============================================================
+
+  - id: TV-CRT-137
+    title: Binary assessment requires zero anchor
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    remove:
+      - /anchors/0
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-138
+    title: Binary assessment requires full satisfaction anchor
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    remove:
+      - /anchors/4
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-139
+    title: Binary assessment rejects intermediate anchor
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/2: Partially satisfied.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-140
+    title: Ternary assessment requires intermediate anchor
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-002
+    remove:
+      - /anchors/2
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-141
+    title: Ternary assessment rejects limited satisfaction anchor
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-002
+    overrides:
+      /anchors/1: Limited satisfaction.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-142
+    title: Ternary assessment rejects substantial satisfaction anchor
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-002
+    overrides:
+      /anchors/3: Substantial satisfaction.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-143
+    title: Ordinal assessment requires every defined level
+    kind: assessment-schema-validation-batch
+    fixture: FIX-CRT-ANC-003
+    cases:
+      - remove:
+          - /anchors/0
+        expected:
+          schema_validation: invalid
+      - remove:
+          - /anchors/1
+        expected:
+          schema_validation: invalid
+      - remove:
+          - /anchors/2
+        expected:
+          schema_validation: invalid
+      - remove:
+          - /anchors/3
+        expected:
+          schema_validation: invalid
+      - remove:
+          - /anchors/4
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-144
+    title: Ordinal assessment rejects unsupported anchor keys
+    kind: assessment-schema-validation-batch
+    fixture: FIX-CRT-ANC-003
+    cases:
+      - overrides:
+          /anchors/5: Unsupported level.
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /anchors/-1: Unsupported level.
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /anchors/2.5: Unsupported level.
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /anchors/unknown: Unknown satisfaction.
+        expected:
+          schema_validation: invalid
+
+  # ============================================================
+  # Anchor textual integrity
+  # ============================================================
+
+  - id: TV-CRT-145
+    title: Anchor description cannot be empty
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/0: ""
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-146
+    title: Anchor description cannot contain only whitespace
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/4: "   "
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-147
+    title: Anchor description must be textual
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/4: 100
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-148
+    title: Null anchor description is invalid
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/4: null
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-149
+    title: Multiline anchor description is permitted
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/4: |
+        Expired access material is rejected.
+        Rejection applies throughout the evaluated scope.
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-150
+    title: Assessment guidance may be omitted
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-003
+    remove:
+      - /guidance
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-151
+    title: Assessment guidance must be textual when provided
+    kind: assessment-schema-validation
+    fixture: FIX-CRT-ANC-003
+    overrides:
+      /guidance:
+        - First instruction.
+        - Second instruction.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-152
+    title: Structurally valid generic descriptions require semantic review
+    kind: assessment-validation-boundary
+    fixture: FIX-CRT-ANC-001
+    overrides:
+      /anchors/0: Not Satisfied
+      /anchors/4: Fully Satisfied
+    input:
+      criterion_specific_conditions_defined: false
+    expected:
+      schema_validation: valid
+      semantic_validation: invalid
+      error_category: generic-anchor-definition
+
+  # ============================================================
+  # Assessment model suitability
+  # ============================================================
+
+  - id: TV-CRT-153
+    title: Binary model is suitable for indivisible satisfaction
+    kind: assessment-model-review
+    input:
+      model: binary
+      meaningful_partial_satisfaction_exists: false
+      failure_and_success_conditions_distinguishable: true
+    expected:
+      model_suitability: established
+
+  - id: TV-CRT-154
+    title: Binary model requires justification when partial outcomes are meaningful
+    kind: assessment-model-review
+    input:
+      model: binary
+      meaningful_partial_satisfaction_exists: true
+      binary_model_justification_present: false
+    expected:
+      model_suitability: not-established
+      model_review_required: true
+
+  - id: TV-CRT-155
+    title: Ternary model supports one meaningful intermediate level
+    kind: assessment-model-review
+    input:
+      model: ternary
+      meaningful_intermediate_level_count: 1
+      intermediate_conditions_distinguishable: true
+    expected:
+      model_suitability: established
+
+  - id: TV-CRT-156
+    title: Ternary model must not invent meaningless partial satisfaction
+    kind: assessment-model-review
+    input:
+      model: ternary
+      meaningful_partial_satisfaction_exists: false
+      intermediate_anchor_artificially_introduced: true
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-satisfaction-level
+
+  - id: TV-CRT-157
+    title: Ordinal model requires meaningful distinction between all levels
+    kind: assessment-model-review
+    input:
+      model: ordinal
+      defined_anchor_count: 5
+      independently_distinguishable_anchor_count: 5
+      satisfaction_order_consistent: true
+    expected:
+      model_suitability: established
+
+  - id: TV-CRT-158
+    title: Ordinal model cannot use indistinguishable intermediate levels
+    kind: assessment-model-review
+    input:
+      model: ordinal
+      defined_anchor_count: 5
+      independently_distinguishable_anchor_count: 3
+    expected:
+      model_suitability: not-established
+      model_review_required: true
+
+  - id: TV-CRT-159
+    title: More satisfaction levels do not independently improve assessment
+    kind: assessment-model-review
+    input:
+      original_model: binary
+      proposed_model: ordinal
+      additional_meaningful_levels_established: false
+      proposed_reason: increase-scoring-precision
+    expected:
+      model_change_justified: false
+
+  - id: TV-CRT-160
+    title: Assessment model must not depend on evaluated product performance
+    kind: assessment-model-review
+    input:
+      model_selected_after_observing_product_result: true
+      selection_based_on_desired_score: true
+      independent_methodology_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: product-dependent-model-selection
+
+  # ============================================================
+  # Anchor ordering and distinguishability
+  # ============================================================
+
+  - id: TV-CRT-161
+    title: Higher anchors represent greater requirement satisfaction
+    kind: anchor-ordering-review
+    input:
+      satisfaction_order_consistent: true
+      criterion_requirement_preserved_across_levels: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-162
+    title: Higher anchor cannot represent weaker satisfaction
+    kind: anchor-ordering-review
+    input:
+      higher_anchor_requires_weaker_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: non-monotonic-satisfaction-order
+
+  - id: TV-CRT-163
+    title: Different scores require distinguishable satisfaction conditions
+    kind: anchor-distinguishability-review
+    input:
+      first_anchor: 2
+      second_anchor: 3
+      satisfaction_conditions_equivalent: true
+    expected:
+      semantic_validation: invalid
+      error_category: indistinguishable-anchors
+
+  - id: TV-CRT-164
+    title: Nested satisfaction conditions may use highest satisfied anchor
+    kind: anchor-distinguishability-review
+    input:
+      anchor_conditions_nested: true
+      satisfaction_order_consistent: true
+      highest_satisfied_anchor_rule_defined: true
+      ambiguous_assignment_possible: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-165
+    title: Overlapping anchors require unambiguous assignment rules
+    kind: anchor-distinguishability-review
+    input:
+      anchor_conditions_overlap: true
+      unambiguous_assignment_rule_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: ambiguous-anchor-assignment
+
+  - id: TV-CRT-166
+    title: Mutually exclusive anchors may define complete satisfaction partition
+    kind: anchor-distinguishability-review
+    input:
+      anchor_conditions_mutually_exclusive: true
+      applicable_satisfaction_outcomes_covered: true
+      satisfaction_order_consistent: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-167
+    title: Known applicable satisfaction outcomes must be covered
+    kind: anchor-coverage-review
+    input:
+      applicable_satisfaction_outcome_uncovered: true
+      outcome_is_evidence_uncertainty: false
+    expected:
+      semantic_validation: invalid
+      error_category: satisfaction-anchor-gap
+
+  - id: TV-CRT-168
+    title: Anchor descriptions must use consistent assessment scope
+    kind: anchor-ordering-review
+    input:
+      assessment_scope_changes_between_levels: true
+      scope_change_represents_independent_requirement: true
+    expected:
+      semantic_validation: invalid
+      error_category: inconsistent-anchor-scope
+
+  # ============================================================
+  # Criterion-specific satisfaction semantics
+  # ============================================================
+
+  - id: TV-CRT-169
+    title: Full satisfaction anchor must cover the complete requirement
+    kind: anchor-requirement-review
+    input:
+      full_satisfaction_anchor_covers_required_outcome: true
+      essential_conditions_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-170
+    title: Full satisfaction anchor cannot omit essential condition
+    kind: anchor-requirement-review
+    input:
+      anchor: 4
+      essential_requirement_condition_omitted: true
+    expected:
+      semantic_validation: invalid
+      error_category: incomplete-full-satisfaction-anchor
+
+  - id: TV-CRT-171
+    title: Full satisfaction anchor cannot introduce unrelated requirement
+    kind: anchor-requirement-review
+    input:
+      anchor: 4
+      independent_unrelated_requirement_introduced: true
+    expected:
+      semantic_validation: invalid
+      error_category: anchor-requirement-expansion
+
+  - id: TV-CRT-172
+    title: Zero anchor must describe criterion non-satisfaction
+    kind: anchor-requirement-review
+    input:
+      anchor: 0
+      criterion_specific_failure_condition_defined: true
+      evidence_absence_used_as_failure_condition: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-173
+    title: Intermediate anchors must describe meaningful partial fulfillment
+    kind: anchor-requirement-review
+    input:
+      intermediate_anchor_present: true
+      partial_requirement_fulfillment_defined: true
+      independently_observable_conditions_defined: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-174
+    title: Generic satisfaction labels do not define observable conditions
+    kind: anchor-requirement-review
+    input:
+      anchor_description: Substantially satisfied.
+      criterion_specific_conditions_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: generic-anchor-definition
+
+  - id: TV-CRT-175
+    title: Qualitative anchors may define assessable satisfaction
+    kind: anchor-requirement-review
+    input:
+      numerical_thresholds_present: false
+      observable_qualitative_conditions_defined: true
+      levels_distinguishable: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-176
+    title: Percentage anchors require a meaningful measurement basis
+    kind: anchor-requirement-review
+    input:
+      percentage_based_anchors_present: true
+      denominator_defined: false
+      assessed_property_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: undefined-measurement-basis
+
+  # ============================================================
+  # Security guarantee preservation
+  # ============================================================
+
+  - id: TV-CRT-177
+    title: Indivisible security guarantee may use binary assessment
+    kind: security-anchor-review
+    input:
+      model: binary
+      required_security_invariant_indivisible: true
+      violation_and_satisfaction_conditions_defined: true
+    expected:
+      model_suitability: established
+
+  - id: TV-CRT-178
+    title: Security-related criterion is not automatically binary
+    kind: security-anchor-review
+    input:
+      security_relevant: true
+      meaningful_partial_security_outcomes_defined: true
+      intermediate_conditions_distinguishable: true
+      applicable_security_gate_conditions_preserved: true
+    expected:
+      intermediate_anchors_permitted: true
+      mandatory_binary_model: false
+
+  - id: TV-CRT-179
+    title: Full security satisfaction requires all essential properties
+    kind: security-anchor-review
+    input:
+      anchor: 4
+      required_security_property_omitted: true
+    expected:
+      semantic_validation: invalid
+      error_category: weakened-security-anchor
+
+  - id: TV-CRT-180
+    title: Positive functionality cannot substitute for security correctness
+    kind: security-anchor-review
+    input:
+      anchor: 4
+      functional_success_required: true
+      applicable_security_guarantee_required: false
+      criterion_assesses_security_correctness: true
+    expected:
+      semantic_validation: invalid
+      error_category: functional-security-substitution
+
+  - id: TV-CRT-181
+    title: Partial security coverage must not be described as complete protection
+    kind: security-anchor-review
+    input:
+      intermediate_anchor: 2
+      partial_security_coverage_defined: true
+      complete_protection_claimed: true
+    expected:
+      semantic_validation: invalid
+      error_category: misleading-security-satisfaction
+
+  - id: TV-CRT-182
+    title: High satisfaction anchor cannot suppress applicable gate condition
+    kind: security-anchor-review
+    input:
+      anchor: 3
+      applicable_security_gate_failure_possible: true
+      anchor_definition_suppresses_gate_evaluation: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-gate-suppression
+
+  - id: TV-CRT-183
+    title: Low satisfaction anchor does not independently define gate failure
+    kind: security-anchor-review
+    input:
+      anchor: 0
+      security_gate_failure_defined_only_by_score: true
+      independent_gate_failure_condition_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: score-based-gate-condition
+
+  - id: TV-CRT-184
+    title: Essential security violation must remain visible in anchor design
+    kind: security-anchor-review
+    input:
+      security_invariant_violation_possible: true
+      anchor_definition_masks_violation_through_unrelated_successes: true
+    expected:
+      semantic_validation: invalid
+      error_category: masked-security-violation
+
+  # ============================================================
+  # Evidence separation and assessment neutrality
+  # ============================================================
+
+  - id: TV-CRT-185
+    title: Missing evidence must not define zero satisfaction
+    kind: anchor-evidence-review
+    input:
+      anchor: 0
+      condition: No sufficient evidence is available.
+      requirement_assesses_evidence_availability: false
+    expected:
+      semantic_validation: invalid
+      error_category: evidence-satisfaction-conflation
+
+  - id: TV-CRT-186
+    title: Reviewer confidence must not define intermediate satisfaction
+    kind: anchor-evidence-review
+    input:
+      anchor: 2
+      condition: Reviewer is moderately confident.
+    expected:
+      semantic_validation: invalid
+      error_category: confidence-satisfaction-conflation
+
+  - id: TV-CRT-187
+    title: Review depth must not redefine satisfaction levels
+    kind: anchor-evidence-review
+    input:
+      criterion_requirement_unchanged: true
+      anchor_conditions_differ_by_review_depth: true
+    expected:
+      semantic_validation: invalid
+      error_category: review-depth-dependent-satisfaction
+
+  - id: TV-CRT-188
+    title: Test count alone must not define implementation satisfaction
+    kind: anchor-evidence-review
+    input:
+      assessed_property: implementation-correctness
+      anchor_based_only_on_test_count: true
+      required_behavior_verified: false
+    expected:
+      semantic_validation: invalid
+      error_category: verification-proxy-substitution
+
+  - id: TV-CRT-189
+    title: Equivalent outcomes must not receive mechanism-dependent anchors
+    kind: anchor-neutrality-review
+    input:
+      required_outcomes_equivalent: true
+      applicable_conditions_equivalent: true
+      anchor_levels_differ_only_by_mechanism: true
+      independent_mechanism_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: mechanism-dependent-satisfaction
+
+  - id: TV-CRT-190
+    title: Product-specific feature names must not determine satisfaction
+    kind: anchor-neutrality-review
+    input:
+      anchor_requires_product_specific_feature_name: true
+      equivalent_independent_outcomes_permitted: false
+      normative_or_interoperability_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: product-dependent-anchor
+
+  - id: TV-CRT-191
+    title: Anchor changes require criterion evolution review
+    kind: anchor-evolution-review
+    input:
+      published_anchor_conditions_changed: true
+      satisfaction_semantics_changed: true
+      revision_updated: false
+      scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-192
+    title: Valid satisfaction anchors do not establish product satisfaction
+    kind: assessment-validation-boundary
+    input:
+      structural_validation_passed: true
+      semantic_anchor_validation_passed: true
+      product_evidence_evaluated: false
+    expected:
+      anchor_definition_valid: true
+      product_assessment_status: not-executed
+      automatic_satisfaction_score_assigned: false

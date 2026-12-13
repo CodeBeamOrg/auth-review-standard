@@ -1,0 +1,775 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-SECURITY
+
+title: Criterion Security Definition Integrity
+
+description: >
+  Reference test vectors for criterion security classification,
+  critical verification requirements, security property references,
+  threat references, Security Gate condition integrity, security
+  finding boundaries, assessment independence, and security
+  definition evolution.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates security definitions authored
+# as part of atomic criteria.
+#
+# Runtime Security Gate evaluation and aggregation
+# are covered by dedicated test suites.
+#
+# Vocabulary and gate identifiers in structural fixtures
+# do not independently establish catalog reference validity.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-SEC-001
+    security:
+      relevant: false
+      critical_verification: false
+
+  - id: FIX-CRT-SEC-002
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authentication-integrity
+
+  - id: FIX-CRT-SEC-003
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: >
+        Unresolved authentication integrity prevents
+        a reliable security assessment.
+      properties:
+        - authentication-integrity
+
+  - id: FIX-CRT-SEC-004
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: >
+        Failure of the assessed authentication boundary
+        may permit unauthorized authenticated access.
+      properties:
+        - authentication-integrity
+      threats:
+        - authentication-bypass
+      gate_conditions:
+        - gate_id: GATE-SYNTHETIC-AUTHENTICATION
+          condition: >
+            An unauthorized actor can establish an
+            authenticated identity without satisfying
+            the applicable authentication requirements.
+
+vectors:
+
+  # ============================================================
+  # Security definition structure
+  # ============================================================
+
+  - id: TV-CRT-513
+    title: Non-security-relevant definition is structurally valid
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-514
+    title: Security-relevant non-critical definition is structurally valid
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-515
+    title: Critical verification without gate condition is structurally valid
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-516
+    title: Critical security definition with gate condition is structurally valid
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-517
+    title: Security relevance is required
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    remove:
+      - /relevant
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-518
+    title: Critical verification declaration is required
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    remove:
+      - /critical_verification
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-519
+    title: Security relevance must be boolean
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    overrides:
+      /relevant: "false"
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-520
+    title: Security definition cannot embed observed vulnerability severity
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /severity: critical
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Security classification dependencies
+  # ============================================================
+
+  - id: TV-CRT-521
+    title: Non-security-relevant criterion cannot require critical verification
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    overrides:
+      /critical_verification: true
+      /criticality_rationale: Synthetic criticality rationale.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-522
+    title: Non-security-relevant criterion cannot declare security properties
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    overrides:
+      /properties:
+        - authentication-integrity
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-523
+    title: Non-security-relevant criterion cannot declare threat references
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    overrides:
+      /threats:
+        - authentication-bypass
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-524
+    title: Non-security-relevant criterion cannot declare criticality rationale
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-001
+    overrides:
+      /criticality_rationale: Synthetic criticality rationale.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-525
+    title: Security-relevant criterion requires security properties
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-002
+    remove:
+      - /properties
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-526
+    title: Security-relevant property collection cannot be empty
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-002
+    overrides:
+      /properties: []
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-527
+    title: Critical verification requires criticality rationale
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-003
+    remove:
+      - /criticality_rationale
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-528
+    title: Criticality rationale cannot contain only whitespace
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-003
+    overrides:
+      /criticality_rationale: "   "
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Security property and threat references
+  # ============================================================
+
+  - id: TV-CRT-529
+    title: Security property keys must use canonical vocabulary format
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-002
+    overrides:
+      /properties:
+        - Authentication Integrity
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-530
+    title: Duplicate security property references are rejected
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-002
+    overrides:
+      /properties:
+        - authentication-integrity
+        - authentication-integrity
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-531
+    title: Duplicate threat references are rejected
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /threats:
+        - authentication-bypass
+        - authentication-bypass
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-532
+    title: Security property must resolve in governing SEC vocabulary
+    kind: security-reference-review
+    input:
+      property_key_format_valid: true
+      expected_vocabulary_category: SEC
+      property_registered_in_expected_category: false
+      governing_vocabulary_available: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-security-property
+
+  - id: TV-CRT-533
+    title: Threat reference must resolve in governing THR vocabulary
+    kind: security-reference-review
+    input:
+      threat_key_format_valid: true
+      expected_vocabulary_category: THR
+      threat_registered_in_expected_category: false
+      governing_vocabulary_available: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-threat-reference
+
+  - id: TV-CRT-534
+    title: Vocabulary reference cannot resolve through wrong category
+    kind: security-reference-review
+    input:
+      expected_vocabulary_category: SEC
+      reference_exists_in_expected_category: false
+      reference_exists_in_other_category: true
+    expected:
+      reference_validation: invalid
+      error_category: vocabulary-category-mismatch
+
+  - id: TV-CRT-535
+    title: Threat references are not universally required
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-536
+    title: Unavailable vocabulary prevents complete reference validation
+    kind: security-reference-review
+    input:
+      governing_vocabulary_available: false
+      reference_resolution_completed: false
+      confirmed_reference_defect: false
+    expected:
+      reference_validation: incomplete
+
+  # ============================================================
+  # Security relevance and criticality semantics
+  # ============================================================
+
+  - id: TV-CRT-537
+    title: Security relevance may apply to capability criteria
+    kind: security-classification-review
+    input:
+      dimension: capability
+      requirement_assesses_security_related_functional_outcome: true
+      security_relevance_declared: true
+      independent_quality_assessment_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-538
+    title: Security relevance may apply to experience criteria
+    kind: security-classification-review
+    input:
+      dimension: experience
+      requirement_assesses_secure_task_completion: true
+      security_relevance_declared: true
+      independent_quality_assessment_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-539
+    title: Product assessment criterion may be security relevant
+    kind: security-classification-review
+    input:
+      assessment_type: product
+      requirement_assesses_security_governance: true
+      security_relevance_declared: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-540
+    title: Security relevance must correspond to actual assessed property
+    kind: security-classification-review
+    input:
+      security_relevance_declared: true
+      meaningful_security_relationship_present: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-security-relevance
+
+  - id: TV-CRT-541
+    title: Material security property cannot be classified as non-security-relevant
+    kind: security-classification-review
+    input:
+      requirement_assesses_material_security_invariant: true
+      security_relevance_declared: false
+    expected:
+      semantic_validation: invalid
+      error_category: omitted-security-classification
+
+  - id: TV-CRT-542
+    title: Critical verification requires meaningful justification
+    kind: critical-verification-review
+    input:
+      critical_verification_declared: true
+      criticality_rationale_present: true
+      rationale_explains_assurance_consequence: false
+    expected:
+      semantic_validation: invalid
+      error_category: insufficient-criticality-rationale
+
+  - id: TV-CRT-543
+    title: Critical verification cannot be downgraded to improve publication eligibility
+    kind: critical-verification-review
+    input:
+      critical_property_requires_verification: true
+      verification_not_completed: true
+      criticality_removed_to_improve_publication_status: true
+    expected:
+      semantic_validation: invalid
+      error_category: assessment-dependent-criticality-downgrade
+
+  - id: TV-CRT-544
+    title: Critical verification classification is independent of review depth
+    kind: critical-verification-review
+    input:
+      same_criterion_revision: true
+      same_applicable_assessment_scope: true
+      critical_verification_required: true
+      quick_review_selected: true
+      definition_waives_critical_verification: true
+    expected:
+      semantic_validation: invalid
+      error_category: review-depth-criticality-exemption
+
+  # ============================================================
+  # Security Gate condition structure
+  # ============================================================
+
+  - id: TV-CRT-545
+    title: Gate condition requires critical verification
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /critical_verification: false
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-546
+    title: Gate condition requires security relevance
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /relevant: false
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-547
+    title: Gate condition requires gate identifier
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    remove:
+      - /gate_conditions/0/gate_id
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-548
+    title: Gate condition requires failure condition description
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    remove:
+      - /gate_conditions/0/condition
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-549
+    title: Gate identifier must use supported identifier format
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /gate_conditions/0/gate_id: invalid-gate
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-550
+    title: Gate condition description cannot contain only whitespace
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /gate_conditions/0/condition: "   "
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-551
+    title: Duplicate gate condition records are rejected
+    kind: security-schema-validation
+    fixture: FIX-CRT-SEC-004
+    overrides:
+      /gate_conditions:
+        - gate_id: GATE-SYNTHETIC-AUTHENTICATION
+          condition: Synthetic failure condition.
+        - gate_id: GATE-SYNTHETIC-AUTHENTICATION
+          condition: Synthetic failure condition.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-552
+    title: Gate condition must reference registered governing gate
+    kind: gate-condition-reference-review
+    input:
+      gate_identifier_format_valid: true
+      gate_registered_in_governing_catalog: false
+      governing_gate_catalog_available: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-security-gate-reference
+
+  # ============================================================
+  # Security Gate condition semantics
+  # ============================================================
+
+  - id: TV-CRT-553
+    title: Gate condition must describe actual security property violation
+    kind: gate-condition-definition-review
+    input:
+      failure_condition_identifies_security_property_violation: true
+      condition_aligned_with_criterion_requirement: true
+      condition_aligned_with_governing_gate: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-554
+    title: Numerical threshold cannot substitute for security failure condition
+    kind: gate-condition-definition-review
+    input:
+      failure_condition: Criterion satisfaction is below 3.
+      actual_security_property_violation_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: score-based-gate-substitution
+
+  - id: TV-CRT-555
+    title: Missing preferred mechanism does not establish gate failure
+    kind: gate-condition-definition-review
+    input:
+      preferred_mechanism_absent: true
+      required_security_property_preserved: true
+      mechanism_independently_required: false
+      condition_triggers_failure_based_only_on_mechanism_absence: true
+    expected:
+      semantic_validation: invalid
+      error_category: mechanism-based-false-gate-condition
+
+  - id: TV-CRT-556
+    title: Applicable normative requirement may define mechanism-specific failure
+    kind: gate-condition-definition-review
+    input:
+      normative_mechanism_requirement_applicable: true
+      mechanism_requirement_material_to_security_property: true
+      governing_gate_condition_supports_requirement: true
+      actual_violation_defined: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-557
+    title: Criterion gate condition cannot weaken governing gate
+    kind: gate-condition-definition-review
+    input:
+      criterion_gate_condition_defined: true
+      condition_excludes_failure_required_by_governing_gate: true
+      independently_justified_scope_boundary: false
+    expected:
+      semantic_validation: invalid
+      error_category: weakened-governing-gate-condition
+
+  - id: TV-CRT-558
+    title: Multiple criteria may contribute distinct conditions to one gate
+    kind: gate-condition-definition-review
+    input:
+      shared_gate_identifier: true
+      conditions_assess_distinct_security_properties: true
+      governing_gate_allows_multiple_contributions: true
+      independent_traceability_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-559
+    title: One criterion may contribute to multiple relevant gates
+    kind: gate-condition-definition-review
+    input:
+      multiple_gate_references_present: true
+      each_gate_relationship_independently_justified: true
+      each_failure_condition_independently_defined: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-560
+    title: Semantically duplicate gate conditions must not inflate findings
+    kind: gate-condition-definition-review
+    input:
+      same_gate_identifier: true
+      condition_descriptions_differ: true
+      conditions_semantically_equivalent: true
+      independent_security_outcomes_present: false
+      definition_counts_conditions_as_independent_findings: true
+    expected:
+      semantic_validation: invalid
+      error_category: duplicate-gate-condition-contribution
+
+  # ============================================================
+  # Finding severity and security assessment boundaries
+  # ============================================================
+
+  - id: TV-CRT-561
+    title: Security relevance does not establish observed vulnerability
+    kind: security-finding-definition-review
+    input:
+      security_relevance_declared: true
+      product_behavior_not_evaluated: true
+    expected:
+      automatic_vulnerability_established: false
+      automatic_finding_severity_assigned: false
+
+  - id: TV-CRT-562
+    title: Critical verification does not establish critical vulnerability severity
+    kind: security-finding-definition-review
+    input:
+      critical_verification_declared: true
+      requirement_violation_verified: true
+      actual_security_impact_not_evaluated: true
+      definition_assigns_critical_severity_automatically: true
+    expected:
+      semantic_validation: invalid
+      error_category: criticality-severity-conflation
+
+  - id: TV-CRT-563
+    title: Threat reference does not establish exploitability
+    kind: security-finding-definition-review
+    input:
+      threat_reference_present: true
+      threat_preconditions_not_evaluated: true
+      exploitable_behavior_not_established: true
+    expected:
+      automatic_exploitability_established: false
+      automatic_vulnerability_established: false
+
+  - id: TV-CRT-564
+    title: Same criterion failure may produce different finding severities
+    kind: security-finding-definition-review
+    input:
+      same_criterion_revision: true
+      observed_failure_modes_differ: true
+      actual_security_consequences_differ: true
+      severity_assessed_from_observed_consequences: true
+    expected:
+      semantic_validation: valid
+      identical_severity_required: false
+
+  - id: TV-CRT-565
+    title: Unresolved critical property cannot be represented as confirmed vulnerability
+    kind: security-finding-definition-review
+    input:
+      critical_verification_required: true
+      sufficient_evidence_unavailable: true
+      security_violation_not_established: true
+      definition_reports_confirmed_vulnerability: true
+    expected:
+      semantic_validation: invalid
+      error_category: uncertainty-vulnerability-conflation
+
+  - id: TV-CRT-566
+    title: Absence of reported vulnerabilities cannot establish security satisfaction
+    kind: security-finding-definition-review
+    input:
+      publicly_reported_vulnerabilities_absent: true
+      required_security_properties_unverified: true
+      definition_assigns_full_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: vulnerability-absence-assurance-substitution
+
+  - id: TV-CRT-567
+    title: Critical security deficiency may exist outside predefined gates
+    kind: security-finding-definition-review
+    input:
+      confirmed_material_security_deficiency: true
+      observed_critical_security_impact: true
+      applicable_predefined_gate_condition_absent: true
+      finding_preserved_in_security_conclusion: true
+    expected:
+      semantic_validation: valid
+      finding_exclusion_permitted: false
+      unqualified_favorable_security_conclusion_permitted: false
+
+  - id: TV-CRT-568
+    title: Security classification cannot replace evidence requirements
+    kind: security-finding-definition-review
+    input:
+      critical_verification_declared: true
+      evidence_requirements_inadequate_for_security_property: true
+      definition_treats_criticality_declaration_as_sufficient: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-classification-evidence-substitution
+
+  # ============================================================
+  # Assessment independence and evolution
+  # ============================================================
+
+  - id: TV-CRT-569
+    title: Security relevance does not independently increase criterion weight
+    kind: security-contribution-review
+    input:
+      security_relevance_declared: true
+      governing_weight_override_present: false
+      definition_automatically_increases_weight: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-classification-weight-inflation
+
+  - id: TV-CRT-570
+    title: Critical verification must remain separate from satisfaction score
+    kind: security-contribution-review
+    input:
+      critical_verification_declared: true
+      requirement_satisfaction_unresolved: true
+      definition_assigns_zero_based_only_on_criticality: true
+    expected:
+      semantic_validation: invalid
+      error_category: criticality-score-conflation
+
+  - id: TV-CRT-571
+    title: Security Gate failure cannot be compensated by unrelated scores
+    kind: security-contribution-review
+    input:
+      applicable_gate_failure_confirmed: true
+      unrelated_criterion_scores_high: true
+      definition_neutralizes_gate_failure: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-gate-score-compensation
+
+  - id: TV-CRT-572
+    title: Security Gate passage cannot establish complete criterion satisfaction
+    kind: security-contribution-review
+    input:
+      applicable_gate_condition_passed: true
+      additional_criterion_requirements_unverified: true
+      definition_assigns_full_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: gate-passage-satisfaction-substitution
+
+  - id: TV-CRT-573
+    title: Security classification changes require revision review
+    kind: security-evolution-review
+    input:
+      published_security_relevance_changed: true
+      revision_updated: false
+      security_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      security_impact_review_required: true
+
+  - id: TV-CRT-574
+    title: Critical verification changes require publication impact review
+    kind: security-evolution-review
+    input:
+      published_critical_verification_requirement_changed: true
+      revision_updated: true
+      verification_impact_review_completed: false
+      publication_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      verification_impact_review_required: true
+      publication_impact_review_required: true
+
+  - id: TV-CRT-575
+    title: Historical security definitions preserve original dependencies
+    kind: security-evolution-review
+    input:
+      historical_assessment_present: true
+      governing_gate_definition_subsequently_changed: true
+      original_criterion_and_gate_versions_preserved: true
+      historical_results_not_silently_reinterpreted: true
+    expected:
+      evolution_validation: valid
+      automatic_historical_reinterpretation: false
+
+  - id: TV-CRT-576
+    title: Valid security definition does not establish product security
+    kind: security-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      semantic_validation_passed: true
+      product_security_behavior_evaluated: false
+    expected:
+      security_definition_valid: true
+      automatic_satisfaction_score_assigned: false
+      automatic_security_gate_passage: false
+      automatic_vulnerability_established: false
+      automatic_favorable_security_conclusion: false
+      automatic_production_readiness_established: false

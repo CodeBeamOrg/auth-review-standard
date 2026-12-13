@@ -1,0 +1,804 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-EQUIVALENCE
+
+title: Criterion Equivalence Definition Integrity
+
+description: >
+  Reference test vectors for equivalence definition structure,
+  eligibility, required property preservation, mechanism
+  neutrality, threat model compatibility, operational guarantees,
+  standards conformance, evidence adequacy, and assessment
+  contribution boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates criterion equivalence definitions.
+#
+# Equivalence is specific to the assessed requirement,
+# applicable scope, required properties, and conditions.
+#
+# Illustrative mechanisms do not form an exhaustive
+# list of acceptable implementations.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-EQV-001
+    equivalence:
+      allowed: true
+      description: >
+        Alternative access validation mechanisms are
+        permitted where the required validation
+        properties are demonstrated.
+      required_properties:
+        - Invalid access material is rejected.
+        - Applicable validity boundaries are enforced.
+      illustrative_mechanisms:
+        - stateful-validation
+        - stateless-validation
+        - selective-stateful-validation
+      limitations:
+        - Equivalence is restricted to the required
+          validation properties and applicable scope.
+
+  - id: FIX-CRT-EQV-002
+    equivalence:
+      allowed: false
+      description: >
+        Functional alternatives cannot substitute for
+        the specific normative conformance requirements
+        assessed by this criterion.
+      limitations:
+        - General functional equivalence is assessed
+          independently from specification conformance.
+
+  - id: FIX-CRT-EQV-003
+    equivalence:
+      allowed: true
+      description: >
+        Any implementation demonstrating the required
+        access-state consistency invariant is permitted.
+      required_properties:
+        - Concurrent operations preserve the required
+          access-state consistency invariant.
+
+vectors:
+
+  # ============================================================
+  # Equivalence definition structure
+  # ============================================================
+
+  - id: TV-CRT-321
+    title: Enabled equivalence definition is structurally valid
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-322
+    title: Disabled equivalence definition is structurally valid
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-323
+    title: Illustrative mechanisms may be omitted
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-324
+    title: Equivalence eligibility property is required
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    remove:
+      - /allowed
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-325
+    title: Equivalence eligibility must be boolean
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    overrides:
+      /allowed: "true"
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-326
+    title: Equivalence description is required
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    remove:
+      - /description
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-327
+    title: Equivalence description must contain nonempty text
+    kind: equivalence-schema-validation-batch
+    fixture: FIX-CRT-EQV-001
+    cases:
+      - overrides:
+          /description: ""
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /description: "   "
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /description: null
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-328
+    title: Equivalence definition cannot embed product result
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    overrides:
+      /result: demonstrated
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Required properties and mechanism references
+  # ============================================================
+
+  - id: TV-CRT-329
+    title: Enabled equivalence requires required properties
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    remove:
+      - /required_properties
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-330
+    title: Required property collection cannot be empty
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    overrides:
+      /required_properties: []
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-331
+    title: Required properties must contain nonempty text
+    kind: equivalence-schema-validation-batch
+    fixture: FIX-CRT-EQV-001
+    cases:
+      - overrides:
+          /required_properties:
+            - ""
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /required_properties:
+            - "   "
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /required_properties:
+            - 123
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-332
+    title: Duplicate required properties are rejected
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    overrides:
+      /required_properties:
+        - Invalid access material is rejected.
+        - Invalid access material is rejected.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-333
+    title: Illustrative mechanisms must use canonical keys
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    overrides:
+      /illustrative_mechanisms:
+        - Stateful Validation
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-334
+    title: Duplicate illustrative mechanisms are rejected
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-001
+    overrides:
+      /illustrative_mechanisms:
+        - stateful-validation
+        - stateful-validation
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-335
+    title: Illustrative mechanisms must resolve in mechanism vocabulary
+    kind: equivalence-reference-review
+    input:
+      expected_category: MEC
+      mechanism_key_format_valid: true
+      mechanism_registered_in_expected_category: false
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-mechanism-reference
+
+  - id: TV-CRT-336
+    title: Disabled equivalence may retain explanatory required properties
+    kind: equivalence-schema-validation
+    fixture: FIX-CRT-EQV-002
+    overrides:
+      /required_properties:
+        - Applicable normative requirements are satisfied.
+    expected:
+      schema_validation: valid
+
+  # ============================================================
+  # Equivalence eligibility
+  # ============================================================
+
+  - id: TV-CRT-337
+    title: Outcome-oriented requirement permits equivalent implementations
+    kind: equivalence-eligibility-review
+    input:
+      requirement_outcome_oriented: true
+      equivalent_implementations_possible: true
+      equivalence_allowed: true
+      required_properties_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-338
+    title: Outcome-oriented requirement cannot arbitrarily prohibit alternatives
+    kind: equivalence-eligibility-review
+    input:
+      requirement_outcome_oriented: true
+      equivalent_implementations_possible: true
+      equivalence_allowed: false
+      independent_restriction_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-equivalence-restriction
+
+  - id: TV-CRT-339
+    title: Mechanism-specific capability may restrict functional substitution
+    kind: equivalence-eligibility-review
+    input:
+      assessed_property: specific-protocol-support
+      alternative_protocol_provides_similar_functionality: true
+      specific_protocol_support_is_required_outcome: true
+      functional_substitution_disallowed: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-340
+    title: Normative conformance may restrict alternative mechanisms
+    kind: equivalence-eligibility-review
+    input:
+      assessed_property: specification-conformance
+      applicable_specification_requires_specific_mechanism: true
+      alternative_mechanism_not_permitted_by_specification: true
+      equivalence_restriction_documented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-341
+    title: Implementation alternatives permitted by specification remain eligible
+    kind: equivalence-eligibility-review
+    input:
+      assessed_property: specification-conformance
+      specification_permits_multiple_implementation_approaches: true
+      criterion_excludes_permitted_approaches: true
+      independent_requirement_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-conformance-restriction
+
+  - id: TV-CRT-342
+    title: Equivalence restriction requires requirement-specific rationale
+    kind: equivalence-eligibility-review
+    input:
+      equivalence_allowed: false
+      restriction_rationale_present: true
+      rationale_unrelated_to_assessed_requirement: true
+    expected:
+      semantic_validation: invalid
+      error_category: inconsistent-equivalence-rationale
+
+  - id: TV-CRT-343
+    title: Equivalence eligibility cannot depend on product popularity
+    kind: equivalence-eligibility-review
+    input:
+      equivalence_eligibility_depends_on_market_adoption: true
+      independently_required_property_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: popularity-dependent-equivalence
+
+  - id: TV-CRT-344
+    title: Unresolved eligibility requires semantic review
+    kind: equivalence-eligibility-review
+    input:
+      equivalence_restriction_justification_established: false
+      confirmed_definition_defect: false
+      semantic_review_conclusive: false
+    expected:
+      semantic_validation: incomplete
+
+  # ============================================================
+  # Required outcome and property preservation
+  # ============================================================
+
+  - id: TV-CRT-345
+    title: Equivalence must preserve the complete assessed outcome
+    kind: equivalence-property-review
+    input:
+      required_outcome_preserved: true
+      essential_properties_preserved: true
+      applicable_scope_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-346
+    title: Functional similarity cannot substitute for security equivalence
+    kind: equivalence-property-review
+    input:
+      functional_outcome_equivalent: true
+      required_security_property_preservation_required: false
+      criterion_assesses_security_guarantee: true
+    expected:
+      semantic_validation: invalid
+      error_category: functional-security-conflation
+
+  - id: TV-CRT-347
+    title: Equivalence definition cannot omit essential required property
+    kind: equivalence-property-review
+    input:
+      essential_requirement_property_present: true
+      property_omitted_from_equivalence_requirements: true
+    expected:
+      semantic_validation: invalid
+      error_category: incomplete-equivalence-properties
+
+  - id: TV-CRT-348
+    title: Alternative mechanism cannot be subjected to unrelated requirement
+    kind: equivalence-property-review
+    input:
+      alternative_mechanism_requires_additional_property: true
+      additional_property_unrelated_to_required_outcome: true
+      independent_security_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-equivalence-requirement
+
+  - id: TV-CRT-349
+    title: Mechanism-specific verification may establish common property
+    kind: equivalence-property-review
+    input:
+      verification_conditions_differ_by_mechanism: true
+      required_security_property_unchanged: true
+      evidence_sufficiency_threshold_unchanged: true
+      verification_differences_independently_justified: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-350
+    title: Equivalent outcomes must use equivalent satisfaction conditions
+    kind: equivalence-property-review
+    input:
+      required_outcomes_equivalent: true
+      applicable_scope_equivalent: true
+      satisfaction_anchors_differ_only_by_mechanism: true
+      independent_mechanism_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: mechanism-dependent-satisfaction
+
+  - id: TV-CRT-351
+    title: Equivalence limitations must preserve required outcome
+    kind: equivalence-property-review
+    input:
+      equivalence_limitation_present: true
+      limitation_removes_essential_required_property: true
+      full_equivalence_still_permitted: true
+    expected:
+      semantic_validation: invalid
+      error_category: weakened-equivalence-requirement
+
+  - id: TV-CRT-352
+    title: Equivalence remains specific to assessed criterion
+    kind: equivalence-property-review
+    input:
+      equivalence_established_for_one_required_property: true
+      other_independent_properties_not_evaluated: true
+      definition_grants_product_wide_equivalence: true
+    expected:
+      semantic_validation: invalid
+      error_category: equivalence-scope-overgeneralization
+
+  # ============================================================
+  # Mechanism and architecture neutrality
+  # ============================================================
+
+  - id: TV-CRT-353
+    title: Illustrative mechanism list is not exhaustive
+    kind: equivalence-neutrality-review
+    input:
+      illustrative_mechanisms_present: true
+      unlisted_mechanisms_permitted_if_properties_demonstrated: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-354
+    title: Illustrative mechanisms cannot become implicit allowlist
+    kind: equivalence-neutrality-review
+    input:
+      illustrative_mechanisms_present: true
+      unlisted_equivalent_mechanisms_automatically_excluded: true
+      independent_restriction_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: exhaustive-illustrative-mechanism-list
+
+  - id: TV-CRT-355
+    title: Listed mechanism does not independently establish equivalence
+    kind: equivalence-neutrality-review
+    input:
+      mechanism_listed_as_illustrative: true
+      required_properties_not_demonstrated: true
+      automatic_equivalence_granted: true
+    expected:
+      semantic_validation: invalid
+      error_category: mechanism-presence-substitution
+
+  - id: TV-CRT-356
+    title: Equivalent persistence mechanisms may preserve same invariant
+    kind: equivalence-neutrality-review
+    input:
+      persistence_mechanisms_different: true
+      required_consistency_invariant_unchanged: true
+      alternative_verification_approaches_permitted: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-357
+    title: Stateful and stateless architectures must be evaluated by guarantees
+    kind: equivalence-neutrality-review
+    input:
+      architecture_classifications_different: true
+      criterion_assesses_common_required_guarantee: true
+      automatic_architecture_preference_present: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-358
+    title: Token format cannot independently establish superior equivalence
+    kind: equivalence-neutrality-review
+    input:
+      token_formats_different: true
+      required_properties_equivalent: true
+      automatic_preference_for_specific_token_format: true
+      independent_format_specific_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-token-format-preference
+
+  - id: TV-CRT-359
+    title: Custom mechanism must not be rejected solely because it is custom
+    kind: equivalence-neutrality-review
+    input:
+      mechanism_product_specific: true
+      criterion_outcome_oriented: true
+      automatic_exclusion_based_only_on_custom_classification: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-custom-mechanism-exclusion
+
+  - id: TV-CRT-360
+    title: Standardized mechanism must not receive automatic security equivalence
+    kind: equivalence-neutrality-review
+    input:
+      mechanism_standardized: true
+      implementation_properties_unverified: true
+      automatic_security_equivalence_granted: true
+    expected:
+      semantic_validation: invalid
+      error_category: standardization-based-security-presumption
+
+  # ============================================================
+  # Threat model and trust assumption integrity
+  # ============================================================
+
+  - id: TV-CRT-361
+    title: Security equivalence must preserve applicable threat coverage
+    kind: equivalence-security-review
+    input:
+      applicable_threats_identified: true
+      required_threat_coverage_preserved: true
+      trust_assumptions_documented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-362
+    title: Alternative mechanism cannot silently exclude applicable threat
+    kind: equivalence-security-review
+    input:
+      applicable_threat_present: true
+      equivalence_definition_excludes_threat: true
+      exclusion_independently_justified: false
+    expected:
+      semantic_validation: invalid
+      error_category: weakened-threat-coverage
+
+  - id: TV-CRT-363
+    title: Material trust assumption changes require explicit evaluation
+    kind: equivalence-security-review
+    input:
+      alternative_changes_material_trust_assumptions: true
+      trust_assumption_review_required: false
+    expected:
+      semantic_validation: invalid
+      error_category: unexamined-trust-assumption-change
+
+  - id: TV-CRT-364
+    title: Different trust assumptions may be acceptable within compatible scope
+    kind: equivalence-security-review
+    input:
+      trust_assumptions_different: true
+      assumptions_compatible_with_assessment_scope: true
+      required_security_properties_preserved: true
+      material_limitations_documented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-365
+    title: Alternative-specific risks must remain assessable
+    kind: equivalence-security-review
+    input:
+      alternative_mechanism_introduces_distinct_security_risks: true
+      relevant_mechanism_specific_requirements_preserved: true
+      common_required_properties_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-366
+    title: Equivalence cannot waive independently applicable security controls
+    kind: equivalence-security-review
+    input:
+      common_outcome_equivalence_established: true
+      independent_security_requirement_applicable: true
+      definition_waives_independent_requirement: true
+    expected:
+      semantic_validation: invalid
+      error_category: independent-security-requirement-waiver
+
+  - id: TV-CRT-367
+    title: Equivalence cannot suppress applicable Security Gate conditions
+    kind: equivalence-security-review
+    input:
+      alternative_mechanism_permitted: true
+      applicable_security_gate_condition_present: true
+      equivalence_definition_disables_gate_condition: true
+    expected:
+      semantic_validation: invalid
+      error_category: equivalence-based-gate-suppression
+
+  - id: TV-CRT-368
+    title: Absence of reported vulnerabilities does not establish equivalence
+    kind: equivalence-security-review
+    input:
+      publicly_reported_vulnerability_count: 0
+      required_security_properties_unverified: true
+      equivalence_granted_based_on_vulnerability_count: true
+    expected:
+      semantic_validation: invalid
+      error_category: vulnerability-absence-substitution
+
+  # ============================================================
+  # Operational and lifecycle equivalence
+  # ============================================================
+
+  - id: TV-CRT-369
+    title: Operational equivalence requires relevant operating boundaries
+    kind: equivalence-operational-review
+    input:
+      assessed_property_operationally_dependent: true
+      relevant_operating_boundaries_defined: true
+      required_operational_guarantees_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-370
+    title: Different invalidation guarantees cannot be treated as equivalent
+    kind: equivalence-operational-review
+    input:
+      required_property: bounded-invalidation-enforcement
+      mechanisms_have_materially_different_invalidation_bounds: true
+      one_mechanism_exceeds_required_bound: true
+      definition_treats_both_as_fully_equivalent: true
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-invalidation-guarantee
+
+  - id: TV-CRT-371
+    title: Different consistency models may preserve required invariant
+    kind: equivalence-operational-review
+    input:
+      consistency_models_different: true
+      required_invariant_preserved: true
+      relevant_inconsistency_windows_evaluated: true
+      applicable_failure_conditions_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-372
+    title: Normal behavior equivalence cannot substitute for failure guarantees
+    kind: equivalence-operational-review
+    input:
+      normal_operation_outcomes_equivalent: true
+      failure_behavior_material_to_requirement: true
+      equivalence_definition_ignores_failure_behavior: true
+    expected:
+      semantic_validation: invalid
+      error_category: missing-failure-equivalence-conditions
+
+  - id: TV-CRT-373
+    title: Lifecycle equivalence must preserve material transitions
+    kind: equivalence-operational-review
+    input:
+      requirement_depends_on_lifecycle_transitions: true
+      equivalence_definition_covers_material_transitions: true
+      lifecycle_security_properties_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-374
+    title: Sequential equivalence cannot establish concurrent equivalence
+    kind: equivalence-operational-review
+    input:
+      sequential_behavior_equivalent: true
+      concurrency_material_to_required_guarantee: true
+      equivalence_definition_excludes_concurrency: true
+    expected:
+      semantic_validation: invalid
+      error_category: missing-concurrency-equivalence-conditions
+
+  - id: TV-CRT-375
+    title: Performance equivalence requires comparable measurement conditions
+    kind: equivalence-operational-review
+    input:
+      assessed_property: performance
+      workload_compatibility_required: false
+      security_guarantee_compatibility_required: false
+      equivalence_based_only_on_throughput: true
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-performance-equivalence
+
+  - id: TV-CRT-376
+    title: Configuration-specific equivalence cannot be generalized
+    kind: equivalence-operational-review
+    input:
+      equivalence_established_in_one_configuration: true
+      other_configurations_materially_different: true
+      definition_automatically_extends_equivalence: true
+    expected:
+      semantic_validation: invalid
+      error_category: configuration-equivalence-overgeneralization
+
+  # ============================================================
+  # Conformance, evidence, and assessment boundaries
+  # ============================================================
+
+  - id: TV-CRT-377
+    title: Functional equivalence does not establish standards conformance
+    kind: equivalence-conformance-review
+    input:
+      functional_outcome_equivalent: true
+      applicable_normative_requirements_not_satisfied: true
+      definition_grants_conformance_credit: true
+    expected:
+      semantic_validation: invalid
+      error_category: functional-conformance-conflation
+
+  - id: TV-CRT-378
+    title: Security equivalence does not establish interoperability
+    kind: equivalence-conformance-review
+    input:
+      security_properties_equivalent: true
+      independent_interoperability_not_established: true
+      definition_grants_interoperability_credit: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-interoperability-conflation
+
+  - id: TV-CRT-379
+    title: Equivalent evidence approaches must preserve sufficiency threshold
+    kind: equivalence-evidence-review
+    input:
+      verification_approaches_different: true
+      required_properties_unchanged: true
+      evidence_sufficiency_threshold_unchanged: true
+      applicable_scope_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-380
+    title: Equivalence cannot be established solely by intended behavior
+    kind: equivalence-evidence-review
+    input:
+      alternative_design_intent_documented: true
+      implementation_properties_not_demonstrated: true
+      definition_accepts_design_intent_as_sufficient: true
+    expected:
+      semantic_validation: invalid
+      error_category: design-intent-substitution
+
+  - id: TV-CRT-381
+    title: Unresolved equivalence is not demonstrated non-equivalence
+    kind: equivalence-assessment-boundary-review
+    input:
+      equivalence_not_sufficiently_established: true
+      required_property_violation_not_established: true
+      definition_requires_automatic_zero_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: equivalence-uncertainty-conflation
+
+  - id: TV-CRT-382
+    title: Equivalent mechanisms must not create duplicate outcome credit
+    kind: equivalence-assessment-boundary-review
+    input:
+      equivalent_mechanism_count: 3
+      independent_required_outcome_count: 1
+      additional_independent_capability_outcomes: false
+      definition_grants_multiple_primary_contributions: true
+    expected:
+      semantic_validation: invalid
+      error_category: duplicate-equivalence-contribution
+
+  - id: TV-CRT-383
+    title: Material equivalence definition changes require evolution review
+    kind: equivalence-evolution-review
+    input:
+      published_equivalence_conditions_changed: true
+      satisfaction_eligibility_materially_changed: true
+      revision_updated: false
+      scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-384
+    title: Valid equivalence definition does not establish product equivalence
+    kind: equivalence-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      semantic_validation_passed: true
+      product_implementation_evaluated: false
+    expected:
+      equivalence_definition_valid: true
+      product_equivalence_evaluated: false
+      automatic_equivalence_established: false
+      automatic_satisfaction_score_assigned: false
+      automatic_conformance_credit_assigned: false
+      automatic_security_gate_passage: false

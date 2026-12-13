@@ -1,0 +1,839 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-TAX-LIFECYCLE
+
+title: Taxonomy Lifecycle
+
+description: >
+  Reference test vectors for taxonomy lifecycle states,
+  publication transitions, revision integrity, identifier
+  preservation, semantic evolution, topic relocation,
+  replacement relationships, historical resolution,
+  and assessment reproducibility.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    taxonomy: "0.1.0"
+    criterion: "0.1.0"
+
+# Fixtures contain projected lifecycle records.
+#
+# Structural schema validation is covered separately.
+#
+# Semantic compatibility and evolution approval
+# are independently established review findings.
+#
+# Historical identifiers must remain resolvable.
+#
+# Taxonomy evolution must not silently modify
+# previously published assessment results.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-TAX-LIFE-001
+    record:
+      parent: IDN.01
+      key: synthetic-identification
+      revision: 1
+      title: Synthetic Identification
+      status: draft
+      description: Identification within an applicable identity scope.
+
+  - id: FIX-TAX-LIFE-002
+    record:
+      parent: IDN.01
+      key: synthetic-identification
+      revision: 2
+      title: Synthetic Identification
+      status: active
+      description: Identification within an applicable identity scope.
+      lifecycle:
+        introduced_in: "0.1.0"
+
+  - id: FIX-TAX-LIFE-003
+    record:
+      parent: IDN.01
+      key: synthetic-identification
+      revision: 3
+      title: Synthetic Identification
+      status: deprecated
+      description: Identification within an applicable identity scope.
+      lifecycle:
+        introduced_in: "0.1.0"
+        deprecated_in: "0.2.0"
+        reason: Replaced by a more precise evaluation topic.
+
+  - id: FIX-TAX-LIFE-004
+    record:
+      parent: IDN.01
+      key: synthetic-identification
+      revision: 4
+      title: Synthetic Identification
+      status: retired
+      description: Identification within an applicable identity scope.
+      lifecycle:
+        introduced_in: "0.1.0"
+        deprecated_in: "0.2.0"
+        retired_in: "0.3.0"
+        reason: Replacement migration completed.
+
+vectors:
+
+  # ============================================================
+  # Lifecycle states
+  # ============================================================
+
+  - id: TV-TAX-193
+    title: Draft topic may exist during catalog development
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-001
+    expected:
+      validation: valid
+      active_publication_eligible: false
+
+  - id: TV-TAX-194
+    title: Candidate topic remains subject to approval
+    kind: lifecycle-state-review
+    input:
+      status: candidate
+      formal_approval_completed: false
+    expected:
+      lifecycle_state_valid: true
+      active_publication_eligible: false
+
+  - id: TV-TAX-195
+    title: Active topic retains introduction metadata
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-002
+    expected:
+      validation: valid
+
+  - id: TV-TAX-196
+    title: Deprecated topic retains deprecation metadata
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-003
+    expected:
+      validation: valid
+
+  - id: TV-TAX-197
+    title: Retired topic retains retirement metadata
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-004
+    expected:
+      validation: valid
+      historical_resolution_required: true
+
+  - id: TV-TAX-198
+    title: Unsupported lifecycle state is invalid
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-001
+    overrides:
+      /status: archived
+    expected:
+      validation: invalid
+      error_category: invalid-lifecycle-status
+
+  - id: TV-TAX-199
+    title: Active topic requires introduction version
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-002
+    remove:
+      - /lifecycle/introduced_in
+    expected:
+      validation: invalid
+      error_category: missing-introduction-version
+
+  - id: TV-TAX-200
+    title: Retirement requires documented reason
+    kind: lifecycle-record-validation
+    fixture: FIX-TAX-LIFE-004
+    remove:
+      - /lifecycle/reason
+    expected:
+      validation: invalid
+      error_category: missing-lifecycle-reason
+
+  # ============================================================
+  # Publication transitions
+  # ============================================================
+
+  - id: TV-TAX-201
+    title: Draft topic may advance to candidate review
+    kind: lifecycle-transition-review
+    input:
+      previous_status: draft
+      current_status: candidate
+      candidate_requirements_satisfied: true
+    expected:
+      transition_permitted: true
+
+  - id: TV-TAX-202
+    title: Candidate topic may become active after approval
+    kind: lifecycle-transition-review
+    input:
+      previous_status: candidate
+      current_status: active
+      mandatory_validation_completed: true
+      semantic_review_completed: true
+      publication_approved: true
+    expected:
+      transition_permitted: true
+
+  - id: TV-TAX-203
+    title: Candidate topic cannot become active without approval
+    kind: lifecycle-transition-review
+    input:
+      previous_status: candidate
+      current_status: active
+      mandatory_validation_completed: true
+      semantic_review_completed: true
+      publication_approved: false
+    expected:
+      transition_permitted: false
+      error_category: missing-publication-approval
+
+  - id: TV-TAX-204
+    title: Direct draft activation cannot bypass mandatory review
+    kind: lifecycle-transition-review
+    input:
+      previous_status: draft
+      current_status: active
+      mandatory_validation_completed: false
+      semantic_review_completed: false
+    expected:
+      transition_permitted: false
+      error_category: publication-requirements-not-satisfied
+
+  - id: TV-TAX-205
+    title: Active topic may be deprecated with documented rationale
+    kind: lifecycle-transition-review
+    input:
+      previous_status: active
+      current_status: deprecated
+      deprecation_reason_documented: true
+      evolution_approved: true
+    expected:
+      transition_permitted: true
+
+  - id: TV-TAX-206
+    title: Deprecated topic may be retired after migration review
+    kind: lifecycle-transition-review
+    input:
+      previous_status: deprecated
+      current_status: retired
+      affected_references_reviewed: true
+      historical_resolution_preserved: true
+      evolution_approved: true
+    expected:
+      transition_permitted: true
+
+  - id: TV-TAX-207
+    title: Published topic cannot silently return to draft
+    kind: lifecycle-transition-review
+    input:
+      previous_status: active
+      current_status: draft
+      explicit_evolution_review_completed: false
+    expected:
+      transition_permitted: false
+      error_category: unapproved-lifecycle-regression
+
+  - id: TV-TAX-208
+    title: Retired identifier cannot be reactivated for unrelated concept
+    kind: lifecycle-transition-review
+    input:
+      previous_status: retired
+      current_status: active
+      semantic_identity_preserved: false
+    expected:
+      transition_permitted: false
+      error_category: retired-identifier-reuse
+
+  # ============================================================
+  # Parent-child lifecycle compatibility
+  # ============================================================
+
+  - id: TV-TAX-209
+    title: Draft taxonomy may contain draft subdomains
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_status: draft
+      child_statuses:
+        - draft
+    expected:
+      validation: valid
+
+  - id: TV-TAX-210
+    title: Candidate taxonomy may contain candidate and active subdomains
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_status: candidate
+      child_statuses:
+        - candidate
+        - active
+    expected:
+      validation: valid
+
+  - id: TV-TAX-211
+    title: Candidate taxonomy cannot contain draft subdomain
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_status: candidate
+      child_statuses:
+        - draft
+    expected:
+      validation: invalid
+      error_category: incompatible-child-lifecycle-status
+
+  - id: TV-TAX-212
+    title: Active taxonomy may preserve deprecated and retired subdomains
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_status: active
+      child_statuses:
+        - active
+        - deprecated
+        - retired
+    expected:
+      validation: valid
+
+  - id: TV-TAX-213
+    title: Active taxonomy cannot contain candidate subdomain
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_status: active
+      child_statuses:
+        - candidate
+    expected:
+      validation: invalid
+      error_category: incompatible-child-lifecycle-status
+
+  - id: TV-TAX-214
+    title: Active subdomain cannot contain draft topic
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_type: subdomain
+      parent_status: active
+      child_statuses:
+        - active
+        - draft
+    expected:
+      validation: invalid
+      error_category: incompatible-child-lifecycle-status
+
+  - id: TV-TAX-215
+    title: Active product area cannot contain candidate topic
+    kind: hierarchy-lifecycle-validation
+    input:
+      parent_type: assessment-area
+      parent_status: active
+      child_statuses:
+        - candidate
+    expected:
+      validation: invalid
+      error_category: incompatible-child-lifecycle-status
+
+  - id: TV-TAX-216
+    title: Parent retirement requires review of dependent topics
+    kind: hierarchy-lifecycle-evolution
+    input:
+      parent_previous_status: active
+      parent_current_status: retired
+      active_child_count: 3
+      dependent_topic_migration_reviewed: false
+    expected:
+      evolution_validation: incomplete
+      publication_approval_allowed: false
+      automatic_child_retirement_allowed: false
+
+  # ============================================================
+  # Revision integrity
+  # ============================================================
+
+  - id: TV-TAX-217
+    title: Newly allocated topic begins at revision one
+    kind: revision-evolution-validation
+    input:
+      new_identifier: true
+      current_revision: 1
+    expected:
+      validation: valid
+
+  - id: TV-TAX-218
+    title: Newly allocated topic cannot begin at revision zero
+    kind: revision-evolution-validation
+    input:
+      new_identifier: true
+      current_revision: 0
+    expected:
+      validation: invalid
+      error_category: invalid-initial-revision
+
+  - id: TV-TAX-219
+    title: Unchanged topic retains its revision
+    kind: revision-evolution-validation
+    input:
+      previous_revision: 2
+      current_revision: 2
+      record_content_changed: false
+    expected:
+      validation: valid
+
+  - id: TV-TAX-220
+    title: Editorial correction increases topic revision
+    kind: revision-evolution-validation
+    input:
+      previous_revision: 2
+      current_revision: 3
+      record_content_changed: true
+      change_type: editorial
+      semantic_identity_preserved: true
+    expected:
+      validation: valid
+      identifier_change_required: false
+
+  - id: TV-TAX-221
+    title: Modified published topic cannot retain previous revision
+    kind: revision-evolution-validation
+    input:
+      previous_revision: 2
+      current_revision: 2
+      record_content_changed: true
+    expected:
+      validation: invalid
+      error_category: revision-not-increased
+
+  - id: TV-TAX-222
+    title: Topic revision cannot decrease
+    kind: revision-evolution-validation
+    input:
+      previous_revision: 3
+      current_revision: 2
+    expected:
+      validation: invalid
+      error_category: revision-regression
+
+  - id: TV-TAX-223
+    title: Catalog version change does not require unchanged topic revision increase
+    kind: revision-evolution-validation
+    input:
+      previous_taxonomy_version: "0.1.0"
+      current_taxonomy_version: "0.2.0"
+      previous_revision: 2
+      current_revision: 2
+      record_content_changed: false
+    expected:
+      validation: valid
+      revision_increase_required: false
+
+  - id: TV-TAX-224
+    title: Display order change does not independently change topic revision
+    kind: revision-evolution-validation
+    input:
+      previous_revision: 2
+      current_revision: 2
+      display_order_changed: true
+      record_content_changed: false
+    expected:
+      validation: valid
+      revision_increase_required: false
+
+  # ============================================================
+  # Semantic evolution and identifier preservation
+  # ============================================================
+
+  - id: TV-TAX-225
+    title: Editorial correction preserves qualified identifier
+    kind: semantic-evolution-review
+    input:
+      previous_identifier: "IDN.01:synthetic-identification"
+      current_identifier: "IDN.01:synthetic-identification"
+      change_type: editorial
+      semantic_identity_preserved: true
+    expected:
+      evolution_validation: valid
+      replacement_required: false
+
+  - id: TV-TAX-226
+    title: Compatible semantic refinement may preserve identifier
+    kind: semantic-evolution-review
+    input:
+      same_identifier_retained: true
+      revision_increased: true
+      semantic_identity_preserved: true
+      change_type: compatible-refinement
+      evolution_approved: true
+    expected:
+      evolution_validation: valid
+
+  - id: TV-TAX-227
+    title: Material semantic replacement requires new identifier
+    kind: semantic-evolution-review
+    input:
+      same_identifier_retained: true
+      revision_increased: true
+      semantic_identity_preserved: false
+      change_type: material-replacement
+    expected:
+      evolution_validation: invalid
+      error_category: semantic-identifier-reuse
+      replacement_required: true
+
+  - id: TV-TAX-228
+    title: Display title change does not independently require new identifier
+    kind: semantic-evolution-review
+    input:
+      display_title_changed: true
+      revision_increased: true
+      semantic_identity_preserved: true
+    expected:
+      identifier_change_required: false
+
+  - id: TV-TAX-229
+    title: Retired topic key cannot be reassigned within same parent
+    kind: identifier-reuse-validation
+    input:
+      historical_identifier: "IDN.01:synthetic-identification"
+      historical_status: retired
+      proposed_identifier: "IDN.01:synthetic-identification"
+      proposed_concept_equivalent: false
+    expected:
+      validation: invalid
+      error_category: retired-identifier-reuse
+
+  - id: TV-TAX-230
+    title: Same unqualified key may represent distinct concept under another parent
+    kind: identifier-reuse-validation
+    input:
+      historical_identifier: "IDN.01:synthetic-validation"
+      proposed_identifier: "ATH.01:synthetic-validation"
+      distinct_semantic_scope_established: true
+    expected:
+      validation: valid
+      identifier_reuse_detected: false
+
+  - id: TV-TAX-231
+    title: Semantic compatibility uncertainty requires evolution review
+    kind: semantic-evolution-review
+    input:
+      same_identifier_retained: true
+      revision_increased: true
+      semantic_identity_preserved: unknown
+    expected:
+      evolution_validation: incomplete
+      automatic_approval_allowed: false
+
+  - id: TV-TAX-232
+    title: Identifier retirement does not authorize renumbering sibling subdomains
+    kind: identifier-evolution-boundary
+    input:
+      retired_subdomain: IDN.02
+      existing_subdomains:
+        - IDN.01
+        - IDN.03
+        - IDN.04
+      proposed_renumbering: true
+      renumbering_reason: close-numbering-gap
+    expected:
+      automatic_renumbering_allowed: false
+
+  # ============================================================
+  # Topic relocation
+  # ============================================================
+
+  - id: TV-TAX-233
+    title: Moving topic to another parent changes qualified identifier
+    kind: topic-relocation-review
+    input:
+      previous_parent: IDN.01
+      current_parent: IDN.02
+      topic_key: synthetic-identification
+    expected:
+      previous_identifier: "IDN.01:synthetic-identification"
+      current_identifier: "IDN.02:synthetic-identification"
+      qualified_identifier_changed: true
+
+  - id: TV-TAX-234
+    title: Relocated topic requires historical replacement traceability
+    kind: topic-relocation-review
+    input:
+      previous_identifier: "IDN.01:synthetic-identification"
+      current_identifier: "IDN.02:synthetic-identification"
+      historical_record_preserved: true
+      replacement_relationship_recorded: true
+      relocation_approved: true
+    expected:
+      evolution_validation: valid
+
+  - id: TV-TAX-235
+    title: Topic relocation cannot silently remove published source record
+    kind: topic-relocation-review
+    input:
+      previous_identifier_published: true
+      historical_record_preserved: false
+      replacement_relationship_recorded: false
+    expected:
+      evolution_validation: invalid
+      error_category: historical-identifier-loss
+
+  - id: TV-TAX-236
+    title: Cross-domain relocation requires semantic boundary review
+    kind: topic-relocation-review
+    input:
+      previous_domain: IDN
+      current_domain: ATH
+      domain_boundary_review_completed: false
+      replacement_relationship_recorded: true
+    expected:
+      evolution_validation: incomplete
+      publication_approval_allowed: false
+
+  - id: TV-TAX-237
+    title: Relocation cannot overwrite an existing target topic
+    kind: topic-relocation-review
+    input:
+      previous_identifier: "IDN.01:synthetic-validation"
+      proposed_identifier: "ATH.01:synthetic-validation"
+      target_identifier_already_allocated: true
+      existing_target_overwrite_requested: true
+    expected:
+      evolution_validation: invalid
+      error_category: relocation-target-collision
+
+  - id: TV-TAX-238
+    title: Relocation does not automatically change criterion identifiers
+    kind: relocation-criterion-boundary
+    input:
+      criterion_id: IDN-01-Q-001
+      topic_relocated: true
+      criterion_semantic_identity_preserved: true
+      criterion_assessment_type_unchanged: true
+      criterion_reclassification_approved: true
+    expected:
+      criterion_identifier_change_required: false
+      criterion_classification_update_required: true
+      criterion_revision_increase_required: true
+
+  - id: TV-TAX-239
+    title: Relocation does not authorize unreviewed criterion reclassification
+    kind: relocation-criterion-boundary
+    input:
+      topic_relocated: true
+      affected_criterion_count: 8
+      criterion_reclassification_reviewed: false
+    expected:
+      automatic_reclassification_allowed: false
+      dependent_reference_review_required: true
+
+  - id: TV-TAX-240
+    title: Topic relocation does not automatically transfer historical scores
+    kind: relocation-assessment-boundary
+    input:
+      previous_topic_score: 90
+      topic_relocated: true
+      current_assessment_recalculated: false
+    expected:
+      historical_score_preserved: true
+      current_topic_score: null
+      automatic_score_transfer_allowed: false
+
+  # ============================================================
+  # Replacement relationships
+  # ============================================================
+
+  - id: TV-TAX-241
+    title: Replacement relationship may connect old and new topics
+    kind: replacement-reference-validation
+    input:
+      source: "IDN.01:synthetic-identification"
+      source_status: deprecated
+      target: "IDN.02:synthetic-identification"
+      target_exists: true
+      source_and_target_same_hierarchy_level: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-TAX-242
+    title: Replacement reference must resolve
+    kind: replacement-reference-validation
+    input:
+      source_status: deprecated
+      target_exists: false
+    expected:
+      validation: invalid
+      error_category: unresolved-replacement-reference
+
+  - id: TV-TAX-243
+    title: Topic replacement cannot reference a subdomain as replacement topic
+    kind: replacement-reference-validation
+    input:
+      source_type: topic
+      target_type: subdomain
+      target_exists: true
+    expected:
+      validation: invalid
+      error_category: incompatible-replacement-level
+
+  - id: TV-TAX-244
+    title: Self-replacement is invalid
+    kind: replacement-reference-validation
+    input:
+      source: "IDN.01:synthetic-identification"
+      target: "IDN.01:synthetic-identification"
+    expected:
+      validation: invalid
+      error_category: self-replacement-reference
+
+  - id: TV-TAX-245
+    title: Replacement chain may preserve multiple historical generations
+    kind: replacement-graph-validation
+    input:
+      edges:
+        - source: "IDN.01:synthetic-original"
+          target: "IDN.01:synthetic-intermediate"
+        - source: "IDN.01:synthetic-intermediate"
+          target: "IDN.02:synthetic-current"
+    expected:
+      graph_validation: valid
+      replacement_cycle_detected: false
+
+  - id: TV-TAX-246
+    title: Circular replacement relationships are invalid
+    kind: replacement-graph-validation
+    input:
+      edges:
+        - source: "IDN.01:synthetic-first"
+          target: "IDN.01:synthetic-second"
+        - source: "IDN.01:synthetic-second"
+          target: "IDN.01:synthetic-first"
+    expected:
+      graph_validation: invalid
+      error_category: replacement-cycle
+
+  - id: TV-TAX-247
+    title: Topic split may require multiple replacement targets
+    kind: replacement-semantic-review
+    input:
+      source_topic_count: 1
+      replacement_topic_count: 2
+      replacement_references_resolved: true
+      migration_scope_documented: true
+      semantic_review_completed: true
+      evolution_approved: true
+    expected:
+      evolution_validation: valid
+      automatic_criterion_duplication_allowed: false
+
+  - id: TV-TAX-248
+    title: Topic consolidation does not authorize historical identifier deletion
+    kind: replacement-semantic-review
+    input:
+      source_topic_count: 2
+      replacement_topic_count: 1
+      historical_identifiers_preserved: false
+    expected:
+      evolution_validation: invalid
+      error_category: historical-identifier-loss
+
+  # ============================================================
+  # Historical resolution and reproducibility
+  # ============================================================
+
+  - id: TV-TAX-249
+    title: Historical report resolves against its original taxonomy version
+    kind: historical-taxonomy-resolution
+    input:
+      report_taxonomy_version: "0.1.0"
+      current_taxonomy_version: "0.3.0"
+      original_taxonomy_available: true
+      original_topic_available: true
+    expected:
+      resolution: valid
+      resolved_taxonomy_version: "0.1.0"
+
+  - id: TV-TAX-250
+    title: Current taxonomy cannot silently replace unavailable historical version
+    kind: historical-taxonomy-resolution
+    input:
+      report_taxonomy_version: "0.1.0"
+      current_taxonomy_version: "0.3.0"
+      original_taxonomy_available: false
+    expected:
+      resolution: incomplete
+      automatic_current_version_substitution_allowed: false
+
+  - id: TV-TAX-251
+    title: Historical active topic remains interpretable after retirement
+    kind: historical-assessment-boundary
+    input:
+      historical_topic_status: active
+      current_topic_status: retired
+      historical_assessment_valid_under_original_version: true
+    expected:
+      historical_assessment_invalidated_by_retirement: false
+
+  - id: TV-TAX-252
+    title: New topic does not retroactively reduce historical coverage
+    kind: historical-assessment-boundary
+    input:
+      historical_topic_count: 40
+      current_topic_count: 45
+      historical_assessment_coverage: 100
+      historical_catalog_unchanged: true
+    expected:
+      historical_assessment_coverage: 100
+      retroactive_coverage_reduction_applied: false
+
+  - id: TV-TAX-253
+    title: Topic retirement does not retroactively increase historical score
+    kind: historical-assessment-boundary
+    input:
+      historical_score: 82.5
+      retired_topic_had_low_score: true
+      historical_assessment_recalculated: false
+    expected:
+      historical_score: 82.5
+      automatic_score_increase_applied: false
+
+  - id: TV-TAX-254
+    title: Taxonomy version change requires compatibility review before score comparison
+    kind: assessment-comparability-boundary
+    input:
+      first_taxonomy_version: "0.1.0"
+      second_taxonomy_version: "0.2.0"
+      assessment_compatibility_established: false
+    expected:
+      direct_score_comparability: undetermined
+      automatic_ranking_allowed: false
+
+  - id: TV-TAX-255
+    title: Historical evidence may be reused only after compatibility verification
+    kind: historical-evidence-boundary
+    input:
+      previous_evidence_available: true
+      taxonomy_classification_changed: true
+      criterion_requirement_unchanged: true
+      evidence_compatibility_verified: false
+    expected:
+      automatic_evidence_reuse_allowed: false
+      compatibility_review_required: true
+
+  - id: TV-TAX-256
+    title: Successful lifecycle validation does not establish publication approval
+    kind: lifecycle-validation-boundary
+    input:
+      lifecycle_validation_completed: true
+      lifecycle_validation_passed: true
+      semantic_review_completed: false
+      dependent_reference_validation_completed: false
+      publication_approval_recorded: false
+    expected:
+      lifecycle_validation: valid
+      overall_validation: incomplete
+      publication_approval_established: false

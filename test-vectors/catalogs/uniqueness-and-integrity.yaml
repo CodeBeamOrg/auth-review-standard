@@ -1,0 +1,872 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-UNIQUENESS-AND-INTEGRITY
+
+title: Catalog Uniqueness and Authoritative Integrity
+
+description: >
+  Reference test vectors for artifact identity,
+  catalog identifier uniqueness, global criterion
+  identity, vocabulary and taxonomy namespace integrity,
+  authoritative definition consistency, semantic
+  duplication, scoring contribution integrity,
+  historical identity preservation, and validation
+  aggregation boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# Artifact inventories, criterion definitions, and
+# semantic comparison observations are synthetic.
+#
+# Identifier uniqueness is distinct from semantic
+# uniqueness and authoritative artifact integrity.
+#
+# Semantic duplication requires examination of the
+# assessed properties, scope, and scoring contributions.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Artifact identity and authoritative integrity
+  # ============================================================
+
+  - id: TV-CAT-193
+    title: Distinct authoritative artifact identities may coexist
+    kind: artifact-identity-review
+    input:
+      artifacts:
+        - artifact_id: CAT-IDN-01
+          version: "0.1.0"
+        - artifact_id: CAT-ATH-01
+          version: "0.1.0"
+      authoritative_identity_conflicts_present: false
+    expected:
+      identity_validation: valid
+
+  - id: TV-CAT-194
+    title: Identical authoritative artifact copies do not create new definitions
+    kind: artifact-identity-review
+    input:
+      artifact_identifiers_match: true
+      artifact_versions_match: true
+      authoritative_content_identity_verified: true
+      artifact_locations_differ: true
+    expected:
+      identity_validation: valid
+      unique_authoritative_definition_count: 1
+
+  - id: TV-CAT-195
+    title: Conflicting content under identical artifact identity is invalid
+    kind: artifact-identity-review
+    input:
+      artifact_identifiers_match: true
+      artifact_versions_match: true
+      normative_contents_differ: true
+      both_artifacts_claim_authority: true
+    expected:
+      identity_validation: invalid
+      error_category: competing-authoritative-artifacts
+
+  - id: TV-CAT-196
+    title: Different artifact versions may coexist in historical inventory
+    kind: artifact-identity-review
+    input:
+      artifact_identifiers_match: true
+      artifact_versions:
+        - "0.1.0"
+        - "0.2.0"
+      historical_versions_independently_identifiable: true
+      historical_and_current_snapshots_distinguished: true
+    expected:
+      identity_validation: valid
+      automatic_version_conflict: false
+
+  - id: TV-CAT-197
+    title: Different versions cannot both govern a single authoritative snapshot
+    kind: artifact-identity-review
+    input:
+      artifact_identifiers_match: true
+      artifact_versions_differ: true
+      both_versions_selected_for_same_authoritative_scope: true
+      single_snapshot_required: true
+    expected:
+      identity_validation: invalid
+      error_category: competing-artifact-versions
+
+  - id: TV-CAT-198
+    title: Identical filenames do not establish identical artifact identity
+    kind: artifact-identity-review
+    input:
+      artifact_filenames_match: true
+      authoritative_artifact_identifiers_differ: true
+      artifact_scopes_distinct: true
+      artifact_locations_unambiguous: true
+    expected:
+      identity_validation: valid
+      automatic_artifact_identity_equivalence: false
+
+  - id: TV-CAT-199
+    title: Artifact relocation may preserve authoritative identity
+    kind: artifact-identity-review
+    input:
+      artifact_path_changed: true
+      artifact_identifier_unchanged: true
+      artifact_version_unchanged: true
+      authoritative_content_unchanged: true
+      governing_inventory_updated: true
+    expected:
+      identity_validation: valid
+      new_artifact_identity_required: false
+
+  - id: TV-CAT-200
+    title: Unresolved artifact authority prevents complete integrity validation
+    kind: artifact-identity-review
+    input:
+      multiple_artifact_candidates_available: true
+      authoritative_artifact_not_identified: true
+      confirmed_content_conflict_present: false
+    expected:
+      identity_validation: incomplete
+      arbitrary_artifact_selection_permitted: false
+
+  # ============================================================
+  # Catalog identifier uniqueness
+  # ============================================================
+
+  - id: TV-CAT-201
+    title: Distinct catalog identifiers are valid within release inventory
+    kind: catalog-uniqueness-review
+    input:
+      catalog_identifiers:
+        - CAT-IDN-01
+        - CAT-IDN-02
+        - CAT-ATH-01
+        - CAT-PRA-01
+      authoritative_snapshot_count_per_identifier: 1
+    expected:
+      uniqueness_validation: valid
+
+  - id: TV-CAT-202
+    title: Duplicate authoritative catalog identifier is invalid
+    kind: catalog-uniqueness-review
+    input:
+      catalog_identifiers:
+        - CAT-IDN-01
+        - CAT-IDN-01
+      independently_authoritative_definitions: true
+      duplicate_artifact_copy: false
+    expected:
+      uniqueness_validation: invalid
+      error_category: duplicate-catalog-identifier
+
+  - id: TV-CAT-203
+    title: Catalog identifier uniqueness is independent of catalog title
+    kind: catalog-uniqueness-review
+    input:
+      catalog_identifiers:
+        - CAT-IDN-01
+        - CAT-ATH-01
+      catalog_titles_match: true
+      authoritative_classifications_distinct: true
+    expected:
+      identifier_uniqueness_validation: valid
+      title_similarity_requires_identity_merge: false
+
+  - id: TV-CAT-204
+    title: Multiple authoritative catalogs cannot occupy the same assessment scope
+    kind: catalog-scope-integrity-review
+    input:
+      distinct_catalog_identifiers: true
+      authoritative_assessment_scope_matches: true
+      single_catalog_per_scope_required: true
+      both_catalogs_selected_for_current_release: true
+    expected:
+      integrity_validation: invalid
+      error_category: competing-catalog-scope
+
+  - id: TV-CAT-205
+    title: Historical catalog does not duplicate current authoritative catalog
+    kind: catalog-uniqueness-review
+    input:
+      catalog_identifier_matches: true
+      current_catalog_version: "0.2.0"
+      historical_catalog_version: "0.1.0"
+      historical_catalog_excluded_from_current_inventory: true
+    expected:
+      uniqueness_validation: valid
+
+  - id: TV-CAT-206
+    title: Catalog identity cannot be reassigned to unrelated scope
+    kind: catalog-identity-review
+    input:
+      published_catalog_identifier_reused: true
+      original_assessment_scope: IDN.01
+      new_assessment_scope: ATH.01
+      scopes_semantically_unrelated: true
+    expected:
+      integrity_validation: invalid
+      error_category: catalog-identifier-reassignment
+
+  - id: TV-CAT-207
+    title: Draft development catalog must remain distinct from released snapshot
+    kind: catalog-uniqueness-review
+    input:
+      catalog_identifier_matches: true
+      released_snapshot_present: true
+      development_snapshot_present: true
+      development_snapshot_explicitly_separated: true
+      released_snapshot_unchanged: true
+    expected:
+      uniqueness_validation: valid
+      development_snapshot_officially_authoritative: false
+
+  - id: TV-CAT-208
+    title: Incomplete catalog inventory prevents global uniqueness confirmation
+    kind: catalog-uniqueness-review
+    input:
+      inspected_catalog_identifiers_unique: true
+      governing_catalog_inventory_complete: false
+      confirmed_duplicate_present: false
+    expected:
+      uniqueness_validation: incomplete
+      global_catalog_uniqueness_established: false
+
+  # ============================================================
+  # Global criterion identity
+  # ============================================================
+
+  - id: TV-CAT-209
+    title: Distinct criterion identifiers may coexist across catalogs
+    kind: criterion-uniqueness-review
+    input:
+      criterion_records:
+        - id: IDN-01-C-001
+          catalog_id: CAT-IDN-01
+        - id: ATH-01-C-001
+          catalog_id: CAT-ATH-01
+        - id: PRA-01-001
+          catalog_id: CAT-PRA-01
+    expected:
+      identifier_uniqueness_validation: valid
+
+  - id: TV-CAT-210
+    title: Duplicate criterion identifier within one catalog is invalid
+    kind: criterion-uniqueness-review
+    input:
+      criterion_records:
+        - id: IDN-01-C-001
+          revision: 1
+          catalog_id: CAT-IDN-01
+        - id: IDN-01-C-001
+          revision: 2
+          catalog_id: CAT-IDN-01
+      same_authoritative_snapshot: true
+    expected:
+      uniqueness_validation: invalid
+      error_category: duplicate-criterion-identity
+
+  - id: TV-CAT-211
+    title: Duplicate criterion identifier across catalogs is invalid
+    kind: criterion-uniqueness-review
+    input:
+      criterion_records:
+        - id: IDN-01-Q-001
+          catalog_id: CAT-IDN-01
+        - id: IDN-01-Q-001
+          catalog_id: CAT-IDN-02
+      both_records_currently_authoritative: true
+    expected:
+      uniqueness_validation: invalid
+      error_category: cross-catalog-criterion-duplication
+
+  - id: TV-CAT-212
+    title: Identical criterion content cannot authorize multiple primary records
+    kind: criterion-uniqueness-review
+    input:
+      criterion_identifiers_match: true
+      criterion_revisions_match: true
+      criterion_contents_match: true
+      authoritative_catalog_locations_differ: true
+      both_records_selected_as_primary: true
+    expected:
+      uniqueness_validation: invalid
+      automatic_duplicate_score_contribution_permitted: false
+
+  - id: TV-CAT-213
+    title: Historical revisions may coexist outside current snapshot
+    kind: criterion-uniqueness-review
+    input:
+      criterion_identifier_matches: true
+      current_revision: 3
+      historical_revisions:
+        - 1
+        - 2
+      historical_revisions_separately_versioned: true
+      current_authoritative_record_count: 1
+    expected:
+      uniqueness_validation: valid
+
+  - id: TV-CAT-214
+    title: Approved relocation preserves one current criterion identity
+    kind: criterion-uniqueness-review
+    input:
+      criterion_id: IDN-01-Q-001
+      previous_catalog: CAT-IDN-01
+      current_catalog: CAT-IDN-02
+      relocation_approved: true
+      previous_record_historical_only: true
+      current_authoritative_record_count: 1
+    expected:
+      uniqueness_validation: valid
+      new_criterion_identifier_required: false
+
+  - id: TV-CAT-215
+    title: Cross-domain references do not create duplicate criterion records
+    kind: criterion-uniqueness-review
+    input:
+      authoritative_criterion_record_count: 1
+      cross_domain_reference_count: 3
+      references_resolve_to_same_criterion_identity: true
+      additional_primary_records_created: false
+    expected:
+      uniqueness_validation: valid
+      primary_criterion_count: 1
+
+  - id: TV-CAT-216
+    title: Distinct criterion identifiers do not establish semantic uniqueness
+    kind: catalog-integrity-boundary
+    input:
+      all_criterion_identifiers_unique: true
+      semantic_overlap_review_completed: false
+    expected:
+      identifier_uniqueness_established: true
+      semantic_uniqueness_established: false
+
+  # ============================================================
+  # Vocabulary and taxonomy namespace integrity
+  # ============================================================
+
+  - id: TV-CAT-217
+    title: Vocabulary canonical key must be unique within category
+    kind: vocabulary-namespace-review
+    input:
+      vocabulary_records:
+        - category: MEC
+          key: synthetic-token
+          revision: 1
+        - category: MEC
+          key: synthetic-token
+          revision: 2
+      same_authoritative_snapshot: true
+    expected:
+      uniqueness_validation: invalid
+      error_category: duplicate-vocabulary-key
+
+  - id: TV-CAT-218
+    title: Matching vocabulary keys may exist in distinct categories
+    kind: vocabulary-namespace-review
+    input:
+      vocabulary_records:
+        - category: CAP
+          key: synthetic-revocation
+        - category: RSP
+          key: synthetic-revocation
+      category_specific_meanings_preserved: true
+    expected:
+      uniqueness_validation: valid
+      automatic_semantic_equivalence: false
+
+  - id: TV-CAT-219
+    title: Competing authoritative vocabulary catalogs are invalid
+    kind: vocabulary-namespace-review
+    input:
+      vocabulary_category: SEC
+      authoritative_catalog_count: 2
+      catalog_definitions_conflict: true
+      same_governing_snapshot: true
+    expected:
+      uniqueness_validation: invalid
+      error_category: competing-vocabulary-catalogs
+
+  - id: TV-CAT-220
+    title: Vocabulary alias cannot create competing canonical identity
+    kind: vocabulary-namespace-review
+    input:
+      alias_matches_another_canonical_key: true
+      same_vocabulary_category: true
+      distinct_record_meanings: true
+      authoritative_reference_resolution_ambiguous: true
+    expected:
+      integrity_validation: invalid
+      error_category: ambiguous-vocabulary-identity
+
+  - id: TV-CAT-221
+    title: Taxonomy topic key must be unique within parent scope
+    kind: taxonomy-namespace-review
+    input:
+      topic_references:
+        - IDN.01:synthetic-identification
+        - IDN.01:synthetic-identification
+      distinct_authoritative_topic_records: true
+    expected:
+      uniqueness_validation: invalid
+      error_category: duplicate-scoped-topic
+
+  - id: TV-CAT-222
+    title: Matching taxonomy topic keys may exist under distinct parents
+    kind: taxonomy-namespace-review
+    input:
+      topic_references:
+        - IDN.01:synthetic-validation
+        - ATH.01:synthetic-validation
+      parent_scopes_distinct: true
+      topic_scope_boundaries_preserved: true
+    expected:
+      uniqueness_validation: valid
+
+  - id: TV-CAT-223
+    title: Taxonomy parent identifier cannot have competing definitions
+    kind: taxonomy-namespace-review
+    input:
+      parent_identifier: IDN.01
+      authoritative_parent_definition_count: 2
+      parent_definitions_conflict: true
+      same_taxonomy_snapshot: true
+    expected:
+      integrity_validation: invalid
+      error_category: competing-taxonomy-definitions
+
+  - id: TV-CAT-224
+    title: Namespace uniqueness does not establish cross-category semantic consistency
+    kind: catalog-integrity-boundary
+    input:
+      vocabulary_identifiers_unique: true
+      taxonomy_identifiers_unique: true
+      cross_category_semantic_review_completed: false
+    expected:
+      namespace_uniqueness_established: true
+      semantic_consistency_established: false
+
+  # ============================================================
+  # Normative authority and definition consistency
+  # ============================================================
+
+  - id: TV-CAT-225
+    title: Narrative explanation may coexist with authoritative catalog definition
+    kind: normative-authority-review
+    input:
+      authoritative_machine_readable_definition_present: true
+      narrative_documentation_explains_definition: true
+      normative_semantics_consistent: true
+      competing_authority_claimed: false
+    expected:
+      integrity_validation: valid
+
+  - id: TV-CAT-226
+    title: Narrative documentation cannot contradict governing definition
+    kind: normative-authority-review
+    input:
+      governing_authoritative_definition_identified: true
+      narrative_documentation_materially_contradicts_definition: true
+      contradiction_confirmed: true
+    expected:
+      integrity_validation: invalid
+      error_category: specification-catalog-contradiction
+
+  - id: TV-CAT-227
+    title: Equivalent serialization does not create competing authority
+    kind: normative-authority-review
+    input:
+      yaml_representation_present: true
+      json_representation_present: true
+      authoritative_source_identified: true
+      derived_representation_equivalence_verified: true
+      governing_content_identity_preserved: true
+    expected:
+      integrity_validation: valid
+      authoritative_definition_count: 1
+
+  - id: TV-CAT-228
+    title: Derived representation cannot override authoritative source
+    kind: normative-authority-review
+    input:
+      authoritative_source_identified: true
+      derived_representation_materially_differs: true
+      derived_representation_used_to_override_source: true
+    expected:
+      integrity_validation: invalid
+      error_category: derived-definition-override
+
+  - id: TV-CAT-229
+    title: Derived criterion index must remain consistent with source catalogs
+    kind: derived-index-integrity-review
+    input:
+      authoritative_criterion_revision: 3
+      derived_index_revision: 2
+      derived_index_used_for_current_resolution: true
+    expected:
+      integrity_validation: invalid
+      error_category: stale-derived-index
+
+  - id: TV-CAT-230
+    title: Correctly derived index does not create new authoritative definition
+    kind: derived-index-integrity-review
+    input:
+      derived_index_matches_source_catalogs: true
+      source_catalogs_remain_authoritative: true
+      index_contains_resolution_metadata_only: true
+    expected:
+      integrity_validation: valid
+      additional_authoritative_definition_created: false
+
+  - id: TV-CAT-231
+    title: Reviewer preference cannot resolve conflicting normative artifacts
+    kind: normative-authority-review
+    input:
+      conflicting_normative_artifacts_present: true
+      governing_authority_conflict_unresolved: true
+      reviewer_selects_preferred_definition: true
+    expected:
+      integrity_validation: invalid
+      arbitrary_authority_selection_permitted: false
+
+  - id: TV-CAT-232
+    title: Unavailable governing specification prevents consistency confirmation
+    kind: normative-authority-review
+    input:
+      machine_readable_catalog_available: true
+      governing_specification_unavailable: true
+      confirmed_normative_contradiction_present: false
+    expected:
+      integrity_validation: incomplete
+      normative_consistency_established: false
+
+  # ============================================================
+  # Semantic duplication and criterion independence
+  # ============================================================
+
+  - id: TV-CAT-233
+    title: Distinct security properties may use the same mechanism
+    kind: semantic-uniqueness-review
+    input:
+      same_implementation_mechanism: true
+      assessed_properties:
+        - token-expiration-enforcement
+        - token-issuer-validation
+      assessed_properties_independently_assessable: true
+    expected:
+      semantic_uniqueness_validation: valid
+      separate_criterion_contributions_permitted: true
+
+  - id: TV-CAT-234
+    title: Equivalent requirements cannot create duplicate scoring contributions
+    kind: semantic-uniqueness-review
+    input:
+      criterion_identifiers_differ: true
+      requirement_wording_differs: true
+      assessed_property_equivalent: true
+      assessment_scope_equivalent: true
+      assessment_dimension_equivalent: true
+      independent_outcome_absent: true
+      separate_primary_contributions_present: true
+    expected:
+      semantic_uniqueness_validation: invalid
+      error_category: duplicate-assessment-requirement
+
+  - id: TV-CAT-235
+    title: Duplicate requirements remain invalid across domain boundaries
+    kind: semantic-uniqueness-review
+    input:
+      primary_domains_differ: true
+      assessed_property_equivalent: true
+      assessment_scope_equivalent: true
+      assessment_dimension_equivalent: true
+      independent_domain_outcome_absent: true
+      both_criteria_contribute_to_primary_score: true
+    expected:
+      semantic_uniqueness_validation: invalid
+      error_category: cross-domain-semantic-duplication
+
+  - id: TV-CAT-236
+    title: Capability and quality may assess distinct aspects of same feature
+    kind: semantic-uniqueness-review
+    input:
+      same_product_feature: true
+      assessment_dimensions:
+        - capability
+        - quality
+      capability_outcome: functional-availability
+      quality_outcome: security-effectiveness
+      outcomes_independently_assessable: true
+      intrinsic_capability_properties_preserved: true
+    expected:
+      semantic_uniqueness_validation: valid
+      separate_dimension_contributions_permitted: true
+
+  - id: TV-CAT-237
+    title: Different dimensions cannot disguise identical assessed outcome
+    kind: semantic-uniqueness-review
+    input:
+      assessment_dimensions_differ: true
+      actual_assessed_property_equivalent: true
+      assessment_scope_equivalent: true
+      independent_dimension_outcome_absent: true
+      separate_primary_contributions_present: true
+    expected:
+      semantic_uniqueness_validation: invalid
+      error_category: cross-dimension-semantic-duplication
+
+  - id: TV-CAT-238
+    title: Product assessment must not repeat technical domain outcome
+    kind: semantic-uniqueness-review
+    input:
+      technical_criterion_present: true
+      product_assessment_criterion_present: true
+      assessed_property_equivalent: true
+      assessment_scope_equivalent: true
+      independent_product_wide_outcome_absent: true
+      both_criteria_contribute_to_primary_score: true
+    expected:
+      semantic_uniqueness_validation: invalid
+      error_category: product-technical-semantic-duplication
+
+  - id: TV-CAT-239
+    title: Shared evidence may support independently assessable outcomes
+    kind: semantic-uniqueness-review
+    input:
+      evidence_artifact_shared: true
+      assessed_properties_distinct: true
+      evidence_relevance_independently_established: true
+      evidence_sufficiency_independently_established: true
+    expected:
+      semantic_uniqueness_validation: valid
+      shared_evidence_requires_criterion_merge: false
+
+  - id: TV-CAT-240
+    title: Similar wording alone does not establish semantic duplication
+    kind: semantic-uniqueness-review
+    input:
+      requirement_text_similarity_high: true
+      assessment_scope_comparison_completed: false
+      assessed_property_comparison_completed: false
+      confirmed_semantic_duplication_present: false
+    expected:
+      semantic_uniqueness_validation: incomplete
+      automatic_criterion_merge_permitted: false
+
+  # ============================================================
+  # Scoring contribution integrity
+  # ============================================================
+
+  - id: TV-CAT-241
+    title: Multiple verification methods do not multiply criterion contribution
+    kind: contribution-integrity-review
+    input:
+      criterion_count: 1
+      verification_method_count: 4
+      primary_contribution_count: 1
+    expected:
+      contribution_validation: valid
+      additional_primary_weight_from_verification_methods: false
+
+  - id: TV-CAT-242
+    title: Artificial requirement subdivision cannot inflate scoring influence
+    kind: contribution-integrity-review
+    input:
+      original_requirement_count: 1
+      replacement_criterion_count: 4
+      replacement_outcomes_independently_assessable: false
+      effective_scoring_influence_increased: true
+    expected:
+      contribution_validation: invalid
+      error_category: artificial-criterion-fragmentation
+
+  - id: TV-CAT-243
+    title: Independent requirement subdivision may be justified
+    kind: contribution-integrity-review
+    input:
+      original_requirement_replaced: true
+      replacement_outcomes_independently_assessable: true
+      original_coverage_preserved: true
+      scoring_impact_review_completed: true
+      scoring_impact_approved: true
+    expected:
+      contribution_validation: valid
+      automatic_historical_score_transfer_permitted: false
+
+  - id: TV-CAT-244
+    title: Consolidation cannot conceal independent security deficiencies
+    kind: contribution-integrity-review
+    input:
+      independently_assessable_requirements_consolidated: true
+      independent_security_outcome_lost: true
+      removal_justified_and_approved: false
+    expected:
+      contribution_validation: invalid
+      error_category: artificial-criterion-consolidation
+
+  - id: TV-CAT-245
+    title: Configuration instances do not create additional criterion identities
+    kind: contribution-integrity-review
+    input:
+      criterion_count: 1
+      applicable_configuration_instance_count: 5
+      governing_configuration_aggregation_applied: true
+      primary_criterion_identity_count: 1
+      extra_weight_from_instance_count: false
+    expected:
+      contribution_validation: valid
+
+  - id: TV-CAT-246
+    title: Cross-domain assessment view cannot duplicate primary scoring weight
+    kind: contribution-integrity-review
+    input:
+      criterion_included_in_primary_assessment: true
+      criterion_included_in_cross_domain_view: true
+      view_contribution_added_to_primary_score: true
+    expected:
+      contribution_validation: invalid
+      error_category: duplicate-view-contribution
+
+  - id: TV-CAT-247
+    title: Multiple reference mappings do not multiply criterion contribution
+    kind: contribution-integrity-review
+    input:
+      criterion_count: 1
+      external_reference_mapping_count: 6
+      primary_contribution_count: 1
+    expected:
+      contribution_validation: valid
+      additional_primary_weight_from_reference_count: false
+
+  - id: TV-CAT-248
+    title: Security Gate association does not introduce additional numerical weight
+    kind: contribution-integrity-review
+    input:
+      criterion_has_primary_scoring_contribution: true
+      criterion_associated_with_security_gate: true
+      additional_weight_assigned_solely_due_to_gate_association: true
+      governing_weight_override_absent: true
+    expected:
+      contribution_validation: invalid
+      error_category: unauthorized-gate-weight
+
+  # ============================================================
+  # Historical integrity and validation aggregation
+  # ============================================================
+
+  - id: TV-CAT-249
+    title: Retired criterion identifier cannot be reassigned
+    kind: historical-identity-review
+    input:
+      criterion_identifier_previously_retired: true
+      identifier_reused_for_new_requirement: true
+      new_requirement_semantically_unrelated: true
+    expected:
+      integrity_validation: invalid
+      error_category: retired-identifier-reuse
+
+  - id: TV-CAT-250
+    title: Published criterion revision must remain immutable
+    kind: historical-identity-review
+    input:
+      published_criterion_identifier_unchanged: true
+      published_revision_unchanged: true
+      normative_definition_changed: true
+    expected:
+      integrity_validation: invalid
+      error_category: published-revision-mutation
+
+  - id: TV-CAT-251
+    title: Published record cannot disappear without lifecycle traceability
+    kind: historical-identity-review
+    input:
+      previously_published_record_present: true
+      record_missing_from_successor_inventory: true
+      successor_inventory_complete: true
+      relocation_record_present: false
+      retirement_record_present: false
+      historical_archive_reference_present: false
+    expected:
+      integrity_validation: invalid
+      error_category: unexplained-record-removal
+
+  - id: TV-CAT-252
+    title: Approved retirement preserves historical identity
+    kind: historical-identity-review
+    input:
+      record_removed_from_current_scoring_inventory: true
+      retirement_approved: true
+      retirement_metadata_preserved: true
+      historical_definition_available: true
+      identifier_reserved_against_reuse: true
+    expected:
+      integrity_validation: valid
+      automatic_historical_assessment_invalidation: false
+
+  - id: TV-CAT-253
+    title: Missing historical inventory limits evolution validation
+    kind: historical-identity-review
+    input:
+      current_inventory_available: true
+      required_historical_inventory_unavailable: true
+      confirmed_identity_reuse_present: false
+    expected:
+      evolution_validation: incomplete
+      historical_identity_integrity_established: false
+
+  - id: TV-CAT-254
+    title: Confirmed integrity defect takes precedence over incomplete review
+    kind: catalog-integrity-aggregation
+    input:
+      integrity_validation_outcomes:
+        - valid
+        - incomplete
+        - invalid
+    expected:
+      aggregate_integrity_validation: invalid
+      incomplete_findings_preserved: true
+
+  - id: TV-CAT-255
+    title: Structural uniqueness cannot substitute for semantic review
+    kind: catalog-integrity-aggregation
+    input:
+      artifact_identity_validation: valid
+      catalog_uniqueness_validation: valid
+      criterion_uniqueness_validation: valid
+      semantic_uniqueness_validation: incomplete
+      confirmed_integrity_defect_present: false
+    expected:
+      aggregate_integrity_validation: incomplete
+      complete_catalog_validity_established: false
+      release_eligibility_established: false
+
+  - id: TV-CAT-256
+    title: Complete catalog integrity does not establish product assessment results
+    kind: catalog-integrity-boundary
+    input:
+      artifact_identity_validation: valid
+      catalog_uniqueness_validation: valid
+      criterion_uniqueness_validation: valid
+      namespace_integrity_validation: valid
+      normative_consistency_validation: valid
+      semantic_uniqueness_validation: valid
+      contribution_integrity_validation: valid
+      historical_integrity_validation: valid
+      product_behavior_evaluated: false
+    expected:
+      catalog_integrity_validation: valid
+      automatic_product_satisfaction: false
+      automatic_product_security_assurance: false
+      automatic_security_gate_passage: false
+      automatic_standards_conformance: false
+      automatic_production_readiness: false

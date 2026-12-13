@@ -1506,6 +1506,16 @@ Deprecated classifications must remain traceable to their historical definitions
 
 Changes affecting existing assessment results must be documented.
 
+### Profile Registry Dependency Scope
+
+The versioned profile registry MUST provide authoritative definitions for Responsibility Profiles, profile-qualified roles, Delivery Models, and Operational Contexts.
+
+A declared profiles dependency MUST identify the governing version of these definitions.
+
+Separate dependency declarations for Delivery Models and Operational Contexts are not required where they are governed by the same profile registry version.
+
+All structured references MUST preserve their applicable identifier namespaces and scope boundaries.
+
 ## 17. Specification Status
 
 This document defines the initial ARS product classification and applicability model.

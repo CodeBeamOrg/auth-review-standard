@@ -1,0 +1,938 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-TAX-CLASSIFICATION
+
+title: Taxonomy Classification
+
+description: >
+  Reference test vectors for atomic criterion classification,
+  taxonomy reference resolution, technical dimension integrity,
+  product assessment separation, classification independence,
+  cross-domain relationships, and duplicate scoring prevention.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    taxonomy: "0.1.0"
+    criterion: "0.1.0"
+
+# Fixtures contain projected taxonomy and criterion records.
+#
+# They are not complete schema documents.
+#
+# Classification validation is independent of
+# criterion satisfaction and product assessment.
+#
+# Each atomic criterion has exactly one primary
+# classification.
+#
+# Identifier prefixes represent original allocation.
+# Current classification metadata is authoritative.
+#
+# Semantic classification decisions require
+# independently established review findings.
+
+taxonomy_fixtures:
+
+  - id: FIX-TAX-CLS-001
+    taxonomies:
+      - taxonomy_id: TAX-IDN
+        assessment_type: technical
+        domain: IDN
+        domain_group: core
+        subdomains:
+          - id: IDN.01
+            topics:
+              - key: synthetic-identification
+              - key: synthetic-representation
+          - id: IDN.02
+            topics:
+              - key: synthetic-lifecycle
+
+      - taxonomy_id: TAX-ATH
+        assessment_type: technical
+        domain: ATH
+        domain_group: core
+        subdomains:
+          - id: ATH.01
+            topics:
+              - key: synthetic-authentication
+          - id: ATH.06
+            topics:
+              - key: synthetic-abuse-protection
+
+      - taxonomy_id: TAX-STM
+        assessment_type: technical
+        domain: STM
+        domain_group: core
+        subdomains:
+          - id: STM.04
+            topics:
+              - key: synthetic-invalidation
+
+      - taxonomy_id: TAX-AZN
+        assessment_type: technical
+        domain: AZN
+        domain_group: core
+        subdomains:
+          - id: AZN.03
+            topics:
+              - key: synthetic-enforcement
+
+      - taxonomy_id: TAX-PFD
+        assessment_type: technical
+        domain: PFD
+        domain_group: extended
+        subdomains:
+          - id: PFD.07
+            topics:
+              - key: synthetic-interoperability
+
+      - taxonomy_id: TAX-INF
+        assessment_type: technical
+        domain: INF
+        domain_group: extended
+        subdomains:
+          - id: INF.02
+            topics:
+              - key: synthetic-persistence
+
+      - taxonomy_id: TAX-PRA
+        assessment_type: product
+        areas:
+          - id: PRA.01
+            topics:
+              - key: synthetic-architecture
+          - id: PRA.07
+            topics:
+              - key: synthetic-assurance
+
+criterion_fixtures:
+
+  - id: FIX-TAX-CLS-C
+    criterion:
+      id: IDN-01-C-001
+      revision: 1
+      classification:
+        assessment_type: technical
+        domain: IDN
+        subdomain: IDN.01
+        topic: synthetic-identification
+        dimension: capability
+
+  - id: FIX-TAX-CLS-Q
+    criterion:
+      id: ATH-06-Q-001
+      revision: 1
+      classification:
+        assessment_type: technical
+        domain: ATH
+        subdomain: ATH.06
+        topic: synthetic-abuse-protection
+        dimension: quality
+
+  - id: FIX-TAX-CLS-E
+    criterion:
+      id: IDN-01-E-001
+      revision: 1
+      classification:
+        assessment_type: technical
+        domain: IDN
+        subdomain: IDN.01
+        topic: synthetic-identification
+        dimension: experience
+
+  - id: FIX-TAX-CLS-PRA
+    criterion:
+      id: PRA-01-001
+      revision: 1
+      classification:
+        assessment_type: product
+        area: PRA.01
+        topic: synthetic-architecture
+
+vectors:
+
+  # ============================================================
+  # Primary classification
+  # ============================================================
+
+  - id: TV-TAX-129
+    title: Capability criterion resolves to technical taxonomy
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    expected:
+      validation: valid
+      primary_classification_count: 1
+
+  - id: TV-TAX-130
+    title: Quality criterion resolves to technical taxonomy
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-Q
+    expected:
+      validation: valid
+      primary_classification_count: 1
+
+  - id: TV-TAX-131
+    title: Experience criterion resolves to technical taxonomy
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-E
+    expected:
+      validation: valid
+      primary_classification_count: 1
+
+  - id: TV-TAX-132
+    title: Product criterion resolves to product taxonomy
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-PRA
+    expected:
+      validation: valid
+      primary_classification_count: 1
+
+  - id: TV-TAX-133
+    title: Criterion requires primary classification
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-C
+    remove:
+      - /classification
+    expected:
+      validation: invalid
+      error_category: missing-primary-classification
+
+  - id: TV-TAX-134
+    title: Multiple primary classifications are invalid
+    kind: primary-classification-cardinality
+    input:
+      primary_classifications:
+        - assessment_type: technical
+          domain: IDN
+          subdomain: IDN.01
+          topic: synthetic-identification
+          dimension: capability
+        - assessment_type: technical
+          domain: ATH
+          subdomain: ATH.01
+          topic: synthetic-authentication
+          dimension: capability
+    expected:
+      validation: invalid
+      error_category: multiple-primary-classifications
+
+  - id: TV-TAX-135
+    title: Multiple dimensions cannot form one primary classification
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/dimension:
+        - capability
+        - quality
+    expected:
+      validation: invalid
+      error_category: invalid-dimension-cardinality
+
+  - id: TV-TAX-136
+    title: Classification cannot be inferred exclusively from criterion identifier
+    kind: classification-inference-boundary
+    input:
+      criterion_id: IDN-01-C-001
+      classification_present: false
+    expected:
+      validation: invalid
+      automatic_classification_allowed: false
+
+  # ============================================================
+  # Taxonomy reference resolution
+  # ============================================================
+
+  - id: TV-TAX-137
+    title: Declared domain must exist in governing taxonomy
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    expected:
+      validation: valid
+      domain_resolved: true
+
+  - id: TV-TAX-138
+    title: Unknown technical domain is invalid
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/domain: UNKNOWN
+    expected:
+      validation: invalid
+      error_category: unresolved-domain
+
+  - id: TV-TAX-139
+    title: Unknown subdomain is invalid
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/subdomain: IDN.99
+    expected:
+      validation: invalid
+      error_category: unresolved-subdomain
+
+  - id: TV-TAX-140
+    title: Subdomain must belong to declared domain
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/subdomain: ATH.01
+      /classification/topic: synthetic-authentication
+    expected:
+      validation: invalid
+      error_category: classification-parent-mismatch
+
+  - id: TV-TAX-141
+    title: Unknown evaluation topic is invalid
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/topic: synthetic-unknown
+    expected:
+      validation: invalid
+      error_category: unresolved-topic
+
+  - id: TV-TAX-142
+    title: Topic under another subdomain does not satisfy classification
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/topic: synthetic-lifecycle
+    expected:
+      validation: invalid
+      error_category: unresolved-topic
+
+  - id: TV-TAX-143
+    title: Topic reference resolves within declared parent
+    kind: criterion-topic-resolution
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-C
+    expected:
+      validation: valid
+      resolved_topic: "IDN.01:synthetic-identification"
+
+  - id: TV-TAX-144
+    title: Product area must exist in governing taxonomy
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-PRA
+    overrides:
+      /classification/area: PRA.99
+    expected:
+      validation: invalid
+      error_category: unresolved-area
+
+  - id: TV-TAX-145
+    title: Product topic must belong to declared area
+    kind: criterion-classification-validation
+    taxonomy_fixture: FIX-TAX-CLS-001
+    fixture: FIX-TAX-CLS-PRA
+    overrides:
+      /classification/topic: synthetic-assurance
+    expected:
+      validation: invalid
+      error_category: unresolved-topic
+
+  - id: TV-TAX-146
+    title: Missing taxonomy artifact prevents reference verification
+    kind: classification-reference-availability
+    input:
+      required_taxonomy: TAX-IDN
+      required_taxonomy_available: false
+      reference_format_valid: true
+    expected:
+      reference_validation: incomplete
+      reference_verified: false
+      automatic_classification_approval_allowed: false
+
+  # ============================================================
+  # Technical dimension integrity
+  # ============================================================
+
+  - id: TV-TAX-147
+    title: Technical criterion requires evaluation dimension
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-C
+    remove:
+      - /classification/dimension
+    expected:
+      validation: invalid
+      error_category: missing-evaluation-dimension
+
+  - id: TV-TAX-148
+    title: Security is not an independent technical dimension
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-Q
+    overrides:
+      /classification/dimension: security
+    expected:
+      validation: invalid
+      error_category: invalid-evaluation-dimension
+
+  - id: TV-TAX-149
+    title: Performance is not an independent technical dimension
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-Q
+    overrides:
+      /classification/dimension: performance
+    expected:
+      validation: invalid
+      error_category: invalid-evaluation-dimension
+
+  - id: TV-TAX-150
+    title: Functional availability belongs to capability
+    kind: dimension-semantic-review
+    input:
+      requirement: >
+        The product provides an identity identification
+        capability within the evaluated identity scope.
+      independently_established_primary_property: functional-availability
+      declared_dimension: capability
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-151
+    title: Security control effectiveness belongs to quality
+    kind: dimension-semantic-review
+    input:
+      requirement: >
+        Authentication abuse protections remain effective
+        under applicable adverse conditions.
+      independently_established_primary_property: security-effectiveness
+      declared_dimension: quality
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-152
+    title: Task usability belongs to experience
+    kind: dimension-semantic-review
+    input:
+      requirement: >
+        Administrators can complete the applicable
+        identity identification configuration workflow
+        with clear and actionable guidance.
+      independently_established_primary_property: task-usability
+      declared_dimension: experience
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-153
+    title: Security effectiveness cannot be classified solely as capability availability
+    kind: dimension-semantic-review
+    input:
+      independently_established_primary_property: security-effectiveness
+      declared_dimension: capability
+      intrinsic_capability_outcome: false
+    expected:
+      semantic_validation: invalid
+      error_category: dimension-semantic-mismatch
+
+  - id: TV-TAX-154
+    title: Security-defined capability may include intrinsic security properties
+    kind: dimension-semantic-review
+    input:
+      requirement: >
+        The product provides an authentication method
+        satisfying the defining properties of
+        phishing-resistant authentication.
+      declared_dimension: capability
+      security_property_intrinsic_to_capability: true
+      requirement_evaluates_capability_availability: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-155
+    title: Capability presence does not independently establish quality
+    kind: dimension-inference-boundary
+    input:
+      capability_score: 4
+      quality_evidence_verified: false
+    expected:
+      quality_score: null
+      automatic_score_inheritance_applied: false
+
+  - id: TV-TAX-156
+    title: Missing dimension guidance does not prohibit criterion classification
+    kind: dimension-guidance-boundary
+    input:
+      topic_dimension_guidance:
+        capability: Evaluate functional availability.
+      criterion_dimension: quality
+      criterion_scope_compatible: true
+    expected:
+      automatic_classification_rejection_allowed: false
+      independent_semantic_review_required: true
+
+  # ============================================================
+  # Product assessment separation
+  # ============================================================
+
+  - id: TV-TAX-157
+    title: Product criterion cannot declare technical dimension
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-PRA
+    overrides:
+      /classification/dimension: quality
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-classification
+
+  - id: TV-TAX-158
+    title: Product criterion cannot declare technical domain
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-PRA
+    overrides:
+      /classification/domain: IDN
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-classification
+
+  - id: TV-TAX-159
+    title: Product criterion cannot declare technical subdomain
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-PRA
+    overrides:
+      /classification/subdomain: IDN.01
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-classification
+
+  - id: TV-TAX-160
+    title: Technical criterion cannot declare product assessment area
+    kind: criterion-classification-validation
+    fixture: FIX-TAX-CLS-C
+    overrides:
+      /classification/area: PRA.01
+    expected:
+      validation: invalid
+      error_category: incompatible-assessment-classification
+
+  - id: TV-TAX-161
+    title: Product-wide architecture belongs to Product Assessment
+    kind: classification-semantic-review
+    input:
+      requirement_scope: product-wide-architecture
+      declared_assessment_type: product
+      declared_area: PRA.01
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-162
+    title: Domain-specific runtime correctness belongs to technical assessment
+    kind: classification-semantic-review
+    input:
+      requirement_scope: authentication-runtime-correctness
+      declared_assessment_type: product
+      independent_product_wide_property: false
+    expected:
+      semantic_validation: invalid
+      error_category: assessment-scope-mismatch
+
+  - id: TV-TAX-163
+    title: Product assurance and technical correctness may remain distinct
+    kind: classification-semantic-review
+    input:
+      first:
+        assessment_type: technical
+        primary_property: authentication-control-correctness
+      second:
+        assessment_type: product
+        primary_property: product-wide-verification-process
+      independent_properties_established: true
+    expected:
+      semantic_validation: valid
+      separate_criteria_permitted: true
+
+  - id: TV-TAX-164
+    title: Product assessment cannot become seventh technical domain
+    kind: assessment-classification-boundary
+    input:
+      assessment_type: product
+      proposed_technical_domain: PRA
+    expected:
+      validation: invalid
+      error_category: invalid-technical-domain
+
+  # ============================================================
+  # Identifier stability and classification metadata
+  # ============================================================
+
+  - id: TV-TAX-165
+    title: Initial identifier allocation matches classification
+    kind: initial-classification-review
+    fixture: FIX-TAX-CLS-C
+    input:
+      newly_allocated_identifier: true
+    expected:
+      allocation_validation: valid
+
+  - id: TV-TAX-166
+    title: New identifier allocation should match primary domain
+    kind: initial-classification-review
+    input:
+      criterion_id: IDN-01-C-001
+      newly_allocated_identifier: true
+      classification:
+        assessment_type: technical
+        domain: ATH
+        subdomain: ATH.01
+        topic: synthetic-authentication
+        dimension: capability
+    expected:
+      allocation_validation: invalid
+      error_category: initial-identifier-allocation-mismatch
+
+  - id: TV-TAX-167
+    title: Existing identifier may survive approved taxonomy relocation
+    kind: classification-evolution-review
+    input:
+      criterion_id: IDN-01-C-001
+      previous_revision: 1
+      current_revision: 2
+      previous_classification:
+        domain: IDN
+        subdomain: IDN.01
+        topic: synthetic-identification
+        dimension: capability
+      current_classification:
+        domain: IDN
+        subdomain: IDN.02
+        topic: synthetic-lifecycle
+        dimension: capability
+      relocation_approved: true
+      semantic_identity_preserved: true
+    expected:
+      evolution_validation: valid
+      identifier_change_required: false
+
+  - id: TV-TAX-168
+    title: Approved cross-domain relocation may preserve technical identifier
+    kind: classification-evolution-review
+    input:
+      criterion_id: IDN-01-Q-001
+      previous_domain: IDN
+      current_domain: ATH
+      assessment_type: technical
+      previous_revision: 1
+      current_revision: 2
+      relocation_approved: true
+      semantic_identity_preserved: true
+    expected:
+      evolution_validation: valid
+      identifier_change_required: false
+      authoritative_domain: ATH
+
+  - id: TV-TAX-169
+    title: Unexplained classification change requires evolution review
+    kind: classification-evolution-review
+    input:
+      criterion_id: IDN-01-C-001
+      classification_changed: true
+      relocation_approved: false
+      semantic_identity_reviewed: false
+    expected:
+      evolution_validation: incomplete
+      automatic_approval_allowed: false
+
+  - id: TV-TAX-170
+    title: Material semantic replacement cannot be disguised as relocation
+    kind: classification-evolution-review
+    input:
+      existing_identifier_reused: true
+      classification_changed: true
+      semantic_identity_preserved: false
+      material_requirement_replacement: true
+    expected:
+      evolution_validation: invalid
+      error_category: semantic-identifier-reuse
+
+  - id: TV-TAX-171
+    title: Current classification determines scoring placement
+    kind: classification-scoring-placement
+    input:
+      criterion_id: IDN-01-Q-001
+      original_domain: IDN
+      current_domain: ATH
+      current_dimension: quality
+      relocation_approved: true
+    expected:
+      scoring_domain: ATH
+      scoring_dimension: quality
+      scoring_contribution_count: 1
+
+  - id: TV-TAX-172
+    title: Technical identifier cannot silently become product identifier
+    kind: classification-evolution-review
+    input:
+      criterion_id: IDN-01-Q-001
+      previous_assessment_type: technical
+      current_assessment_type: product
+      same_identifier_retained: true
+    expected:
+      evolution_validation: invalid
+      error_category: incompatible-assessment-identifier
+
+  # ============================================================
+  # Cross-domain relationships
+  # ============================================================
+
+  - id: TV-TAX-173
+    title: Related technical domain does not change primary classification
+    kind: cross-domain-classification
+    input:
+      primary_domain: ATH
+      related_domains:
+        - STM
+    expected:
+      primary_domain: ATH
+      primary_classification_count: 1
+
+  - id: TV-TAX-174
+    title: Multiple related domains do not create additional scoring placements
+    kind: cross-domain-classification
+    input:
+      primary_domain: ATH
+      related_domains:
+        - IDN
+        - STM
+        - AZN
+    expected:
+      scoring_domains:
+        - ATH
+      scoring_contribution_count: 1
+
+  - id: TV-TAX-175
+    title: Extended domain relation does not make criterion optional
+    kind: classification-inference-boundary
+    input:
+      primary_domain: ATH
+      related_domains:
+        - INF
+      applicability: applicable
+    expected:
+      applicability: applicable
+      automatic_exclusion_allowed: false
+
+  - id: TV-TAX-176
+    title: Core domain classification does not establish universal applicability
+    kind: classification-inference-boundary
+    input:
+      primary_domain: IDN
+      domain_group: core
+      applicability: undetermined
+    expected:
+      applicability: undetermined
+      automatic_universal_applicability_allowed: false
+
+  - id: TV-TAX-177
+    title: Extended domain classification does not reduce numerical weight
+    kind: classification-weighting-boundary
+    input:
+      first_domain_group: core
+      second_domain_group: extended
+      explicit_weight_override_present: false
+      both_domains_applicable: true
+    expected:
+      group_based_weight_modifier_applied: false
+      relative_domain_weight_ratio: "1:1"
+
+  - id: TV-TAX-178
+    title: Security tag does not change technical dimension
+    kind: classification-inference-boundary
+    input:
+      primary_dimension: capability
+      tags:
+        - security
+    expected:
+      primary_dimension: capability
+      automatic_dimension_change_allowed: false
+
+  - id: TV-TAX-179
+    title: Cross-domain assessment view does not create primary classification
+    kind: classification-view-boundary
+    input:
+      primary_domain: STM
+      primary_dimension: quality
+      included_in_views:
+        - security
+        - zero-trust
+        - enterprise-readiness
+    expected:
+      primary_classification_count: 1
+      overall_scoring_contribution_count: 1
+
+  - id: TV-TAX-180
+    title: Related product topic does not move technical criterion into Product Assessment
+    kind: cross-assessment-classification
+    input:
+      primary_assessment_type: technical
+      related_topic: "PRA.07:synthetic-assurance"
+    expected:
+      primary_assessment_type: technical
+      product_assessment_contribution_count: 0
+
+  # ============================================================
+  # Duplicate scoring prevention
+  # ============================================================
+
+  - id: TV-TAX-181
+    title: Distinct capability and quality outcomes may be assessed separately
+    kind: criterion-overlap-review
+    input:
+      first:
+        dimension: capability
+        primary_property: invalidation-capability-availability
+      second:
+        dimension: quality
+        primary_property: invalidation-enforcement-correctness
+      independent_outcomes_established: true
+    expected:
+      semantic_validation: valid
+      duplicate_scoring_detected: false
+
+  - id: TV-TAX-182
+    title: Distinct quality and experience outcomes may be assessed separately
+    kind: criterion-overlap-review
+    input:
+      first:
+        dimension: quality
+        primary_property: configuration-security-correctness
+      second:
+        dimension: experience
+        primary_property: secure-configuration-task-usability
+      independent_outcomes_established: true
+    expected:
+      semantic_validation: valid
+      duplicate_scoring_detected: false
+
+  - id: TV-TAX-183
+    title: Identical outcome under different dimensions requires consolidation review
+    kind: criterion-overlap-review
+    input:
+      first_dimension: capability
+      second_dimension: quality
+      equivalent_assessed_property: true
+      equivalent_satisfaction_conditions: true
+      independent_outcomes_established: false
+    expected:
+      duplicate_scoring_risk: true
+      semantic_review_required: true
+
+  - id: TV-TAX-184
+    title: Identical outcome under different domains is not independent
+    kind: criterion-overlap-review
+    input:
+      first_domain: ATH
+      second_domain: STM
+      equivalent_assessed_property: true
+      equivalent_satisfaction_conditions: true
+      independent_outcomes_established: false
+    expected:
+      duplicate_scoring_risk: true
+      semantic_review_required: true
+
+  - id: TV-TAX-185
+    title: Shared evidence does not establish duplicate criteria
+    kind: criterion-overlap-review
+    input:
+      shared_evidence_present: true
+      independent_outcomes_established: true
+    expected:
+      duplicate_scoring_detected: false
+      evidence_reuse_permitted: true
+
+  - id: TV-TAX-186
+    title: Different evidence does not make identical outcomes independent
+    kind: criterion-overlap-review
+    input:
+      shared_evidence_present: false
+      equivalent_assessed_property: true
+      equivalent_satisfaction_conditions: true
+      independent_outcomes_established: false
+    expected:
+      duplicate_scoring_risk: true
+
+  - id: TV-TAX-187
+    title: One deficiency may affect independently defined requirements
+    kind: criterion-overlap-review
+    input:
+      shared_underlying_deficiency: true
+      independent_security_requirement: true
+      independent_functional_requirement: true
+      distinct_assessment_consequences_verified: true
+    expected:
+      separate_assessment_permitted: true
+      automatic_duplicate_penalty_applied: false
+
+  - id: TV-TAX-188
+    title: Multiple implementation mechanisms do not create additional criterion placements
+    kind: classification-scoring-boundary
+    input:
+      criterion_id: STM-04-C-001
+      equivalent_mechanism_count: 3
+      independently_defined_additional_outcomes: false
+    expected:
+      scoring_contribution_count: 1
+      automatic_mechanism_bonus_applied: false
+
+  # ============================================================
+  # Classification and assessment boundaries
+  # ============================================================
+
+  - id: TV-TAX-189
+    title: Valid classification does not establish applicability
+    kind: classification-inference-boundary
+    input:
+      classification_validation: valid
+      applicability_facts_resolved: false
+    expected:
+      applicability: undetermined
+
+  - id: TV-TAX-190
+    title: Valid classification does not establish satisfaction
+    kind: classification-inference-boundary
+    input:
+      classification_validation: valid
+      product_evidence_verified: false
+    expected:
+      criterion_score: null
+
+  - id: TV-TAX-191
+    title: Unresolved classification prevents valid scoring placement
+    kind: classification-scoring-boundary
+    input:
+      classification_validation: invalid
+      proposed_criterion_score: 4
+    expected:
+      scoring_placement_valid: false
+      numerical_aggregation_allowed: false
+      automatic_zero_score_applied: false
+
+  - id: TV-TAX-192
+    title: Complete classification validation does not establish catalog approval
+    kind: classification-validation-boundary
+    input:
+      structural_validation_completed: true
+      classification_validation_completed: true
+      classification_validation_passed: true
+      criterion_semantic_review_completed: false
+      evidence_requirement_review_completed: false
+      publication_approval_recorded: false
+    expected:
+      classification_validation: valid
+      overall_validation: incomplete
+      publication_approval_established: false

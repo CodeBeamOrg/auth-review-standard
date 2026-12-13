@@ -1,0 +1,1020 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-SEMANTIC-CONSISTENCY
+
+title: Catalog Semantic Consistency and Assessment Integrity
+
+description: >
+  Reference test vectors for catalog-level semantic consistency,
+  requirement independence, assessment classification,
+  technology neutrality, applicability coherence,
+  security responsibility coverage, scoring integrity,
+  evidence consistency, and semantic validation boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# All assessment requirements and semantic observations
+# used in this suite are synthetic.
+#
+# Semantic similarity does not independently establish
+# requirement duplication or equivalence.
+#
+# Semantic review conclusions require adequate supporting
+# analysis rather than identifier or text comparison alone.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Requirement independence and semantic duplication
+  # ============================================================
+
+  - id: TV-CAT-385
+    title: Distinct requirements may assess related security properties
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: requirement-independence-review
+    input:
+      requirements:
+        - expired-access-rejection
+        - revoked-access-rejection
+      related_security_properties: true
+      independently_assessable_outcomes: true
+      duplicate_assessment_contribution: false
+    expected:
+      semantic_validation: valid
+      requirement_consolidation_required: false
+
+  - id: TV-CAT-386
+    title: Different identifiers do not establish requirement independence
+    rule_ids:
+      - VAL-CRT-011
+      - VAL-SCR-004
+    kind: semantic-duplication-review
+    input:
+      criterion_identifiers_distinct: true
+      assessed_outcomes_equivalent: true
+      applicability_scopes_equivalent: true
+      assessment_contributions_duplicated: true
+    expected:
+      semantic_validation: invalid
+      error_category: duplicate-assessment-requirement
+
+  - id: TV-CAT-387
+    title: Different wording does not justify duplicate assessment contribution
+    rule_ids:
+      - VAL-CRT-011
+    kind: semantic-duplication-review
+    input:
+      requirement_wording_differs: true
+      underlying_assessed_property_identical: true
+      applicability_scopes_equivalent: true
+      independent_assessment_outcome_absent: true
+      duplicate_scoring_contribution: true
+    expected:
+      semantic_validation: invalid
+
+  - id: TV-CAT-388
+    title: Shared evidence may support independent requirements
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+      - VAL-CRT-028
+    kind: requirement-independence-review
+    input:
+      shared_evidence_present: true
+      independently_assessable_properties_present: true
+      evidence_relevant_to_each_property: true
+      duplicate_scoring_contribution: false
+    expected:
+      semantic_validation: valid
+      shared_evidence_permitted: true
+
+  - id: TV-CAT-389
+    title: Different external references do not justify duplicate requirements
+    rule_ids:
+      - VAL-CRT-011
+    kind: semantic-duplication-review
+    input:
+      external_reference_sources_differ: true
+      assessed_outcomes_equivalent: true
+      applicability_scopes_equivalent: true
+      distinct_normative_obligation_absent: true
+      duplicate_assessment_contribution: true
+    expected:
+      semantic_validation: invalid
+      independent_reference_count_credit_permitted: false
+
+  - id: TV-CAT-390
+    title: Overlapping requirements require explicit boundary review
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: semantic-overlap-review
+    input:
+      requirement_overlap_detected: true
+      independent_outcomes_not_yet_established: true
+      confirmed_duplicate_contribution_present: false
+    expected:
+      semantic_validation: incomplete
+      automatic_duplication_finding: false
+      semantic_review_required: true
+
+  - id: TV-CAT-391
+    title: Distinct trust boundaries may justify separate requirements
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: requirement-independence-review
+    input:
+      related_security_outcomes: true
+      independently_enforceable_trust_boundaries: true
+      independent_failure_consequences: true
+      distinct_assessment_requirements_established: true
+    expected:
+      semantic_validation: valid
+      separate_requirements_permitted: true
+
+  - id: TV-CAT-392
+    title: Semantic similarity detection is not conclusive duplication evidence
+    rule_ids:
+      - VAL-CRT-011
+    kind: semantic-duplication-review
+    input:
+      automated_similarity_alert_present: true
+      requirement_semantics_not_reviewed: true
+      applicability_scopes_not_compared: true
+      duplicate_contribution_not_established: true
+    expected:
+      semantic_validation: incomplete
+      confirmed_duplication_finding: false
+
+  # ============================================================
+  # Assessment classification and dimension boundaries
+  # ============================================================
+
+  - id: TV-CAT-393
+    title: Capability and Quality may assess distinct properties of one feature
+    rule_ids:
+      - VAL-CRT-003
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: dimension-consistency-review
+    input:
+      capability_requirement: access-renewal-availability
+      quality_requirement: access-renewal-integrity
+      independently_assessable_outcomes: true
+      duplicate_assessment_contribution: false
+    expected:
+      semantic_validation: valid
+      separate_dimension_contributions_permitted: true
+
+  - id: TV-CAT-394
+    title: Security-defined capability must preserve intrinsic security properties
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-014
+      - VAL-CRT-022
+    kind: dimension-consistency-review
+    input:
+      capability_claim: phishing-resistant-authentication
+      full_capability_anchor_requires_phishing_resistance: false
+      mechanism_presence_alone_satisfies_full_anchor: true
+    expected:
+      semantic_validation: invalid
+      error_category: intrinsic-capability-property-omitted
+
+  - id: TV-CAT-395
+    title: Missing optional capability must not automatically create Quality failure
+    rule_ids:
+      - VAL-SCR-005
+      - VAL-SCR-006
+    kind: dimension-consistency-review
+    input:
+      optional_capability_implemented: false
+      capability_absence_established: true
+      implementation_specific_quality_requirement_applicable: false
+      independent_baseline_security_requirement_present: false
+      automatic_quality_zero_assigned: true
+    expected:
+      semantic_validation: invalid
+      automatic_quality_penalty_permitted: false
+
+  - id: TV-CAT-396
+    title: Experience requirement must assess a distinct interaction outcome
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: dimension-consistency-review
+    input:
+      quality_requirement: secure-configuration-enforcement
+      experience_requirement: secure-configuration-usability
+      distinct_assessment_outcomes_established: true
+      shared_configuration_evidence_present: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-397
+    title: Product Assessment must not duplicate domain-specific requirement
+    rule_ids:
+      - VAL-CRT-003
+      - VAL-CRT-011
+      - VAL-SCR-004
+    kind: assessment-boundary-review
+    input:
+      technical_criterion_assesses_token_validation_correctness: true
+      product_criterion_assesses_identical_token_validation_correctness: true
+      separate_product_wide_property_absent: true
+      both_requirements_contribute_to_overall_score: true
+    expected:
+      semantic_validation: invalid
+      error_category: product-technical-assessment-duplication
+
+  - id: TV-CAT-398
+    title: Product assurance may assess verification governance independently
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: assessment-boundary-review
+    input:
+      technical_criterion_assesses_authentication_correctness: true
+      product_criterion_assesses_verification_governance: true
+      independent_product_wide_outcome_established: true
+      test_results_may_support_both_requirements: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-399
+    title: Cross-domain classification must not create additional primary score
+    rule_ids:
+      - VAL-CRT-003
+      - VAL-SCR-004
+      - VAL-SCR-009
+    kind: assessment-boundary-review
+    input:
+      primary_domain: STM
+      cross_domains:
+        - ATH
+        - INF
+      primary_score_contribution_count: 3
+    expected:
+      semantic_validation: invalid
+      permitted_primary_score_contribution_count: 1
+
+  - id: TV-CAT-400
+    title: Related domains may assess independent lifecycle guarantees
+    rule_ids:
+      - VAL-CRT-003
+      - VAL-CRT-009
+      - VAL-CRT-011
+    kind: assessment-boundary-review
+    input:
+      identity_requirement: account-deactivation-integrity
+      session_requirement: access-invalidation-after-account-deactivation
+      distinct_assessed_outcomes_established: true
+      primary_classifications_appropriate: true
+    expected:
+      semantic_validation: valid
+      shared_lifecycle_operation_permitted: true
+
+  # ============================================================
+  # Technology neutrality and product independence
+  # ============================================================
+
+  - id: TV-CAT-401
+    title: General access validation requirement must remain mechanism-neutral
+    rule_ids:
+      - VAL-CRT-014
+      - VAL-CRT-016
+    kind: technology-neutrality-review
+    input:
+      assessed_outcome: access-validity-enforcement
+      equivalent_stateful_approach_permitted: true
+      equivalent_stateless_approach_permitted: true
+      equivalent_selective_stateful_approach_permitted: true
+      same_security_properties_required: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-402
+    title: Token format preference requires requirement-based justification
+    rule_ids:
+      - VAL-CRT-014
+      - VAL-CRT-015
+      - VAL-CRT-016
+    kind: technology-neutrality-review
+    input:
+      general_access_validation_requirement: true
+      specific_token_format_mandatory: true
+      equivalent_alternative_format_available: true
+      normative_or_interoperability_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-token-format-preference
+
+  - id: TV-CAT-403
+    title: Persistence technology must not determine transaction integrity score
+    rule_ids:
+      - VAL-CRT-014
+      - VAL-CRT-016
+    kind: technology-neutrality-review
+    input:
+      assessed_outcome: atomic-security-state-transition
+      specific_database_engine_required: true
+      equivalent_atomicity_guarantees_available_elsewhere: true
+      technology_specific_requirement_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-persistence-preference
+
+  - id: TV-CAT-404
+    title: Applicable normative protocol requirements may be mechanism-specific
+    rule_ids:
+      - VAL-CRT-015
+      - VAL-CRT-017
+    kind: technology-neutrality-review
+    input:
+      requirement_mechanism_specific: true
+      applicable_protocol_role_established: true
+      normative_requirement_verified: true
+      requirement_scope_limited_to_applicable_conformance_context: true
+    expected:
+      semantic_validation: valid
+      unjustified_mechanism_preference: false
+
+  - id: TV-CAT-405
+    title: Product-specific architecture must not define general assessment baseline
+    rule_ids:
+      - VAL-CRT-014
+      - VAL-CRT-018
+    kind: product-neutrality-review
+    input:
+      criterion_requires_named_product_architecture: true
+      general_security_outcome_can_be_achieved_without_architecture: true
+      independent_requirement_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: product-specific-assessment-bias
+
+  - id: TV-CAT-406
+    title: Product popularity must not substitute for assessed quality
+    rule_ids:
+      - VAL-CRT-018
+      - VAL-CRT-025
+    kind: product-neutrality-review
+    input:
+      quality_anchor_based_on_repository_popularity: true
+      assessed_quality_property_not_demonstrated: true
+    expected:
+      semantic_validation: invalid
+      popularity_based_quality_credit_permitted: false
+
+  - id: TV-CAT-407
+    title: Source availability must not independently determine product quality
+    rule_ids:
+      - VAL-CRT-018
+      - VAL-CRT-028
+      - VAL-CRT-030
+    kind: evidence-neutrality-review
+    input:
+      equivalent_behavioral_evidence_available: true
+      behavioral_evidence_satisfies_required_property: true
+      lower_quality_score_required_solely_for_closed_source_delivery: true
+      source_specific_requirement_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      source_availability_based_penalty_permitted: false
+
+  - id: TV-CAT-408
+    title: Architecture-specific risks may justify conditional requirements
+    rule_ids:
+      - VAL-CRT-014
+      - VAL-CRT-015
+      - VAL-CRT-016
+    kind: technology-neutrality-review
+    input:
+      architecture_specific_threat_established: true
+      requirement_targets_distinct_security_property: true
+      applicability_limited_to_relevant_architecture: true
+      equivalent_mitigations_permitted: true
+    expected:
+      semantic_validation: valid
+      architecture_specific_requirement_permitted: true
+
+  # ============================================================
+  # Applicability coherence and requirement contradictions
+  # ============================================================
+
+  - id: TV-CAT-409
+    title: Mutually exclusive requirements may coexist in distinct scopes
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-015
+    kind: requirement-coherence-review
+    input:
+      requirement_outcomes_mutually_exclusive: true
+      applicability_scopes_mutually_exclusive: true
+      scope_separation_established: true
+    expected:
+      semantic_validation: valid
+      requirement_contradiction_established: false
+
+  - id: TV-CAT-410
+    title: Contradictory mandatory outcomes cannot govern identical scope
+    rule_ids:
+      - VAL-CAT-006
+    kind: requirement-coherence-review
+    input:
+      first_requirement_mandates_outcome: true
+      second_requirement_prohibits_same_outcome: true
+      applicability_scopes_identical: true
+      governing_exception_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: contradictory-assessment-requirements
+
+  - id: TV-CAT-411
+    title: Conditional normative requirement must preserve its activation condition
+    rule_ids:
+      - VAL-CRT-015
+      - VAL-CRT-017
+    kind: applicability-coherence-review
+    input:
+      external_requirement_conditional: true
+      criterion_applies_universally: true
+      broader_requirement_independent_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-applicability-expansion
+
+  - id: TV-CAT-412
+    title: Applicable baseline requirement cannot depend on control presence
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-014
+    kind: applicability-coherence-review
+    input:
+      baseline_security_requirement_applies_to_responsibility: true
+      criterion_applies_only_when_mitigation_implemented: true
+      absent_mitigation_excludes_required_security_assessment: true
+    expected:
+      semantic_validation: invalid
+      error_category: baseline-security-applicability-gap
+
+  - id: TV-CAT-413
+    title: Delegated responsibility requires coherent assessment boundaries
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-009
+    kind: responsibility-coherence-review
+    input:
+      responsibility_delegated_to_external_component: true
+      integration_responsibility_retained_by_product: true
+      external_component_behavior_distinguished: true
+      integration_boundary_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-414
+    title: Delegation must not remove retained security responsibilities
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-009
+    kind: responsibility-coherence-review
+    input:
+      security_operation_delegated: true
+      product_retains_trust_boundary_responsibility: true
+      all_related_product_requirements_excluded: true
+      retained_responsibility_unassessed: true
+    expected:
+      semantic_validation: invalid
+      error_category: retained-responsibility-gap
+
+  - id: TV-CAT-415
+    title: Unknown applicability overlap requires further review
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-011
+    kind: applicability-coherence-review
+    input:
+      potentially_conflicting_requirements_present: true
+      applicability_scope_overlap_undetermined: true
+      confirmed_contradiction_present: false
+    expected:
+      semantic_validation: incomplete
+      automatic_contradiction_finding: false
+
+  - id: TV-CAT-416
+    title: Applicability boundaries must remain consistent across catalogs
+    rule_ids:
+      - VAL-CAT-006
+    kind: applicability-coherence-review
+    input:
+      governing_responsibility_definition_shared: true
+      first_catalog_interpretation_matches_definition: true
+      second_catalog_interpretation_contradicts_definition: true
+      authorized_contextual_distinction_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: inconsistent-responsibility-interpretation
+
+  # ============================================================
+  # Security responsibility and lifecycle coverage
+  # ============================================================
+
+  - id: TV-CAT-417
+    title: Required security property must have an identifiable assessment owner
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-003
+    kind: security-coverage-review
+    input:
+      security_property_required_by_declared_release_scope: true
+      primary_assessment_requirement_present: true
+      responsibility_boundary_defined: true
+      related_domain_dependencies_traceable: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-418
+    title: Domain boundaries must not leave mandatory security property unassessed
+    rule_ids:
+      - VAL-CAT-006
+    kind: security-coverage-review
+    input:
+      security_property_required_by_declared_release_scope: true
+      first_domain_excludes_property_as_external: true
+      second_domain_excludes_same_property_as_external: true
+      no_assessment_owner_present: true
+      catalog_inventory_complete: true
+    expected:
+      semantic_validation: invalid
+      error_category: cross-domain-security-coverage-gap
+
+  - id: TV-CAT-419
+    title: Lifecycle coverage must distinguish independent security outcomes
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-010
+    kind: lifecycle-coverage-review
+    input:
+      required_lifecycle_outcomes:
+        - access-establishment
+        - access-validation
+        - access-invalidation
+      independently_assessable_outcomes: true
+      each_required_outcome_adequately_represented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-420
+    title: Security-sensitive lifecycle interaction requires appropriate coverage
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-028
+    kind: lifecycle-coverage-review
+    input:
+      governing_requirement_includes_concurrent_invalidation_and_renewal: true
+      individual_operations_assessed: true
+      required_interaction_property_not_assessed: true
+      equivalent_coverage_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: lifecycle-interaction-coverage-gap
+
+  - id: TV-CAT-421
+    title: Failure and recovery guarantees must remain distinguishable
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-010
+    kind: lifecycle-coverage-review
+    input:
+      required_properties:
+        - safe-operation-during-failure
+        - security-state-integrity-after-recovery
+      independently_assessable_outcomes: true
+      both_properties_adequately_represented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-422
+    title: Recovery requirements must not contradict mandatory invalidation guarantees
+    rule_ids:
+      - VAL-CAT-006
+    kind: lifecycle-coverage-review
+    input:
+      recovery_requirement_permits_unconditional_state_restoration: true
+      restored_state_may_resurrect_invalidated_access: true
+      governing_invalidation_requirement_prohibits_resurrection: true
+      reconciliation_or_equivalent_protection_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: conflicting-security-lifecycle-guarantees
+
+  - id: TV-CAT-423
+    title: Security Gate must not be weakened through catalog interpretation
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-SCR-010
+    kind: security-consistency-review
+    input:
+      governing_gate_failure_condition_defined: true
+      criterion_catalog_excludes_required_failure_condition: true
+      exclusion_not_authorized_by_governing_gate: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-gate-weakening
+
+  - id: TV-CAT-424
+    title: Catalog security coverage does not establish product security
+    rule_ids:
+      - VAL-CAT-006
+    kind: semantic-validation-boundary
+    input:
+      declared_security_requirement_inventory_complete: true
+      catalog_semantic_validation: valid
+      product_behavior_not_evaluated: true
+    expected:
+      automatic_product_security_assurance: false
+      automatic_security_gate_passage: false
+
+  # ============================================================
+  # Scoring integrity and assessment influence
+  # ============================================================
+
+  - id: TV-CAT-425
+    title: Artificial requirement fragmentation must not increase influence
+    rule_ids:
+      - VAL-CRT-012
+      - VAL-SCR-004
+    kind: scoring-integrity-review
+    input:
+      original_requirement_count: 1
+      successor_requirement_count: 5
+      independently_assessable_outcome_count: 1
+      effective_assessment_influence_increased: true
+      independent_requirement_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-scoring-fragmentation
+
+  - id: TV-CAT-426
+    title: Independent requirement expansion may change effective weights
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-012
+      - VAL-SCR-003
+    kind: scoring-integrity-review
+    input:
+      new_independent_requirements_added: true
+      semantic_duplication_absent: true
+      governing_weighting_method_preserved: true
+      effective_weight_impact_review_completed: true
+      catalog_evolution_approved: true
+    expected:
+      semantic_validation: valid
+      identical_effective_weights_required: false
+
+  - id: TV-CAT-427
+    title: Consolidation must not conceal independent requirement failures
+    rule_ids:
+      - VAL-CRT-010
+    kind: scoring-integrity-review
+    input:
+      independent_security_requirements_consolidated: true
+      consolidated_anchor_allows_unrelated_success_to_mask_failure: true
+      distinct_failure_outcomes_no_longer_reportable: true
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-requirement-consolidation
+
+  - id: TV-CAT-428
+    title: Mechanism count must not inflate equivalent outcome contribution
+    rule_ids:
+      - VAL-CRT-011
+      - VAL-CRT-016
+      - VAL-CRT-025
+    kind: scoring-integrity-review
+    input:
+      supported_mechanism_count: 4
+      independently_assessed_outcome_count: 1
+      mechanisms_establish_equivalent_required_outcome: true
+      additional_distinct_capability_absent: true
+      score_increases_solely_with_mechanism_count: true
+    expected:
+      semantic_validation: invalid
+      mechanism_count_bonus_permitted: false
+
+  - id: TV-CAT-429
+    title: Distinct interoperability outcomes may receive separate Capability credit
+    rule_ids:
+      - VAL-CRT-009
+      - VAL-CRT-011
+      - VAL-CRT-015
+    kind: scoring-integrity-review
+    input:
+      multiple_protocols_supported: true
+      distinct_interoperability_requirements_defined: true
+      each_requirement_independently_assessable: true
+      equivalent_security_property_not_scored_repeatedly: true
+    expected:
+      semantic_validation: valid
+      separate_capability_contributions_permitted: true
+
+  - id: TV-CAT-430
+    title: Emerging criteria must not silently increase baseline score
+    rule_ids:
+      - VAL-SCR-008
+    kind: scoring-integrity-review
+    input:
+      criterion_maturity: emerging
+      criterion_assigned_to_future_readiness: true
+      same_criterion_contributes_to_baseline_overall_score: true
+      governing_scoring_policy_prohibits_contribution: true
+    expected:
+      semantic_validation: invalid
+      error_category: emerging-baseline-scoring-contamination
+
+  - id: TV-CAT-431
+    title: Cross-domain views must preserve primary scoring boundaries
+    rule_ids:
+      - VAL-SCR-004
+      - VAL-SCR-009
+    kind: scoring-integrity-review
+    input:
+      criterion_included_in_primary_aggregate: true
+      criterion_included_in_security_view: true
+      criterion_included_in_zero_trust_view: true
+      view_results_do_not_add_overall_weight: true
+    expected:
+      semantic_validation: valid
+      primary_score_contribution_count: 1
+
+  - id: TV-CAT-432
+    title: Scenario suitability must not create independent overall score bonus
+    rule_ids:
+      - VAL-SCR-011
+    kind: scoring-integrity-review
+    input:
+      scenario_suitability_established: true
+      underlying_criteria_already_scored: true
+      additional_overall_score_bonus_assigned: true
+    expected:
+      semantic_validation: invalid
+      error_category: duplicate-scenario-scoring-contribution
+
+  # ============================================================
+  # Evidence consistency and assessment fairness
+  # ============================================================
+
+  - id: TV-CAT-433
+    title: Equivalent requirements must use coherent evidence thresholds
+    rule_ids:
+      - VAL-CRT-026
+      - VAL-CRT-028
+      - VAL-CRT-030
+    kind: evidence-consistency-review
+    input:
+      equivalent_assessed_properties: true
+      equivalent_assessment_scope: true
+      equivalent_security_assurance_required: true
+      minimum_evidence_thresholds_consistent: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-434
+    title: Evidence threshold differences require property-based justification
+    rule_ids:
+      - VAL-CRT-018
+      - VAL-CRT-028
+      - VAL-CRT-030
+    kind: evidence-consistency-review
+    input:
+      equivalent_required_properties: true
+      equivalent_threat_and_assurance_context: true
+      one_product_class_requires_stronger_evidence: true
+      requirement_based_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-evidence-threshold-asymmetry
+
+  - id: TV-CAT-435
+    title: Higher assurance context may justify stronger evidence requirements
+    rule_ids:
+      - VAL-CRT-026
+      - VAL-CRT-028
+    kind: evidence-consistency-review
+    input:
+      related_assessed_properties: true
+      assurance_requirements_materially_differ: true
+      stronger_evidence_relevant_to_higher_assurance_property: true
+      applicability_boundaries_explicit: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-436
+    title: Review depth must not change minimum evidence sufficiency
+    rule_ids:
+      - VAL-CRT-031
+    kind: evidence-consistency-review
+    input:
+      criterion_revision_identical: true
+      applicable_assessment_scope_identical: true
+      quick_review_uses_weaker_minimum_evidence_threshold: true
+      comprehensive_review_uses_governing_threshold: true
+    expected:
+      semantic_validation: invalid
+      error_category: review-depth-evidence-threshold-weakening
+
+  - id: TV-CAT-437
+    title: Alternative evidence paths may use different verification methods
+    rule_ids:
+      - VAL-CRT-028
+      - VAL-CRT-030
+    kind: evidence-consistency-review
+    input:
+      verification_methods_differ: true
+      required_property_identical: true
+      evidence_scope_equivalent: true
+      evidence_sufficiency_equivalent: true
+    expected:
+      semantic_validation: valid
+      identical_verification_methods_required: false
+
+  - id: TV-CAT-438
+    title: Documentation presence must not substitute for required behavioral evidence
+    rule_ids:
+      - VAL-CRT-028
+      - VAL-CRT-029
+    kind: evidence-consistency-review
+    input:
+      criterion_assesses_security_enforcement_behavior: true
+      documentation_describes_expected_behavior: true
+      actual_enforcement_not_established: true
+      catalog_permits_full_satisfaction_from_documentation_alone: true
+    expected:
+      semantic_validation: invalid
+      error_category: unsupported-behavioral-assurance
+
+  - id: TV-CAT-439
+    title: Evidence uncertainty must remain independent of satisfaction anchors
+    rule_ids:
+      - VAL-CRT-023
+      - VAL-SCR-005
+    kind: evidence-consistency-review
+    input:
+      insufficient_evidence_present: true
+      actual_requirement_non_satisfaction_not_established: true
+      catalog_requires_zero_score_for_missing_evidence: true
+    expected:
+      semantic_validation: invalid
+      automatic_zero_assignment_permitted: false
+
+  - id: TV-CAT-440
+    title: Evidence collection must preserve authorization boundaries
+    rule_ids:
+      - VAL-CRT-032
+    kind: evidence-consistency-review
+    input:
+      mandatory_verification_instructions_require_unauthorized_testing: true
+      authorized_alternative_or_scope_restriction_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: unauthorized-verification-requirement
+
+  # ============================================================
+  # Semantic governance and validation boundaries
+  # ============================================================
+
+  - id: TV-CAT-441
+    title: Machine-readable requirements must agree with governing specification
+    rule_ids:
+      - VAL-CAT-006
+    kind: normative-consistency-review
+    input:
+      machine_readable_definition_valid: true
+      governing_specification_requirement_identified: true
+      requirement_semantics_consistent: true
+      authorized_version_context_matches: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-442
+    title: Conflicting authoritative definitions must not be silently selected
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CAT-009
+    kind: normative-consistency-review
+    input:
+      competing_authoritative_definitions_present: true
+      definition_semantics_conflict: true
+      governing_version_or_authority_resolution_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: conflicting-normative-authority
+      arbitrary_definition_selection_permitted: false
+
+  - id: TV-CAT-443
+    title: Semantic validation must preserve independence from product results
+    rule_ids:
+      - VAL-CRT-018
+    kind: semantic-governance-review
+    input:
+      criterion_changed_after_product_assessment: true
+      change_intended_to_improve_named_product_score: true
+      independent_requirement_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: product-outcome-driven-standard-manipulation
+
+  - id: TV-CAT-444
+    title: Product review may reveal legitimate standard improvement
+    rule_ids:
+      - VAL-CRT-014
+      - VAL-CRT-018
+    kind: semantic-governance-review
+    input:
+      product_review_revealed_missing_general_requirement: true
+      requirement_independently_justified: true
+      technology_neutral_definition_established: true
+      applicability_and_scoring_impact_review_completed: true
+      governing_evolution_process_followed: true
+    expected:
+      semantic_validation: valid
+      product_origin_automatically_invalidates_requirement: false
+
+  - id: TV-CAT-445
+    title: Semantic review must distinguish suspicion from confirmed defect
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-011
+    kind: semantic-validation-aggregation
+    input:
+      potential_semantic_conflict_detected: true
+      required_semantic_review_incomplete: true
+      confirmed_semantic_defect_present: false
+    expected:
+      aggregate_semantic_validation: incomplete
+      confirmed_defect_claim_permitted: false
+
+  - id: TV-CAT-446
+    title: Confirmed semantic defect takes precedence over incomplete review
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-CRT-011
+    kind: semantic-validation-aggregation
+    input:
+      semantic_validation_outcomes:
+        - valid
+        - incomplete
+        - invalid
+    expected:
+      aggregate_semantic_validation: invalid
+      incomplete_findings_preserved: true
+
+  - id: TV-CAT-447
+    title: Complete semantic validation is bounded by declared catalog scope
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-PUB-003
+    kind: semantic-validation-boundary
+    input:
+      declared_catalog_scope_identified: true
+      all_applicable_mandatory_semantic_reviews_completed: true
+      all_mandatory_semantic_requirements_satisfied: true
+      additional_out_of_scope_requirements_exist: true
+    expected:
+      aggregate_semantic_validation: valid
+      exhaustive_industry_coverage_established: false
+
+  - id: TV-CAT-448
+    title: Catalog semantic validity does not establish product assessment results
+    rule_ids:
+      - VAL-CAT-006
+      - VAL-PUB-003
+    kind: semantic-validation-boundary
+    input:
+      catalog_semantic_validation: valid
+      requirement_independence_established: true
+      technology_neutrality_established: true
+      applicability_coherence_established: true
+      scoring_integrity_established: true
+      evidence_consistency_established: true
+      product_assessment_not_performed: true
+    expected:
+      catalog_semantic_validity_preserved: true
+      automatic_product_satisfaction: false
+      automatic_product_security_assurance: false
+      automatic_security_gate_passage: false
+      automatic_standards_conformance: false
+      automatic_product_certification: false
+      automatic_production_readiness: false

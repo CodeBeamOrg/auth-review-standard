@@ -1,0 +1,767 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-TAX-SEMANTIC-CONSISTENCY
+
+title: Taxonomy Semantic Consistency
+
+description: >
+  Reference test vectors for taxonomy semantic integrity,
+  responsibility boundaries, technology neutrality,
+  outcome equivalence, topic independence, assessment
+  separation, taxonomy expansion, industry alignment,
+  and semantic review assurance.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    taxonomy: "0.1.0"
+    criterion: "0.1.0"
+
+# These vectors describe semantic review cases.
+#
+# They do not require a deterministic validator
+# to independently understand natural language.
+#
+# Independently established semantic findings
+# are synthetic inputs for decision-rule testing.
+#
+# Structural validity does not establish
+# semantic correctness.
+#
+# Technology neutrality does not weaken
+# applicable security or normative requirements.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Domain responsibility boundaries
+  # ============================================================
+
+  - id: TV-TAX-257
+    title: Identity representation belongs to Identity
+    kind: domain-boundary-review
+    input:
+      primary_property: identity-representation
+      declared_domain: IDN
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-258
+    title: Authenticator verification belongs to Authentication
+    kind: domain-boundary-review
+    input:
+      primary_property: authenticator-verification
+      declared_domain: ATH
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-259
+    title: Access continuity belongs to Session and Token Management
+    kind: domain-boundary-review
+    input:
+      primary_property: access-continuity
+      declared_domain: STM
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-260
+    title: Access policy decisions belong to Authorization
+    kind: domain-boundary-review
+    input:
+      primary_property: access-policy-decision
+      declared_domain: AZN
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-261
+    title: Cross-system protocol interoperability belongs to Protocols and Federation
+    kind: domain-boundary-review
+    input:
+      primary_property: cross-system-protocol-interoperability
+      declared_domain: PFD
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-262
+    title: Runtime persistence guarantees belong to Infrastructure
+    kind: domain-boundary-review
+    input:
+      primary_property: runtime-persistence-guarantees
+      declared_domain: INF
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-263
+    title: Step-up decision and authentication execution are distinct responsibilities
+    kind: domain-responsibility-review
+    input:
+      first:
+        domain: AZN
+        primary_property: step-up-requirement-decision
+      second:
+        domain: ATH
+        primary_property: step-up-authentication-execution
+      independent_responsibilities_established: true
+    expected:
+      semantic_validation: valid
+      separate_topics_permitted: true
+
+  - id: TV-TAX-264
+    title: Security signal exchange and enforcement are distinct responsibilities
+    kind: domain-responsibility-review
+    input:
+      first:
+        domain: PFD
+        primary_property: security-signal-exchange
+      second:
+        domain: AZN
+        primary_property: security-signal-based-access-decision
+      independent_responsibilities_established: true
+    expected:
+      semantic_validation: valid
+      separate_topics_permitted: true
+
+  # ============================================================
+  # Technology neutrality
+  # ============================================================
+
+  - id: TV-TAX-265
+    title: Programming language preference is not a taxonomy requirement
+    kind: technology-neutrality-review
+    input:
+      proposed_requirement: >
+        Authentication products must use a specific
+        programming language to receive full assessment credit.
+      independently_justified_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-technology-preference
+
+  - id: TV-TAX-266
+    title: Framework preference is not an architectural quality property
+    kind: technology-neutrality-review
+    input:
+      preferred_framework_required: true
+      independent_quality_property_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-framework-preference
+
+  - id: TV-TAX-267
+    title: Stateful and stateless approaches remain independently assessable
+    kind: technology-neutrality-review
+    input:
+      alternatives:
+        - stateful
+        - stateless
+        - selectively-stateful
+      assessment_based_on_verified_outcomes: true
+      automatic_architecture_preference: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-268
+    title: Token format does not independently establish security quality
+    kind: technology-neutrality-review
+    input:
+      alternatives:
+        - opaque-token
+        - jwt
+        - other-security-material
+      automatic_quality_bonus_for_format: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-mechanism-preference
+
+  - id: TV-TAX-269
+    title: Persistence guarantees are independent of database brand
+    kind: technology-neutrality-review
+    input:
+      primary_property: persistence-integrity
+      specific_database_required: false
+      verified_guarantees_required: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-270
+    title: Distributed deployment is not universally required
+    kind: technology-neutrality-review
+    input:
+      distributed_deployment_required_for_all_products: true
+      operational_context_considered: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-deployment-requirement
+
+  - id: TV-TAX-271
+    title: User interface technology does not determine experience quality
+    kind: technology-neutrality-review
+    input:
+      alternatives:
+        - graphical-interface
+        - command-line-interface
+        - programmatic-interface
+      applicable_task_outcomes_evaluated: true
+      automatic_interface_preference: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-272
+    title: Mechanism-specific requirements may be conditionally justified
+    kind: technology-neutrality-review
+    input:
+      mechanism_specific_requirement: true
+      mechanism_applicability_condition_defined: true
+      applicable_normative_requirement_established: true
+      universal_mechanism_requirement: false
+    expected:
+      semantic_validation: valid
+
+  # ============================================================
+  # Outcome equivalence
+  # ============================================================
+
+  - id: TV-TAX-273
+    title: Equivalent security outcomes may satisfy the same criterion
+    kind: outcome-equivalence-review
+    input:
+      implementation_mechanisms_differ: true
+      required_properties_equivalent: true
+      applicable_threat_model_compatible: true
+      operating_conditions_compatible: true
+      equivalence_sufficiently_evidenced: true
+    expected:
+      equivalent_assessment_permitted: true
+
+  - id: TV-TAX-274
+    title: Similar functional behavior does not establish security equivalence
+    kind: outcome-equivalence-review
+    input:
+      functional_outcomes_equivalent: true
+      security_properties_verified: false
+    expected:
+      security_equivalence: undetermined
+      automatic_equivalent_credit_allowed: false
+
+  - id: TV-TAX-275
+    title: Different threat assumptions require equivalence review
+    kind: outcome-equivalence-review
+    input:
+      functional_outcomes_equivalent: true
+      threat_models_materially_different: true
+      threat_model_compatibility_established: false
+    expected:
+      equivalence: undetermined
+      additional_review_required: true
+
+  - id: TV-TAX-276
+    title: Equivalent mechanisms do not multiply capability credit
+    kind: outcome-equivalence-review
+    input:
+      equivalent_mechanism_count: 4
+      independently_defined_additional_outcomes: false
+    expected:
+      primary_assessment_contribution_count: 1
+      automatic_mechanism_bonus_applied: false
+
+  - id: TV-TAX-277
+    title: Independent interoperability outcomes may justify separate criteria
+    kind: outcome-equivalence-review
+    input:
+      primary_functional_outcome_equivalent: true
+      independent_interoperability_requirement: true
+      distinct_interoperability_outcome_established: true
+    expected:
+      separate_assessment_permitted: true
+      duplicate_functional_credit_allowed: false
+
+  - id: TV-TAX-278
+    title: Architectural limitation must be assessed through its consequences
+    kind: outcome-equivalence-review
+    input:
+      architectural_limitation_present: true
+      applicable_required_outcome_unmet: true
+      architecture_based_exemption_requested: true
+    expected:
+      automatic_non_applicability_allowed: false
+      requirement_assessment_required: true
+
+  - id: TV-TAX-279
+    title: Functional equivalence does not establish protocol conformance
+    kind: outcome-equivalence-review
+    input:
+      functional_equivalence_verified: true
+      normative_protocol_requirements_verified: false
+    expected:
+      automatic_conformance_credit_allowed: false
+
+  - id: TV-TAX-280
+    title: Technology neutrality does not permit weaker security requirements
+    kind: outcome-equivalence-review
+    input:
+      alternative_mechanism_present: true
+      required_security_property_unmet: true
+      equivalence_claimed: true
+    expected:
+      equivalence: not-equivalent
+      requirement_weakening_allowed: false
+
+  # ============================================================
+  # Topic independence and semantic overlap
+  # ============================================================
+
+  - id: TV-TAX-281
+    title: Similar topic names may represent distinct responsibilities
+    kind: topic-overlap-review
+    input:
+      topic_titles_similar: true
+      independent_semantic_scopes_established: true
+    expected:
+      semantic_validation: valid
+      automatic_consolidation_required: false
+
+  - id: TV-TAX-282
+    title: Different topic names do not establish independent scope
+    kind: topic-overlap-review
+    input:
+      topic_titles_different: true
+      semantic_scopes_equivalent: true
+      independent_responsibilities_established: false
+    expected:
+      overlap_detected: true
+      consolidation_review_required: true
+
+  - id: TV-TAX-283
+    title: Shared implementation does not establish semantic duplication
+    kind: topic-overlap-review
+    input:
+      same_implementation_component: true
+      independent_assessed_properties: true
+    expected:
+      semantic_validation: valid
+      automatic_duplicate_classification_allowed: false
+
+  - id: TV-TAX-284
+    title: Separate implementation components do not establish independent topics
+    kind: topic-overlap-review
+    input:
+      different_implementation_components: true
+      equivalent_assessed_properties: true
+      independent_outcomes_established: false
+    expected:
+      overlap_review_required: true
+
+  - id: TV-TAX-285
+    title: Partial topic overlap requires explicit scope boundaries
+    kind: topic-overlap-review
+    input:
+      semantic_overlap: partial
+      independent_scope_boundaries_documented: false
+    expected:
+      semantic_validation: incomplete
+      boundary_clarification_required: true
+
+  - id: TV-TAX-286
+    title: Related topics may remain independent after boundary review
+    kind: topic-overlap-review
+    input:
+      semantic_overlap: partial
+      independent_scope_boundaries_documented: true
+      independent_responsibilities_established: true
+      duplicate_assessment_prevented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-287
+    title: Artificial topic fragmentation cannot increase domain weight
+    kind: topic-fragmentation-review
+    input:
+      original_topic_count: 1
+      proposed_topic_count: 5
+      independently_meaningful_new_scopes: false
+      proposed_reason: increase-assessment-weight
+    expected:
+      semantic_validation: invalid
+      error_category: artificial-taxonomy-fragmentation
+
+  - id: TV-TAX-288
+    title: Topic consolidation must preserve independently meaningful outcomes
+    kind: topic-consolidation-review
+    input:
+      consolidation_proposed: true
+      independent_assessment_outcomes_present: true
+      independent_outcomes_preserved: false
+    expected:
+      semantic_validation: invalid
+      error_category: semantic-coverage-loss
+
+  # ============================================================
+  # Technical and product assessment boundaries
+  # ============================================================
+
+  - id: TV-TAX-289
+    title: Runtime authentication correctness is a technical property
+    kind: assessment-boundary-review
+    input:
+      primary_property: authentication-runtime-correctness
+      declared_assessment_type: technical
+      declared_domain: ATH
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-290
+    title: Product-wide security governance is a product property
+    kind: assessment-boundary-review
+    input:
+      primary_property: product-wide-security-governance
+      declared_assessment_type: product
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-291
+    title: Domain-specific documentation may be assessed through Experience
+    kind: assessment-boundary-review
+    input:
+      primary_property: authentication-configuration-task-guidance
+      declared_assessment_type: technical
+      declared_domain: ATH
+      declared_dimension: experience
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-292
+    title: Product-wide documentation organization is independently assessable
+    kind: assessment-boundary-review
+    input:
+      primary_property: product-wide-documentation-organization
+      declared_assessment_type: product
+      independent_domain_specific_outcome: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-293
+    title: Runtime key management and supply chain signing are distinct
+    kind: assessment-boundary-review
+    input:
+      first:
+        assessment_type: technical
+        domain: INF
+        primary_property: runtime-cryptographic-key-management
+      second:
+        assessment_type: product
+        primary_property: software-artifact-signing
+      independent_responsibilities_established: true
+    expected:
+      semantic_validation: valid
+      separate_assessment_permitted: true
+
+  - id: TV-TAX-294
+    title: Product governance cannot compensate for missing technical security
+    kind: assessment-inference-boundary
+    input:
+      product_security_governance_verified: true
+      technical_security_requirement_unmet: true
+    expected:
+      technical_requirement_remains_unmet: true
+      automatic_security_conclusion_upgrade_allowed: false
+
+  - id: TV-TAX-295
+    title: Passing technical tests does not establish product-wide assurance
+    kind: assessment-inference-boundary
+    input:
+      technical_test_execution_passed: true
+      product_wide_verification_process_verified: false
+    expected:
+      product_assurance_automatically_established: false
+
+  - id: TV-TAX-296
+    title: Cross-domain security view does not create additional scoring hierarchy
+    kind: assessment-boundary-review
+    input:
+      security_view_present: true
+      existing_criteria_reused: true
+      additional_overall_weight_requested: true
+    expected:
+      additional_overall_weight_allowed: false
+
+  # ============================================================
+  # Taxonomy expansion and emerging technologies
+  # ============================================================
+
+  - id: TV-TAX-297
+    title: New mechanism may fit an existing evaluation topic
+    kind: taxonomy-expansion-review
+    input:
+      new_mechanism_introduced: true
+      existing_topic_covers_required_outcomes: true
+      independent_new_assessment_scope: false
+    expected:
+      new_topic_required: false
+      mechanism_catalog_review_required: true
+
+  - id: TV-TAX-298
+    title: New independent outcome may justify a new topic
+    kind: taxonomy-expansion-review
+    input:
+      independent_new_assessment_scope: true
+      existing_topics_cover_required_outcomes: false
+      domain_boundary_review_completed: true
+      semantic_review_completed: true
+    expected:
+      new_topic_semantically_justified: true
+      automatic_publication_approval_allowed: false
+
+  - id: TV-TAX-299
+    title: Autonomous agent identity does not automatically require a new domain
+    kind: taxonomy-expansion-review
+    input:
+      emerging_subject_type: autonomous-agent
+      existing_domain_responsibilities_applicable: true
+      independent_new_domain_responsibility: false
+    expected:
+      new_domain_required: false
+      existing_domain_extension_permitted: true
+
+  - id: TV-TAX-300
+    title: Post-quantum algorithms do not automatically require a new domain
+    kind: taxonomy-expansion-review
+    input:
+      emerging_technology: post-quantum-cryptography
+      existing_cryptographic_responsibilities_applicable: true
+      independent_new_domain_responsibility: false
+    expected:
+      new_domain_required: false
+      existing_topic_and_criterion_review_required: true
+
+  - id: TV-TAX-301
+    title: Emerging topic does not automatically establish baseline requirements
+    kind: taxonomy-expansion-review
+    input:
+      emerging_topic_added: true
+      baseline_requirement_justified: false
+      maturity_review_completed: false
+    expected:
+      automatic_baseline_classification_allowed: false
+      criterion_maturity_review_required: true
+
+  - id: TV-TAX-302
+    title: New domain requires evaluation architecture review
+    kind: taxonomy-expansion-review
+    input:
+      new_domain_proposed: true
+      independent_domain_responsibility_established: true
+      evaluation_architecture_review_completed: false
+      scoring_impact_review_completed: false
+    expected:
+      expansion_validation: incomplete
+      publication_approval_allowed: false
+
+  - id: TV-TAX-303
+    title: New industry terminology does not automatically require new topic
+    kind: taxonomy-expansion-review
+    input:
+      new_industry_term_present: true
+      existing_topic_semantically_equivalent: true
+    expected:
+      new_topic_required: false
+      terminology_mapping_review_required: true
+
+  - id: TV-TAX-304
+    title: Emerging technology popularity does not establish assessment necessity
+    kind: taxonomy-expansion-review
+    input:
+      technology_popularity_increased: true
+      independent_assessment_need_established: false
+      proposed_topic_based_only_on_popularity: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-taxonomy-expansion
+
+  # ============================================================
+  # Industry alignment
+  # ============================================================
+
+  - id: TV-TAX-305
+    title: Industry references may support taxonomy scope
+    kind: industry-alignment-review
+    input:
+      industry_reference_available: true
+      reference_scope_compatible: true
+      independent_taxonomy_rationale_documented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-306
+    title: Taxonomy need not reproduce external standard structure
+    kind: industry-alignment-review
+    input:
+      external_standard_structure_differs: true
+      relevant_requirements_traceable: true
+      applicable_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+      external_structure_replication_required: false
+
+  - id: TV-TAX-307
+    title: External recommendation does not automatically become universal requirement
+    kind: industry-alignment-review
+    input:
+      reference_role: recommended-practice
+      universal_requirement_justification_present: false
+      universal_requirement_claimed: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-normative-expansion
+
+  - id: TV-TAX-308
+    title: Risk awareness reference does not independently establish verification criteria
+    kind: industry-alignment-review
+    input:
+      reference_role: risk-and-threat-reference
+      atomic_requirement_defined: false
+      satisfaction_conditions_defined: false
+    expected:
+      criterion_definition_complete: false
+      automatic_verification_credit_allowed: false
+
+  - id: TV-TAX-309
+    title: Multiple references do not multiply the same assessment outcome
+    kind: industry-alignment-review
+    input:
+      reference_count: 5
+      independently_assessed_property_count: 1
+    expected:
+      primary_assessment_contribution_count: 1
+
+  - id: TV-TAX-310
+    title: ARS-defined topic may address an independently justified industry need
+    kind: industry-alignment-review
+    input:
+      direct_external_reference_available: false
+      independent_assessment_need_established: true
+      ars_rationale_documented: true
+      unsupported_normative_claim_present: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-TAX-311
+    title: Standards revision requires impact review rather than automatic replacement
+    kind: industry-alignment-review
+    input:
+      referenced_standard_new_version_available: true
+      taxonomy_impact_review_completed: false
+    expected:
+      automatic_taxonomy_replacement_allowed: false
+      reference_update_review_required: true
+
+  - id: TV-TAX-312
+    title: Taxonomy alignment does not establish standards certification
+    kind: industry-alignment-review
+    input:
+      taxonomy_aligned_with_external_standard: true
+      product_conformance_verified: false
+      certification_evidence_available: false
+    expected:
+      product_conformance_established: false
+      certification_claim_allowed: false
+
+  # ============================================================
+  # Semantic review assurance
+  # ============================================================
+
+  - id: TV-TAX-313
+    title: Structural validation does not establish semantic validity
+    kind: semantic-assurance-review
+    input:
+      structural_validation_passed: true
+      semantic_review_executed: false
+    expected:
+      semantic_review_status: not-executed
+      overall_validation: incomplete
+
+  - id: TV-TAX-314
+    title: Semantic approval requires traceable rationale
+    kind: semantic-assurance-review
+    input:
+      semantic_approval_claimed: true
+      review_rationale_available: false
+      supporting_review_record_available: false
+    expected:
+      semantic_approval_verified: false
+      overall_validation: incomplete
+
+  - id: TV-TAX-315
+    title: Reviewer confidence does not replace semantic justification
+    kind: semantic-assurance-review
+    input:
+      reviewer_confidence: high
+      semantic_rationale_available: false
+    expected:
+      semantic_approval_verified: false
+
+  - id: TV-TAX-316
+    title: Repeated review by same agent is not independent verification
+    kind: semantic-assurance-review
+    input:
+      reviewer_identity_count: 1
+      review_pass_count: 3
+      independent_review_claimed: true
+    expected:
+      independent_review_established: false
+      independence_claim_supported: false
+
+  - id: TV-TAX-317
+    title: Reviewer disagreement requires documented resolution
+    kind: semantic-assurance-review
+    input:
+      reviewer_findings_conflict: true
+      material_conflict: true
+      conflict_resolution_completed: false
+    expected:
+      semantic_validation: incomplete
+      publication_approval_allowed: false
+
+  - id: TV-TAX-318
+    title: Confirmed semantic defect remains visible after structural success
+    kind: semantic-assurance-review
+    input:
+      structural_validation_passed: true
+      confirmed_semantic_defect: true
+      defect_resolved: false
+    expected:
+      semantic_validation: invalid
+      overall_validation: invalid
+
+  - id: TV-TAX-319
+    title: Semantic review may support approval after mandatory checks
+    kind: semantic-assurance-review
+    input:
+      mandatory_validation_completed: true
+      mandatory_validation_passed: true
+      semantic_review_completed: true
+      semantic_review_passed: true
+      review_rationale_traceable: true
+      unresolved_material_conflicts: false
+      publication_approval_recorded: true
+    expected:
+      overall_validation: valid
+      publication_approval_established: true
+
+  - id: TV-TAX-320
+    title: Approved taxonomy does not establish product assessment outcomes
+    kind: semantic-assurance-boundary
+    input:
+      taxonomy_validation_completed: true
+      taxonomy_validation_passed: true
+      taxonomy_publication_approved: true
+      product_assessment_executed: false
+    expected:
+      taxonomy_validation: valid
+      product_assessment_status: not-executed
+      automatic_product_score_assigned: false
+      automatic_security_conclusion_allowed: false

@@ -1,0 +1,839 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-RELEASE-VALIDATION
+
+title: Release Validation and Publication Eligibility
+
+description: >
+  Reference test vectors for release lifecycle,
+  authoritative release inventories, artifact integrity,
+  mandatory validation requirements, semantic approval,
+  reference test execution, publication eligibility,
+  release activation, historical preservation,
+  and release validation boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# Release inventories, approval records, artifact digests,
+# and validation observations are synthetic.
+#
+# Release lifecycle, validation outcome, and publication
+# eligibility are independent concepts.
+#
+# Public distribution does not establish normative approval.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Release lifecycle and publication status
+  # ============================================================
+
+  - id: TV-CAT-321
+    title: Draft release may be publicly distributed for development
+    kind: release-lifecycle-review
+    input:
+      release_status: draft
+      public_distribution_requested: true
+      incomplete_validation_disclosed: true
+      normative_approval_claimed: false
+    expected:
+      development_distribution_permitted: true
+      active_publication_established: false
+
+  - id: TV-CAT-322
+    title: Draft release cannot claim active normative approval
+    kind: release-lifecycle-review
+    input:
+      release_status: draft
+      active_normative_approval_claimed: true
+    expected:
+      publication_validation: invalid
+      error_category: misleading-release-status
+
+  - id: TV-CAT-323
+    title: Candidate release may undergo final validation
+    kind: release-lifecycle-review
+    input:
+      release_status: candidate
+      candidate_review_requested: true
+      candidate_status_explicitly_disclosed: true
+      active_publication_claimed: false
+    expected:
+      candidate_review_permitted: true
+      active_publication_established: false
+
+  - id: TV-CAT-324
+    title: Successful validation does not automatically activate candidate
+    kind: release-lifecycle-review
+    input:
+      release_status: candidate
+      mandatory_validation_outcome: valid
+      release_approval_present: false
+    expected:
+      validation_eligibility: eligible
+      automatic_activation_permitted: false
+      resulting_release_status: candidate
+
+  - id: TV-CAT-325
+    title: Active release requires validation and authorized approval
+    kind: release-lifecycle-review
+    input:
+      release_status: candidate
+      mandatory_validation_outcome: valid
+      authorized_release_approval_present: true
+      approved_artifact_snapshot_unchanged: true
+      lifecycle_transition_permitted: true
+    expected:
+      activation_permitted: true
+      resulting_release_status: active
+
+  - id: TV-CAT-326
+    title: Deprecated release remains historically identifiable
+    kind: release-lifecycle-review
+    input:
+      release_status: deprecated
+      historical_snapshot_available: true
+      deprecation_rationale_documented: true
+      successor_guidance_available: true
+    expected:
+      lifecycle_validation: valid
+      historical_reference_permitted: true
+      automatic_current_recommendation: false
+
+  - id: TV-CAT-327
+    title: Retired release remains available for historical interpretation
+    kind: release-lifecycle-review
+    input:
+      release_status: retired
+      historical_snapshot_available: true
+      retirement_rationale_documented: true
+      current_normative_use_claimed: false
+    expected:
+      lifecycle_validation: valid
+      historical_reference_permitted: true
+      current_normative_eligibility: false
+
+  - id: TV-CAT-328
+    title: Public repository availability does not establish release approval
+    kind: release-validation-boundary
+    input:
+      artifacts_publicly_accessible: true
+      repository_tag_present: true
+      authorized_release_approval_not_established: true
+    expected:
+      automatic_active_publication_established: false
+      automatic_normative_approval_established: false
+
+  # ============================================================
+  # Release inventory completeness
+  # ============================================================
+
+  - id: TV-CAT-329
+    title: Complete release inventory identifies all mandatory artifacts
+    kind: release-inventory-review
+    input:
+      governing_release_scope_defined: true
+      required_artifact_inventory_defined: true
+      all_required_artifacts_present: true
+      artifact_versions_identified: true
+      artifact_roles_identified: true
+    expected:
+      inventory_validation: valid
+
+  - id: TV-CAT-330
+    title: Missing mandatory artifact prevents active publication
+    kind: release-inventory-review
+    input:
+      required_artifact_inventory_defined: true
+      inventory_inspection_complete: true
+      mandatory_artifact_missing: true
+    expected:
+      inventory_validation: invalid
+      release_eligibility: not-eligible
+      error_category: missing-release-artifact
+
+  - id: TV-CAT-331
+    title: Inaccessible inventory prevents completeness confirmation
+    kind: release-inventory-review
+    input:
+      required_artifact_inventory_defined: true
+      inventory_inspection_complete: false
+      confirmed_missing_artifact_present: false
+    expected:
+      inventory_validation: incomplete
+      release_eligibility: undetermined
+      activation_permitted: false
+
+  - id: TV-CAT-332
+    title: Optional artifact absence does not invalidate release
+    kind: release-inventory-review
+    input:
+      artifact_required_by_governing_release: false
+      artifact_present: false
+      no_active_definition_depends_on_artifact: true
+    expected:
+      inventory_validation: valid
+      missing_mandatory_artifact: false
+
+  - id: TV-CAT-333
+    title: Referenced optional artifact becomes required dependency
+    kind: release-inventory-review
+    input:
+      artifact_generally_optional: true
+      active_definition_requires_artifact: true
+      required_dependency_unavailable: true
+      dependency_absence_confirmed: true
+    expected:
+      inventory_validation: invalid
+      release_eligibility: not-eligible
+
+  - id: TV-CAT-334
+    title: Release inventory cannot omit failed mandatory catalog
+    kind: release-inventory-review
+    input:
+      mandatory_catalog_validation_failed: true
+      catalog_removed_from_release_inventory: true
+      governing_release_scope_unchanged: true
+      authorized_scope_change_absent: true
+    expected:
+      inventory_validation: invalid
+      error_category: unauthorized-release-scope-reduction
+
+  - id: TV-CAT-335
+    title: Explicitly scoped release may have limited catalog coverage
+    kind: release-inventory-review
+    input:
+      limited_release_scope_authorized: true
+      scope_defined_before_final_validation: true
+      all_in_scope_mandatory_artifacts_present: true
+      scope_limitations_disclosed: true
+      full_standard_coverage_claimed: false
+    expected:
+      inventory_validation: valid
+      full_standard_coverage_established: false
+
+  - id: TV-CAT-336
+    title: Artifact count alone does not establish release completeness
+    kind: release-validation-boundary
+    input:
+      release_artifact_count: 100
+      governing_required_inventory_not_identified: true
+    expected:
+      release_completeness_established: false
+      automatic_release_eligibility: false
+
+  # ============================================================
+  # Manifest and artifact content integrity
+  # ============================================================
+
+  - id: TV-CAT-337
+    title: Manifest identifies exact governing artifact snapshots
+    kind: release-manifest-review
+    input:
+      release_identity_present: true
+      standard_version_present: true
+      artifact_identities_present: true
+      artifact_versions_present: true
+      artifact_content_identities_present: true
+      artifact_locations_resolvable: true
+    expected:
+      manifest_validation: valid
+
+  - id: TV-CAT-338
+    title: Matching artifact digest establishes recorded content identity
+    kind: artifact-integrity-review
+    input:
+      expected_digest_available: true
+      digest_algorithm_supported: true
+      digest_computed_from_governing_artifact_bytes: true
+      computed_digest_matches_expected_digest: true
+    expected:
+      content_integrity_validation: valid
+      automatic_semantic_validity: false
+      automatic_publisher_authenticity: false
+
+  - id: TV-CAT-339
+    title: Artifact digest mismatch invalidates recorded snapshot
+    kind: artifact-integrity-review
+    input:
+      expected_digest_available: true
+      digest_computation_completed: true
+      computed_digest_matches_expected_digest: false
+    expected:
+      content_integrity_validation: invalid
+      error_category: artifact-digest-mismatch
+
+  - id: TV-CAT-340
+    title: Uncomputed digest cannot establish content integrity
+    kind: artifact-integrity-review
+    input:
+      expected_digest_available: true
+      digest_computation_completed: false
+      independent_content_identity_verification_absent: true
+    expected:
+      content_integrity_validation: incomplete
+      artifact_content_integrity_established: false
+
+  - id: TV-CAT-341
+    title: Placeholder digest is not valid release integrity evidence
+    kind: release-manifest-review
+    input:
+      artifact_digest_value: "<computed-content-digest>"
+      digest_is_placeholder: true
+      active_release_requested: true
+    expected:
+      manifest_validation: invalid
+      error_category: placeholder-artifact-digest
+
+  - id: TV-CAT-342
+    title: Artifact path does not independently establish content identity
+    kind: artifact-integrity-review
+    input:
+      artifact_path_matches_manifest: true
+      artifact_version_label_matches: true
+      artifact_content_identity_not_verified: true
+    expected:
+      content_integrity_validation: incomplete
+      automatic_content_identity_established: false
+
+  - id: TV-CAT-343
+    title: Manifest signature does not replace catalog validation
+    kind: release-manifest-review
+    input:
+      manifest_signature_verified: true
+      mandatory_catalog_validation_incomplete: true
+    expected:
+      signature_verification_preserved: true
+      release_eligibility: undetermined
+      automatic_catalog_validity: false
+
+  - id: TV-CAT-344
+    title: Changed artifact invalidates approval bound to previous content
+    kind: release-manifest-review
+    input:
+      artifact_validated_and_approved: true
+      artifact_content_changed_after_approval: true
+      updated_artifact_not_revalidated: true
+      updated_snapshot_not_approved: true
+    expected:
+      existing_approval_applies_to_updated_artifact: false
+      activation_permitted: false
+      revalidation_required: true
+
+  # ============================================================
+  # Mandatory validation requirements
+  # ============================================================
+
+  - id: TV-CAT-345
+    title: All applicable mandatory checks must succeed
+    kind: mandatory-validation-review
+    input:
+      mandatory_validation_inventory_complete: true
+      mandatory_validation_outcomes:
+        - passed
+        - passed
+        - passed
+      unresolved_validation_errors_present: false
+    expected:
+      mandatory_validation_outcome: valid
+
+  - id: TV-CAT-346
+    title: Failed mandatory validation prevents active publication
+    kind: mandatory-validation-review
+    input:
+      mandatory_validation_outcomes:
+        - passed
+        - failed
+        - passed
+    expected:
+      mandatory_validation_outcome: invalid
+      release_eligibility: not-eligible
+
+  - id: TV-CAT-347
+    title: Unexecuted mandatory validation prevents eligibility confirmation
+    kind: mandatory-validation-review
+    input:
+      mandatory_validation_outcomes:
+        - passed
+        - not-executed
+      confirmed_validation_defect_present: false
+    expected:
+      mandatory_validation_outcome: incomplete
+      release_eligibility: undetermined
+
+  - id: TV-CAT-348
+    title: Inconclusive mandatory validation cannot be treated as passed
+    kind: mandatory-validation-review
+    input:
+      mandatory_validation_outcomes:
+        - passed
+        - inconclusive
+      confirmed_validation_defect_present: false
+    expected:
+      mandatory_validation_outcome: incomplete
+      automatic_validation_passage: false
+
+  - id: TV-CAT-349
+    title: Justified non-applicable validation requirement may be excluded
+    kind: mandatory-validation-review
+    input:
+      validation_rule_outcome: not-applicable
+      non_applicability_established: true
+      non_applicability_rationale_recorded: true
+      governing_rule_permits_exclusion: true
+    expected:
+      validation_exclusion_permitted: true
+      requirement_counted_as_passed: false
+
+  - id: TV-CAT-350
+    title: Failed mandatory requirement cannot be relabeled non-applicable
+    kind: mandatory-validation-review
+    input:
+      validation_requirement_applicable: true
+      validation_requirement_failed: true
+      non_applicable_status_assigned_to_avoid_failure: true
+    expected:
+      mandatory_validation_outcome: invalid
+      error_category: validation_applicability-manipulation
+
+  - id: TV-CAT-351
+    title: Nonblocking warning may coexist with release eligibility
+    kind: mandatory-validation-review
+    input:
+      all_mandatory_requirements_satisfied: true
+      warning_present: true
+      warning_review_completed: true
+      warning_confirmed_nonblocking: true
+      warning_disclosed: true
+    expected:
+      warning_blocks_release: false
+      mandatory_validation_outcome: valid
+
+  - id: TV-CAT-352
+    title: High validation percentage cannot compensate mandatory failure
+    kind: mandatory-validation-review
+    input:
+      applicable_mandatory_check_count: 1000
+      passed_mandatory_check_count: 999
+      failed_mandatory_check_count: 1
+    expected:
+      mandatory_validation_outcome: invalid
+      release_eligibility: not-eligible
+      percentage_based_failure_override_permitted: false
+
+  # ============================================================
+  # Semantic review and approval integrity
+  # ============================================================
+
+  - id: TV-CAT-353
+    title: Required semantic reviews must be completed
+    kind: semantic-release-review
+    input:
+      required_semantic_review_inventory_defined: true
+      all_required_semantic_reviews_completed: true
+      all_mandatory_semantic_requirements_satisfied: true
+      review_findings_traceable: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CAT-354
+    title: Structural validity cannot substitute for semantic approval
+    kind: semantic-release-review
+    input:
+      syntax_validation: valid
+      schema_validation: valid
+      required_semantic_review_not_executed: true
+    expected:
+      semantic_validation: incomplete
+      release_eligibility: undetermined
+
+  - id: TV-CAT-355
+    title: Confirmed semantic duplication prevents active publication
+    kind: semantic-release-review
+    input:
+      all_criterion_identifiers_unique: true
+      duplicate_primary_assessment_contribution_confirmed: true
+      duplication_unresolved: true
+    expected:
+      semantic_validation: invalid
+      release_eligibility: not-eligible
+
+  - id: TV-CAT-356
+    title: Unresolved mandatory semantic review cannot be waived by preference
+    kind: semantic-release-review
+    input:
+      mandatory_semantic_requirement_unresolved: true
+      reviewer_prefers_immediate_release: true
+      governing_requirement_remains_applicable: true
+    expected:
+      semantic_validation: incomplete
+      activation_permitted: false
+
+  - id: TV-CAT-357
+    title: AI-assisted semantic review requires traceable reasoning
+    kind: semantic-release-review
+    input:
+      ai_assisted_review_performed: true
+      reviewed_requirements_identified: true
+      supporting_observations_recorded: true
+      semantic_conclusions_adequately_established: true
+      review_limitations_disclosed: true
+    expected:
+      semantic_review_method_permitted: true
+      automatic_independent_assurance_claim: false
+
+  - id: TV-CAT-358
+    title: AI approval statement alone does not establish semantic validity
+    kind: semantic-release-review
+    input:
+      ai_generated_approval_statement_present: true
+      supporting_semantic_analysis_absent: true
+      mandatory_semantic_requirements_not_verified: true
+    expected:
+      semantic_validation: incomplete
+      automatic_semantic_approval: false
+
+  - id: TV-CAT-359
+    title: Approval must remain bound to reviewed artifact versions
+    kind: release-approval-review
+    input:
+      approval_record_present: true
+      approved_artifact_versions_identified: true
+      reviewed_content_identities_match_release: true
+      approval_authority_established: true
+    expected:
+      approval_validation: valid
+
+  - id: TV-CAT-360
+    title: Material changes require affected semantic review to be repeated
+    kind: semantic-release-review
+    input:
+      previous_semantic_review_completed: true
+      criterion_requirement_materially_changed: true
+      affected_semantic_review_not_repeated: true
+      prior_review_no_longer_covers_changed_definition: true
+    expected:
+      semantic_validation: incomplete
+      prior_approval_automatically_reusable: false
+
+  # ============================================================
+  # Reference test execution
+  # ============================================================
+
+  - id: TV-CAT-361
+    title: Required reference vectors pass against governing implementation
+    kind: reference-test-release-review
+    input:
+      required_vector_inventory_complete: true
+      vector_versions_identified: true
+      validation_implementation_identified: true
+      all_required_vectors_executed: true
+      all_expected_outcomes_matched: true
+      execution_results_traceable: true
+    expected:
+      reference_test_validation: valid
+
+  - id: TV-CAT-362
+    title: Drafted reference vectors do not establish execution
+    kind: reference-test-release-review
+    input:
+      reference_vector_count: 3000
+      executed_vector_count: 0
+      required_vector_count: 3000
+    expected:
+      reference_test_validation: incomplete
+      release_eligibility: undetermined
+      passing_test_claim_permitted: false
+
+  - id: TV-CAT-363
+    title: Unexpected validation result fails reference vector
+    kind: reference-test-release-review
+    input:
+      vector_expected_outcome: invalid
+      observed_validation_outcome: valid
+      vector_execution_completed: true
+      vector_required_for_release: true
+    expected:
+      vector_execution_outcome: failed
+      reference_test_validation: invalid
+      release_eligibility: not-eligible
+
+  - id: TV-CAT-364
+    title: Expected rejection of invalid fixture is successful test execution
+    kind: reference-test-release-review
+    input:
+      vector_expected_outcome: invalid
+      observed_validation_outcome: invalid
+      all_other_expected_assertions_matched: true
+      vector_execution_completed: true
+    expected:
+      vector_execution_outcome: passed
+      invalid_fixture_became_normative_artifact: false
+
+  - id: TV-CAT-365
+    title: Skipped mandatory vector prevents completed test validation
+    kind: reference-test-release-review
+    input:
+      vector_required_for_release: true
+      vector_execution_outcome: not-executed
+      remaining_required_vectors_passed: true
+    expected:
+      reference_test_validation: incomplete
+      release_eligibility: undetermined
+
+  - id: TV-CAT-366
+    title: Test execution must use compatible governing versions
+    kind: reference-test-release-review
+    input:
+      vector_execution_completed: true
+      vector_expected_outcomes_matched: true
+      executed_vector_version_incompatible_with_release: true
+      required_current_vectors_not_executed: true
+    expected:
+      current_release_test_validation: incomplete
+      historical_test_result_preserved: true
+
+  - id: TV-CAT-367
+    title: Intentionally invalid fixtures must remain outside normative inventory
+    kind: reference-test-release-review
+    input:
+      fixture_intentionally_invalid: true
+      fixture_included_in_reference_test_inventory: true
+      fixture_included_in_active_normative_catalog_inventory: true
+    expected:
+      release_inventory_validation: invalid
+      error_category: test-fixture-normative-contamination
+
+  - id: TV-CAT-368
+    title: Passing reference vectors does not establish exhaustive correctness
+    kind: release-validation-boundary
+    input:
+      all_required_reference_vectors_passed: true
+      untested_conditions_exist: true
+    expected:
+      reference_test_validation: valid
+      exhaustive_validation_correctness_established: false
+      automatic_semantic_validity: false
+
+  # ============================================================
+  # Publication eligibility and release activation
+  # ============================================================
+
+  - id: TV-CAT-369
+    title: Complete mandatory validation establishes validation eligibility
+    kind: release-eligibility-review
+    input:
+      mandatory_validation_inventory_complete: true
+      artifact_integrity_validation: valid
+      dependency_validation: valid
+      semantic_validation: valid
+      evolution_validation: valid
+      reference_test_validation: valid
+      all_other_mandatory_requirements_satisfied: true
+    expected:
+      validation_eligibility: eligible
+      automatic_activation_permitted: false
+
+  - id: TV-CAT-370
+    title: Confirmed release defect establishes non-eligibility
+    kind: release-eligibility-review
+    input:
+      mandatory_validation_outcomes:
+        - valid
+        - incomplete
+        - invalid
+    expected:
+      aggregate_validation_outcome: invalid
+      release_eligibility: not-eligible
+      incomplete_findings_preserved: true
+
+  - id: TV-CAT-371
+    title: Incomplete mandatory validation leaves eligibility undetermined
+    kind: release-eligibility-review
+    input:
+      mandatory_validation_outcomes:
+        - valid
+        - incomplete
+      confirmed_validation_defect_present: false
+    expected:
+      aggregate_validation_outcome: incomplete
+      release_eligibility: undetermined
+      activation_permitted: false
+
+  - id: TV-CAT-372
+    title: Authorized approval cannot override failed mandatory validation
+    kind: release-activation-review
+    input:
+      authorized_release_approval_present: true
+      mandatory_validation_outcome: invalid
+      active_publication_requested: true
+    expected:
+      activation_permitted: false
+      release_eligibility: not-eligible
+
+  - id: TV-CAT-373
+    title: Eligible candidate requires explicit activation decision
+    kind: release-activation-review
+    input:
+      release_status: candidate
+      validation_eligibility: eligible
+      authorized_activation_decision_absent: true
+    expected:
+      resulting_release_status: candidate
+      automatic_activation_permitted: false
+
+  - id: TV-CAT-374
+    title: Approval for different snapshot cannot authorize activation
+    kind: release-activation-review
+    input:
+      validation_eligibility: eligible
+      authorized_approval_present: true
+      approved_snapshot_matches_activation_snapshot: false
+    expected:
+      activation_permitted: false
+      matching_snapshot_approval_required: true
+
+  - id: TV-CAT-375
+    title: Empty validation inventory cannot establish eligibility
+    kind: release-eligibility-review
+    input:
+      mandatory_validation_inventory_complete: false
+      recorded_validation_check_count: 0
+      confirmed_validation_defect_present: false
+    expected:
+      aggregate_validation_outcome: incomplete
+      release_eligibility: undetermined
+      vacuous_validation_passage_permitted: false
+
+  - id: TV-CAT-376
+    title: Activation must preserve exact approved release snapshot
+    kind: release-activation-review
+    input:
+      release_status: candidate
+      validation_eligibility: eligible
+      authorized_activation_decision_present: true
+      validated_snapshot_matches_approved_snapshot: true
+      approved_snapshot_matches_published_snapshot: true
+      lifecycle_transition_permitted: true
+    expected:
+      activation_permitted: true
+      resulting_release_status: active
+      published_snapshot_immutable: true
+
+  # ============================================================
+  # Historical integrity and publication boundaries
+  # ============================================================
+
+  - id: TV-CAT-377
+    title: Published release manifest must remain immutable
+    kind: published-release-integrity-review
+    input:
+      published_release_identity_unchanged: true
+      published_manifest_content_changed: true
+      successor_release_identity_absent: true
+    expected:
+      release_integrity_validation: invalid
+      error_category: published-release-mutation
+
+  - id: TV-CAT-378
+    title: Corrected release must preserve original snapshot
+    kind: published-release-integrity-review
+    input:
+      defect_discovered_in_published_release: true
+      corrected_successor_release_created: true
+      successor_release_independently_validated: true
+      original_release_snapshot_preserved: true
+      correction_relationship_documented: true
+    expected:
+      release_evolution_validation: valid
+      original_release_overwrite_permitted: false
+
+  - id: TV-CAT-379
+    title: Post-publication defect requires explicit lifecycle review
+    kind: published-release-integrity-review
+    input:
+      release_status: active
+      material_normative_defect_confirmed: true
+      defect_disclosed: true
+      current_release_eligibility_reassessment_required: true
+    expected:
+      current_validation_outcome: invalid
+      lifecycle_review_required: true
+      automatic_historical_record_deletion_permitted: false
+
+  - id: TV-CAT-380
+    title: Release withdrawal must preserve historical traceability
+    kind: published-release-integrity-review
+    input:
+      release_withdrawal_authorized: true
+      withdrawal_rationale_recorded: true
+      lifecycle_transition_recorded: true
+      historical_snapshot_preserved: true
+      affected_assessment_context_identifiable: true
+    expected:
+      withdrawal_integrity_validation: valid
+      historical_identity_preserved: true
+
+  - id: TV-CAT-381
+    title: Publication report must identify actual validation coverage
+    kind: release-reporting-review
+    input:
+      validated_artifact_versions_recorded: true
+      executed_checks_recorded: true
+      failed_checks_recorded: true
+      unexecuted_checks_recorded: true
+      inconclusive_checks_recorded: true
+      semantic_review_limitations_recorded: true
+      release_eligibility_rationale_recorded: true
+    expected:
+      publication_reporting_validation: valid
+
+  - id: TV-CAT-382
+    title: Publication cannot claim validation beyond executed checks
+    kind: release-reporting-review
+    input:
+      executed_validation_check_count: 100
+      claimed_executed_validation_check_count: 150
+      additional_execution_evidence_absent: true
+    expected:
+      publication_reporting_validation: invalid
+      error_category: unsupported-validation-coverage-claim
+
+  - id: TV-CAT-383
+    title: Active release does not establish complete industry coverage
+    kind: release-validation-boundary
+    input:
+      release_status: active
+      declared_release_scope_fully_validated: true
+      additional_industry_requirements_outside_scope_exist: true
+    expected:
+      release_validation: valid
+      exhaustive_industry_coverage_established: false
+      universal_product_assessment_coverage_established: false
+
+  - id: TV-CAT-384
+    title: Validated standard release does not establish product security
+    kind: release-validation-boundary
+    input:
+      release_status: active
+      release_validation: valid
+      artifact_integrity_verified: true
+      all_required_reference_vectors_passed: true
+      product_assessment_not_performed: true
+    expected:
+      standard_release_validity_preserved: true
+      automatic_product_satisfaction: false
+      automatic_product_security_assurance: false
+      automatic_security_gate_passage: false
+      automatic_standards_conformance: false
+      automatic_product_certification: false
+      automatic_production_readiness: false

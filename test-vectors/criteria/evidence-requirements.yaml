@@ -1,0 +1,853 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-EVIDENCE-REQUIREMENTS
+
+title: Criterion Evidence Requirement Integrity
+
+description: >
+  Reference test vectors for evidence requirement structure,
+  expected property alignment, minimum evidence adequacy,
+  verification method integrity, alternative verification
+  paths, adverse condition coverage, evidence neutrality,
+  review depth consistency, and assessment boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates evidence requirement definitions
+# authored as part of atomic criteria.
+#
+# Product-specific evidence sufficiency decisions
+# remain governed by the ARS evidence methodology.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Verification methods describe permitted approaches.
+# Their declaration does not establish execution.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-EVD-001
+    evidence:
+      expected_properties:
+        - Expired access material is rejected.
+      minimum_evidence: >
+        Evidence demonstrating expiration enforcement
+        throughout the applicable validation scope.
+      verification_methods:
+        - implementation-analysis
+        - behavioral-verification
+
+  - id: FIX-CRT-EVD-002
+    evidence:
+      expected_properties:
+        - Unauthorized resource access is rejected.
+        - Applicable authorization boundaries are enforced.
+      minimum_evidence: >
+        Evidence demonstrating authorization enforcement
+        across applicable resource access paths,
+        including relevant negative conditions.
+      verification_methods:
+        - implementation-analysis
+        - negative-functional-testing
+        - security-testing
+      verification_paths:
+        - description: >
+            Implementation analysis combined with
+            negative functional testing.
+          methods:
+            - implementation-analysis
+            - negative-functional-testing
+          required_observations:
+            - Authorization enforcement paths are identified.
+            - Unauthorized resource access is rejected.
+          conditions:
+            - Applicable resource boundaries are included.
+          limitations:
+            - Conclusions are restricted to inspected
+              and tested execution paths.
+        - description: >
+            Security testing covering the applicable
+            authorization enforcement boundary.
+          methods:
+            - security-testing
+          required_observations:
+            - Unauthorized resource access is rejected
+              throughout the required test scope.
+      negative_conditions:
+        - Unauthorized resource access attempts.
+        - Requests crossing applicable authorization boundaries.
+      boundary_conditions:
+        - Applicable resource ownership boundaries.
+
+  - id: FIX-CRT-EVD-003
+    evidence:
+      expected_properties:
+        - Invalidated access state cannot regain authority
+          through access renewal.
+      minimum_evidence: >
+        Evidence demonstrating invalidation enforcement
+        under applicable renewal, concurrency, recovery,
+        and failure conditions.
+      verification_methods:
+        - implementation-analysis
+        - lifecycle-analysis
+        - concurrency-testing
+        - failure-condition-testing
+      lifecycle_conditions:
+        - Access renewal after invalidation.
+      concurrency_conditions:
+        - Concurrent invalidation and renewal.
+      failure_conditions:
+        - Partial operation failure during renewal.
+      configuration_conditions:
+        - Applicable supported access-state configurations.
+      limitations:
+        - Conclusions must identify the evaluated
+          consistency and recovery boundaries.
+
+vectors:
+
+  # ============================================================
+  # Evidence requirement structure
+  # ============================================================
+
+  - id: TV-CRT-257
+    title: Minimum evidence definition is structurally valid
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-258
+    title: Alternative verification paths are structurally valid
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-259
+    title: Adverse verification conditions are structurally valid
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-260
+    title: Expected properties are required
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    remove:
+      - /expected_properties
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-261
+    title: Minimum evidence definition is required
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    remove:
+      - /minimum_evidence
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-262
+    title: Verification methods are required
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    remove:
+      - /verification_methods
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-263
+    title: Required evidence collections cannot be empty
+    kind: evidence-schema-validation-batch
+    fixture: FIX-CRT-EVD-001
+    cases:
+      - overrides:
+          /expected_properties: []
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /verification_methods: []
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-264
+    title: Evidence definition cannot embed execution result
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    overrides:
+      /execution_status: passed
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Expected property integrity
+  # ============================================================
+
+  - id: TV-CRT-265
+    title: Expected properties must align with assessed requirement
+    kind: expected-property-review
+    input:
+      expected_properties_aligned_with_requirement: true
+      essential_requirement_properties_covered: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-266
+    title: Essential requirement property cannot be omitted
+    kind: expected-property-review
+    input:
+      essential_requirement_property_present: true
+      property_missing_from_expected_properties: true
+      omission_material_to_satisfaction: true
+    expected:
+      semantic_validation: invalid
+      error_category: incomplete-expected-properties
+
+  - id: TV-CRT-267
+    title: Expected properties cannot introduce unrelated requirements
+    kind: expected-property-review
+    input:
+      unrelated_independent_requirement_introduced: true
+      additional_property_required_for_primary_outcome: false
+    expected:
+      semantic_validation: invalid
+      error_category: evidence-requirement-expansion
+
+  - id: TV-CRT-268
+    title: Multiple properties may establish one atomic outcome
+    kind: expected-property-review
+    input:
+      expected_property_count: 3
+      properties_jointly_establish_single_required_outcome: true
+      independent_additional_requirements_present: false
+    expected:
+      semantic_validation: valid
+      automatic_decomposition_required: false
+
+  - id: TV-CRT-269
+    title: Expected property must describe assessable behavior
+    kind: expected-property-review
+    input:
+      expected_property: The implementation is excellent.
+      independently_observable_property_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: non-assessable-expected-property
+
+  - id: TV-CRT-270
+    title: Expected properties must preserve applicable security conditions
+    kind: expected-property-review
+    input:
+      security_condition_required_by_criterion: true
+      expected_properties_exclude_security_condition: true
+    expected:
+      semantic_validation: invalid
+      error_category: security-property-omission
+
+  - id: TV-CRT-271
+    title: Expected properties must support satisfaction anchor distinctions
+    kind: expected-property-review
+    input:
+      assessment_model: ordinal
+      evidence_requirements_support_all_anchor_distinctions: false
+      material_satisfaction_distinction_unobservable: true
+    expected:
+      semantic_validation: invalid
+      error_category: insufficient-anchor-observability
+
+  - id: TV-CRT-272
+    title: Expected property uncertainty requires semantic review
+    kind: expected-property-review
+    input:
+      property_alignment_established: false
+      confirmed_requirement_conflict: false
+      semantic_review_conclusive: false
+    expected:
+      semantic_validation: incomplete
+
+  # ============================================================
+  # Minimum evidence adequacy
+  # ============================================================
+
+  - id: TV-CRT-273
+    title: Minimum evidence must contain nonempty text
+    kind: evidence-schema-validation-batch
+    fixture: FIX-CRT-EVD-001
+    cases:
+      - overrides:
+          /minimum_evidence: ""
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /minimum_evidence: "   "
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /minimum_evidence: null
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /minimum_evidence: 123
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-274
+    title: Minimum evidence must establish the required property
+    kind: minimum-evidence-review
+    input:
+      required_property_defined: true
+      minimum_evidence_addresses_required_property: true
+      relevant_scope_covered: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-275
+    title: Product declaration alone cannot establish implementation correctness
+    kind: minimum-evidence-review
+    input:
+      assessed_property: implementation-correctness
+      minimum_evidence_requires_only_product_declaration: true
+      independently_demonstrated_behavior_required: false
+    expected:
+      semantic_validation: invalid
+      error_category: declaration-only-verification
+
+  - id: TV-CRT-276
+    title: Documentation may establish documentation-specific satisfaction
+    kind: minimum-evidence-review
+    input:
+      assessed_property: documentation-completeness
+      minimum_evidence_requires_documentation_inspection: true
+      required_documentation_content_defined: true
+      implementation_correctness_inferred: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-277
+    title: Test existence cannot establish successful execution
+    kind: minimum-evidence-review
+    input:
+      assessed_property: observed-runtime-behavior
+      minimum_evidence_requires_only_test_source: true
+      execution_or_equivalent_behavioral_evidence_required: false
+    expected:
+      semantic_validation: invalid
+      error_category: test-existence-substitution
+
+  - id: TV-CRT-278
+    title: Minimum evidence must distinguish observed and claimed behavior
+    kind: minimum-evidence-review
+    input:
+      minimum_evidence_equates_claimed_and_observed_behavior: true
+      assessed_property_requires_demonstrated_behavior: true
+    expected:
+      semantic_validation: invalid
+      error_category: claim-observation-conflation
+
+  - id: TV-CRT-279
+    title: Minimum evidence must be proportionate to security guarantee
+    kind: minimum-evidence-review
+    input:
+      assessed_requirement_security_critical: true
+      minimum_evidence_covers_material_security_conditions: false
+      omitted_conditions_material_to_guarantee: true
+    expected:
+      semantic_validation: invalid
+      error_category: insufficient-security-evidence-requirement
+
+  - id: TV-CRT-280
+    title: Evidence requirements cannot rely only on reviewer confidence
+    kind: minimum-evidence-review
+    input:
+      minimum_evidence_condition: Reviewer is highly confident.
+      observable_evidence_conditions_defined: false
+    expected:
+      semantic_validation: invalid
+      error_category: confidence-based-evidence-requirement
+
+  # ============================================================
+  # Verification method integrity
+  # ============================================================
+
+  - id: TV-CRT-281
+    title: Registered verification methods are permitted
+    kind: verification-method-reference-review
+    input:
+      methods:
+        - implementation-analysis
+        - behavioral-verification
+      all_methods_registered_in_vfm: true
+      dependency_versions_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CRT-282
+    title: Duplicate verification methods are rejected
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    overrides:
+      /verification_methods:
+        - implementation-analysis
+        - implementation-analysis
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-283
+    title: Verification method must use canonical key format
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    overrides:
+      /verification_methods:
+        - Implementation Analysis
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-284
+    title: Structurally valid unknown verification method is invalid
+    kind: verification-method-reference-review
+    input:
+      method: synthetic-unregistered-method
+      canonical_key_format_valid: true
+      registered_in_vfm: false
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-verification-method
+
+  - id: TV-CRT-285
+    title: Verification method must resolve within correct vocabulary category
+    kind: verification-method-reference-review
+    input:
+      expected_category: VFM
+      matching_key_exists_in_other_category: true
+      matching_key_exists_in_vfm: false
+    expected:
+      reference_validation: invalid
+      error_category: incompatible-vocabulary-category
+
+  - id: TV-CRT-286
+    title: Verification methods must be relevant to assessed property
+    kind: verification-method-semantic-review
+    input:
+      all_methods_registered: true
+      permitted_methods_can_establish_required_property: false
+    expected:
+      semantic_validation: invalid
+      error_category: unsuitable-verification-methods
+
+  - id: TV-CRT-287
+    title: Multiple methods may jointly establish required properties
+    kind: verification-method-semantic-review
+    input:
+      individual_methods_cover_partial_properties: true
+      combined_methods_cover_required_properties: true
+      evidence_combination_conditions_defined: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-288
+    title: Declared verification method does not establish execution
+    kind: evidence-validation-boundary
+    input:
+      verification_method_registered: true
+      verification_method_declared: true
+      verification_executed: false
+    expected:
+      method_definition_valid: true
+      execution_status: not-executed
+      automatic_evidence_sufficiency_assigned: false
+
+  # ============================================================
+  # Alternative verification paths
+  # ============================================================
+
+  - id: TV-CRT-289
+    title: Verification paths may be omitted
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-290
+    title: Declared verification path collection cannot be empty
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-002
+    overrides:
+      /verification_paths: []
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-291
+    title: Verification path requires description and methods
+    kind: evidence-schema-validation-batch
+    fixture: FIX-CRT-EVD-002
+    cases:
+      - remove:
+          - /verification_paths/0/description
+        expected:
+          schema_validation: invalid
+      - remove:
+          - /verification_paths/0/methods
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /verification_paths/0/methods: []
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-292
+    title: Declared required observation collection cannot be empty
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-002
+    overrides:
+      /verification_paths/0/required_observations: []
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-293
+    title: Verification path methods must belong to permitted method set
+    kind: verification-path-consistency-review
+    input:
+      verification_methods:
+        - implementation-analysis
+        - security-testing
+      path_methods:
+        - implementation-analysis
+        - performance-measurement
+      undeclared_path_method_present: true
+    expected:
+      semantic_validation: invalid
+      error_category: undeclared-verification-path-method
+
+  - id: TV-CRT-294
+    title: Alternative verification path must establish equivalent evidence coverage
+    kind: verification-path-review
+    input:
+      alternative_paths_present: true
+      each_path_can_establish_required_properties: true
+      applicable_conditions_preserved: true
+      limitations_compatible_with_required_scope: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-295
+    title: Alternative path cannot omit essential security observations
+    kind: verification-path-review
+    input:
+      alternative_path_present: true
+      essential_security_observation_omitted: true
+      omitted_property_established_by_other_path_methods: false
+    expected:
+      semantic_validation: invalid
+      error_category: weakened-verification-path
+
+  - id: TV-CRT-296
+    title: Alternative path limitations must preserve evidence boundaries
+    kind: verification-path-review
+    input:
+      verification_path_covers_restricted_scope: true
+      limitations_documented: true
+      path_claims_sufficiency_beyond_demonstrated_scope: true
+    expected:
+      semantic_validation: invalid
+      error_category: verification-path-scope-overstatement
+
+  # ============================================================
+  # Verification condition coverage
+  # ============================================================
+
+  - id: TV-CRT-297
+    title: Optional condition collections may be omitted
+    kind: evidence-schema-validation
+    fixture: FIX-CRT-EVD-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-298
+    title: Verification conditions must be textual collections
+    kind: evidence-schema-validation-batch
+    fixture: FIX-CRT-EVD-003
+    cases:
+      - overrides:
+          /lifecycle_conditions: Access renewal.
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /concurrency_conditions:
+            - 123
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /failure_conditions:
+            - null
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-299
+    title: Positive conditions must establish intended successful behavior
+    kind: verification-condition-review
+    input:
+      successful_behavior_material_to_requirement: true
+      positive_behavior_verification_required: true
+      required_positive_conditions_covered: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-300
+    title: Security rejection guarantee requires relevant negative conditions
+    kind: verification-condition-review
+    input:
+      requirement_includes_unauthorized_access_rejection: true
+      evidence_definition_covers_only_successful_access: true
+      negative_behavior_established_by_other_methods: false
+    expected:
+      semantic_validation: invalid
+      error_category: missing-negative-verification-conditions
+
+  - id: TV-CRT-301
+    title: Boundary-sensitive requirement requires relevant boundary coverage
+    kind: verification-condition-review
+    input:
+      requirement_depends_on_validity_boundary: true
+      boundary_conditions_material_to_correctness: true
+      boundary_behavior_covered_by_evidence_definition: false
+    expected:
+      semantic_validation: invalid
+      error_category: missing-boundary-verification-conditions
+
+  - id: TV-CRT-302
+    title: Lifecycle guarantee requires applicable state transition coverage
+    kind: verification-condition-review
+    input:
+      requirement_depends_on_lifecycle_transitions: true
+      material_lifecycle_transitions_identified: true
+      required_transition_behavior_covered: false
+    expected:
+      semantic_validation: invalid
+      error_category: missing-lifecycle-verification-conditions
+
+  - id: TV-CRT-303
+    title: Concurrency-sensitive guarantee requires concurrency coverage
+    kind: verification-condition-review
+    input:
+      requirement_sensitive_to_concurrent_operations: true
+      material_concurrency_conditions_present: true
+      concurrency_behavior_covered_by_evidence_definition: false
+    expected:
+      semantic_validation: invalid
+      error_category: missing-concurrency-verification-conditions
+
+  - id: TV-CRT-304
+    title: Failure-sensitive guarantee requires relevant failure coverage
+    kind: verification-condition-review
+    input:
+      requirement_sensitive_to_partial_failure: true
+      material_failure_conditions_present: true
+      failure_behavior_covered_by_evidence_definition: false
+    expected:
+      semantic_validation: invalid
+      error_category: missing-failure-verification-conditions
+
+  # ============================================================
+  # Configuration and evidence scope boundaries
+  # ============================================================
+
+  - id: TV-CRT-305
+    title: Evidence requirements must preserve configuration scope
+    kind: evidence-scope-review
+    input:
+      criterion_applies_to_multiple_configurations: true
+      evidence_definition_covers_required_configuration_scope: true
+      cross_configuration_assumptions_justified: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-306
+    title: Successful default configuration cannot establish all configurations
+    kind: evidence-scope-review
+    input:
+      criterion_requires_all_applicable_configurations: true
+      minimum_evidence_requires_only_default_configuration: true
+      configuration_equivalence_established: false
+    expected:
+      semantic_validation: invalid
+      error_category: insufficient-configuration-evidence-scope
+
+  - id: TV-CRT-307
+    title: Equivalent configurations may share verification evidence
+    kind: evidence-scope-review
+    input:
+      configurations_share_relevant_execution_behavior: true
+      required_property_equivalence_established: true
+      configuration_specific_differences_reviewed: true
+      shared_evidence_scope_documented: true
+    expected:
+      evidence_reuse_permitted: true
+      mandatory_duplicate_execution: false
+
+  - id: TV-CRT-308
+    title: Component evidence cannot automatically establish system guarantee
+    kind: evidence-scope-review
+    input:
+      assessed_scope: integrated-system
+      evidence_scope: individual-component
+      required_integration_behavior_unverified: true
+      minimum_evidence_treats_component_result_as_system_result: true
+    expected:
+      semantic_validation: invalid
+      error_category: component-system-evidence-conflation
+
+  - id: TV-CRT-309
+    title: Evidence requirements must identify material operating boundaries
+    kind: evidence-scope-review
+    input:
+      required_guarantee_depends_on_operational_context: true
+      material_operating_boundaries_defined: false
+      conclusions_not_restricted_to_observed_context: true
+    expected:
+      semantic_validation: invalid
+      error_category: undefined-evidence-operating-boundary
+
+  - id: TV-CRT-310
+    title: Evidence limitations cannot weaken criterion requirement
+    kind: evidence-scope-review
+    input:
+      evidence_limitation_documented: true
+      limitation_excludes_essential_required_property: true
+      evidence_definition_still_claims_full_sufficiency: true
+    expected:
+      semantic_validation: invalid
+      error_category: evidence-limitation-scope-conflict
+
+  - id: TV-CRT-311
+    title: Evidence requirements must preserve version compatibility
+    kind: evidence-scope-review
+    input:
+      minimum_evidence_allows_unrelated_product_version: true
+      behavior_compatibility_required: false
+      assessed_property_may_have_changed: true
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-evidence-version
+
+  - id: TV-CRT-312
+    title: Historical evidence may be reused with established compatibility
+    kind: evidence-scope-review
+    input:
+      historical_evidence_available: true
+      assessed_property_unchanged: true
+      relevant_implementation_compatibility_established: true
+      configuration_compatibility_established: true
+      evidence_reuse_limitations_documented: true
+    expected:
+      evidence_reuse_permitted: true
+      automatic_reuse_without_review: false
+
+  # ============================================================
+  # Evidence neutrality and assessment boundaries
+  # ============================================================
+
+  - id: TV-CRT-313
+    title: Source code access must not be universally required without justification
+    kind: evidence-neutrality-review
+    input:
+      source_code_access_mandatory: true
+      equivalent_behavioral_evidence_possible: true
+      source_specific_requirement_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-source-access-requirement
+
+  - id: TV-CRT-314
+    title: Source inspection may be required for source-specific property
+    kind: evidence-neutrality-review
+    input:
+      assessed_property_requires_source_level_observation: true
+      source_inspection_requirement_justified: true
+      equivalent_verification_alternatives_considered: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-315
+    title: Verification tool preference cannot determine evidence sufficiency
+    kind: evidence-neutrality-review
+    input:
+      specific_verification_tool_mandatory: true
+      equivalent_verification_tools_available: true
+      independent_tool_specific_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-verification-tool-preference
+
+  - id: TV-CRT-316
+    title: Review depth cannot reduce minimum evidence threshold
+    kind: evidence-review-depth-review
+    input:
+      criterion_revision_unchanged: true
+      assessed_property_unchanged: true
+      quick_review_uses_weaker_evidence_sufficiency_threshold: true
+    expected:
+      semantic_validation: invalid
+      error_category: review-depth-dependent-evidence-threshold
+
+  - id: TV-CRT-317
+    title: Review depth may change evidence collection effort
+    kind: evidence-review-depth-review
+    input:
+      evidence_collection_effort_differs_by_review_depth: true
+      verification_coverage_may_differ: true
+      minimum_evidence_threshold_unchanged: true
+      satisfaction_anchors_unchanged: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-318
+    title: Evidence absence cannot be defined as requirement failure
+    kind: evidence-assessment-boundary-review
+    input:
+      assessed_property: implementation-correctness
+      insufficient_evidence_defined_as_zero_satisfaction: true
+      requirement_non_satisfaction_established: false
+    expected:
+      semantic_validation: invalid
+      error_category: evidence-satisfaction-conflation
+
+  - id: TV-CRT-319
+    title: Material evidence requirement changes require evolution review
+    kind: evidence-evolution-review
+    input:
+      published_minimum_evidence_changed: true
+      evidence_sufficiency_semantics_changed: true
+      revision_updated: false
+      verification_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      verification_impact_review_required: true
+
+  - id: TV-CRT-320
+    title: Valid evidence requirements do not establish product verification
+    kind: evidence-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      semantic_validation_passed: true
+      product_evidence_collected: false
+      product_verification_executed: false
+    expected:
+      evidence_requirement_definition_valid: true
+      product_verification_status: not-executed
+      automatic_evidence_sufficiency_assigned: false
+      automatic_satisfaction_score_assigned: false
+      automatic_security_gate_passage: false

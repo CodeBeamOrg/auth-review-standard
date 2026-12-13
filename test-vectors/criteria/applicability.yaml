@@ -1,0 +1,813 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-APPLICABILITY
+
+title: Criterion Applicability Definition Integrity
+
+description: >
+  Reference test vectors for criterion applicability structure,
+  reference integrity, semantic scope, responsibility boundaries,
+  capability requirements, mechanism neutrality, configuration
+  conditions, conformance claims, and applicability manipulation
+  prevention.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# This suite validates applicability definitions
+# authored as part of atomic criteria.
+#
+# Expression evaluation, fact resolution, and
+# three-valued logic are covered by the dedicated
+# applicability test suites.
+#
+# Semantic findings are synthetic review inputs.
+#
+# Structural validity does not establish
+# reference integrity or semantic correctness.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-APP-001
+    applicability:
+      description: Applies to every evaluated product.
+      expression:
+        universal: true
+
+  - id: FIX-CRT-APP-002
+    applicability:
+      description: >
+        Applies to products responsible for identity management.
+      expression:
+        type: profile
+        value: PRF.01
+
+  - id: FIX-CRT-APP-003
+    applicability:
+      description: >
+        Applies to products responsible for security material
+        validation where JWT is implemented.
+      expression:
+        all:
+          - type: profile
+            value: PRF.07
+          - type: mechanism
+            value: jwt
+
+  - id: FIX-CRT-APP-004
+    applicability:
+      description: >
+        Applies to authorization enforcement responsibilities.
+      expression:
+        type: role
+        value: PRF.09:enforcement
+
+vectors:
+
+  # ============================================================
+  # Applicability definition structure
+  # ============================================================
+
+  - id: TV-CRT-193
+    title: Universal applicability definition is structurally valid
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-194
+    title: Profile-specific applicability definition is structurally valid
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-195
+    title: Composite applicability definition is structurally valid
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-196
+    title: Profile-qualified role applicability is structurally valid
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-004
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-197
+    title: Applicability description is required
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-001
+    remove:
+      - /description
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-198
+    title: Applicability expression is required
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-001
+    remove:
+      - /expression
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-199
+    title: Applicability description must contain meaningful text
+    kind: applicability-schema-validation-batch
+    fixture: FIX-CRT-APP-001
+    cases:
+      - overrides:
+          /description: ""
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /description: "   "
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /description: null
+        expected:
+          schema_validation: invalid
+      - overrides:
+          /description: 123
+        expected:
+          schema_validation: invalid
+
+  - id: TV-CRT-200
+    title: Applicability definition cannot embed product-specific result
+    kind: applicability-schema-validation
+    fixture: FIX-CRT-APP-001
+    overrides:
+      /result: applicable
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Description and expression consistency
+  # ============================================================
+
+  - id: TV-CRT-201
+    title: Description must accurately represent applicability expression
+    kind: applicability-definition-review
+    input:
+      description_scope_equivalent_to_expression_scope: true
+      requirement_scope_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-202
+    title: Universal description cannot conceal restricted expression
+    kind: applicability-definition-review
+    input:
+      description: Applies to all products.
+      expression:
+        type: profile
+        value: PRF.01
+      description_scope_broader_than_expression_scope: true
+    expected:
+      semantic_validation: invalid
+      error_category: applicability-description-mismatch
+
+  - id: TV-CRT-203
+    title: Restricted description cannot conceal universal expression
+    kind: applicability-definition-review
+    input:
+      description: Applies only to identity management products.
+      expression:
+        universal: true
+      description_scope_narrower_than_expression_scope: true
+    expected:
+      semantic_validation: invalid
+      error_category: applicability-description-mismatch
+
+  - id: TV-CRT-204
+    title: Description may explain expression without repeating syntax
+    kind: applicability-definition-review
+    input:
+      description_uses_natural_language: true
+      expression_uses_structured_conditions: true
+      semantic_scope_equivalent: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-205
+    title: Description cannot introduce undeclared exclusion
+    kind: applicability-definition-review
+    input:
+      description_contains_additional_exclusion: true
+      exclusion_represented_in_expression: false
+      exclusion_material_to_applicability: true
+    expected:
+      semantic_validation: invalid
+      error_category: undeclared-applicability-exclusion
+
+  - id: TV-CRT-206
+    title: Expression cannot introduce unexplained material restriction
+    kind: applicability-definition-review
+    input:
+      expression_contains_material_restriction: true
+      restriction_explained_by_description: false
+      restriction_justified_by_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-applicability-restriction
+
+  - id: TV-CRT-207
+    title: Description cannot override executable applicability expression
+    kind: applicability-validation-boundary
+    input:
+      description_expression_conflict_confirmed: true
+      reviewer_prefers_description: true
+    expected:
+      definition_validation: invalid
+      silent_description_override_allowed: false
+      silent_expression_override_allowed: false
+
+  - id: TV-CRT-208
+    title: Unresolved description ambiguity requires semantic review
+    kind: applicability-definition-review
+    input:
+      description_expression_consistency_established: false
+      confirmed_contradiction: false
+      semantic_review_conclusive: false
+    expected:
+      semantic_validation: incomplete
+
+  # ============================================================
+  # Reference integrity
+  # ============================================================
+
+  - id: TV-CRT-209
+    title: Profile condition must resolve to registered profile
+    kind: applicability-reference-review
+    input:
+      condition:
+        type: profile
+        value: PRF.01
+      registered_reference: true
+      reference_compatible_with_dependency_version: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CRT-210
+    title: Structurally valid unknown profile is a definition error
+    kind: applicability-reference-review
+    input:
+      condition:
+        type: profile
+        value: PRF.99
+      schema_validation_passed: true
+      registered_reference: false
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-profile-reference
+      automatic_not_applicable_allowed: false
+
+  - id: TV-CRT-211
+    title: Role must resolve within its declared profile
+    kind: applicability-reference-review
+    input:
+      condition:
+        type: role
+        value: PRF.09:enforcement
+      profile_registered: true
+      role_registered_within_profile: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CRT-212
+    title: Role registered under another profile does not resolve
+    kind: applicability-reference-review
+    input:
+      profile_registered: true
+      role_registered_within_profile: false
+      same_role_key_registered_elsewhere: true
+    expected:
+      reference_validation: invalid
+      cross_profile_fallback_allowed: false
+
+  - id: TV-CRT-213
+    title: Vocabulary reference must resolve within expected category
+    kind: applicability-reference-review
+    input:
+      condition_type: mechanism
+      expected_category: MEC
+      resolved_category: CAP
+      matching_key_exists_in_expected_category: false
+    expected:
+      reference_validation: invalid
+      error_category: incompatible-vocabulary-category
+
+  - id: TV-CRT-214
+    title: Capability condition requires registered capability
+    kind: applicability-reference-review
+    input:
+      condition_type: required-capability
+      expected_category: CAP
+      registered_reference: true
+      reference_compatible_with_dependency_version: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CRT-215
+    title: Latest vocabulary entry cannot replace pinned dependency
+    kind: applicability-reference-review
+    input:
+      reference_available_in_pinned_version: false
+      reference_available_in_latest_version: true
+      dependency_upgrade_approved: false
+    expected:
+      reference_validation: invalid
+      silent_dependency_substitution_allowed: false
+
+  - id: TV-CRT-216
+    title: Missing registry prevents completed reference validation
+    kind: applicability-reference-review
+    input:
+      condition_type: conformance-claim
+      required_registry_available: false
+      reference_resolution_attempted: false
+    expected:
+      reference_validation: incomplete
+      publication_approval_established: false
+      automatic_not_applicable_allowed: false
+
+  # ============================================================
+  # Responsibility and assessment scope
+  # ============================================================
+
+  - id: TV-CRT-217
+    title: Universal applicability requires universal assessment relevance
+    kind: applicability-scope-review
+    input:
+      universal_expression: true
+      requirement_relevant_to_all_evaluated_products: true
+      responsibility_boundaries_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-218
+    title: Universal applicability cannot impose unrelated responsibility
+    kind: applicability-scope-review
+    input:
+      universal_expression: true
+      requirement_requires_specific_responsibility: true
+      products_without_responsibility_included: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-universal-applicability
+
+  - id: TV-CRT-219
+    title: Profile restriction may represent genuine responsibility boundary
+    kind: applicability-scope-review
+    input:
+      profile_condition_present: true
+      profile_represents_required_responsibility: true
+      other_responsible_profiles_excluded: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-220
+    title: Delivery model cannot substitute for actual responsibility
+    kind: applicability-scope-review
+    input:
+      delivery_model_restriction_present: true
+      same_responsibility_exists_in_other_delivery_models: true
+      independent_delivery_specific_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-delivery-model-restriction
+
+  - id: TV-CRT-221
+    title: Role-specific criterion may exclude unrelated roles
+    kind: applicability-scope-review
+    input:
+      role_specific_requirement: true
+      role_condition_matches_required_responsibility: true
+      excluded_roles_do_not_own_requirement: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-222
+    title: Delegation does not remove retained responsibility
+    kind: applicability-scope-review
+    input:
+      implementation_delegated: true
+      evaluated_component_retains_security_responsibility: true
+      applicability_excludes_all_delegated_implementations: true
+    expected:
+      semantic_validation: invalid
+      error_category: retained-responsibility-exclusion
+
+  - id: TV-CRT-223
+    title: Responsibility outside evaluated component may justify exclusion
+    kind: applicability-scope-review
+    input:
+      responsibility_outside_evaluated_component: true
+      retained_integration_responsibility_excluded: false
+      evaluated_scope_boundary_documented: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-224
+    title: Component exclusion cannot remove integrated system responsibility
+    kind: applicability-scope-review
+    input:
+      assessment_scope: integrated-system
+      required_outcome_owned_by_system: true
+      applicability_excludes_requirement_due_to_component_delegation: true
+    expected:
+      semantic_validation: invalid
+      error_category: integrated-responsibility-exclusion
+
+  # ============================================================
+  # Required and implemented capability boundaries
+  # ============================================================
+
+  - id: TV-CRT-225
+    title: Required capability condition may activate availability criterion
+    kind: capability-applicability-review
+    input:
+      dimension: capability
+      assessed_property: capability-availability
+      required_capability_condition_present: true
+      implementation_presence_required_for_applicability: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-226
+    title: Availability criterion cannot require existing implementation
+    kind: capability-applicability-review
+    input:
+      dimension: capability
+      assessed_property: capability-availability
+      capability_required_by_scope: true
+      applicability_requires_same_capability_implementation: true
+      missing_required_capability_would_be_excluded: true
+    expected:
+      semantic_validation: invalid
+      error_category: circular-capability-applicability
+
+  - id: TV-CRT-227
+    title: Optional implementation quality may depend on feature presence
+    kind: capability-applicability-review
+    input:
+      dimension: quality
+      assessed_property: optional-feature-implementation-correctness
+      implemented_capability_condition_present: true
+      feature_independently_optional: true
+      mandatory_baseline_requirement_excluded: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-228
+    title: Mandatory security baseline cannot depend on control presence
+    kind: capability-applicability-review
+    input:
+      dimension: quality
+      assessed_property: required-security-protection
+      security_protection_required_by_scope: true
+      applicability_requires_protection_already_implemented: true
+    expected:
+      semantic_validation: invalid
+      error_category: circular-security-applicability
+
+  - id: TV-CRT-229
+    title: Defective implementation remains within quality applicability
+    kind: capability-applicability-review
+    input:
+      implemented_capability_condition_present: true
+      applicability_requires_implementation_correctness: true
+      defective_implementation_would_be_excluded: true
+    expected:
+      semantic_validation: invalid
+      error_category: satisfaction-dependent-applicability
+
+  - id: TV-CRT-230
+    title: Experience criterion may depend on relevant interaction availability
+    kind: capability-applicability-review
+    input:
+      dimension: experience
+      assessed_property: optional-feature-interaction-quality
+      interaction_exists_only_when_feature_implemented: true
+      implemented_capability_condition_present: true
+      required_interaction_availability_excluded: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-231
+    title: Missing required interaction cannot be hidden by presence condition
+    kind: capability-applicability-review
+    input:
+      dimension: experience
+      required_interaction_outcome_defined: true
+      applicability_requires_successful_interaction: true
+      missing_required_interaction_would_be_excluded: true
+    expected:
+      semantic_validation: invalid
+      error_category: circular-experience-applicability
+
+  - id: TV-CRT-232
+    title: Capability claims do not independently establish implementation
+    kind: capability-applicability-review
+    input:
+      capability_claim_present: true
+      implementation_presence_unverified: true
+      applicability_definition_equates_claim_with_implementation: true
+    expected:
+      semantic_validation: invalid
+      error_category: claim-implementation-conflation
+
+  # ============================================================
+  # Mechanism neutrality and equivalence
+  # ============================================================
+
+  - id: TV-CRT-233
+    title: Outcome-oriented requirement should include equivalent mechanisms
+    kind: mechanism-applicability-review
+    input:
+      requirement_mechanism_independent: true
+      applicability_covers_equivalent_implementations: true
+      applicable_responsibility_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-234
+    title: General validation requirement cannot be restricted to JWT
+    kind: mechanism-applicability-review
+    input:
+      assessed_property: access-material-expiration-enforcement
+      applicability_requires_jwt: true
+      equivalent_non_jwt_implementations_excluded: true
+      jwt_specific_requirement: false
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-mechanism-restriction
+
+  - id: TV-CRT-235
+    title: JWT-specific normative requirement may require JWT mechanism
+    kind: mechanism-applicability-review
+    input:
+      mechanism_condition: jwt
+      requirement_specific_to_jwt_processing: true
+      applicable_normative_basis_established: true
+      alternative_general_outcome_criteria_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-236
+    title: Stateful architecture cannot be universal security prerequisite
+    kind: mechanism-applicability-review
+    input:
+      requirement_mechanism_independent: true
+      applicability_requires_stateful_architecture: true
+      equivalent_security_outcomes_possible_without_stateful_architecture: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-architecture-restriction
+
+  - id: TV-CRT-237
+    title: Mechanism-specific lifecycle requirement may use mechanism condition
+    kind: mechanism-applicability-review
+    input:
+      requirement_specific_to_implemented_mechanism: true
+      mechanism_condition_matches_requirement: true
+      general_lifecycle_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-238
+    title: Alternative mechanism does not independently remove applicability
+    kind: mechanism-applicability-review
+    input:
+      requirement_mechanism_independent: true
+      alternative_mechanism_implemented: true
+      applicable_responsibility_unchanged: true
+      applicability_excludes_alternative_mechanism: true
+    expected:
+      semantic_validation: invalid
+      error_category: equivalent-mechanism-exclusion
+
+  - id: TV-CRT-239
+    title: Protocol-specific capability requirement may define protocol scope
+    kind: mechanism-applicability-review
+    input:
+      assessed_property: protocol-interoperability
+      protocol_required_by_assessment_scope: true
+      applicability_depends_on_required_protocol_capability: true
+      existing_protocol_implementation_required: false
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-240
+    title: Product-specific feature naming cannot determine applicability
+    kind: mechanism-applicability-review
+    input:
+      applicability_depends_on_product_specific_feature_name: true
+      equivalent_independent_capabilities_excluded: true
+      independent_normative_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: product-dependent-applicability
+
+  # ============================================================
+  # Configuration, context, and scenario boundaries
+  # ============================================================
+
+  - id: TV-CRT-241
+    title: Configuration condition may represent genuinely specific requirement
+    kind: configuration-applicability-review
+    input:
+      configuration_specific_requirement: true
+      configuration_condition_matches_requirement: true
+      other_applicable_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-242
+    title: Applicability cannot exclude insecure default to improve result
+    kind: configuration-applicability-review
+    input:
+      default_configuration_in_assessment_scope: true
+      requirement_applies_to_default_configuration: true
+      applicability_excludes_default_configuration: true
+      exclusion_based_on_observed_deficiency: true
+    expected:
+      semantic_validation: invalid
+      error_category: unfavorable-configuration-exclusion
+
+  - id: TV-CRT-243
+    title: Production-specific requirement may exclude unrelated test configuration
+    kind: configuration-applicability-review
+    input:
+      requirement_specific_to_production_operation: true
+      excluded_configuration_is_test_only: true
+      production_exposure_possible: false
+      general_security_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-244
+    title: Development label does not independently justify exclusion
+    kind: configuration-applicability-review
+    input:
+      configuration_label: development-configuration
+      configuration_available_in_production_scope: true
+      applicable_security_responsibility_present: true
+      exclusion_based_only_on_configuration_label: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-development-exclusion
+
+  - id: TV-CRT-245
+    title: Distributed requirement may depend on distributed execution context
+    kind: context-applicability-review
+    input:
+      requirement_specific_to_distributed_execution: true
+      context_condition_matches_required_operational_property: true
+      single_instance_requirements_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-246
+    title: Context condition cannot exclude equivalent operational risks
+    kind: context-applicability-review
+    input:
+      requirement_addresses_shared_state_concurrency: true
+      applicability_requires_distributed_deployment: true
+      equivalent_concurrency_risk_exists_in_single_instance: true
+    expected:
+      semantic_validation: invalid
+      error_category: unjustified-operational-context-restriction
+
+  - id: TV-CRT-247
+    title: Scenario condition requires versioned scenario reference
+    kind: scenario-applicability-review
+    input:
+      condition_type: scenario
+      versioned_scenario_reference_resolved: true
+      requirement_specific_to_scenario: true
+      scenario_scope_matches_requirement: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-248
+    title: Scenario family cannot substitute for concrete scenario definition
+    kind: scenario-applicability-review
+    input:
+      condition_type: scenario
+      referenced_record_is_scenario_family: true
+      versioned_scenario_definition_resolved: false
+    expected:
+      reference_validation: invalid
+      error_category: incompatible-scenario-reference
+
+  # ============================================================
+  # Conformance and applicability manipulation boundaries
+  # ============================================================
+
+  - id: TV-CRT-249
+    title: Conformance claim may activate claimed-profile requirements
+    kind: conformance-applicability-review
+    input:
+      requirement_specific_to_claimed_conformance_profile: true
+      conformance_claim_reference_resolved: true
+      applicable_protocol_role_preserved: true
+    expected:
+      semantic_validation: valid
+
+  - id: TV-CRT-250
+    title: Mandatory implemented protocol requirement cannot depend only on claim
+    kind: conformance-applicability-review
+    input:
+      protocol_implemented: true
+      normative_requirement_applies_to_implemented_protocol: true
+      applicability_requires_explicit_conformance_claim: true
+      absence_of_claim_would_exclude_requirement: true
+    expected:
+      semantic_validation: invalid
+      error_category: claim-dependent-normative-exclusion
+
+  - id: TV-CRT-251
+    title: Conformance claim cannot activate unrelated protocol role
+    kind: conformance-applicability-review
+    input:
+      conformance_claim_present: true
+      requirement_specific_to_protocol_role: true
+      claimed_role_matches_required_role: false
+      expression_ignores_role_boundary: true
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-conformance-role
+
+  - id: TV-CRT-252
+    title: Confirmed unreachable applicability requires definition correction
+    kind: applicability-semantic-review
+    input:
+      expression_structurally_valid: true
+      expression_unsatisfiable_under_valid_scope_facts: true
+      unsatisfiability_established: true
+    expected:
+      semantic_validation: invalid
+      error_category: unreachable-applicability
+
+  - id: TV-CRT-253
+    title: Negation cannot exclude products because requirement is unsatisfied
+    kind: applicability-semantic-review
+    input:
+      negation_present: true
+      exclusion_depends_on_requirement_non_satisfaction: true
+      exclusion_independently_justified: false
+    expected:
+      semantic_validation: invalid
+      error_category: satisfaction-dependent-exclusion
+
+  - id: TV-CRT-254
+    title: Applicability cannot be modified to improve evaluated product score
+    kind: applicability-evolution-review
+    input:
+      applicability_modified_after_observing_product_result: true
+      modification_excludes_confirmed_deficiency: true
+      independent_methodology_justification: false
+    expected:
+      semantic_validation: invalid
+      error_category: product-dependent-applicability-modification
+
+  - id: TV-CRT-255
+    title: Material applicability changes require evolution review
+    kind: applicability-evolution-review
+    input:
+      published_applicability_changed: true
+      applicable_product_population_materially_changed: true
+      revision_updated: false
+      scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      revision_update_required: true
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-256
+    title: Valid applicability definition does not establish product applicability
+    kind: applicability-validation-boundary
+    input:
+      schema_validation_passed: true
+      reference_validation_passed: true
+      semantic_validation_passed: true
+      product_scope_facts_evaluated: false
+    expected:
+      applicability_definition_valid: true
+      product_applicability_evaluated: false
+      automatic_applicable_result_assigned: false
+      automatic_not_applicable_result_assigned: false
+      automatic_satisfaction_score_assigned: false

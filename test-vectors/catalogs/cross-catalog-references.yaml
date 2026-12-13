@@ -1,0 +1,862 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-CROSS-CATALOG-REFERENCES
+
+title: Cross-Catalog Reference Integrity
+
+description: >
+  Reference test vectors for cross-catalog reference
+  resolution, namespace integrity, taxonomy classification,
+  vocabulary bindings, profile and context references,
+  external publications, security gates, scenarios,
+  criterion relationships, lifecycle compatibility,
+  and reference validation boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# Registry inventories and reference observations
+# used in this suite are synthetic.
+#
+# Identifier existence does not independently
+# establish semantic compatibility.
+#
+# Registry references MUST resolve within the
+# governing versioned dependency set.
+#
+# Each vector operates independently.
+
+vectors:
+
+  # ============================================================
+  # Reference resolution and namespace integrity
+  # ============================================================
+
+  - id: TV-CAT-129
+    title: Reference resolves within declared dependency
+    kind: cross-catalog-resolution
+    input:
+      source_catalog: CAT-ATH-06
+      target_registry: SEC
+      target_registry_declared: true
+      target_version_resolved: true
+      target_record_exists: true
+      target_record_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-130
+    title: Reference cannot resolve through undeclared dependency
+    kind: cross-catalog-resolution
+    input:
+      target_registry: SEC
+      target_registry_declared: false
+      target_record_available_elsewhere: true
+    expected:
+      reference_validation: invalid
+      error_category: undeclared-reference-dependency
+
+  - id: TV-CAT-131
+    title: Reference must resolve within declared catalog version
+    kind: cross-catalog-resolution
+    input:
+      declared_target_version: "0.1.0"
+      target_exists_in_declared_version: false
+      target_exists_in_newer_version: true
+      declared_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      automatic_version_fallback_permitted: false
+
+  - id: TV-CAT-132
+    title: Missing record in complete registry is invalid
+    kind: cross-catalog-resolution
+    input:
+      target_registry_resolved: true
+      target_registry_inventory_complete: true
+      target_record_exists: false
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-reference-target
+
+  - id: TV-CAT-133
+    title: Inaccessible registry does not establish missing record
+    kind: cross-catalog-resolution
+    input:
+      target_registry_accessible: false
+      target_registry_inventory_complete: false
+      confirmed_reference_defect_present: false
+    expected:
+      reference_validation: incomplete
+      target_absence_established: false
+
+  - id: TV-CAT-134
+    title: Matching key in unrelated namespace cannot satisfy reference
+    kind: cross-catalog-resolution
+    input:
+      expected_namespace: SEC
+      matching_key_namespace: MEC
+      target_exists_in_expected_namespace: false
+      expected_namespace_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: reference-namespace-mismatch
+
+  - id: TV-CAT-135
+    title: Display title cannot substitute for canonical identifier
+    kind: cross-catalog-resolution
+    input:
+      canonical_identifier_required: true
+      reference_uses_display_title: true
+      display_title_matches_existing_record: true
+    expected:
+      reference_validation: invalid
+      implicit_title_resolution_permitted: false
+
+  - id: TV-CAT-136
+    title: Resolved identifier does not establish semantic validity
+    kind: cross-catalog-validation-boundary
+    input:
+      target_record_resolved: true
+      target_namespace_correct: true
+      target_semantic_compatibility_not_reviewed: true
+    expected:
+      reference_resolution_completed: true
+      semantic_validation_completed: false
+      complete_reference_validity_established: false
+
+  # ============================================================
+  # Taxonomy classification references
+  # ============================================================
+
+  - id: TV-CAT-137
+    title: Technical classification resolves within governing taxonomy
+    kind: taxonomy-reference-review
+    input:
+      classification:
+        assessment_type: technical
+        domain: IDN
+        subdomain: IDN.01
+        topic: identity-uniqueness-and-stability
+        dimension: capability
+      domain_exists: true
+      subdomain_belongs_to_domain: true
+      topic_belongs_to_subdomain: true
+      classification_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-138
+    title: Registered domain does not authorize unknown subdomain
+    kind: taxonomy-reference-review
+    input:
+      domain: IDN
+      subdomain: IDN.99
+      domain_exists: true
+      subdomain_exists: false
+      taxonomy_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-subdomain
+
+  - id: TV-CAT-139
+    title: Existing subdomain must belong to declared domain
+    kind: taxonomy-reference-review
+    input:
+      domain: IDN
+      subdomain: ATH.01
+      domain_exists: true
+      subdomain_exists: true
+      subdomain_belongs_to_domain: false
+    expected:
+      reference_validation: invalid
+      error_category: taxonomy-hierarchy-mismatch
+
+  - id: TV-CAT-140
+    title: Topic must resolve within declared subdomain
+    kind: taxonomy-reference-review
+    input:
+      declared_subdomain: IDN.01
+      topic_exists_in_declared_subdomain: false
+      same_topic_key_exists_in_another_subdomain: true
+      taxonomy_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      cross_subdomain_fallback_permitted: false
+
+  - id: TV-CAT-141
+    title: Identical topic keys may resolve within distinct scopes
+    kind: taxonomy-reference-review
+    input:
+      topic_references:
+        - IDN.01:synthetic-validation
+        - ATH.01:synthetic-validation
+      both_scoped_topics_exist: true
+      topic_scopes_distinct: true
+    expected:
+      reference_validation: valid
+      automatic_topic_identity_equivalence: false
+
+  - id: TV-CAT-142
+    title: Product assessment topic must resolve within declared area
+    kind: taxonomy-reference-review
+    input:
+      assessment_type: product
+      area: PRA.01
+      area_exists: true
+      topic_exists_in_declared_area: true
+      topic_classification_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-143
+    title: Technical topic cannot substitute for product assessment topic
+    kind: taxonomy-reference-review
+    input:
+      assessment_type: product
+      target_topic_assessment_type: technical
+      matching_topic_title_present: true
+    expected:
+      reference_validation: invalid
+      error_category: assessment-type-mismatch
+
+  - id: TV-CAT-144
+    title: Approved criterion relocation uses authoritative classification
+    kind: taxonomy-reference-review
+    input:
+      criterion_id: IDN-01-Q-001
+      authoritative_subdomain: IDN.02
+      identifier_prefix_matches_current_subdomain: false
+      relocation_approved: true
+      revision_updated: true
+      current_taxonomy_reference_valid: true
+    expected:
+      reference_validation: valid
+      identifier_prefix_overrides_classification: false
+
+  # ============================================================
+  # Vocabulary reference bindings
+  # ============================================================
+
+  - id: TV-CAT-145
+    title: Responsibility field resolves against responsibility vocabulary
+    kind: vocabulary-reference-review
+    input:
+      source_field: responsibility.primary
+      expected_category: RSP
+      resolved_category: RSP
+      target_record_exists: true
+      semantic_usage_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-146
+    title: Capability condition cannot resolve through mechanism vocabulary
+    kind: vocabulary-reference-review
+    input:
+      applicability_condition_type: required-capability
+      expected_category: CAP
+      resolved_category: MEC
+      target_exists_in_expected_category: false
+    expected:
+      reference_validation: invalid
+      error_category: vocabulary-category-mismatch
+
+  - id: TV-CAT-147
+    title: Mechanism condition resolves against mechanism vocabulary
+    kind: vocabulary-reference-review
+    input:
+      applicability_condition:
+        type: mechanism
+        value: jwt
+      expected_category: MEC
+      target_record_exists: true
+      target_record_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-148
+    title: Security property cannot be replaced by mechanism reference
+    kind: vocabulary-reference-review
+    input:
+      source_field: security.properties
+      expected_category: SEC
+      resolved_category: MEC
+      mechanism_claimed_to_provide_security_property: true
+    expected:
+      reference_validation: invalid
+      automatic_property_inference_permitted: false
+
+  - id: TV-CAT-149
+    title: Threat field must resolve against threat vocabulary
+    kind: vocabulary-reference-review
+    input:
+      source_field: security.threats
+      expected_category: THR
+      resolved_category: THR
+      target_record_exists: true
+      threat_relevant_to_assessed_property: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-150
+    title: Verification path method requires registered verification method
+    kind: vocabulary-reference-review
+    input:
+      source_field: evidence.verification_paths.methods
+      expected_category: VFM
+      target_record_exists: false
+      vocabulary_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-verification-method
+
+  - id: TV-CAT-151
+    title: Configuration condition must resolve against configuration vocabulary
+    kind: vocabulary-reference-review
+    input:
+      source_field: configuration.conditions
+      reference_key: recommended-production-configuration
+      expected_category: CFG
+      target_record_exists: true
+      target_record_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-152
+    title: Classification tag cannot substitute for applicability condition
+    kind: vocabulary-reference-review
+    input:
+      resolved_category: TAG
+      tag_registered: true
+      tag_used_as_authoritative_applicability_condition: true
+      governing_applicability_type_absent: true
+    expected:
+      semantic_validation: invalid
+      automatic_applicability_established: false
+
+  # ============================================================
+  # Profile, role, delivery model, and context references
+  # ============================================================
+
+  - id: TV-CAT-153
+    title: Profile condition resolves against governing profile registry
+    kind: profile-reference-review
+    input:
+      applicability_condition:
+        type: profile
+        value: PRF.07
+      profiles_dependency_declared: true
+      profile_registered: true
+      profile_version_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-154
+    title: Structurally valid profile identifier may remain unregistered
+    kind: profile-reference-review
+    input:
+      applicability_condition:
+        type: profile
+        value: PRF.99
+      identifier_format_valid: true
+      profile_registered: false
+      profile_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-profile
+
+  - id: TV-CAT-155
+    title: Role must resolve within its qualified profile
+    kind: profile-reference-review
+    input:
+      applicability_condition:
+        type: role
+        value: PRF.09:enforcement
+      profile_registered: true
+      role_registered_within_profile: true
+      role_version_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-156
+    title: Role registered under another profile cannot satisfy reference
+    kind: profile-reference-review
+    input:
+      declared_profile_registered: true
+      role_registered_within_declared_profile: false
+      same_role_key_registered_under_other_profile: true
+      profile_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: profile-role-mismatch
+
+  - id: TV-CAT-157
+    title: Delivery model resolves through governing profiles dependency
+    kind: profile-reference-review
+    input:
+      applicability_condition:
+        type: delivery-model
+        value: DLV.01
+      profiles_dependency_declared: true
+      delivery_model_registered: true
+      delivery_model_version_compatible: true
+    expected:
+      reference_validation: valid
+      separate_delivery_model_dependency_required: false
+
+  - id: TV-CAT-158
+    title: Operational context resolves through governing profiles dependency
+    kind: profile-reference-review
+    input:
+      applicability_condition:
+        type: context
+        value: CTX.EXE.03
+      profiles_dependency_declared: true
+      context_registered: true
+      context_version_compatible: true
+    expected:
+      reference_validation: valid
+      separate_context_dependency_required: false
+
+  - id: TV-CAT-159
+    title: Context identifier must resolve within declared context family
+    kind: profile-reference-review
+    input:
+      context_family_registered: true
+      context_identifier_registered_within_family: false
+      same_sequence_exists_in_other_family: true
+      context_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      cross_family_fallback_permitted: false
+
+  - id: TV-CAT-160
+    title: Valid profile reference does not establish product responsibility
+    kind: cross-catalog-validation-boundary
+    input:
+      profile_reference_valid: true
+      product_responsibility_not_evaluated: true
+      applicable_scope_not_established: true
+    expected:
+      reference_validation: valid
+      automatic_product_profile_assignment: false
+      automatic_criterion_applicability: false
+
+  # ============================================================
+  # External references and conformance claims
+  # ============================================================
+
+  - id: TV-CAT-161
+    title: External reference resolves through governing reference catalog
+    kind: industry-reference-review
+    input:
+      reference_id: REF-SYNTHETIC-SECURITY
+      reference_catalog_version: "0.1.0"
+      publication_version: "2.0"
+      reference_catalog_resolved: true
+      publication_registered: true
+      publication_version_registered: true
+    expected:
+      reference_resolution: resolved
+
+  - id: TV-CAT-162
+    title: Reference catalog version is distinct from publication version
+    kind: industry-reference-review
+    input:
+      reference_catalog_version: "0.1.0"
+      publication_version: "5.0"
+      both_version_bindings_valid: true
+    expected:
+      reference_validation: valid
+      identical_version_numbers_required: false
+
+  - id: TV-CAT-163
+    title: Registered publication does not authorize unregistered version
+    kind: industry-reference-review
+    input:
+      publication_registered: true
+      requested_publication_version_registered: false
+      publication_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-publication-version
+
+  - id: TV-CAT-164
+    title: Mapping role must be compatible with reference catalog record
+    kind: industry-reference-review
+    input:
+      reference_record_registered: true
+      mapping_role: NR
+      permitted_reference_roles:
+        - VG
+        - RT
+      independent_normative_authority_absent: true
+    expected:
+      reference_validation: invalid
+      error_category: incompatible-reference-role
+
+  - id: TV-CAT-165
+    title: Conformance claim resolves through governing claim registry
+    kind: conformance-reference-review
+    input:
+      conformance_claim_dependency_declared: true
+      claim_registry_resolved: true
+      claim_identifier_registered: true
+      claim_version_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-166
+    title: Protocol name cannot substitute for registered conformance claim
+    kind: conformance-reference-review
+    input:
+      protocol_name_recognized: true
+      conformance_claim_identifier_registered: false
+      claim_registry_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      implicit_claim_resolution_permitted: false
+
+  - id: TV-CAT-167
+    title: Conformance claim role must match applicable reference scope
+    kind: conformance-reference-review
+    input:
+      claim_identifier_registered: true
+      claim_role_compatible_with_criterion: false
+      independent_scope_justification_absent: true
+    expected:
+      semantic_validation: invalid
+      error_category: conformance-role-mismatch
+
+  - id: TV-CAT-168
+    title: Missing claim registry prevents completed reference validation
+    kind: conformance-reference-review
+    input:
+      conformance_claim_dependency_declared: true
+      governing_registry_not_available: true
+      authoritative_inventory_complete: false
+      confirmed_reference_defect_present: false
+    expected:
+      reference_validation: incomplete
+      automatic_conformance_established: false
+
+  # ============================================================
+  # Security Gate and scenario references
+  # ============================================================
+
+  - id: TV-CAT-169
+    title: Security Gate reference resolves within governing registry
+    kind: security-gate-reference-review
+    input:
+      security_gate_dependency_declared: true
+      security_gate_registry_resolved: true
+      gate_identifier_registered: true
+      gate_definition_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-170
+    title: Structurally valid gate identifier may remain unregistered
+    kind: security-gate-reference-review
+    input:
+      gate_id: GATE-SYNTHETIC-UNKNOWN
+      identifier_format_valid: true
+      gate_identifier_registered: false
+      gate_registry_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-security-gate
+
+  - id: TV-CAT-171
+    title: Gate condition must preserve referenced gate semantics
+    kind: security-gate-reference-review
+    input:
+      gate_identifier_registered: true
+      criterion_gate_condition_compatible: false
+      gate_failure_semantics_weakened: true
+    expected:
+      semantic_validation: invalid
+      error_category: incompatible-gate-condition
+
+  - id: TV-CAT-172
+    title: Registered gate reference does not establish gate passage
+    kind: cross-catalog-validation-boundary
+    input:
+      gate_reference_valid: true
+      product_gate_condition_not_evaluated: true
+    expected:
+      reference_validation: valid
+      automatic_security_gate_passage: false
+      automatic_security_gate_failure: false
+
+  - id: TV-CAT-173
+    title: Concrete scenario resolves through governing scenario registry
+    kind: scenario-reference-review
+    input:
+      scenarios_dependency_declared: true
+      concrete_scenario_registered: true
+      scenario_version_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-174
+    title: Scenario family cannot substitute for concrete scenario definition
+    kind: scenario-reference-review
+    input:
+      scenario_family_registered_in_vocabulary: true
+      concrete_scenario_registered: false
+      concrete_scenario_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: scenario-family-conflation
+
+  - id: TV-CAT-175
+    title: Scenario reference must preserve scenario requirement scope
+    kind: scenario-reference-review
+    input:
+      concrete_scenario_registered: true
+      criterion_reference_semantically_relevant: false
+      scenario_requirements_misrepresented: true
+    expected:
+      semantic_validation: invalid
+
+  - id: TV-CAT-176
+    title: Scenario reference does not establish product suitability
+    kind: cross-catalog-validation-boundary
+    input:
+      scenario_reference_valid: true
+      scenario_product_requirements_not_evaluated: true
+    expected:
+      reference_validation: valid
+      automatic_scenario_suitability_established: false
+
+  # ============================================================
+  # Cross-catalog criterion relationships
+  # ============================================================
+
+  - id: TV-CAT-177
+    title: Related criterion resolves across catalog boundaries
+    kind: criterion-reference-review
+    input:
+      source_catalog: CAT-ATH-06
+      target_catalog: CAT-STM-04
+      relationship_type: related
+      target_catalog_dependency_declared: true
+      target_criterion_exists: true
+      relationship_semantically_compatible: true
+    expected:
+      reference_validation: valid
+
+  - id: TV-CAT-178
+    title: External prerequisite requires resolved target criterion
+    kind: criterion-reference-review
+    input:
+      relationship_type: prerequisites
+      target_catalog_resolved: true
+      target_criterion_exists: false
+      target_catalog_inventory_complete: true
+    expected:
+      reference_validation: invalid
+      error_category: unresolved-prerequisite
+
+  - id: TV-CAT-179
+    title: Cross-catalog prerequisite cycle remains invalid
+    kind: criterion-reference-graph-review
+    input:
+      prerequisite_edges:
+        - from: ATH-06-Q-001
+          to: STM-04-Q-001
+        - from: STM-04-Q-001
+          to: IDN-02-Q-001
+        - from: IDN-02-Q-001
+          to: ATH-06-Q-001
+      all_target_references_resolved: true
+    expected:
+      relationship_validation: invalid
+      error_category: prerequisite-cycle
+
+  - id: TV-CAT-180
+    title: Reciprocal related references may remain valid
+    kind: criterion-reference-graph-review
+    input:
+      related_edges:
+        - from: ATH-06-Q-001
+          to: STM-04-Q-001
+        - from: STM-04-Q-001
+          to: ATH-06-Q-001
+      all_target_references_resolved: true
+      relationship_semantics_compatible: true
+    expected:
+      relationship_validation: valid
+      reciprocal_relationship_permitted: true
+
+  - id: TV-CAT-181
+    title: Shared evidence relationship requires independent criterion assessment
+    kind: criterion-reference-review
+    input:
+      relationship_type: shared_evidence
+      source_and_target_criteria_resolved: true
+      shared_evidence_relevance_established: true
+      target_evidence_sufficiency_not_established: true
+    expected:
+      reference_resolution: resolved
+      automatic_target_evidence_sufficiency: false
+      automatic_target_satisfaction: false
+
+  - id: TV-CAT-182
+    title: Relocated criterion resolves through current authoritative catalog
+    kind: criterion-reference-review
+    input:
+      target_criterion_id: IDN-01-Q-001
+      original_catalog: CAT-IDN-01
+      current_authoritative_catalog: CAT-IDN-02
+      current_catalog_dependency_declared: true
+      approved_relocation_record_present: true
+      current_target_revision_resolved: true
+    expected:
+      reference_validation: valid
+      identifier_prefix_based_catalog_selection: false
+
+  - id: TV-CAT-183
+    title: Cross-domain classification does not create additional criterion identity
+    kind: criterion-reference-review
+    input:
+      primary_domain: ATH
+      cross_domains:
+        - STM
+        - IDN
+      all_domain_references_registered: true
+      cross_domain_relevance_established: true
+    expected:
+      reference_validation: valid
+      additional_primary_scoring_weight: false
+      additional_criterion_identity_created: false
+
+  - id: TV-CAT-184
+    title: Replacement references may resolve through historical catalog inventory
+    kind: criterion-reference-review
+    input:
+      relationship_type: replaces
+      target_criterion_retired: true
+      historical_target_definition_available: true
+      historical_reference_permitted: true
+      replacement_relationship_valid: true
+    expected:
+      reference_validation: valid
+      retired_target_current_scoring_eligible: false
+
+  # ============================================================
+  # Reference lifecycle and validation aggregation
+  # ============================================================
+
+  - id: TV-CAT-185
+    title: Active criterion cannot rely on draft vocabulary definition
+    kind: cross-catalog-lifecycle-review
+    input:
+      source_status: active
+      target_status: draft
+      target_required_for_current_assessment: true
+      target_record_exists: true
+    expected:
+      reference_validation: invalid
+      error_category: incompatible-reference-lifecycle
+
+  - id: TV-CAT-186
+    title: Deprecated reference may remain during approved transition
+    kind: cross-catalog-lifecycle-review
+    input:
+      source_status: active
+      target_status: deprecated
+      existing_reference: true
+      transition_policy_permits_reference: true
+      deprecation_documented: true
+    expected:
+      reference_validation: valid
+      diagnostic_severity: warning
+
+  - id: TV-CAT-187
+    title: Historical reference preserves original lifecycle context
+    kind: cross-catalog-lifecycle-review
+    input:
+      historical_assessment: true
+      target_active_in_original_release: true
+      target_retired_in_current_release: true
+      original_dependency_snapshot_preserved: true
+    expected:
+      historical_reference_validation: valid
+      automatic_historical_invalidation: false
+
+  - id: TV-CAT-188
+    title: Reference alias cannot silently replace canonical key
+    kind: cross-catalog-resolution
+    input:
+      reference_uses_alias: true
+      alias_registered: true
+      canonical_identifier_required: true
+      explicit_alias_resolution_policy_absent: true
+    expected:
+      reference_validation: invalid
+      silent_reference_rewrite_permitted: false
+
+  - id: TV-CAT-189
+    title: Reference resolution must remain traceable to exact target
+    kind: cross-catalog-traceability-review
+    input:
+      source_artifact_identified: true
+      source_reference_location_identified: true
+      target_registry_identified: true
+      target_version_identified: true
+      target_record_identified: true
+      resolution_outcome_recorded: true
+    expected:
+      reference_traceability_valid: true
+
+  - id: TV-CAT-190
+    title: Confirmed reference defect takes precedence over incomplete checks
+    kind: cross-catalog-validation-aggregation
+    input:
+      reference_validation_outcomes:
+        - valid
+        - incomplete
+        - invalid
+    expected:
+      aggregate_reference_validation: invalid
+      incomplete_findings_preserved: true
+
+  - id: TV-CAT-191
+    title: Incomplete mandatory reference validation blocks complete validity
+    kind: cross-catalog-validation-aggregation
+    input:
+      reference_validation_outcomes:
+        - valid
+        - valid
+        - incomplete
+      confirmed_reference_defect_present: false
+    expected:
+      aggregate_reference_validation: incomplete
+      release_eligibility_established: false
+
+  - id: TV-CAT-192
+    title: Complete reference validation does not establish product assessment results
+    kind: cross-catalog-validation-boundary
+    input:
+      all_required_references_resolved: true
+      all_reference_namespaces_valid: true
+      all_reference_versions_compatible: true
+      all_reference_semantics_valid: true
+      product_behavior_evaluated: false
+    expected:
+      cross_catalog_reference_validation: valid
+      automatic_product_applicability: false
+      automatic_product_satisfaction: false
+      automatic_evidence_sufficiency: false
+      automatic_security_gate_passage: false
+      automatic_standards_conformance: false
+      additional_primary_scoring_weight: false

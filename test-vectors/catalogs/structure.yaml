@@ -1,0 +1,907 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CAT-STRUCTURE
+
+title: Criterion Catalog Structural Integrity
+
+description: >
+  Reference test vectors for criterion catalog structure,
+  required metadata, catalog identifiers, assessment
+  classification, dependency declarations, embedded
+  criterion validation, lifecycle compatibility, and
+  structural validation boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+    criterion_catalog: "0.1.0"
+
+# Fixtures are synthetic criterion catalogs.
+#
+# Structural validation MUST resolve the governing
+# criterion schema reference.
+#
+# Fixture identifiers do not establish registration
+# in the released ARS catalog inventory.
+#
+# Overrides and removals use JSON Pointer paths
+# relative to the catalog root.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CAT-STR-001
+    catalog:
+      schema_version: "0.1.0"
+      catalog_version: "0.1.0"
+      catalog_id: CAT-IDN-01
+      title: Synthetic Identity Model Catalog
+      description: >
+        Synthetic technical criterion catalog
+        for structural validation.
+      status: draft
+
+      classification:
+        assessment_type: technical
+        domain: IDN
+        subdomain: IDN.01
+
+      dependencies:
+        standard: "0.1.0"
+        schemas:
+          criterion: "0.1.0"
+        taxonomy: "0.1.0"
+        vocabulary:
+          VFM: "0.1.0"
+
+      criteria:
+        - id: IDN-01-C-001
+          revision: 1
+          title: Synthetic Identity Identification
+          status: draft
+
+          classification:
+            assessment_type: technical
+            domain: IDN
+            subdomain: IDN.01
+            topic: identity-uniqueness-and-stability
+            dimension: capability
+
+          maturity: baseline
+
+          basis:
+            types:
+              - ars-methodology
+            description: >
+              Synthetic criterion for structural validation.
+
+          requirement: >
+            The product supports stable identification
+            of identities within the applicable scope.
+
+          rationale: >
+            Stable identification supports consistent
+            identity references.
+
+          applicability:
+            description: >
+              Applies to identity management responsibilities.
+            expression:
+              type: profile
+              value: PRF.01
+
+          assessment:
+            model: binary
+            anchors:
+              "0": Stable identity identification is unsupported.
+              "4": Stable identity identification is supported.
+
+          evidence:
+            expected_properties:
+              - Stable identity identification
+            minimum_evidence: >
+              Evidence demonstrating stable identity
+              identification within the applicable scope.
+            verification_methods:
+              - implementation-analysis
+              - behavioral-verification
+
+  - id: FIX-CAT-STR-002
+    catalog:
+      schema_version: "0.1.0"
+      catalog_version: "0.1.0"
+      catalog_id: CAT-PRA-01
+      title: Synthetic Product Architecture Catalog
+      description: >
+        Synthetic product assessment catalog
+        for structural validation.
+      status: draft
+
+      classification:
+        assessment_type: product
+        area: PRA.01
+
+      dependencies:
+        standard: "0.1.0"
+        schemas:
+          criterion: "0.1.0"
+        taxonomy: "0.1.0"
+        vocabulary:
+          VFM: "0.1.0"
+
+      criteria:
+        - id: PRA-01-001
+          revision: 1
+          title: Synthetic Architecture Definition
+          status: draft
+
+          classification:
+            assessment_type: product
+            area: PRA.01
+            topic: synthetic-architecture
+
+          maturity: baseline
+
+          basis:
+            types:
+              - ars-methodology
+            description: >
+              Synthetic product assessment criterion.
+
+          requirement: >
+            Product architecture responsibilities
+            are sufficiently defined.
+
+          rationale: >
+            Defined responsibilities support
+            architectural understanding.
+
+          applicability:
+            description: Applies to all assessed products.
+            expression:
+              universal: true
+
+          assessment:
+            model: binary
+            anchors:
+              "0": Architecture responsibilities are not defined.
+              "4": Architecture responsibilities are sufficiently defined.
+
+          evidence:
+            expected_properties:
+              - Defined architecture responsibilities
+            minimum_evidence: >
+              Evidence identifying the applicable
+              architectural responsibilities.
+            verification_methods:
+              - documentation-inspection
+              - implementation-analysis
+
+  - id: FIX-CAT-STR-003
+    extends: FIX-CAT-STR-001
+    overrides:
+      /status: candidate
+      /criteria/0/status: candidate
+
+      /criteria/0/expected_outcomes:
+        - Stable identity references are supported.
+
+      /criteria/0/responsibility:
+        description: >
+          Applies to the component responsible
+          for identity identification.
+
+      /criteria/0/equivalence:
+        allowed: true
+        description: >
+          Alternative identity representation mechanisms
+          may satisfy the same identification outcome.
+        required_properties:
+          - Stable identification within the applicable scope.
+
+      /criteria/0/configuration:
+        scope: assessment-scope
+        aggregation: single-instance
+        rationale: >
+          Evaluate the declared assessment configuration.
+
+      /criteria/0/security:
+        relevant: false
+        critical_verification: false
+
+      /criteria/0/references: []
+      /criteria/0/tags: []
+
+  - id: FIX-CAT-STR-004
+    extends: FIX-CAT-STR-003
+    overrides:
+      /status: active
+      /lifecycle:
+        introduced_in: "0.1.0"
+      /criteria/0/status: active
+      /criteria/0/lifecycle:
+        introduced_in: "0.1.0"
+
+vectors:
+
+  # ============================================================
+  # Catalog root structure
+  # ============================================================
+
+  - id: TV-CAT-001
+    title: Technical criterion catalog is structurally valid
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CAT-002
+    title: Product assessment catalog is structurally valid
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CAT-003
+    title: Candidate catalog is structurally valid
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CAT-004
+    title: Active catalog is structurally valid
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    expected:
+      schema_validation: valid
+
+  - id: TV-CAT-005
+    title: Catalog schema version is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /schema_version
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-006
+    title: Catalog content version is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /catalog_version
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-007
+    title: Catalog identifier is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /catalog_id
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-008
+    title: Catalog title is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /title
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Required and optional catalog metadata
+  # ============================================================
+
+  - id: TV-CAT-009
+    title: Catalog description is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /description
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-010
+    title: Catalog status is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /status
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-011
+    title: Catalog classification is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /classification
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-012
+    title: Catalog dependencies are required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /dependencies
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-013
+    title: Criterion collection is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /criteria
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-014
+    title: Catalog title cannot contain only whitespace
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /title: "   "
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-015
+    title: Catalog limitations may be explicitly documented
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /limitations:
+        - Synthetic catalog for structural validation.
+    expected:
+      schema_validation: valid
+
+  - id: TV-CAT-016
+    title: Catalog cannot embed product assessment score
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /product_score: 100
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Catalog identifier and version structure
+  # ============================================================
+
+  - id: TV-CAT-017
+    title: Technical catalog identifier uses supported domain
+    kind: catalog-property-validation-batch
+    schema_definition: technicalCatalogId
+    cases:
+      - value: CAT-IDN-01
+        expected: valid
+      - value: CAT-ATH-06
+        expected: valid
+      - value: CAT-STM-03
+        expected: valid
+      - value: CAT-AZN-02
+        expected: valid
+      - value: CAT-PFD-07
+        expected: valid
+      - value: CAT-INF-05
+        expected: valid
+      - value: CAT-UNKNOWN-01
+        expected: invalid
+
+  - id: TV-CAT-018
+    title: Product catalog identifier uses PRA namespace
+    kind: catalog-property-validation-batch
+    schema_definition: productCatalogId
+    cases:
+      - value: CAT-PRA-01
+        expected: valid
+      - value: CAT-PRA-08
+        expected: valid
+      - value: CAT-PRA-99
+        expected: valid
+      - value: CAT-IDN-01
+        expected: invalid
+      - value: CAT-PRA-00
+        expected: invalid
+
+  - id: TV-CAT-019
+    title: Catalog identifier requires canonical formatting
+    kind: catalog-property-validation-batch
+    schema_definition: catalogId
+    cases:
+      - value: CAT-IDN-01
+        expected: valid
+      - value: cat-idn-01
+        expected: invalid
+      - value: CAT-IDN-1
+        expected: invalid
+      - value: CAT-IDN-00
+        expected: invalid
+      - value: CAT-IDN-001
+        expected: invalid
+      - value: IDN-01
+        expected: invalid
+
+  - id: TV-CAT-020
+    title: Catalog schema version uses supported version format
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /schema_version: latest
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-021
+    title: Catalog content version uses supported version format
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /catalog_version: "0.1"
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-022
+    title: Prerelease catalog version is structurally permitted
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /catalog_version: "0.2.0-rc.1"
+    expected:
+      schema_validation: valid
+
+  - id: TV-CAT-023
+    title: Catalog version must be represented as a string
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /catalog_version: 1
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-024
+    title: Catalog status must use supported lifecycle state
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /status: approved
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Catalog classification structure
+  # ============================================================
+
+  - id: TV-CAT-025
+    title: Technical catalog requires domain classification
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /classification/domain
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-026
+    title: Technical catalog requires subdomain classification
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /classification/subdomain
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-027
+    title: Product catalog requires area classification
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-002
+    remove:
+      - /classification/area
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-028
+    title: Product catalog cannot declare technical domain
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-002
+    overrides:
+      /classification/domain: IDN
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-029
+    title: Technical catalog cannot declare product assessment area
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /classification/area: PRA.01
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-030
+    title: Technical catalog cannot use product catalog identifier
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /catalog_id: CAT-PRA-01
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-031
+    title: Product catalog cannot use technical catalog identifier
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-002
+    overrides:
+      /catalog_id: CAT-IDN-01
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-032
+    title: Catalog classification cannot introduce primary scoring weight
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /classification/weight: 2
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Dependency declaration structure
+  # ============================================================
+
+  - id: TV-CAT-033
+    title: Standard dependency is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /dependencies/standard
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-034
+    title: Schema dependency declaration is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /dependencies/schemas
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-035
+    title: Criterion schema dependency is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /dependencies/schemas/criterion
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-036
+    title: Taxonomy dependency is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /dependencies/taxonomy
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-037
+    title: Vocabulary dependency declaration is required
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /dependencies/vocabulary
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-038
+    title: Vocabulary dependency declaration cannot be empty
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /dependencies/vocabulary: {}
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-039
+    title: Vocabulary dependency must use supported category
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /dependencies/vocabulary/UNKNOWN: "0.1.0"
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-040
+    title: Optional catalog dependencies are structurally permitted
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /dependencies/profiles: "0.1.0"
+      /dependencies/references: "0.1.0"
+      /dependencies/conformance_claims: "0.1.0"
+      /dependencies/security_gates: "0.1.0"
+      /dependencies/scenarios: "0.1.0"
+      /dependencies/criterion_catalogs:
+        CAT-ATH-01: "0.1.0"
+    expected:
+      schema_validation: valid
+
+  # ============================================================
+  # Embedded criterion structure
+  # ============================================================
+
+  - id: TV-CAT-041
+    title: Criterion collection cannot be empty
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /criteria: []
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-042
+    title: Criterion collection must be an array
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /criteria: {}
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-043
+    title: Embedded criterion must satisfy governing criterion schema
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    remove:
+      - /criteria/0/requirement
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-044
+    title: Embedded criterion revision must be positive
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /criteria/0/revision: 0
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-045
+    title: Embedded criterion cannot contain unknown properties
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /criteria/0/product_score: 100
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-046
+    title: Identical criterion records violate array uniqueness
+    kind: catalog-collection-review
+    input:
+      fixture: FIX-CAT-STR-001
+      operation: append-identical-criterion
+      criterion_index: 0
+    expected:
+      schema_validation: invalid
+      error_category: duplicate-array-item
+
+  - id: TV-CAT-047
+    title: Distinct records sharing criterion identifier require semantic validation
+    kind: catalog-collection-review
+    input:
+      fixture: FIX-CAT-STR-001
+      operation: append-modified-criterion
+      criterion_index: 0
+      criterion_overrides:
+        /revision: 2
+    expected:
+      schema_validation: valid
+      catalog_validation: invalid
+      error_category: duplicate-criterion-identity
+
+  - id: TV-CAT-048
+    title: Technical catalog cannot contain product assessment criterion
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /criteria/0/id: PRA-01-001
+      /criteria/0/classification:
+        assessment_type: product
+        area: PRA.01
+        topic: synthetic-architecture
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Catalog lifecycle compatibility
+  # ============================================================
+
+  - id: TV-CAT-049
+    title: Product catalog cannot contain technical criterion
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-002
+    overrides:
+      /criteria/0/id: IDN-01-C-001
+      /criteria/0/classification:
+        assessment_type: technical
+        domain: IDN
+        subdomain: IDN.01
+        topic: identity-uniqueness-and-stability
+        dimension: capability
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-050
+    title: Candidate catalog cannot contain draft criterion
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-003
+    overrides:
+      /criteria/0/status: draft
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-051
+    title: Active catalog cannot contain candidate criterion
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    overrides:
+      /criteria/0/status: candidate
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-052
+    title: Active catalog cannot contain draft criterion
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    overrides:
+      /criteria/0/status: draft
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-053
+    title: Active catalog requires introduction metadata
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    remove:
+      - /lifecycle
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-054
+    title: Active catalog requires introduction version
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    remove:
+      - /lifecycle/introduced_in
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-055
+    title: Deprecated catalog requires deprecation version
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    overrides:
+      /status: deprecated
+      /lifecycle/reason: Synthetic catalog withdrawal.
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-056
+    title: Retired catalog requires retirement version
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    overrides:
+      /status: retired
+      /lifecycle/reason: Synthetic catalog retirement.
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Structural and semantic validation boundaries
+  # ============================================================
+
+  - id: TV-CAT-057
+    title: Deprecated catalog requires lifecycle reason
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    overrides:
+      /status: deprecated
+      /lifecycle/deprecated_in: "0.2.0"
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-058
+    title: Retired catalog requires lifecycle reason
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-004
+    overrides:
+      /status: retired
+      /lifecycle/retired_in: "0.3.0"
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CAT-059
+    title: Catalog identifier must correspond to declared classification
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /catalog_id: CAT-ATH-01
+    expected:
+      schema_validation: valid
+      catalog_validation: invalid
+      error_category: catalog-classification-mismatch
+
+  - id: TV-CAT-060
+    title: Domain and subdomain classification must be consistent
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /classification/subdomain: ATH.01
+    expected:
+      schema_validation: valid
+      catalog_validation: invalid
+      error_category: inconsistent-domain-classification
+
+  - id: TV-CAT-061
+    title: Embedded criterion must belong to catalog assessment scope
+    kind: catalog-schema-validation
+    fixture: FIX-CAT-STR-001
+    overrides:
+      /criteria/0/id: ATH-01-C-001
+      /criteria/0/classification/domain: ATH
+      /criteria/0/classification/subdomain: ATH.01
+    expected:
+      schema_validation: valid
+      catalog_validation: invalid
+      error_category: criterion-catalog-scope-mismatch
+
+  - id: TV-CAT-062
+    title: Unavailable criterion schema prevents completed structural validation
+    kind: catalog-schema-resolution-review
+    input:
+      catalog_root_schema_available: true
+      referenced_criterion_schema_available: false
+      compatible_authoritative_schema_copy_available: false
+      confirmed_structural_defect_present: false
+    expected:
+      validation_outcome: incomplete
+      schema_validation_completed: false
+
+  - id: TV-CAT-063
+    title: Structurally valid dependency declarations do not establish resolution
+    kind: catalog-validation-boundary
+    input:
+      dependency_declaration_schema_valid: true
+      declared_dependency_versions_resolved: false
+      dependency_resolution_not_executed: true
+    expected:
+      structural_validity_established: true
+      dependency_integrity_established: false
+      complete_catalog_validity_established: false
+
+  - id: TV-CAT-064
+    title: Structurally valid catalog does not establish release eligibility
+    kind: catalog-validation-boundary
+    input:
+      catalog_status: active
+      schema_validation_passed: true
+      semantic_validation_completed: false
+      dependency_validation_completed: false
+      release_approval_recorded: false
+    expected:
+      structural_validity_established: true
+      release_eligibility_established: false
+      automatic_product_satisfaction_established: false
+      automatic_security_gate_passage: false
+      automatic_assessment_authorization: false

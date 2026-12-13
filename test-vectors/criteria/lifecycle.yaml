@@ -1,0 +1,843 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-LIFECYCLE
+
+title: Criterion Lifecycle and Evolution Integrity
+
+description: >
+  Reference test vectors for criterion lifecycle metadata,
+  status transitions, activation requirements, revision
+  integrity, stable criterion identity, deprecation,
+  retirement, replacement relationships, historical
+  reproducibility, and assessment compatibility.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# Lifecycle fixtures are projected criterion records.
+#
+# Structural validation of lifecycle objects is distinct
+# from validation of complete criterion records.
+#
+# Transition and evolution inputs describe synthetic
+# comparisons between criterion revisions.
+#
+# Historical assessment records are synthetic.
+#
+# Each vector operates independently.
+
+fixtures:
+
+  - id: FIX-CRT-LFC-001
+    lifecycle:
+      introduced_in: "0.1.0"
+
+  - id: FIX-CRT-LFC-002
+    lifecycle:
+      introduced_in: "0.1.0"
+      deprecated_in: "0.2.0"
+      reason: >
+        The assessed requirement has been replaced
+        by more precisely defined criteria.
+      replaced_by:
+        - ATH-06-Q-002
+        - ATH-06-Q-003
+
+  - id: FIX-CRT-LFC-003
+    lifecycle:
+      introduced_in: "0.1.0"
+      deprecated_in: "0.2.0"
+      retired_in: "0.3.0"
+      reason: >
+        The documented replacement transition
+        has been completed.
+      replaced_by:
+        - ATH-06-Q-002
+        - ATH-06-Q-003
+
+  - id: FIX-CRT-LFC-004
+    lifecycle:
+      introduced_in: "0.2.0"
+      replaces:
+        - ATH-06-Q-001
+
+vectors:
+
+  # ============================================================
+  # Lifecycle metadata structure
+  # ============================================================
+
+  - id: TV-CRT-641
+    title: Introduction metadata is structurally valid
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-642
+    title: Deprecation metadata is structurally valid
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-643
+    title: Retirement metadata is structurally valid
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-644
+    title: Replacement metadata is structurally valid
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-004
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-645
+    title: Introduction version must use supported version format
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-001
+    overrides:
+      /introduced_in: latest
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-646
+    title: Lifecycle reason cannot contain only whitespace
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-002
+    overrides:
+      /reason: "   "
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-647
+    title: Replacement identifiers must use criterion identifier format
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-004
+    overrides:
+      /replaces:
+        - invalid-criterion
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-648
+    title: Lifecycle metadata cannot contain historical product scores
+    kind: lifecycle-schema-validation
+    fixture: FIX-CRT-LFC-003
+    overrides:
+      /previous_score: 100
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Status-dependent requirements
+  # ============================================================
+
+  - id: TV-CRT-649
+    title: Draft criterion does not require lifecycle metadata
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: draft
+      lifecycle_present: false
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-650
+    title: Candidate criterion does not require introduction version
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: candidate
+      lifecycle_present: false
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-651
+    title: Active criterion requires lifecycle metadata
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: active
+      lifecycle_present: false
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-652
+    title: Active criterion requires introduction version
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: active
+      lifecycle_present: true
+      introduced_in_present: false
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-653
+    title: Deprecated criterion requires deprecation version
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: deprecated
+      lifecycle_present: true
+      deprecated_in_present: false
+      reason_present: true
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-654
+    title: Deprecated criterion requires lifecycle reason
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: deprecated
+      lifecycle_present: true
+      deprecated_in_present: true
+      reason_present: false
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-655
+    title: Retired criterion requires retirement version
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: retired
+      lifecycle_present: true
+      retired_in_present: false
+      reason_present: true
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-656
+    title: Retired criterion requires lifecycle reason
+    kind: criterion-lifecycle-schema-review
+    input:
+      criterion_status: retired
+      lifecycle_present: true
+      retired_in_present: true
+      reason_present: false
+      remaining_schema_requirements_satisfied: true
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Lifecycle transitions
+  # ============================================================
+
+  - id: TV-CRT-657
+    title: Draft criterion may become candidate
+    kind: criterion-transition-review
+    input:
+      previous_status: draft
+      next_status: candidate
+      candidate_requirements_satisfied: true
+      transition_documented: true
+    expected:
+      transition_validation: valid
+
+  - id: TV-CRT-658
+    title: Candidate criterion may return to draft for rework
+    kind: criterion-transition-review
+    input:
+      previous_status: candidate
+      next_status: draft
+      criterion_previously_activated: false
+      rework_reason_documented: true
+    expected:
+      transition_validation: valid
+
+  - id: TV-CRT-659
+    title: Candidate criterion may become active after approval
+    kind: criterion-transition-review
+    input:
+      previous_status: candidate
+      next_status: active
+      mandatory_validation_completed: true
+      approval_recorded: true
+      introduction_version_recorded: true
+    expected:
+      transition_validation: valid
+
+  - id: TV-CRT-660
+    title: Draft criterion cannot bypass candidate review
+    kind: criterion-transition-review
+    input:
+      previous_status: draft
+      next_status: active
+      candidate_review_completed: false
+      approval_recorded: false
+    expected:
+      transition_validation: invalid
+      error_category: activation-review-bypass
+
+  - id: TV-CRT-661
+    title: Active criterion cannot return to draft
+    kind: criterion-transition-review
+    input:
+      previous_status: active
+      next_status: draft
+      same_criterion_identity: true
+    expected:
+      transition_validation: invalid
+      error_category: invalid-lifecycle-regression
+
+  - id: TV-CRT-662
+    title: Active criterion may become deprecated
+    kind: criterion-transition-review
+    input:
+      previous_status: active
+      next_status: deprecated
+      deprecation_reason_documented: true
+      deprecation_version_recorded: true
+      assessment_impact_review_completed: true
+    expected:
+      transition_validation: valid
+
+  - id: TV-CRT-663
+    title: Deprecated criterion may become retired
+    kind: criterion-transition-review
+    input:
+      previous_status: deprecated
+      next_status: retired
+      retirement_reason_documented: true
+      retirement_version_recorded: true
+      historical_definition_preserved: true
+    expected:
+      transition_validation: valid
+
+  - id: TV-CRT-664
+    title: Retired criterion cannot be reactivated
+    kind: criterion-transition-review
+    input:
+      previous_status: retired
+      next_status: active
+      same_criterion_identity: true
+    expected:
+      transition_validation: invalid
+      error_category: retired-criterion-reactivation
+
+  # ============================================================
+  # Activation and release eligibility
+  # ============================================================
+
+  - id: TV-CRT-665
+    title: Structural validity alone cannot establish activation eligibility
+    kind: criterion-activation-review
+    input:
+      criterion_status: candidate
+      schema_validation_passed: true
+      mandatory_semantic_validation_completed: false
+    expected:
+      activation_eligible: false
+
+  - id: TV-CRT-666
+    title: Unresolved mandatory reference validation blocks activation
+    kind: criterion-activation-review
+    input:
+      criterion_status: candidate
+      mandatory_reference_validation_completed: false
+      other_activation_requirements_satisfied: true
+    expected:
+      activation_eligible: false
+
+  - id: TV-CRT-667
+    title: Inadequate evidence requirements block activation
+    kind: criterion-activation-review
+    input:
+      criterion_status: candidate
+      evidence_requirement_review_completed: true
+      evidence_requirements_semantically_adequate: false
+    expected:
+      activation_eligible: false
+
+  - id: TV-CRT-668
+    title: Unresolved mandatory catalog dependency blocks activation
+    kind: criterion-activation-review
+    input:
+      criterion_status: candidate
+      governing_dependencies_resolved: false
+      other_activation_requirements_satisfied: true
+    expected:
+      activation_eligible: false
+
+  - id: TV-CRT-669
+    title: Mandatory validation must be executed before activation
+    kind: criterion-activation-review
+    input:
+      criterion_status: candidate
+      required_validation_vectors_present: true
+      mandatory_validation_execution_completed: false
+      alternative_approved_validation_absent: true
+    expected:
+      activation_eligible: false
+      error_category: unexecuted-mandatory-validation
+
+  - id: TV-CRT-670
+    title: Candidate status does not authorize official assessment contribution
+    kind: criterion-release-review
+    input:
+      criterion_status: candidate
+      experimental_assessment_performed: true
+      criterion_not_approved_for_released_assessment: true
+    expected:
+      experimental_use_permitted: true
+      official_assessment_contribution_permitted: false
+
+  - id: TV-CRT-671
+    title: Active emerging criterion remains emerging
+    kind: criterion-release-review
+    input:
+      criterion_status: active
+      maturity: emerging
+      applicable_future_readiness_assessment: true
+    expected:
+      future_readiness_contribution_permitted: true
+      automatic_baseline_contribution_permitted: false
+
+  - id: TV-CRT-672
+    title: Activation requires validation and recorded approval
+    kind: criterion-activation-review
+    input:
+      criterion_status: candidate
+      mandatory_structural_validation_passed: true
+      mandatory_reference_validation_passed: true
+      mandatory_semantic_validation_passed: true
+      mandatory_evolution_validation_passed: true
+      applicable_validation_execution_completed: true
+      governing_dependencies_resolved: true
+      approval_recorded: true
+      release_metadata_complete: true
+    expected:
+      activation_eligible: true
+
+  # ============================================================
+  # Revision and stable identity integrity
+  # ============================================================
+
+  - id: TV-CRT-673
+    title: Published criterion revision cannot decrease
+    kind: criterion-revision-review
+    input:
+      previous_revision: 4
+      next_revision: 3
+      same_criterion_identity: true
+    expected:
+      evolution_validation: invalid
+      error_category: revision-regression
+
+  - id: TV-CRT-674
+    title: Published revision cannot be silently modified
+    kind: criterion-revision-review
+    input:
+      previous_revision: 3
+      next_revision: 3
+      published_definition_changed: true
+      same_criterion_identity: true
+    expected:
+      evolution_validation: invalid
+      error_category: published-revision-mutation
+
+  - id: TV-CRT-675
+    title: Unchanged definition may retain revision
+    kind: criterion-revision-review
+    input:
+      previous_revision: 3
+      next_revision: 3
+      criterion_definition_changed: false
+      standard_version_changed: true
+    expected:
+      evolution_validation: valid
+      revision_increment_required: false
+
+  - id: TV-CRT-676
+    title: Editorial correction may retain criterion identity
+    kind: criterion-revision-review
+    input:
+      previous_revision: 3
+      next_revision: 4
+      published_editorial_correction: true
+      assessed_property_unchanged: true
+      assessment_semantics_unchanged: true
+    expected:
+      evolution_validation: valid
+      new_criterion_identifier_required: false
+
+  - id: TV-CRT-677
+    title: Evidence requirement refinement may retain criterion identity
+    kind: criterion-revision-review
+    input:
+      previous_revision: 3
+      next_revision: 4
+      evidence_requirements_changed: true
+      assessed_property_unchanged: true
+      verification_impact_review_completed: true
+      publication_impact_review_completed: true
+    expected:
+      evolution_validation: valid
+      new_criterion_identifier_required: false
+      automatic_historical_score_equivalence: false
+
+  - id: TV-CRT-678
+    title: Materially different assessed property requires new identity
+    kind: criterion-identity-review
+    input:
+      previous_assessed_property: authentication-integrity
+      next_assessed_property: authorization-decision-correctness
+      same_criterion_identifier_retained: true
+      change_is_material: true
+    expected:
+      evolution_validation: invalid
+      new_criterion_identifier_required: true
+
+  - id: TV-CRT-679
+    title: Approved taxonomy relocation may preserve criterion identity
+    kind: criterion-identity-review
+    input:
+      assessment_type_unchanged: true
+      primary_classification_changed: true
+      assessed_property_unchanged: true
+      relocation_approved: true
+      revision_updated: true
+      scoring_impact_review_completed: true
+      historical_classification_preserved: true
+    expected:
+      evolution_validation: valid
+      new_criterion_identifier_required: false
+
+  - id: TV-CRT-680
+    title: Retired identifier cannot be reused for unrelated requirement
+    kind: criterion-identity-review
+    input:
+      identifier_previously_retired: true
+      new_requirement_semantically_unrelated: true
+      retired_identifier_reused: true
+    expected:
+      evolution_validation: invalid
+      error_category: retired-identifier-reuse
+
+  # ============================================================
+  # Deprecation and retirement integrity
+  # ============================================================
+
+  - id: TV-CRT-681
+    title: Introduction cannot occur after deprecation
+    kind: lifecycle-version-review
+    input:
+      introduced_in: "0.3.0"
+      deprecated_in: "0.2.0"
+    expected:
+      evolution_validation: invalid
+      error_category: inconsistent-lifecycle-version-order
+
+  - id: TV-CRT-682
+    title: Retirement cannot precede deprecation
+    kind: lifecycle-version-review
+    input:
+      introduced_in: "0.1.0"
+      deprecated_in: "0.3.0"
+      retired_in: "0.2.0"
+    expected:
+      evolution_validation: invalid
+      error_category: inconsistent-lifecycle-version-order
+
+  - id: TV-CRT-683
+    title: Introduction version must remain historically stable
+    kind: lifecycle-version-review
+    input:
+      previous_introduced_in: "0.1.0"
+      next_introduced_in: "0.2.0"
+      same_criterion_identity: true
+      original_introduction_record_valid: true
+    expected:
+      evolution_validation: invalid
+      error_category: introduction-history-mutation
+
+  - id: TV-CRT-684
+    title: Deprecation without replacement may be justified
+    kind: criterion-deprecation-review
+    input:
+      criterion_status: deprecated
+      assessed_requirement_no_longer_relevant: true
+      replacement_criterion_present: false
+      deprecation_reason_documented: true
+      assessment_impact_review_completed: true
+    expected:
+      evolution_validation: valid
+      replacement_required: false
+
+  - id: TV-CRT-685
+    title: Deprecated criterion contribution requires explicit transition policy
+    kind: criterion-deprecation-review
+    input:
+      criterion_status: deprecated
+      new_assessment_performed: true
+      governing_transition_policy_permits_contribution: false
+    expected:
+      official_assessment_contribution_permitted: false
+
+  - id: TV-CRT-686
+    title: Urgent withdrawal may complete both transitions in one release
+    kind: criterion-transition-review
+    input:
+      previous_status: active
+      next_status: retired
+      urgent_withdrawal_justified: true
+      deprecation_transition_recorded: true
+      retirement_transition_recorded: true
+      deprecated_in: "0.3.0"
+      retired_in: "0.3.0"
+      withdrawal_approved: true
+      historical_definition_preserved: true
+    expected:
+      transition_validation: valid
+
+  - id: TV-CRT-687
+    title: Retired criterion cannot contribute to new assessments
+    kind: criterion-retirement-review
+    input:
+      criterion_status: retired
+      new_assessment_uses_release_after_retirement: true
+      criterion_included_in_primary_scoring: true
+    expected:
+      evolution_validation: invalid
+      official_assessment_contribution_permitted: false
+
+  - id: TV-CRT-688
+    title: Retirement must preserve historical definition
+    kind: criterion-retirement-review
+    input:
+      criterion_status: retired
+      historical_assessments_reference_criterion: true
+      original_definition_removed_without_archive: true
+    expected:
+      evolution_validation: invalid
+      error_category: historical-definition-loss
+
+  # ============================================================
+  # Replacement relationship integrity
+  # ============================================================
+
+  - id: TV-CRT-689
+    title: One-to-one criterion replacement may be valid
+    kind: criterion-replacement-review
+    input:
+      replaced_criteria:
+        - ATH-06-Q-001
+      replacement_criteria:
+        - ATH-06-Q-002
+      references_resolved: true
+      replacement_relationship_documented: true
+      assessment_impact_review_completed: true
+    expected:
+      replacement_validation: valid
+
+  - id: TV-CRT-690
+    title: Criterion subdivision requires distinct assessment outcomes
+    kind: criterion-replacement-review
+    input:
+      replaced_criteria:
+        - ATH-06-Q-001
+      replacement_criteria:
+        - ATH-06-Q-002
+        - ATH-06-Q-003
+      replacement_outcomes_independently_assessable: true
+      original_requirement_coverage_preserved: true
+      scoring_impact_review_completed: true
+      references_resolved: true
+      replacement_relationship_documented: true
+    expected:
+      replacement_validation: valid
+      automatic_score_transfer_permitted: false
+
+  - id: TV-CRT-691
+    title: Criterion consolidation must preserve independent guarantees
+    kind: criterion-replacement-review
+    input:
+      replaced_criteria:
+        - ATH-06-Q-001
+        - ATH-06-Q-002
+      replacement_criteria:
+        - ATH-06-Q-003
+      independent_security_guarantee_lost: true
+      requirement_coverage_reduction_justified: false
+    expected:
+      replacement_validation: invalid
+      error_category: replacement-guarantee-loss
+
+  - id: TV-CRT-692
+    title: Criterion cannot replace itself
+    kind: criterion-replacement-review
+    input:
+      criterion_id: ATH-06-Q-001
+      replaces:
+        - ATH-06-Q-001
+    expected:
+      replacement_validation: invalid
+      error_category: self-replacement
+
+  - id: TV-CRT-693
+    title: Replacement graph cannot contain cycles
+    kind: criterion-replacement-graph-review
+    input:
+      replacement_edges:
+        - from: ATH-06-Q-001
+          to: ATH-06-Q-002
+        - from: ATH-06-Q-002
+          to: ATH-06-Q-003
+        - from: ATH-06-Q-003
+          to: ATH-06-Q-001
+    expected:
+      replacement_validation: invalid
+      error_category: replacement-cycle
+
+  - id: TV-CRT-694
+    title: Replacement references must resolve
+    kind: criterion-replacement-review
+    input:
+      replacement_identifier_format_valid: true
+      replacement_identifier_registered: false
+      governing_catalog_inventory_complete: true
+    expected:
+      replacement_validation: invalid
+      error_category: unresolved-replacement-reference
+
+  - id: TV-CRT-695
+    title: Forward and reverse replacement declarations must agree
+    kind: criterion-replacement-review
+    input:
+      forward_replacement_declared: true
+      reverse_replacement_declared: true
+      declarations_semantically_consistent: false
+    expected:
+      replacement_validation: invalid
+      error_category: inconsistent-replacement-relationship
+
+  - id: TV-CRT-696
+    title: Replacement relationship does not establish requirement equivalence
+    kind: criterion-replacement-review
+    input:
+      replacement_relationship_valid: true
+      replacement_requirement_semantics_changed: true
+      historical_evidence_reassessment_completed: false
+    expected:
+      automatic_requirement_equivalence: false
+      automatic_score_transfer_permitted: false
+
+  # ============================================================
+  # Historical reproducibility and assessment compatibility
+  # ============================================================
+
+  - id: TV-CRT-697
+    title: Historical assessment retains original criterion revision
+    kind: historical-assessment-review
+    input:
+      original_criterion_revision: 2
+      current_criterion_revision: 4
+      original_definition_available: true
+      historical_result_bound_to_original_revision: true
+    expected:
+      historical_traceability_valid: true
+      automatic_historical_reinterpretation: false
+
+  - id: TV-CRT-698
+    title: Retirement does not invalidate historical assessment
+    kind: historical-assessment-review
+    input:
+      criterion_active_at_original_assessment: true
+      criterion_subsequently_retired: true
+      original_assessment_scope_preserved: true
+      original_dependencies_preserved: true
+    expected:
+      automatic_historical_invalidation: false
+
+  - id: TV-CRT-699
+    title: Changed satisfaction anchors require compatibility review
+    kind: assessment-compatibility-review
+    input:
+      same_criterion_identifier: true
+      satisfaction_anchors_materially_changed: true
+      original_evidence_available: true
+      compatibility_review_completed: false
+    expected:
+      automatic_score_comparability: false
+      reassessment_or_compatibility_review_required: true
+
+  - id: TV-CRT-700
+    title: Historical evidence may be reused after adequacy review
+    kind: assessment-compatibility-review
+    input:
+      criterion_revision_changed: true
+      historical_evidence_available: true
+      evidence_relevance_revalidated: true
+      evidence_freshness_revalidated: true
+      applicable_scope_compatible: true
+      current_evidence_requirements_satisfied: true
+      current_satisfaction_anchors_reassessed: true
+    expected:
+      evidence_reuse_permitted: true
+      automatic_score_transfer_permitted: false
+
+  - id: TV-CRT-701
+    title: Material applicability change requires assessment impact review
+    kind: criterion-evolution-review
+    input:
+      criterion_applicability_materially_changed: true
+      revision_updated: true
+      applicability_impact_review_completed: false
+      scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      applicability_impact_review_required: true
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-702
+    title: Criterion subdivision cannot inflate scoring contribution silently
+    kind: criterion-evolution-review
+    input:
+      original_criterion_replaced_by_multiple_criteria: true
+      replacement_requirements_independently_assessable: true
+      effective_scoring_weights_changed: true
+      scoring_impact_review_completed: false
+    expected:
+      evolution_validation: invalid
+      scoring_impact_review_required: true
+
+  - id: TV-CRT-703
+    title: Assessment reproducibility requires governing dependency versions
+    kind: historical-assessment-review
+    input:
+      criterion_identifier_preserved: true
+      criterion_revision_preserved: true
+      governing_standard_version_preserved: true
+      governing_catalog_versions_unavailable: true
+      original_assessment_reconstruction_claimed: true
+    expected:
+      historical_traceability_valid: false
+      complete_reproducibility_established: false
+
+  - id: TV-CRT-704
+    title: Valid criterion lifecycle does not establish product maturity
+    kind: lifecycle-validation-boundary
+    input:
+      criterion_status: active
+      schema_validation_passed: true
+      lifecycle_validation_passed: true
+      replacement_validation_passed: true
+      product_behavior_evaluated: false
+    expected:
+      criterion_lifecycle_valid: true
+      automatic_product_maturity_established: false
+      automatic_satisfaction_score_assigned: false
+      automatic_security_gate_passage: false
+      automatic_production_readiness_established: false

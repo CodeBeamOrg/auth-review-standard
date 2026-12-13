@@ -1,0 +1,896 @@
+schema_version: "0.1.0"
+vector_version: "0.1.0"
+
+suite_id: TV-CRT-STRUCTURE
+
+title: Atomic Criterion Structure
+
+description: >
+  Reference test vectors for atomic criterion schema validation,
+  required properties, identifier formats, revision constraints,
+  classification structure, maturity, requirement basis,
+  publication metadata, and structural validation boundaries.
+
+status: draft
+
+dependencies:
+  standard: "0.1.0"
+  schemas:
+    criterion: "0.1.0"
+
+# Fixtures are synthetic criterion records.
+#
+# They are intended for structural validation.
+# Vocabulary and taxonomy reference resolution
+# are outside the scope of this suite.
+#
+# Fixture inheritance and overrides are test
+# vector operations, not criterion properties.
+#
+# Overrides replace the value at the specified
+# JSON Pointer, or add a missing object property.
+#
+# Remove operations delete the specified property.
+#
+# Each vector operates independently.
+#
+# Schema validity does not establish semantic
+# correctness or publication approval.
+
+fixtures:
+
+  - id: FIX-CRT-STR-001
+    criterion:
+      id: IDN-01-C-001
+      revision: 1
+      title: Synthetic Identity Identification
+      status: draft
+
+      classification:
+        assessment_type: technical
+        domain: IDN
+        subdomain: IDN.01
+        topic: synthetic-identification
+        dimension: capability
+
+      maturity: baseline
+
+      basis:
+        types:
+          - ars-methodology
+        description: >
+          Synthetic requirement for criterion structure validation.
+
+      requirement: >
+        The evaluated product provides stable identification
+        within the applicable identity scope.
+
+      rationale: >
+        Stable identification enables consistent association
+        of identity-related operations.
+
+      applicability:
+        description: >
+          Applies where the evaluated product is responsible
+          for identity management.
+        expression:
+          type: profile
+          value: PRF.01
+
+      assessment:
+        model: binary
+        anchors:
+          "0": Stable identity identification is not provided.
+          "4": Stable identity identification is provided.
+
+      evidence:
+        expected_properties:
+          - Stable identification within the evaluated identity scope.
+        minimum_evidence: >
+          Evidence demonstrating the identification behavior
+          within the applicable scope.
+        verification_methods:
+          - implementation-analysis
+          - behavioral-verification
+
+  - id: FIX-CRT-STR-002
+    extends: FIX-CRT-STR-001
+
+    overrides:
+      /id: PRA-01-001
+
+      /title: Synthetic Product Architecture
+
+      /classification:
+        assessment_type: product
+        area: PRA.01
+        topic: synthetic-architecture
+
+      /requirement: >
+        The product defines its architectural responsibility boundaries.
+
+      /rationale: >
+        Explicit architectural boundaries support correct integration.
+
+      /applicability:
+        description: Applies to the evaluated product.
+        expression:
+          universal: true
+
+      /assessment:
+        model: binary
+        anchors:
+          "0": Architectural responsibility boundaries are not defined.
+          "4": Architectural responsibility boundaries are defined.
+
+      /evidence:
+        expected_properties:
+          - Defined architectural responsibility boundaries.
+        minimum_evidence: >
+          Evidence identifying the architectural boundaries
+          and their relationship to the product.
+        verification_methods:
+          - documentation-inspection
+          - implementation-analysis
+
+  - id: FIX-CRT-STR-003
+    extends: FIX-CRT-STR-001
+
+    overrides:
+      /status: candidate
+
+      /expected_outcomes:
+        - Stable identity identification is available.
+
+      /responsibility:
+        description: >
+          The evaluated identity management component
+          is responsible for the assessed outcome.
+
+      /equivalence:
+        allowed: true
+        description: >
+          Alternative identification mechanisms are permitted
+          where the required properties are demonstrated.
+        required_properties:
+          - Stable identification within the applicable scope.
+
+      /configuration:
+        scope: assessment-scope
+        aggregation: single-instance
+        rationale: >
+          The requirement is evaluated within the declared scope.
+
+      /security:
+        relevant: false
+        critical_verification: false
+
+      /references: []
+
+      /tags: []
+
+  - id: FIX-CRT-STR-004
+    extends: FIX-CRT-STR-003
+
+    overrides:
+      /status: active
+
+      /lifecycle:
+        introduced_in: "0.1.0"
+
+vectors:
+
+  # ============================================================
+  # Valid criterion structures
+  # ============================================================
+
+  - id: TV-CRT-001
+    title: Minimal technical draft criterion is structurally valid
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-002
+    title: Minimal product draft criterion is structurally valid
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-002
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-003
+    title: Candidate criterion includes required publication metadata
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-004
+    title: Active criterion includes introduction metadata
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-004
+    expected:
+      schema_validation: valid
+
+  # ============================================================
+  # Required root properties
+  # ============================================================
+
+  - id: TV-CRT-005
+    title: Criterion identifier is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /id
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-006
+    title: Criterion revision is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /revision
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-007
+    title: Criterion title is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /title
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-008
+    title: Criterion lifecycle status is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /status
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-009
+    title: Criterion classification is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /classification
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-010
+    title: Criterion maturity is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /maturity
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-011
+    title: Criterion requirement basis is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /basis
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-012
+    title: Criterion requirement is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /requirement
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-013
+    title: Criterion rationale is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /rationale
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-014
+    title: Criterion applicability is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /applicability
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-015
+    title: Criterion assessment definition is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /assessment
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  - id: TV-CRT-016
+    title: Criterion evidence definition is required
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /evidence
+    expected:
+      schema_validation: invalid
+      error_category: missing-required-property
+
+  # ============================================================
+  # Identifier structure
+  # ============================================================
+
+  - id: TV-CRT-017
+    title: Technical identifier accepts all supported domains
+    kind: criterion-property-validation-batch
+    schema_definition: technicalCriterionId
+    cases:
+      - value: IDN-01-C-001
+        expected: valid
+      - value: ATH-01-C-001
+        expected: valid
+      - value: STM-01-C-001
+        expected: valid
+      - value: AZN-01-C-001
+        expected: valid
+      - value: PFD-01-C-001
+        expected: valid
+      - value: INF-01-C-001
+        expected: valid
+
+  - id: TV-CRT-018
+    title: Technical identifier accepts all supported dimensions
+    kind: criterion-property-validation-batch
+    schema_definition: technicalCriterionId
+    cases:
+      - value: IDN-01-C-001
+        expected: valid
+      - value: IDN-01-Q-001
+        expected: valid
+      - value: IDN-01-E-001
+        expected: valid
+
+  - id: TV-CRT-019
+    title: Technical identifier rejects unsupported domain
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /id: XYZ-01-C-001
+    expected:
+      schema_validation: invalid
+      error_category: invalid-identifier-format
+
+  - id: TV-CRT-020
+    title: Technical identifier rejects unsupported dimension
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /id: IDN-01-S-001
+    expected:
+      schema_validation: invalid
+      error_category: invalid-identifier-format
+
+  - id: TV-CRT-021
+    title: Identifier segments must use canonical formatting
+    kind: criterion-property-validation-batch
+    schema_definition: criterionId
+    cases:
+      - value: IDN-1-C-001
+        expected: invalid
+      - value: IDN-01-C-1
+        expected: invalid
+      - value: idn-01-c-001
+        expected: invalid
+      - value: IDN.01.C.001
+        expected: invalid
+      - value: " IDN-01-C-001"
+        expected: invalid
+      - value: "IDN-01-C-001 "
+        expected: invalid
+
+  - id: TV-CRT-022
+    title: Identifier rejects zero-valued allocation segments
+    kind: criterion-property-validation-batch
+    schema_definition: criterionId
+    cases:
+      - value: IDN-00-C-001
+        expected: invalid
+      - value: IDN-01-C-000
+        expected: invalid
+      - value: PRA-00-001
+        expected: invalid
+      - value: PRA-01-000
+        expected: invalid
+
+  - id: TV-CRT-023
+    title: Identifier accepts supported numeric boundaries
+    kind: criterion-property-validation-batch
+    schema_definition: criterionId
+    cases:
+      - value: IDN-01-C-001
+        expected: valid
+      - value: IDN-99-C-999
+        expected: valid
+      - value: PRA-01-001
+        expected: valid
+      - value: PRA-99-999
+        expected: valid
+
+  - id: TV-CRT-024
+    title: Identifier rejects segments beyond supported format
+    kind: criterion-property-validation-batch
+    schema_definition: criterionId
+    cases:
+      - value: IDN-100-C-001
+        expected: invalid
+      - value: IDN-01-C-1000
+        expected: invalid
+      - value: PRA-100-001
+        expected: invalid
+      - value: PRA-01-1000
+        expected: invalid
+
+  - id: TV-CRT-025
+    title: Technical criterion cannot use product identifier
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /id: PRA-01-001
+    expected:
+      schema_validation: invalid
+      error_category: incompatible-identifier-type
+
+  - id: TV-CRT-026
+    title: Product criterion cannot use technical identifier
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-002
+    overrides:
+      /id: IDN-01-C-001
+    expected:
+      schema_validation: invalid
+      error_category: incompatible-identifier-type
+
+  # ============================================================
+  # Revision and textual properties
+  # ============================================================
+
+  - id: TV-CRT-027
+    title: Revision must be a positive integer
+    kind: criterion-property-validation-batch
+    schema_definition: positiveRevision
+    cases:
+      - value: 1
+        expected: valid
+      - value: 2
+        expected: valid
+      - value: 100
+        expected: valid
+      - value: 0
+        expected: invalid
+      - value: -1
+        expected: invalid
+      - value: 1.5
+        expected: invalid
+      - value: "1"
+        expected: invalid
+      - value: true
+        expected: invalid
+      - value: null
+        expected: invalid
+
+  - id: TV-CRT-028
+    title: Criterion title cannot be empty
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /title: ""
+    expected:
+      schema_validation: invalid
+      error_category: invalid-text-property
+
+  - id: TV-CRT-029
+    title: Criterion requirement cannot contain only whitespace
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /requirement: "   "
+    expected:
+      schema_validation: invalid
+      error_category: invalid-text-property
+
+  - id: TV-CRT-030
+    title: Criterion rationale must be textual
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /rationale: 123
+    expected:
+      schema_validation: invalid
+      error_category: invalid-property-type
+
+  - id: TV-CRT-031
+    title: Multiline requirement text is structurally permitted
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /requirement: |
+        The product provides stable identity identification.
+        Identification remains scoped to the applicable identity domain.
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-032
+    title: Null does not satisfy a required textual property
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /requirement: null
+    expected:
+      schema_validation: invalid
+      error_category: invalid-property-type
+
+  # ============================================================
+  # Classification structure
+  # ============================================================
+
+  - id: TV-CRT-033
+    title: Technical classification requires technical domain
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /classification/domain
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-034
+    title: Technical classification requires subdomain
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /classification/subdomain
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-035
+    title: Technical classification requires evaluation topic
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /classification/topic
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-036
+    title: Technical classification requires evaluation dimension
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /classification/dimension
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-037
+    title: Product classification requires assessment area
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-002
+    remove:
+      - /classification/area
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-038
+    title: Product classification requires evaluation topic
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-002
+    remove:
+      - /classification/topic
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-039
+    title: Product classification rejects technical dimension
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-002
+    overrides:
+      /classification/dimension: quality
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-040
+    title: Technical classification rejects product assessment area
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /classification/area: PRA.01
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Maturity and requirement basis
+  # ============================================================
+
+  - id: TV-CRT-041
+    title: Criterion maturity accepts supported values
+    kind: criterion-property-validation-batch
+    schema_definition: maturity
+    cases:
+      - value: baseline
+        expected: valid
+      - value: established
+        expected: valid
+      - value: advanced
+        expected: valid
+      - value: emerging
+        expected: valid
+
+  - id: TV-CRT-042
+    title: Criterion maturity rejects product maturity labels
+    kind: criterion-property-validation-batch
+    schema_definition: maturity
+    cases:
+      - value: experimental
+        expected: invalid
+      - value: production-ready
+        expected: invalid
+      - value: deprecated
+        expected: invalid
+      - value: stable
+        expected: invalid
+
+  - id: TV-CRT-043
+    title: Requirement basis requires at least one basis type
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /basis/types: []
+    expected:
+      schema_validation: invalid
+      error_category: empty-requirement-basis
+
+  - id: TV-CRT-044
+    title: Requirement basis rejects duplicate basis types
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /basis/types:
+        - ars-methodology
+        - ars-methodology
+    expected:
+      schema_validation: invalid
+      error_category: duplicate-collection-entry
+
+  - id: TV-CRT-045
+    title: Requirement may have multiple distinct basis types
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /basis/types:
+        - ars-methodology
+        - best-practice
+        - industry-need
+    expected:
+      schema_validation: valid
+
+  - id: TV-CRT-046
+    title: Requirement basis rejects unsupported basis type
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /basis/types:
+        - reviewer-preference
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-047
+    title: Requirement basis requires description
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    remove:
+      - /basis/description
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-048
+    title: Normative basis requires normative reference mapping
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /basis/types:
+        - normative-requirement
+    expected:
+      schema_validation: invalid
+      error_category: missing-normative-reference
+
+  # ============================================================
+  # Candidate and active publication metadata
+  # ============================================================
+
+  - id: TV-CRT-049
+    title: Candidate criterion requires expected outcomes
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /expected_outcomes
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-050
+    title: Candidate criterion requires responsibility definition
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /responsibility
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-051
+    title: Candidate criterion requires equivalence definition
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /equivalence
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-052
+    title: Candidate criterion requires configuration definition
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /configuration
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-053
+    title: Candidate criterion requires security metadata
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /security
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-054
+    title: Candidate criterion requires references collection
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /references
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-055
+    title: Candidate criterion requires tags collection
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-003
+    remove:
+      - /tags
+    expected:
+      schema_validation: invalid
+
+  - id: TV-CRT-056
+    title: Active criterion requires lifecycle metadata
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-004
+    remove:
+      - /lifecycle
+    expected:
+      schema_validation: invalid
+
+  # ============================================================
+  # Strict property validation
+  # ============================================================
+
+  - id: TV-CRT-057
+    title: Criterion rejects unknown root property
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /custom_property: unsupported
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  - id: TV-CRT-058
+    title: Criterion cannot embed product assessment score
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /score: 4
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  - id: TV-CRT-059
+    title: Criterion cannot declare arbitrary numerical weight
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /weight: 10
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  - id: TV-CRT-060
+    title: Nested classification rejects unsupported properties
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /classification/priority: high
+    expected:
+      schema_validation: invalid
+      error_category: additional-property
+
+  # ============================================================
+  # Structural validation boundaries
+  # ============================================================
+
+  - id: TV-CRT-061
+    title: Valid identifier format does not establish taxonomy membership
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /id: IDN-99-C-001
+      /classification/subdomain: IDN.99
+    expected:
+      schema_validation: valid
+      taxonomy_membership_established: false
+      catalog_reference_validation_required: true
+
+  - id: TV-CRT-062
+    title: Schema permits historical identifier prefix after relocation
+    kind: criterion-schema-validation
+    fixture: FIX-CRT-STR-001
+    overrides:
+      /classification/domain: ATH
+      /classification/subdomain: ATH.01
+      /classification/topic: synthetic-authentication
+    expected:
+      schema_validation: valid
+      relocation_approval_established: false
+      evolution_review_required: true
+
+  - id: TV-CRT-063
+    title: Structurally valid active record does not establish publication approval
+    kind: criterion-validation-boundary
+    fixture: FIX-CRT-STR-004
+    input:
+      schema_validation_passed: true
+      semantic_review_completed: false
+      publication_approval_recorded: false
+    expected:
+      schema_validation: valid
+      overall_validation: incomplete
+      publication_approval_established: false
+
+  - id: TV-CRT-064
+    title: Criterion schema failure is not a product assessment failure
+    kind: criterion-validation-boundary
+    input:
+      criterion_schema_validation: invalid
+      product_assessment_executed: false
+    expected:
+      criterion_definition_valid: false
+      criterion_scoring_allowed: false
+      automatic_zero_score_applied: false
+      automatic_security_gate_failure_applied: false

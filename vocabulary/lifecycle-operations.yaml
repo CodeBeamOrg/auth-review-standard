@@ -1,0 +1,2196 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: LFC
+
+description: >
+  Lifecycle operations relevant to authentication and
+  identity products. Operations describe observable
+  actions, state transitions, and security-relevant
+  effects independently of product-specific terminology,
+  implementation mechanisms, persistence models, and
+  architectural patterns. Operation registration does
+  not establish capability availability, applicability,
+  implementation correctness, or required state transitions.
+
+entries:
+
+  # Fundamental Lifecycle Operations
+
+  - key: create
+    revision: 1
+    title: Create
+    status: draft
+    definition: >
+      Establish a new entity, representation, relationship,
+      or security-relevant state within an applicable scope.
+    limitations:
+      - Creation does not independently establish activation.
+      - Does not require persistent storage.
+
+  - key: register
+    revision: 1
+    title: Register
+    status: draft
+    definition: >
+      Establish a recognized entity or participant
+      association within an applicable registration scope.
+
+  - key: initialize
+    revision: 1
+    title: Initialize
+    status: draft
+    definition: >
+      Establish the initial conditions required
+      for subsequent operation or lifecycle processing.
+
+  - key: read
+    revision: 1
+    title: Read
+    status: draft
+    definition: >
+      Retrieve existing information or state
+      without intentionally modifying its represented value.
+
+  - key: query
+    revision: 1
+    title: Query
+    status: draft
+    definition: >
+      Retrieve information satisfying applicable
+      selection or filtering conditions.
+
+  - key: update
+    revision: 1
+    title: Update
+    status: draft
+    definition: >
+      Modify existing information, relationships,
+      or security-relevant state.
+
+  - key: replace
+    revision: 1
+    title: Replace
+    status: draft
+    definition: >
+      Substitute an existing entity, representation,
+      association, or value with another.
+    limitations:
+      - Replacement does not inherently invalidate the previous value.
+
+  - key: activate
+    revision: 1
+    title: Activate
+    status: draft
+    definition: >
+      Establish an operationally active state
+      under applicable activation requirements.
+    limitations:
+      - Activation does not independently establish authorization.
+
+  - key: deactivate
+    revision: 1
+    title: Deactivate
+    status: draft
+    definition: >
+      Remove an entity or capability from an
+      operationally active state.
+
+  - key: enable
+    revision: 1
+    title: Enable
+    status: draft
+    definition: >
+      Permit an entity, capability, or operation
+      to participate in applicable processing.
+
+  - key: disable
+    revision: 1
+    title: Disable
+    status: draft
+    definition: >
+      Prevent an entity, capability, or operation
+      from participating in applicable processing.
+    limitations:
+      - Does not prescribe permanent or temporary disablement.
+      - Effects on existing access must be evaluated separately.
+
+  - key: suspend
+    revision: 1
+    title: Suspend
+    status: draft
+    definition: >
+      Temporarily restrict applicable participation,
+      functionality, or authority under defined conditions.
+
+  - key: resume
+    revision: 1
+    title: Resume
+    status: draft
+    definition: >
+      Reestablish participation or functionality
+      previously restricted through suspension.
+    limitations:
+      - Does not inherently restore revoked authority.
+
+  - key: lock
+    revision: 1
+    title: Lock
+    status: draft
+    definition: >
+      Restrict applicable operations or participation
+      until defined release conditions are satisfied.
+    limitations:
+      - Does not prescribe authentication lockout mechanisms.
+      - Does not refer exclusively to concurrency locks.
+
+  - key: unlock
+    revision: 1
+    title: Unlock
+    status: draft
+    definition: >
+      Remove an applicable lock restriction
+      after satisfying defined release conditions.
+
+  - key: terminate
+    revision: 1
+    title: Terminate
+    status: draft
+    definition: >
+      End an established operation, relationship,
+      interaction, or continuing lifecycle instance.
+    limitations:
+      - Does not inherently establish physical data removal.
+
+  - key: expire
+    revision: 1
+    title: Expire
+    status: draft
+    definition: >
+      End applicable validity or eligibility
+      upon satisfaction of defined temporal conditions.
+    limitations:
+      - May occur through evaluation rather than explicit state mutation.
+
+  - key: invalidate
+    revision: 1
+    title: Invalidate
+    status: draft
+    definition: >
+      Cause an entity, representation, relationship,
+      or security material to cease satisfying
+      applicable validity requirements.
+
+  - key: revoke
+    revision: 1
+    title: Revoke
+    status: draft
+    definition: >
+      Withdraw previously established authority,
+      trust, validity, or security eligibility
+      under applicable revocation requirements.
+    limitations:
+      - Does not require physical deletion.
+      - Does not prescribe immediate global enforcement.
+      - Reinstatement semantics must be explicitly defined.
+
+  # Deletion and Restoration Operations
+
+  - key: delete
+    revision: 1
+    title: Delete
+    status: draft
+    definition: >
+      Remove an entity or representation from
+      its applicable operational or logical scope.
+    limitations:
+      - Does not prescribe logical or physical removal.
+      - Recoverability must be evaluated independently.
+
+  - key: soft-delete
+    revision: 1
+    title: Soft Delete
+    status: draft
+    definition: >
+      Remove an entity from its applicable operational
+      scope while retaining information that may
+      support subsequent recovery or retention.
+    limitations:
+      - Does not require an explicit deletion flag.
+      - Does not establish that restoration is supported.
+
+  - key: hard-delete
+    revision: 1
+    title: Hard Delete
+    status: draft
+    definition: >
+      Remove an entity's stored representation from
+      its applicable active storage scope.
+    limitations:
+      - Does not independently establish removal from backups.
+      - Does not independently establish secure erasure.
+
+  - key: purge
+    revision: 1
+    title: Purge
+    status: draft
+    definition: >
+      Remove retained information or representations
+      from a defined retention or storage scope.
+    limitations:
+      - Does not require a preceding soft-delete operation.
+      - Does not independently establish removal from every copy.
+
+  - key: erase
+    revision: 1
+    title: Erase
+    status: draft
+    definition: >
+      Remove or render information inaccessible
+      according to applicable erasure requirements.
+    limitations:
+      - Does not prescribe physical overwrite.
+      - Legal erasure requirements depend on applicable law.
+
+  - key: archive
+    revision: 1
+    title: Archive
+    status: draft
+    definition: >
+      Transfer information or representations into
+      a retention-oriented lifecycle condition.
+
+  - key: unarchive
+    revision: 1
+    title: Unarchive
+    status: draft
+    definition: >
+      Remove information or representations from
+      an applicable archived lifecycle condition.
+
+  - key: restore
+    revision: 1
+    title: Restore
+    status: draft
+    definition: >
+      Reestablish a previously retained entity,
+      representation, or state within an applicable scope.
+    limitations:
+      - Does not inherently restore previously revoked authority.
+      - Does not inherently reactivate authenticators or sessions.
+      - Current security requirements remain applicable.
+
+  - key: anonymize
+    revision: 1
+    title: Anonymize
+    status: draft
+    definition: >
+      Transform information to prevent identification
+      under applicable anonymization requirements.
+    limitations:
+      - Removal of direct identifiers alone does not establish anonymization.
+
+  - key: pseudonymize
+    revision: 1
+    title: Pseudonymize
+    status: draft
+    definition: >
+      Transform identity-related information so that
+      attribution requires additional information
+      maintained under applicable separation requirements.
+    limitations:
+      - Does not independently establish anonymization.
+
+  # Identity Lifecycle Operations
+
+  - key: establish-identity
+    revision: 1
+    title: Establish Identity
+    status: draft
+    definition: >
+      Establish a recognized identity representation
+      within an applicable identity context.
+
+  - key: register-identity
+    revision: 1
+    title: Register Identity
+    status: draft
+    definition: >
+      Establish an identity registration relationship
+      within an applicable registration scope.
+
+  - key: identify
+    revision: 1
+    title: Identify
+    status: draft
+    definition: >
+      Determine or resolve an identity representation
+      using applicable identification information.
+    limitations:
+      - Identification does not independently establish authentication.
+
+  - key: resolve-identity
+    revision: 1
+    title: Resolve Identity
+    status: draft
+    definition: >
+      Associate supplied information or references
+      with an applicable identity representation.
+
+  - key: proof-identity
+    revision: 1
+    title: Proof Identity
+    status: draft
+    definition: >
+      Establish identity-related assurance through
+      applicable identity proofing activities.
+
+  - key: verify-identity-evidence
+    revision: 1
+    title: Verify Identity Evidence
+    status: draft
+    definition: >
+      Evaluate identity evidence against applicable
+      authenticity, validity, and association requirements.
+
+  - key: assign-identifier
+    revision: 1
+    title: Assign Identifier
+    status: draft
+    definition: >
+      Establish an identifier association
+      with an applicable identity representation.
+
+  - key: verify-identifier
+    revision: 1
+    title: Verify Identifier
+    status: draft
+    definition: >
+      Establish applicable evidence concerning
+      an identifier or its control relationship.
+    limitations:
+      - Identifier control does not independently establish real-world identity.
+
+  - key: change-identifier
+    revision: 1
+    title: Change Identifier
+    status: draft
+    definition: >
+      Modify an identifier associated with
+      an applicable identity representation.
+
+  - key: remove-identifier
+    revision: 1
+    title: Remove Identifier
+    status: draft
+    definition: >
+      Remove an existing identifier association
+      from an applicable identity representation.
+
+  - key: reassign-identifier
+    revision: 1
+    title: Reassign Identifier
+    status: draft
+    definition: >
+      Associate a previously assigned identifier
+      with another applicable identity representation.
+
+  - key: assign-attribute
+    revision: 1
+    title: Assign Attribute
+    status: draft
+    definition: >
+      Establish an attribute association
+      with an applicable identity representation.
+
+  - key: update-attribute
+    revision: 1
+    title: Update Attribute
+    status: draft
+    definition: >
+      Modify an existing identity attribute
+      or its represented value.
+
+  - key: verify-attribute
+    revision: 1
+    title: Verify Attribute
+    status: draft
+    definition: >
+      Evaluate an identity attribute against
+      applicable evidence or trust requirements.
+
+  - key: remove-attribute
+    revision: 1
+    title: Remove Attribute
+    status: draft
+    definition: >
+      Remove an attribute association from
+      an applicable identity representation.
+
+  - key: link-identities
+    revision: 1
+    title: Link Identities
+    status: draft
+    definition: >
+      Establish an association between distinct
+      identity representations.
+    limitations:
+      - Does not inherently merge identity representations.
+      - Matching attributes alone do not establish safe linking.
+
+  - key: unlink-identities
+    revision: 1
+    title: Unlink Identities
+    status: draft
+    definition: >
+      Remove an established association
+      between identity representations.
+
+  - key: merge-identities
+    revision: 1
+    title: Merge Identities
+    status: draft
+    definition: >
+      Consolidate multiple identity representations
+      or their associated information into a defined identity scope.
+    limitations:
+      - Does not inherently transfer every existing entitlement.
+
+  - key: separate-identities
+    revision: 1
+    title: Separate Identities
+    status: draft
+    definition: >
+      Separate previously consolidated identity
+      information or associations into distinct representations.
+
+  - key: provision-identity
+    revision: 1
+    title: Provision Identity
+    status: draft
+    definition: >
+      Establish or update identity representations
+      and associated information within a target scope.
+
+  - key: deprovision-identity
+    revision: 1
+    title: Deprovision Identity
+    status: draft
+    definition: >
+      Withdraw applicable identity participation
+      and associated relationships from a target scope.
+    limitations:
+      - Does not inherently require physical deletion.
+      - Access termination guarantees must be evaluated explicitly.
+
+  - key: synchronize-identity
+    revision: 1
+    title: Synchronize Identity
+    status: draft
+    definition: >
+      Propagate or reconcile identity information
+      between applicable representations or systems.
+
+  - key: reconcile-identity
+    revision: 1
+    title: Reconcile Identity
+    status: draft
+    definition: >
+      Resolve differences between identity
+      representations according to applicable rules.
+
+  - key: assign-membership
+    revision: 1
+    title: Assign Membership
+    status: draft
+    definition: >
+      Establish an identity membership relationship
+      within an applicable organizational scope.
+
+  - key: remove-membership
+    revision: 1
+    title: Remove Membership
+    status: draft
+    definition: >
+      Remove an established identity
+      membership relationship.
+
+  - key: transfer-membership
+    revision: 1
+    title: Transfer Membership
+    status: draft
+    definition: >
+      Change an identity's membership association
+      between applicable organizational scopes.
+
+  # Authenticator and Credential Operations
+
+  - key: enroll-authenticator
+    revision: 1
+    title: Enroll Authenticator
+    status: draft
+    definition: >
+      Establish an authenticator association
+      under applicable enrollment requirements.
+
+  - key: bind-authenticator
+    revision: 1
+    title: Bind Authenticator
+    status: draft
+    definition: >
+      Establish a security-relevant association
+      between an authenticator and an intended identity.
+
+  - key: unbind-authenticator
+    revision: 1
+    title: Unbind Authenticator
+    status: draft
+    definition: >
+      Remove an established authenticator
+      association from an applicable identity.
+
+  - key: verify-authenticator
+    revision: 1
+    title: Verify Authenticator
+    status: draft
+    definition: >
+      Evaluate evidence concerning an authenticator
+      against applicable verification requirements.
+
+  - key: activate-authenticator
+    revision: 1
+    title: Activate Authenticator
+    status: draft
+    definition: >
+      Establish an authenticator's eligibility
+      for applicable authentication processing.
+
+  - key: suspend-authenticator
+    revision: 1
+    title: Suspend Authenticator
+    status: draft
+    definition: >
+      Temporarily restrict an authenticator's
+      eligibility for authentication processing.
+
+  - key: revoke-authenticator
+    revision: 1
+    title: Revoke Authenticator
+    status: draft
+    definition: >
+      Withdraw an authenticator's previously
+      established authentication eligibility.
+
+  - key: replace-authenticator
+    revision: 1
+    title: Replace Authenticator
+    status: draft
+    definition: >
+      Substitute an established authenticator
+      association with another authenticator.
+
+  - key: issue-credential
+    revision: 1
+    title: Issue Credential
+    status: draft
+    definition: >
+      Establish or provide credential material
+      under applicable issuance requirements.
+
+  - key: verify-credential
+    revision: 1
+    title: Verify Credential
+    status: draft
+    definition: >
+      Evaluate presented credential material
+      against applicable verification requirements.
+
+  - key: change-credential
+    revision: 1
+    title: Change Credential
+    status: draft
+    definition: >
+      Modify established credential material
+      under applicable change requirements.
+
+  - key: reset-credential
+    revision: 1
+    title: Reset Credential
+    status: draft
+    definition: >
+      Establish replacement credential material
+      through an applicable reset process.
+    limitations:
+      - Does not inherently require knowledge of the previous credential.
+      - Does not imply reduced authorization requirements.
+
+  - key: rotate-credential
+    revision: 1
+    title: Rotate Credential
+    status: draft
+    definition: >
+      Transition from existing credential material
+      to successor material under defined lifecycle requirements.
+
+  - key: revoke-credential
+    revision: 1
+    title: Revoke Credential
+    status: draft
+    definition: >
+      Withdraw a credential's previously
+      established security eligibility.
+
+  - key: expire-credential
+    revision: 1
+    title: Expire Credential
+    status: draft
+    definition: >
+      End credential validity upon satisfaction
+      of applicable temporal conditions.
+
+  - key: remove-credential
+    revision: 1
+    title: Remove Credential
+    status: draft
+    definition: >
+      Remove credential material or its
+      applicable identity association.
+
+  - key: recover-authentication
+    revision: 1
+    title: Recover Authentication
+    status: draft
+    definition: >
+      Reestablish authentication capability
+      through applicable recovery requirements.
+    limitations:
+      - Does not inherently establish an authenticated session.
+      - Recovery assurance must be evaluated independently.
+
+  - key: recover-account
+    revision: 1
+    title: Recover Account
+    status: draft
+    definition: >
+      Reestablish legitimate account control
+      through applicable account recovery requirements.
+
+  # Authentication Interaction Operations
+
+  - key: initiate-authentication
+    revision: 1
+    title: Initiate Authentication
+    status: draft
+    definition: >
+      Begin an interaction intended to establish
+      applicable authentication status.
+
+  - key: issue-authentication-challenge
+    revision: 1
+    title: Issue Authentication Challenge
+    status: draft
+    definition: >
+      Establish challenge material or conditions
+      for an applicable authentication interaction.
+
+  - key: respond-to-authentication-challenge
+    revision: 1
+    title: Respond to Authentication Challenge
+    status: draft
+    definition: >
+      Present evidence or a response associated
+      with an applicable authentication challenge.
+
+  - key: verify-authentication-evidence
+    revision: 1
+    title: Verify Authentication Evidence
+    status: draft
+    definition: >
+      Evaluate presented authentication evidence
+      against applicable verification requirements.
+
+  - key: authenticate
+    revision: 1
+    title: Authenticate
+    status: draft
+    definition: >
+      Establish authenticated status through
+      satisfaction of applicable authentication requirements.
+    limitations:
+      - Does not inherently establish continuing access.
+      - Does not independently establish authorization.
+
+  - key: complete-authentication
+    revision: 1
+    title: Complete Authentication
+    status: draft
+    definition: >
+      Finalize an authentication interaction
+      under its applicable completion requirements.
+
+  - key: reject-authentication
+    revision: 1
+    title: Reject Authentication
+    status: draft
+    definition: >
+      Deny establishment of authenticated status
+      for an applicable authentication interaction.
+
+  - key: cancel-authentication
+    revision: 1
+    title: Cancel Authentication
+    status: draft
+    definition: >
+      End an incomplete authentication interaction
+      without successful authentication completion.
+
+  - key: expire-authentication-interaction
+    revision: 1
+    title: Expire Authentication Interaction
+    status: draft
+    definition: >
+      End the eligibility of an incomplete
+      authentication interaction upon temporal conditions.
+
+  - key: reauthenticate
+    revision: 1
+    title: Reauthenticate
+    status: draft
+    definition: >
+      Establish renewed authentication evidence
+      through an applicable authentication process.
+    limitations:
+      - Access renewal alone does not establish reauthentication.
+
+  - key: step-up-authentication
+    revision: 1
+    title: Step-Up Authentication
+    status: draft
+    definition: >
+      Establish authentication satisfying additional
+      or stronger applicable assurance requirements.
+    limitations:
+      - Does not prescribe a particular authentication factor.
+      - Does not inherently require a new session.
+
+  - key: evaluate-authentication-risk
+    revision: 1
+    title: Evaluate Authentication Risk
+    status: draft
+    definition: >
+      Evaluate applicable contextual information
+      to inform authentication-related security decisions.
+
+  - key: restrict-authentication-attempts
+    revision: 1
+    title: Restrict Authentication Attempts
+    status: draft
+    definition: >
+      Limit authentication interactions under
+      applicable authentication protection requirements.
+    limitations:
+      - Does not prescribe rate limiting or account lockout.
+
+  - key: release-authentication-restriction
+    revision: 1
+    title: Release Authentication Restriction
+    status: draft
+    definition: >
+      Remove an authentication protection restriction
+      after satisfying applicable release conditions.
+
+  # Session and Access Lifecycle Operations
+
+  - key: establish-access
+    revision: 1
+    title: Establish Access
+    status: draft
+    definition: >
+      Establish an access context under applicable
+      authentication and authorization requirements.
+    limitations:
+      - Does not require a persistent session.
+      - Does not require a particular security material format.
+
+  - key: establish-session
+    revision: 1
+    title: Establish Session
+    status: draft
+    definition: >
+      Establish a continuing interaction or access
+      context under applicable session requirements.
+
+  - key: validate-access
+    revision: 1
+    title: Validate Access
+    status: draft
+    definition: >
+      Evaluate whether presented or established access
+      satisfies applicable validity requirements.
+
+  - key: validate-session
+    revision: 1
+    title: Validate Session
+    status: draft
+    definition: >
+      Evaluate whether an established session
+      satisfies applicable validity requirements.
+
+  - key: continue-access
+    revision: 1
+    title: Continue Access
+    status: draft
+    definition: >
+      Exercise or maintain previously established
+      access under applicable continuity requirements.
+
+  - key: renew-access
+    revision: 1
+    title: Renew Access
+    status: draft
+    definition: >
+      Establish successor or extended access
+      under applicable renewal requirements.
+    limitations:
+      - Does not require a refresh token.
+      - Does not independently establish fresh authentication.
+
+  - key: renew-session
+    revision: 1
+    title: Renew Session
+    status: draft
+    definition: >
+      Extend or reestablish an existing session's
+      continuing validity under applicable requirements.
+
+  - key: extend-validity
+    revision: 1
+    title: Extend Validity
+    status: draft
+    definition: >
+      Modify applicable validity conditions to
+      permit continued eligibility beyond a previous boundary.
+
+  - key: record-activity
+    revision: 1
+    title: Record Activity
+    status: draft
+    definition: >
+      Record interaction or access activity
+      for applicable lifecycle or operational processing.
+    limitations:
+      - Does not inherently extend access validity.
+
+  - key: rotate-session
+    revision: 1
+    title: Rotate Session
+    status: draft
+    definition: >
+      Transition an established session representation
+      or associated security material to a successor.
+    limitations:
+      - Does not prescribe session lineage structures.
+      - Predecessor acceptance must follow defined guarantees.
+
+  - key: restrict-access
+    revision: 1
+    title: Restrict Access
+    status: draft
+    definition: >
+      Reduce the permitted scope or conditions
+      of previously established access.
+    limitations:
+      - Does not inherently terminate the entire session.
+
+  - key: suspend-access
+    revision: 1
+    title: Suspend Access
+    status: draft
+    definition: >
+      Temporarily prevent exercise of previously
+      established access under defined conditions.
+
+  - key: resume-access
+    revision: 1
+    title: Resume Access
+    status: draft
+    definition: >
+      Reestablish access previously restricted
+      through an applicable suspension.
+
+  - key: terminate-access
+    revision: 1
+    title: Terminate Access
+    status: draft
+    definition: >
+      End established access according to
+      applicable termination requirements.
+
+  - key: terminate-session
+    revision: 1
+    title: Terminate Session
+    status: draft
+    definition: >
+      End an established session according
+      to its applicable lifecycle requirements.
+
+  - key: revoke-access
+    revision: 1
+    title: Revoke Access
+    status: draft
+    definition: >
+      Withdraw previously established access
+      under applicable revocation requirements.
+
+  - key: revoke-session
+    revision: 1
+    title: Revoke Session
+    status: draft
+    definition: >
+      Withdraw an established session's
+      eligibility for applicable access.
+
+  - key: expire-access
+    revision: 1
+    title: Expire Access
+    status: draft
+    definition: >
+      End established access upon satisfaction
+      of applicable temporal validity conditions.
+
+  - key: expire-session
+    revision: 1
+    title: Expire Session
+    status: draft
+    definition: >
+      End session validity upon satisfaction
+      of applicable temporal conditions.
+
+  - key: logout
+    revision: 1
+    title: Logout
+    status: draft
+    definition: >
+      Initiate or perform termination of an
+      established authentication or access context
+      within a defined logout scope.
+    limitations:
+      - Client-side state removal does not establish server-side invalidation.
+      - Local logout does not establish federated logout.
+      - Prevention of subsequent renewal must be evaluated separately.
+
+  - key: clear-local-authentication-state
+    revision: 1
+    title: Clear Local Authentication State
+    status: draft
+    definition: >
+      Remove locally maintained authentication
+      information or access representations.
+    limitations:
+      - Does not independently invalidate remote access.
+
+  - key: propagate-invalidation
+    revision: 1
+    title: Propagate Invalidation
+    status: draft
+    definition: >
+      Communicate or otherwise make invalidation
+      effective across applicable processing boundaries.
+    limitations:
+      - Does not prescribe messaging or centralized state.
+      - Propagation guarantees must be evaluated explicitly.
+
+  - key: associate-device
+    revision: 1
+    title: Associate Device
+    status: draft
+    definition: >
+      Establish an association between a device
+      and an applicable identity or access context.
+
+  - key: disassociate-device
+    revision: 1
+    title: Disassociate Device
+    status: draft
+    definition: >
+      Remove an established device association
+      from an identity or access context.
+
+  - key: bind-access-context
+    revision: 1
+    title: Bind Access Context
+    status: draft
+    definition: >
+      Establish an association between access
+      and applicable contextual security requirements.
+
+  - key: verify-access-binding
+    revision: 1
+    title: Verify Access Binding
+    status: draft
+    definition: >
+      Evaluate whether presented access satisfies
+      applicable context association requirements.
+
+  - key: enforce-access-limit
+    revision: 1
+    title: Enforce Access Limit
+    status: draft
+    definition: >
+      Apply applicable restrictions on the quantity
+      or concurrency of established access contexts.
+
+  # Security Material Lifecycle Operations
+
+  - key: generate-security-material
+    revision: 1
+    title: Generate Security Material
+    status: draft
+    definition: >
+      Produce material intended for applicable
+      security-related processing.
+
+  - key: issue-security-material
+    revision: 1
+    title: Issue Security Material
+    status: draft
+    definition: >
+      Establish and provide security material
+      under applicable issuance requirements.
+
+  - key: present-security-material
+    revision: 1
+    title: Present Security Material
+    status: draft
+    definition: >
+      Supply security material for processing
+      within an applicable security interaction.
+
+  - key: validate-security-material
+    revision: 1
+    title: Validate Security Material
+    status: draft
+    definition: >
+      Evaluate security material against applicable
+      authenticity, validity, and acceptance requirements.
+
+  - key: consume-security-material
+    revision: 1
+    title: Consume Security Material
+    status: draft
+    definition: >
+      Use security material in an applicable
+      operation under its consumption requirements.
+    limitations:
+      - Consumption does not inherently imply single-use semantics.
+
+  - key: consume-single-use-material
+    revision: 1
+    title: Consume Single-Use Material
+    status: draft
+    definition: >
+      Accept security material under requirements
+      permitting no more than one successful consumption.
+
+  - key: renew-security-material
+    revision: 1
+    title: Renew Security Material
+    status: draft
+    definition: >
+      Establish renewed security material
+      under applicable continuity requirements.
+
+  - key: rotate-security-material
+    revision: 1
+    title: Rotate Security Material
+    status: draft
+    definition: >
+      Transition existing security material
+      to successor material under defined lifecycle requirements.
+    limitations:
+      - Does not universally require immediate predecessor invalidation.
+      - Overlap and reuse requirements must be explicitly evaluated.
+
+  - key: exchange-security-material
+    revision: 1
+    title: Exchange Security Material
+    status: draft
+    definition: >
+      Obtain successor or alternative security material
+      through presentation of existing material or evidence.
+
+  - key: introspect-security-material
+    revision: 1
+    title: Introspect Security Material
+    status: draft
+    definition: >
+      Obtain applicable validity or contextual
+      information concerning security material.
+    limitations:
+      - Does not require OAuth token introspection.
+
+  - key: invalidate-security-material
+    revision: 1
+    title: Invalidate Security Material
+    status: draft
+    definition: >
+      Cause security material to cease satisfying
+      applicable validity requirements.
+
+  - key: revoke-security-material
+    revision: 1
+    title: Revoke Security Material
+    status: draft
+    definition: >
+      Withdraw previously established eligibility
+      or authority associated with security material.
+
+  - key: expire-security-material
+    revision: 1
+    title: Expire Security Material
+    status: draft
+    definition: >
+      End security material validity upon
+      satisfaction of applicable temporal conditions.
+
+  - key: destroy-security-material
+    revision: 1
+    title: Destroy Security Material
+    status: draft
+    definition: >
+      Remove or render security material unusable
+      under applicable destruction requirements.
+
+  # Authorization Lifecycle Operations
+
+  - key: establish-policy
+    revision: 1
+    title: Establish Policy
+    status: draft
+    definition: >
+      Establish authorization or security policy
+      within an applicable policy scope.
+
+  - key: update-policy
+    revision: 1
+    title: Update Policy
+    status: draft
+    definition: >
+      Modify an established policy or
+      its applicable evaluation conditions.
+
+  - key: activate-policy
+    revision: 1
+    title: Activate Policy
+    status: draft
+    definition: >
+      Establish a policy's applicability
+      to subsequent evaluation or enforcement.
+
+  - key: deactivate-policy
+    revision: 1
+    title: Deactivate Policy
+    status: draft
+    definition: >
+      Remove a policy from applicable
+      active evaluation or enforcement.
+
+  - key: remove-policy
+    revision: 1
+    title: Remove Policy
+    status: draft
+    definition: >
+      Remove an established policy
+      from its applicable management scope.
+
+  - key: grant-authority
+    revision: 1
+    title: Grant Authority
+    status: draft
+    definition: >
+      Establish permission to perform applicable
+      operations or access protected resources.
+
+  - key: restrict-authority
+    revision: 1
+    title: Restrict Authority
+    status: draft
+    definition: >
+      Reduce the scope or conditions
+      of previously established authority.
+
+  - key: revoke-authority
+    revision: 1
+    title: Revoke Authority
+    status: draft
+    definition: >
+      Withdraw previously established authority
+      under applicable revocation requirements.
+
+  - key: assign-entitlement
+    revision: 1
+    title: Assign Entitlement
+    status: draft
+    definition: >
+      Establish an entitlement association
+      within an applicable authorization scope.
+
+  - key: remove-entitlement
+    revision: 1
+    title: Remove Entitlement
+    status: draft
+    definition: >
+      Remove an established entitlement
+      association from its applicable scope.
+
+  - key: evaluate-authorization
+    revision: 1
+    title: Evaluate Authorization
+    status: draft
+    definition: >
+      Determine whether requested access or operations
+      satisfy applicable authorization requirements.
+
+  - key: enforce-authorization
+    revision: 1
+    title: Enforce Authorization
+    status: draft
+    definition: >
+      Apply authorization requirements or decisions
+      to protected resources or operations.
+
+  - key: reevaluate-authorization
+    revision: 1
+    title: Reevaluate Authorization
+    status: draft
+    definition: >
+      Reassess previously evaluated authority
+      using applicable current conditions.
+
+  - key: permit-operation
+    revision: 1
+    title: Permit Operation
+    status: draft
+    definition: >
+      Allow execution of an operation
+      under applicable authorization requirements.
+
+  - key: deny-operation
+    revision: 1
+    title: Deny Operation
+    status: draft
+    definition: >
+      Prevent execution of an operation
+      that does not satisfy applicable requirements.
+
+  - key: approve-operation
+    revision: 1
+    title: Approve Operation
+    status: draft
+    definition: >
+      Establish an applicable approval decision
+      for a requested operation.
+    limitations:
+      - Approval does not inherently establish operation execution.
+
+  - key: reject-operation
+    revision: 1
+    title: Reject Operation
+    status: draft
+    definition: >
+      Refuse approval or acceptance
+      of a requested operation.
+
+  - key: delegate-authority
+    revision: 1
+    title: Delegate Authority
+    status: draft
+    definition: >
+      Establish authority for another participant
+      to act within an applicable delegated scope.
+
+  - key: restrict-delegation
+    revision: 1
+    title: Restrict Delegation
+    status: draft
+    definition: >
+      Reduce the scope or conditions
+      of an established delegation relationship.
+
+  - key: revoke-delegation
+    revision: 1
+    title: Revoke Delegation
+    status: draft
+    definition: >
+      Withdraw authority established
+      through an applicable delegation relationship.
+
+  - key: expire-delegation
+    revision: 1
+    title: Expire Delegation
+    status: draft
+    definition: >
+      End delegated authority upon satisfaction
+      of applicable temporal conditions.
+
+  - key: initiate-impersonation
+    revision: 1
+    title: Initiate Impersonation
+    status: draft
+    definition: >
+      Establish a context in which one participant
+      represents another identity under applicable requirements.
+
+  - key: terminate-impersonation
+    revision: 1
+    title: Terminate Impersonation
+    status: draft
+    definition: >
+      End an established impersonation context
+      under applicable termination requirements.
+
+  # Protocol and Federation Operations
+
+  - key: establish-trust
+    revision: 1
+    title: Establish Trust
+    status: draft
+    definition: >
+      Establish an applicable trust relationship
+      between participants or security domains.
+
+  - key: validate-trust
+    revision: 1
+    title: Validate Trust
+    status: draft
+    definition: >
+      Evaluate whether an applicable trust relationship
+      satisfies current trust requirements.
+
+  - key: update-trust
+    revision: 1
+    title: Update Trust
+    status: draft
+    definition: >
+      Modify an established trust relationship
+      or its applicable conditions.
+
+  - key: revoke-trust
+    revision: 1
+    title: Revoke Trust
+    status: draft
+    definition: >
+      Withdraw an established trust relationship
+      under applicable revocation requirements.
+
+  - key: register-client
+    revision: 1
+    title: Register Client
+    status: draft
+    definition: >
+      Establish a recognized client registration
+      within an applicable interaction scope.
+
+  - key: update-client-registration
+    revision: 1
+    title: Update Client Registration
+    status: draft
+    definition: >
+      Modify established client registration
+      information or applicable conditions.
+
+  - key: deregister-client
+    revision: 1
+    title: Deregister Client
+    status: draft
+    definition: >
+      Remove an established client registration
+      from its applicable registration scope.
+
+  - key: initiate-protocol-interaction
+    revision: 1
+    title: Initiate Protocol Interaction
+    status: draft
+    definition: >
+      Begin an interaction governed by
+      applicable protocol requirements.
+
+  - key: complete-protocol-interaction
+    revision: 1
+    title: Complete Protocol Interaction
+    status: draft
+    definition: >
+      Finalize an interaction under
+      applicable protocol completion requirements.
+
+  - key: cancel-protocol-interaction
+    revision: 1
+    title: Cancel Protocol Interaction
+    status: draft
+    definition: >
+      End an incomplete protocol interaction
+      without successful completion.
+
+  - key: discover-protocol-metadata
+    revision: 1
+    title: Discover Protocol Metadata
+    status: draft
+    definition: >
+      Obtain metadata used for applicable
+      protocol configuration or participant discovery.
+    limitations:
+      - Discovery does not independently establish trust.
+
+  - key: validate-protocol-metadata
+    revision: 1
+    title: Validate Protocol Metadata
+    status: draft
+    definition: >
+      Evaluate protocol metadata against
+      applicable authenticity and acceptance requirements.
+
+  - key: issue-assertion
+    revision: 1
+    title: Issue Assertion
+    status: draft
+    definition: >
+      Establish and provide an assertion
+      within an applicable trust relationship.
+
+  - key: validate-assertion
+    revision: 1
+    title: Validate Assertion
+    status: draft
+    definition: >
+      Evaluate an assertion against applicable
+      authenticity, validity, and contextual requirements.
+
+  - key: consume-assertion
+    revision: 1
+    title: Consume Assertion
+    status: draft
+    definition: >
+      Process an assertion to establish
+      applicable identity or security-related outcomes.
+
+  - key: establish-federated-identity
+    revision: 1
+    title: Establish Federated Identity
+    status: draft
+    definition: >
+      Establish an identity representation or association
+      through an applicable federation relationship.
+
+  - key: establish-federated-access
+    revision: 1
+    title: Establish Federated Access
+    status: draft
+    definition: >
+      Establish access through applicable
+      cross-system identity or trust relationships.
+
+  - key: federated-logout
+    revision: 1
+    title: Federated Logout
+    status: draft
+    definition: >
+      Coordinate termination of applicable authentication
+      or access contexts across federation participants.
+    limitations:
+      - Signal transmission alone does not establish access termination.
+
+  - key: transmit-security-signal
+    revision: 1
+    title: Transmit Security Signal
+    status: draft
+    definition: >
+      Communicate security-relevant information
+      to applicable receiving participants.
+
+  - key: receive-security-signal
+    revision: 1
+    title: Receive Security Signal
+    status: draft
+    definition: >
+      Accept a transmitted security signal
+      for applicable processing.
+
+  - key: validate-security-signal
+    revision: 1
+    title: Validate Security Signal
+    status: draft
+    definition: >
+      Evaluate a security signal against applicable
+      authenticity, validity, and contextual requirements.
+
+  - key: process-security-signal
+    revision: 1
+    title: Process Security Signal
+    status: draft
+    definition: >
+      Interpret or apply security signal information
+      under applicable processing requirements.
+    limitations:
+      - Processing does not independently establish downstream enforcement.
+
+  # Consent and Privacy Operations
+
+  - key: grant-consent
+    revision: 1
+    title: Grant Consent
+    status: draft
+    definition: >
+      Establish consent for an applicable
+      operation or processing purpose.
+
+  - key: update-consent
+    revision: 1
+    title: Update Consent
+    status: draft
+    definition: >
+      Modify the scope or conditions
+      of previously established consent.
+
+  - key: withdraw-consent
+    revision: 1
+    title: Withdraw Consent
+    status: draft
+    definition: >
+      Withdraw previously established consent
+      for applicable operations or processing purposes.
+
+  - key: evaluate-consent
+    revision: 1
+    title: Evaluate Consent
+    status: draft
+    definition: >
+      Determine whether applicable consent
+      requirements are satisfied.
+
+  - key: disclose-information
+    revision: 1
+    title: Disclose Information
+    status: draft
+    definition: >
+      Make information available to another
+      participant or processing context.
+
+  - key: export-information
+    revision: 1
+    title: Export Information
+    status: draft
+    definition: >
+      Produce or transfer information outside
+      its current representation or processing scope.
+
+  - key: enforce-retention
+    revision: 1
+    title: Enforce Retention
+    status: draft
+    definition: >
+      Apply applicable information retention
+      and removal requirements.
+
+  # Cryptographic Lifecycle Operations
+
+  - key: generate-key
+    revision: 1
+    title: Generate Key
+    status: draft
+    definition: >
+      Produce cryptographic key material
+      under applicable generation requirements.
+
+  - key: import-key
+    revision: 1
+    title: Import Key
+    status: draft
+    definition: >
+      Introduce existing cryptographic key material
+      into an applicable processing or management scope.
+
+  - key: export-key
+    revision: 1
+    title: Export Key
+    status: draft
+    definition: >
+      Transfer cryptographic key material outside
+      its current management or processing scope.
+
+  - key: distribute-key
+    revision: 1
+    title: Distribute Key
+    status: draft
+    definition: >
+      Make cryptographic key material available
+      to applicable authorized participants.
+
+  - key: activate-key
+    revision: 1
+    title: Activate Key
+    status: draft
+    definition: >
+      Establish a cryptographic key's eligibility
+      for applicable cryptographic operations.
+
+  - key: deactivate-key
+    revision: 1
+    title: Deactivate Key
+    status: draft
+    definition: >
+      Remove a cryptographic key from applicable
+      active cryptographic use.
+    limitations:
+      - Does not inherently prohibit historical verification or decryption.
+
+  - key: rotate-key
+    revision: 1
+    title: Rotate Key
+    status: draft
+    definition: >
+      Transition cryptographic operations to
+      successor key material under applicable requirements.
+    limitations:
+      - Routine rotation and compromise response may require different guarantees.
+
+  - key: revoke-key
+    revision: 1
+    title: Revoke Key
+    status: draft
+    definition: >
+      Withdraw a cryptographic key's applicable
+      trust or security eligibility.
+
+  - key: expire-key
+    revision: 1
+    title: Expire Key
+    status: draft
+    definition: >
+      End applicable key usage eligibility
+      upon satisfaction of temporal conditions.
+
+  - key: retire-key
+    revision: 1
+    title: Retire Key
+    status: draft
+    definition: >
+      Remove a cryptographic key from designated
+      operational use under applicable lifecycle requirements.
+
+  - key: archive-key
+    revision: 1
+    title: Archive Key
+    status: draft
+    definition: >
+      Retain cryptographic key material for
+      applicable historical or recovery purposes.
+
+  - key: recover-key
+    revision: 1
+    title: Recover Key
+    status: draft
+    definition: >
+      Reestablish authorized availability
+      of previously retained cryptographic key material.
+
+  - key: destroy-key
+    revision: 1
+    title: Destroy Key
+    status: draft
+    definition: >
+      Render cryptographic key material unusable
+      under applicable destruction requirements.
+
+  - key: issue-certificate
+    revision: 1
+    title: Issue Certificate
+    status: draft
+    definition: >
+      Establish a certificate under applicable
+      issuance and trust requirements.
+
+  - key: validate-certificate
+    revision: 1
+    title: Validate Certificate
+    status: draft
+    definition: >
+      Evaluate a certificate against applicable
+      validity and trust requirements.
+
+  - key: revoke-certificate
+    revision: 1
+    title: Revoke Certificate
+    status: draft
+    definition: >
+      Withdraw a certificate's previously
+      established trust eligibility.
+
+  - key: migrate-cryptographic-mechanism
+    revision: 1
+    title: Migrate Cryptographic Mechanism
+    status: draft
+    definition: >
+      Transition between cryptographic mechanisms
+      while applying relevant migration requirements.
+
+  # State and Transaction Operations
+
+  - key: begin-operation
+    revision: 1
+    title: Begin Operation
+    status: draft
+    definition: >
+      Establish the beginning of an applicable
+      operation or processing boundary.
+
+  - key: commit-operation
+    revision: 1
+    title: Commit Operation
+    status: draft
+    definition: >
+      Establish the accepted effects of an operation
+      under applicable completion requirements.
+    limitations:
+      - Does not require a relational database transaction.
+
+  - key: rollback-operation
+    revision: 1
+    title: Rollback Operation
+    status: draft
+    definition: >
+      Undo or discard operation effects according
+      to applicable rollback guarantees.
+
+  - key: compensate-operation
+    revision: 1
+    title: Compensate Operation
+    status: draft
+    definition: >
+      Perform corrective actions addressing
+      effects of a previously executed operation.
+    limitations:
+      - Does not inherently provide atomic rollback semantics.
+
+  - key: cancel-operation
+    revision: 1
+    title: Cancel Operation
+    status: draft
+    definition: >
+      Request or establish termination of
+      an operation before normal completion.
+    limitations:
+      - Cancellation does not independently establish rollback.
+
+  - key: retry-operation
+    revision: 1
+    title: Retry Operation
+    status: draft
+    definition: >
+      Reattempt an operation following an
+      unsuccessful or uncertain execution outcome.
+
+  - key: deduplicate-operation
+    revision: 1
+    title: Deduplicate Operation
+    status: draft
+    definition: >
+      Recognize equivalent operation instances
+      and prevent unintended repeated effects.
+
+  - key: reconcile-state
+    revision: 1
+    title: Reconcile State
+    status: draft
+    definition: >
+      Resolve differences between state representations
+      according to applicable consistency requirements.
+
+  - key: synchronize-state
+    revision: 1
+    title: Synchronize State
+    status: draft
+    definition: >
+      Propagate state information between
+      applicable processing or storage contexts.
+
+  - key: invalidate-cached-state
+    revision: 1
+    title: Invalidate Cached State
+    status: draft
+    definition: >
+      Remove cached information from applicable
+      eligibility for subsequent processing.
+
+  - key: acquire-coordination-ownership
+    revision: 1
+    title: Acquire Coordination Ownership
+    status: draft
+    definition: >
+      Establish applicable ownership or authority
+      over a coordinated operation or resource.
+
+  - key: release-coordination-ownership
+    revision: 1
+    title: Release Coordination Ownership
+    status: draft
+    definition: >
+      Withdraw previously established coordination
+      ownership or operation authority.
+
+  - key: transfer-coordination-ownership
+    revision: 1
+    title: Transfer Coordination Ownership
+    status: draft
+    definition: >
+      Transfer applicable coordination authority
+      between participating components.
+
+  # Infrastructure and Operational Operations
+
+  - key: deploy
+    revision: 1
+    title: Deploy
+    status: draft
+    definition: >
+      Establish software or infrastructure
+      within an applicable execution environment.
+
+  - key: configure
+    revision: 1
+    title: Configure
+    status: draft
+    definition: >
+      Establish settings governing applicable
+      product or infrastructure behavior.
+
+  - key: reconfigure
+    revision: 1
+    title: Reconfigure
+    status: draft
+    definition: >
+      Modify established operational configuration
+      or its effective interpretation.
+
+  - key: start
+    revision: 1
+    title: Start
+    status: draft
+    definition: >
+      Begin applicable software or
+      infrastructure execution.
+
+  - key: stop
+    revision: 1
+    title: Stop
+    status: draft
+    definition: >
+      End applicable software or
+      infrastructure execution.
+
+  - key: restart
+    revision: 1
+    title: Restart
+    status: draft
+    definition: >
+      Reestablish execution following termination
+      of a previous execution instance.
+
+  - key: scale-out
+    revision: 1
+    title: Scale Out
+    status: draft
+    definition: >
+      Increase operational capacity through
+      additional execution participants.
+
+  - key: scale-in
+    revision: 1
+    title: Scale In
+    status: draft
+    definition: >
+      Reduce operational capacity through
+      removal of execution participants.
+
+  - key: scale-up
+    revision: 1
+    title: Scale Up
+    status: draft
+    definition: >
+      Increase resources available to
+      existing execution participants.
+
+  - key: scale-down
+    revision: 1
+    title: Scale Down
+    status: draft
+    definition: >
+      Reduce resources available to
+      existing execution participants.
+
+  - key: failover
+    revision: 1
+    title: Failover
+    status: draft
+    definition: >
+      Transfer applicable operational responsibility
+      following failure or unavailability.
+
+  - key: failback
+    revision: 1
+    title: Failback
+    status: draft
+    definition: >
+      Return applicable operational responsibility
+      to a previously used or preferred participant.
+
+  - key: backup-state
+    revision: 1
+    title: Backup State
+    status: draft
+    definition: >
+      Establish retained state information
+      for applicable recovery purposes.
+
+  - key: restore-state
+    revision: 1
+    title: Restore State
+    status: draft
+    definition: >
+      Reestablish operational state using
+      previously retained information.
+    limitations:
+      - Historical state does not inherently satisfy current security requirements.
+
+  - key: recover-service
+    revision: 1
+    title: Recover Service
+    status: draft
+    definition: >
+      Reestablish applicable service functionality
+      following disruption or failure.
+
+  - key: upgrade
+    revision: 1
+    title: Upgrade
+    status: draft
+    definition: >
+      Transition software or infrastructure
+      to a successor version or configuration.
+
+  - key: rollback-version
+    revision: 1
+    title: Rollback Version
+    status: draft
+    definition: >
+      Return software or infrastructure
+      to a previously used version.
+    limitations:
+      - Does not inherently establish safe state compatibility.
+
+  - key: migrate-state
+    revision: 1
+    title: Migrate State
+    status: draft
+    definition: >
+      Transfer state between representations,
+      storage mechanisms, or operational environments.
+
+  - key: decommission
+    revision: 1
+    title: Decommission
+    status: draft
+    definition: >
+      Withdraw a component or environment
+      from applicable operational use.
+
+  # Security Governance and Product Operations
+
+  - key: record-security-event
+    revision: 1
+    title: Record Security Event
+    status: draft
+    definition: >
+      Establish a record of an applicable
+      security-relevant event.
+
+  - key: correlate-security-events
+    revision: 1
+    title: Correlate Security Events
+    status: draft
+    definition: >
+      Associate security event information
+      for applicable analysis or investigation.
+
+  - key: detect-security-incident
+    revision: 1
+    title: Detect Security Incident
+    status: draft
+    definition: >
+      Identify evidence indicating an applicable
+      security incident or suspected compromise.
+
+  - key: contain-security-incident
+    revision: 1
+    title: Contain Security Incident
+    status: draft
+    definition: >
+      Restrict the effects or propagation
+      of an applicable security incident.
+
+  - key: remediate-security-incident
+    revision: 1
+    title: Remediate Security Incident
+    status: draft
+    definition: >
+      Address conditions contributing to
+      an applicable security incident.
+
+  - key: report-vulnerability
+    revision: 1
+    title: Report Vulnerability
+    status: draft
+    definition: >
+      Communicate a suspected or demonstrated
+      security vulnerability for applicable processing.
+
+  - key: triage-vulnerability
+    revision: 1
+    title: Triage Vulnerability
+    status: draft
+    definition: >
+      Evaluate reported vulnerability information
+      to determine applicable investigation or response needs.
+
+  - key: remediate-vulnerability
+    revision: 1
+    title: Remediate Vulnerability
+    status: draft
+    definition: >
+      Address an established security weakness
+      under applicable remediation requirements.
+
+  - key: disclose-vulnerability
+    revision: 1
+    title: Disclose Vulnerability
+    status: draft
+    definition: >
+      Communicate vulnerability information
+      under applicable disclosure requirements.
+
+  - key: build-artifact
+    revision: 1
+    title: Build Artifact
+    status: draft
+    definition: >
+      Produce a software artifact from
+      applicable build inputs and processes.
+
+  - key: verify-artifact
+    revision: 1
+    title: Verify Artifact
+    status: draft
+    definition: >
+      Evaluate a software artifact against
+      applicable integrity or authenticity requirements.
+
+  - key: publish-artifact
+    revision: 1
+    title: Publish Artifact
+    status: draft
+    definition: >
+      Make a software artifact available
+      through an applicable distribution scope.
+
+  - key: release-version
+    revision: 1
+    title: Release Version
+    status: draft
+    definition: >
+      Establish availability of a product version
+      under applicable release conditions.
+
+  - key: deprecate-version
+    revision: 1
+    title: Deprecate Version
+    status: draft
+    definition: >
+      Designate a product version as discouraged
+      or subject to planned withdrawal.
+
+  - key: retire-version
+    revision: 1
+    title: Retire Version
+    status: draft
+    definition: >
+      Withdraw a product version from
+      an applicable support or distribution scope.
+
+  # Autonomous Agent Lifecycle Operations
+
+  - key: register-agent
+    revision: 1
+    title: Register Agent
+    status: draft
+    definition: >
+      Establish a recognized autonomous agent
+      representation within an applicable scope.
+
+  - key: establish-agent-identity
+    revision: 1
+    title: Establish Agent Identity
+    status: draft
+    definition: >
+      Establish identity information associated
+      with an autonomous agent.
+
+  - key: delegate-agent-authority
+    revision: 1
+    title: Delegate Agent Authority
+    status: draft
+    definition: >
+      Establish authority for an autonomous agent
+      to perform applicable delegated operations.
+
+  - key: restrict-agent-authority
+    revision: 1
+    title: Restrict Agent Authority
+    status: draft
+    definition: >
+      Reduce an autonomous agent's permitted
+      authority or operational scope.
+
+  - key: revoke-agent-authority
+    revision: 1
+    title: Revoke Agent Authority
+    status: draft
+    definition: >
+      Withdraw previously established authority
+      associated with an autonomous agent.
+
+  - key: suspend-agent
+    revision: 1
+    title: Suspend Agent
+    status: draft
+    definition: >
+      Temporarily restrict an autonomous agent's
+      applicable execution or participation.
+
+  - key: terminate-agent
+    revision: 1
+    title: Terminate Agent
+    status: draft
+    definition: >
+      End an autonomous agent's applicable
+      execution or operational participation.
+    limitations:
+      - Does not independently revoke previously issued access material.
+
+  - key: attribute-agent-action
+    revision: 1
+    title: Attribute Agent Action
+    status: draft
+    definition: >
+      Associate an autonomous operation with
+      its applicable acting and represented identities.

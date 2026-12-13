@@ -1,0 +1,1493 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: ACT
+
+description: >
+  Actors and participants relevant to authentication and
+  identity products. Actors describe contextual participation
+  in security relationships, operations, and interactions
+  independently of product-specific identity models, role
+  systems, protocols, and deployment architectures.
+  Actor registration does not establish authority, trust,
+  responsibility, or criterion applicability.
+
+entries:
+
+  # Fundamental Actors
+
+  - key: subject
+    revision: 1
+    title: Subject
+    status: draft
+    definition: >
+      An entity about which identity, authentication,
+      authorization, or other security information is expressed.
+    limitations:
+      - May represent a human or non-human entity.
+      - Is not necessarily the actor initiating an operation.
+
+  - key: principal
+    revision: 1
+    title: Principal
+    status: draft
+    definition: >
+      An entity represented within a security context
+      for authentication, authorization, or accountability.
+    limitations:
+      - Does not prescribe a particular principal data model.
+      - Principal representation does not establish authentication.
+
+  - key: human-actor
+    revision: 1
+    title: Human Actor
+    status: draft
+    definition: >
+      A human participant in an identity, authentication,
+      authorization, or security-relevant interaction.
+
+  - key: non-human-actor
+    revision: 1
+    title: Non-Human Actor
+    status: draft
+    definition: >
+      A non-human entity participating in security-relevant
+      interactions or exercising represented authority.
+
+  - key: end-user
+    revision: 1
+    title: End User
+    status: draft
+    definition: >
+      A human participant consuming application or service
+      functionality within an applicable identity context.
+
+  - key: anonymous-actor
+    revision: 1
+    title: Anonymous Actor
+    status: draft
+    definition: >
+      A participant for whom no applicable authenticated
+      identity has been established in the current context.
+    limitations:
+      - May possess an unauthenticated identifier.
+      - May be authorized to access public resources.
+
+  - key: authenticated-actor
+    revision: 1
+    title: Authenticated Actor
+    status: draft
+    definition: >
+      A participant for whom applicable authentication
+      requirements have been satisfied in a defined context.
+    limitations:
+      - Authentication does not independently establish authorization.
+      - Authentication status is context-dependent.
+
+  - key: acting-identity
+    revision: 1
+    title: Acting Identity
+    status: draft
+    definition: >
+      The identity associated with the actual initiation
+      or execution of a security-relevant operation.
+
+  - key: represented-identity
+    revision: 1
+    title: Represented Identity
+    status: draft
+    definition: >
+      An identity on whose behalf another participant
+      performs an operation or exercises authority.
+
+  - key: affected-identity
+    revision: 1
+    title: Affected Identity
+    status: draft
+    definition: >
+      An identity whose state, attributes, authority,
+      or access is affected by an operation.
+
+  - key: resource-owner
+    revision: 1
+    title: Resource Owner
+    status: draft
+    definition: >
+      An entity possessing applicable ownership or
+      authority relationships over a protected resource.
+    limitations:
+      - Does not necessarily imply legal ownership.
+      - Protocol-specific requirements apply only within their scope.
+
+  # Identity Management Actors
+
+  - key: identity-subject
+    revision: 1
+    title: Identity Subject
+    status: draft
+    definition: >
+      A human or non-human entity represented by
+      identity information within an applicable system.
+
+  - key: identity-applicant
+    revision: 1
+    title: Identity Applicant
+    status: draft
+    definition: >
+      A participant requesting establishment of an
+      identity or associated identity assurance.
+
+  - key: identity-holder
+    revision: 1
+    title: Identity Holder
+    status: draft
+    definition: >
+      A participant controlling or using an identity
+      representation or associated identity material.
+    limitations:
+      - Control does not independently establish legitimate ownership.
+
+  - key: account-holder
+    revision: 1
+    title: Account Holder
+    status: draft
+    definition: >
+      A participant possessing an applicable relationship
+      with an established account representation.
+
+  - key: identity-registrar
+    revision: 1
+    title: Identity Registrar
+    status: draft
+    definition: >
+      A participant responsible for processing or
+      establishing identity registration.
+
+  - key: identity-proofing-provider
+    revision: 1
+    title: Identity Proofing Provider
+    status: draft
+    definition: >
+      A participant performing applicable identity
+      proofing and identity establishment activities.
+
+  - key: identity-evidence-provider
+    revision: 1
+    title: Identity Evidence Provider
+    status: draft
+    definition: >
+      A participant supplying information or evidence
+      used to establish identity-related assertions.
+
+  - key: identity-evidence-verifier
+    revision: 1
+    title: Identity Evidence Verifier
+    status: draft
+    definition: >
+      A participant evaluating identity evidence
+      against applicable verification requirements.
+
+  - key: identifier-holder
+    revision: 1
+    title: Identifier Holder
+    status: draft
+    definition: >
+      A participant possessing an applicable control
+      or association relationship with an identifier.
+
+  - key: attribute-authority
+    revision: 1
+    title: Attribute Authority
+    status: draft
+    definition: >
+      A participant recognized as an applicable
+      authoritative source of identity attributes.
+
+  - key: identity-administrator
+    revision: 1
+    title: Identity Administrator
+    status: draft
+    definition: >
+      A participant performing authorized management
+      of identity information and lifecycle state.
+
+  - key: provisioning-provider
+    revision: 1
+    title: Provisioning Provider
+    status: draft
+    definition: >
+      A participant initiating or supplying identity
+      provisioning and synchronization operations.
+
+  - key: provisioning-consumer
+    revision: 1
+    title: Provisioning Consumer
+    status: draft
+    definition: >
+      A participant receiving and processing
+      identity provisioning information or operations.
+
+  - key: directory-provider
+    revision: 1
+    title: Directory Provider
+    status: draft
+    definition: >
+      A participant providing directory-based identity
+      information or identity relationship services.
+
+  # Authentication Actors
+
+  - key: authentication-claimant
+    revision: 1
+    title: Authentication Claimant
+    status: draft
+    definition: >
+      A participant presenting authentication evidence
+      to establish an applicable authenticated identity.
+
+  - key: authentication-verifier
+    revision: 1
+    title: Authentication Verifier
+    status: draft
+    definition: >
+      A participant evaluating authentication evidence
+      against applicable authentication requirements.
+
+  - key: authentication-provider
+    revision: 1
+    title: Authentication Provider
+    status: draft
+    definition: >
+      A participant providing authentication functionality
+      or establishing authentication results.
+    limitations:
+      - May perform verification directly or through integration.
+      - Does not necessarily operate as a standalone service.
+
+  - key: authenticator-holder
+    revision: 1
+    title: Authenticator Holder
+    status: draft
+    definition: >
+      A participant possessing or controlling an
+      authenticator or its authentication capabilities.
+
+  - key: authenticator-issuer
+    revision: 1
+    title: Authenticator Issuer
+    status: draft
+    definition: >
+      A participant establishing or issuing authenticator
+      material within an applicable trust relationship.
+
+  - key: authenticator-provider
+    revision: 1
+    title: Authenticator Provider
+    status: draft
+    definition: >
+      A participant providing authenticator functionality
+      or associated authenticator management services.
+
+  - key: credential-holder
+    revision: 1
+    title: Credential Holder
+    status: draft
+    definition: >
+      A participant possessing or controlling
+      applicable credential material.
+
+  - key: credential-issuer
+    revision: 1
+    title: Credential Issuer
+    status: draft
+    definition: >
+      A participant establishing or issuing credentials
+      under applicable issuance requirements.
+
+  - key: credential-verifier
+    revision: 1
+    title: Credential Verifier
+    status: draft
+    definition: >
+      A participant evaluating credential material
+      against applicable verification requirements.
+
+  - key: authentication-recovery-requester
+    revision: 1
+    title: Authentication Recovery Requester
+    status: draft
+    definition: >
+      A participant requesting restoration of
+      authentication capability or account access.
+
+  - key: authentication-recovery-provider
+    revision: 1
+    title: Authentication Recovery Provider
+    status: draft
+    definition: >
+      A participant processing or authorizing
+      applicable authentication recovery operations.
+
+  - key: recovery-contact
+    revision: 1
+    title: Recovery Contact
+    status: draft
+    definition: >
+      A participant authorized to contribute evidence
+      or assistance to an authentication recovery process.
+
+  - key: risk-signal-provider
+    revision: 1
+    title: Risk Signal Provider
+    status: draft
+    definition: >
+      A participant supplying information used
+      in applicable security risk evaluations.
+
+  - key: risk-evaluator
+    revision: 1
+    title: Risk Evaluator
+    status: draft
+    definition: >
+      A participant evaluating contextual information
+      to establish security-relevant risk assessments.
+
+  # Session and Security Material Actors
+
+  - key: access-requester
+    revision: 1
+    title: Access Requester
+    status: draft
+    definition: >
+      A participant requesting establishment or
+      exercise of access within a security context.
+
+  - key: access-holder
+    revision: 1
+    title: Access Holder
+    status: draft
+    definition: >
+      A participant associated with established
+      access or usable access material.
+
+  - key: session-participant
+    revision: 1
+    title: Session Participant
+    status: draft
+    definition: >
+      A participant associated with an established
+      session or continuing access context.
+
+  - key: session-authority
+    revision: 1
+    title: Session Authority
+    status: draft
+    definition: >
+      A participant possessing applicable authority
+      over session establishment or lifecycle state.
+    limitations:
+      - Does not require centralized session storage.
+
+  - key: session-validator
+    revision: 1
+    title: Session Validator
+    status: draft
+    definition: >
+      A participant evaluating whether a session
+      satisfies applicable access validity requirements.
+
+  - key: security-material-issuer
+    revision: 1
+    title: Security Material Issuer
+    status: draft
+    definition: >
+      A participant establishing or issuing security
+      material under applicable trust requirements.
+
+  - key: security-material-holder
+    revision: 1
+    title: Security Material Holder
+    status: draft
+    definition: >
+      A participant possessing or controlling
+      security material used in applicable interactions.
+
+  - key: security-material-validator
+    revision: 1
+    title: Security Material Validator
+    status: draft
+    definition: >
+      A participant evaluating security material
+      against applicable acceptance requirements.
+
+  - key: security-material-presenter
+    revision: 1
+    title: Security Material Presenter
+    status: draft
+    definition: >
+      A participant presenting security material
+      to another participant for applicable processing.
+    limitations:
+      - Presentation does not independently establish legitimate possession.
+
+  - key: security-material-recipient
+    revision: 1
+    title: Security Material Recipient
+    status: draft
+    definition: >
+      A participant intended to receive or process
+      security material within a defined context.
+
+  - key: access-renewal-requester
+    revision: 1
+    title: Access Renewal Requester
+    status: draft
+    definition: >
+      A participant requesting continuation or
+      renewal of established access.
+
+  - key: revocation-authority
+    revision: 1
+    title: Revocation Authority
+    status: draft
+    definition: >
+      A participant possessing applicable authority
+      to invalidate security material, access, or trust.
+
+  - key: revocation-consumer
+    revision: 1
+    title: Revocation Consumer
+    status: draft
+    definition: >
+      A participant receiving or evaluating revocation
+      information for applicable enforcement.
+
+  # Authorization Actors
+
+  - key: authorization-subject
+    revision: 1
+    title: Authorization Subject
+    status: draft
+    definition: >
+      An entity whose authority to perform an
+      operation or access a resource is evaluated.
+
+  - key: authorization-requester
+    revision: 1
+    title: Authorization Requester
+    status: draft
+    definition: >
+      A participant initiating a request for an
+      authorization decision or grant of authority.
+    limitations:
+      - May differ from the authorization subject.
+
+  - key: authorization-authority
+    revision: 1
+    title: Authorization Authority
+    status: draft
+    definition: >
+      A participant possessing applicable authority
+      to establish, modify, or grant access rights.
+
+  - key: authorization-decision-provider
+    revision: 1
+    title: Authorization Decision Provider
+    status: draft
+    definition: >
+      A participant evaluating applicable authorization
+      requirements and producing access decisions.
+
+  - key: authorization-enforcement-provider
+    revision: 1
+    title: Authorization Enforcement Provider
+    status: draft
+    definition: >
+      A participant applying authorization decisions
+      to protected resources or operations.
+
+  - key: authorization-information-provider
+    revision: 1
+    title: Authorization Information Provider
+    status: draft
+    definition: >
+      A participant supplying information required
+      for authorization evaluation or enforcement.
+
+  - key: policy-administrator
+    revision: 1
+    title: Policy Administrator
+    status: draft
+    definition: >
+      A participant authorized to establish, modify,
+      or manage applicable authorization policies.
+
+  - key: entitlement-administrator
+    revision: 1
+    title: Entitlement Administrator
+    status: draft
+    definition: >
+      A participant authorized to manage access
+      entitlements and authority relationships.
+
+  - key: resource-administrator
+    revision: 1
+    title: Resource Administrator
+    status: draft
+    definition: >
+      A participant authorized to manage protected
+      resources or their applicable access requirements.
+
+  - key: delegator
+    revision: 1
+    title: Delegator
+    status: draft
+    definition: >
+      A participant transferring or granting
+      applicable authority to another participant.
+
+  - key: delegate
+    revision: 1
+    title: Delegate
+    status: draft
+    definition: >
+      A participant receiving authority to act
+      within an applicable delegation relationship.
+
+  - key: impersonating-actor
+    revision: 1
+    title: Impersonating Actor
+    status: draft
+    definition: >
+      A participant acting through or representing
+      another identity in an impersonation context.
+    limitations:
+      - Impersonation may be authorized or unauthorized.
+
+  - key: impersonated-subject
+    revision: 1
+    title: Impersonated Subject
+    status: draft
+    definition: >
+      An entity whose identity or authority is
+      represented during an impersonation interaction.
+
+  - key: privileged-actor
+    revision: 1
+    title: Privileged Actor
+    status: draft
+    definition: >
+      A participant possessing authority over
+      security-sensitive or elevated operations.
+
+  - key: approval-authority
+    revision: 1
+    title: Approval Authority
+    status: draft
+    definition: >
+      A participant authorized to approve or reject
+      an operation requiring additional authorization.
+
+  # Application and Service Actors
+
+  - key: application
+    revision: 1
+    title: Application
+    status: draft
+    definition: >
+      A software participant consuming or providing
+      functionality within an applicable security context.
+
+  - key: client
+    revision: 1
+    title: Client
+    status: draft
+    definition: >
+      A participant initiating interactions with
+      another component or service.
+    limitations:
+      - Does not prescribe a network or application architecture.
+      - May be embedded or remotely deployed.
+
+  - key: public-client
+    revision: 1
+    title: Public Client
+    status: draft
+    definition: >
+      A client unable to reliably maintain confidential
+      client authentication material within its operating context.
+
+  - key: confidential-client
+    revision: 1
+    title: Confidential Client
+    status: draft
+    definition: >
+      A client capable of protecting applicable
+      confidential client authentication material.
+    limitations:
+      - Classification depends on actual operating conditions.
+      - Confidential client status does not establish secure implementation.
+
+  - key: browser-client
+    revision: 1
+    title: Browser Client
+    status: draft
+    definition: >
+      A client participating in interactions through
+      a browser-associated execution environment.
+
+  - key: native-application-client
+    revision: 1
+    title: Native Application Client
+    status: draft
+    definition: >
+      A client executing as an installed or
+      platform-native application.
+
+  - key: server-application
+    revision: 1
+    title: Server Application
+    status: draft
+    definition: >
+      An application executing within a server-side
+      environment and participating in security interactions.
+
+  - key: service
+    revision: 1
+    title: Service
+    status: draft
+    definition: >
+      A software participant providing functionality
+      through an applicable service boundary.
+
+  - key: service-consumer
+    revision: 1
+    title: Service Consumer
+    status: draft
+    definition: >
+      A participant consuming functionality
+      provided by another service.
+
+  - key: resource-provider
+    revision: 1
+    title: Resource Provider
+    status: draft
+    definition: >
+      A participant providing access to resources
+      subject to applicable security requirements.
+
+  - key: protected-resource-server
+    revision: 1
+    title: Protected Resource Server
+    status: draft
+    definition: >
+      A service providing protected resources
+      and applying applicable access requirements.
+    limitations:
+      - Does not require OAuth or a particular token format.
+
+  - key: intermediary
+    revision: 1
+    title: Intermediary
+    status: draft
+    definition: >
+      A participant mediating interactions between
+      other participants or security boundaries.
+
+  - key: gateway
+    revision: 1
+    title: Gateway
+    status: draft
+    definition: >
+      A participant mediating access or communication
+      across an applicable component or service boundary.
+
+  - key: device
+    revision: 1
+    title: Device
+    status: draft
+    definition: >
+      A physical or virtual computing entity
+      participating in an applicable security context.
+    limitations:
+      - Device identification does not independently establish device trust.
+
+  # Protocol and Federation Actors
+
+  - key: identity-provider
+    revision: 1
+    title: Identity Provider
+    status: draft
+    definition: >
+      A participant providing identity or authentication
+      assertions to other participants under applicable trust.
+    limitations:
+      - Does not require a particular federation protocol.
+
+  - key: relying-party
+    revision: 1
+    title: Relying Party
+    status: draft
+    definition: >
+      A participant relying on identity, authentication,
+      or security assertions supplied by another participant.
+
+  - key: federation-participant
+    revision: 1
+    title: Federation Participant
+    status: draft
+    definition: >
+      A participant operating within an applicable
+      cross-system identity or trust relationship.
+
+  - key: identity-broker
+    revision: 1
+    title: Identity Broker
+    status: draft
+    definition: >
+      A participant mediating identity or authentication
+      relationships between distinct participants.
+
+  - key: trust-authority
+    revision: 1
+    title: Trust Authority
+    status: draft
+    definition: >
+      A participant recognized as authoritative for
+      establishing or evaluating applicable trust relationships.
+
+  - key: trust-coordinator
+    revision: 1
+    title: Trust Coordinator
+    status: draft
+    definition: >
+      A participant coordinating trust information
+      or relationships among multiple participants.
+
+  - key: assertion-issuer
+    revision: 1
+    title: Assertion Issuer
+    status: draft
+    definition: >
+      A participant establishing and issuing
+      assertions within an applicable trust context.
+
+  - key: assertion-consumer
+    revision: 1
+    title: Assertion Consumer
+    status: draft
+    definition: >
+      A participant receiving and processing
+      assertions supplied by another participant.
+
+  - key: delegated-authorization-provider
+    revision: 1
+    title: Delegated Authorization Provider
+    status: draft
+    definition: >
+      A participant establishing delegated authority
+      under applicable authorization requirements.
+
+  - key: delegated-authorization-consumer
+    revision: 1
+    title: Delegated Authorization Consumer
+    status: draft
+    definition: >
+      A participant obtaining or exercising
+      authority through an applicable delegation relationship.
+
+  - key: authorization-server
+    revision: 1
+    title: Authorization Server
+    status: draft
+    definition: >
+      A service establishing authorization grants
+      or issuing associated access material.
+    limitations:
+      - Protocol-specific role requirements apply when claimed.
+      - Does not independently establish OAuth conformance.
+
+  - key: token-exchange-participant
+    revision: 1
+    title: Token Exchange Participant
+    status: draft
+    definition: >
+      A participant requesting, providing, or processing
+      an exchange of security token material.
+
+  - key: protocol-metadata-provider
+    revision: 1
+    title: Protocol Metadata Provider
+    status: draft
+    definition: >
+      A participant supplying metadata used
+      in protocol configuration or trust establishment.
+
+  - key: security-signal-transmitter
+    revision: 1
+    title: Security Signal Transmitter
+    status: draft
+    definition: >
+      A participant producing or transmitting
+      security-relevant signals to other participants.
+
+  - key: security-signal-receiver
+    revision: 1
+    title: Security Signal Receiver
+    status: draft
+    definition: >
+      A participant receiving and processing
+      security-relevant signals.
+
+  - key: security-signal-intermediary
+    revision: 1
+    title: Security Signal Intermediary
+    status: draft
+    definition: >
+      A participant mediating delivery or processing
+      of security signals between other participants.
+
+  # Non-Human and Autonomous Actors
+
+  - key: workload
+    revision: 1
+    title: Workload
+    status: draft
+    definition: >
+      A software execution unit represented within
+      an applicable identity or security context.
+
+  - key: workload-identity-provider
+    revision: 1
+    title: Workload Identity Provider
+    status: draft
+    definition: >
+      A participant establishing or supplying
+      identity information for software workloads.
+
+  - key: workload-attestation-provider
+    revision: 1
+    title: Workload Attestation Provider
+    status: draft
+    definition: >
+      A participant supplying evidence concerning
+      workload identity or execution characteristics.
+
+  - key: machine-actor
+    revision: 1
+    title: Machine Actor
+    status: draft
+    definition: >
+      A computing entity performing security-relevant
+      operations through a non-human identity context.
+
+  - key: automated-process
+    revision: 1
+    title: Automated Process
+    status: draft
+    definition: >
+      A software process executing operations
+      according to predefined automation behavior.
+
+  - key: autonomous-agent
+    revision: 1
+    title: Autonomous Agent
+    status: draft
+    definition: >
+      A software participant capable of selecting
+      and executing actions within an assigned objective
+      and applicable authority boundary.
+    limitations:
+      - Does not require a large language model.
+      - Autonomy does not independently establish authority.
+
+  - key: agent-operator
+    revision: 1
+    title: Agent Operator
+    status: draft
+    definition: >
+      A participant responsible for configuring,
+      supervising, or operating an autonomous agent.
+
+  - key: agent-delegator
+    revision: 1
+    title: Agent Delegator
+    status: draft
+    definition: >
+      A participant granting an autonomous agent
+      authority to perform applicable operations.
+
+  - key: agent-orchestrator
+    revision: 1
+    title: Agent Orchestrator
+    status: draft
+    definition: >
+      A participant coordinating execution and
+      interactions among autonomous agents.
+
+  - key: tool-provider
+    revision: 1
+    title: Tool Provider
+    status: draft
+    definition: >
+      A participant exposing callable functionality
+      to automated or autonomous actors.
+
+  # Digital Identity and Credential Actors
+
+  - key: digital-credential-issuer
+    revision: 1
+    title: Digital Credential Issuer
+    status: draft
+    definition: >
+      A participant issuing digital credentials
+      containing identity or attribute assertions.
+
+  - key: digital-credential-holder
+    revision: 1
+    title: Digital Credential Holder
+    status: draft
+    definition: >
+      A participant controlling digital credentials
+      or their applicable presentation capabilities.
+
+  - key: digital-credential-verifier
+    revision: 1
+    title: Digital Credential Verifier
+    status: draft
+    definition: >
+      A participant evaluating digital credentials
+      or presentations against applicable trust requirements.
+
+  - key: credential-subject
+    revision: 1
+    title: Credential Subject
+    status: draft
+    definition: >
+      An entity about which a credential
+      expresses identity or attribute assertions.
+    limitations:
+      - May differ from the credential holder.
+
+  - key: wallet-provider
+    revision: 1
+    title: Wallet Provider
+    status: draft
+    definition: >
+      A participant providing functionality for
+      managing or presenting digital identity material.
+    limitations:
+      - Does not prescribe local or remote storage.
+      - Does not require a decentralized identity architecture.
+
+  - key: credential-status-provider
+    revision: 1
+    title: Credential Status Provider
+    status: draft
+    definition: >
+      A participant supplying information about
+      applicable digital credential lifecycle status.
+
+  # Infrastructure Actors
+
+  - key: infrastructure-provider
+    revision: 1
+    title: Infrastructure Provider
+    status: draft
+    definition: >
+      A participant supplying execution, communication,
+      storage, or operational infrastructure.
+
+  - key: hosting-provider
+    revision: 1
+    title: Hosting Provider
+    status: draft
+    definition: >
+      A participant providing environments in
+      which applicable software executes.
+
+  - key: managed-service-provider
+    revision: 1
+    title: Managed Service Provider
+    status: draft
+    definition: >
+      A participant operating service functionality
+      on behalf of other participants.
+
+  - key: persistence-provider
+    revision: 1
+    title: Persistence Provider
+    status: draft
+    definition: >
+      A participant providing applicable persistent
+      information or state management functionality.
+
+  - key: cache-provider
+    revision: 1
+    title: Cache Provider
+    status: draft
+    definition: >
+      A participant providing temporary or reusable
+      information storage for applicable operations.
+
+  - key: coordination-provider
+    revision: 1
+    title: Coordination Provider
+    status: draft
+    definition: >
+      A participant providing coordination functionality
+      between operations or execution participants.
+
+  - key: cryptographic-service-provider
+    revision: 1
+    title: Cryptographic Service Provider
+    status: draft
+    definition: >
+      A participant providing cryptographic operations
+      within an applicable security boundary.
+
+  - key: key-management-provider
+    revision: 1
+    title: Key Management Provider
+    status: draft
+    definition: >
+      A participant providing cryptographic key
+      management or lifecycle functionality.
+
+  - key: key-custodian
+    revision: 1
+    title: Key Custodian
+    status: draft
+    definition: >
+      A participant entrusted with applicable
+      protection or management of cryptographic key material.
+
+  - key: certificate-authority
+    revision: 1
+    title: Certificate Authority
+    status: draft
+    definition: >
+      A participant issuing certificates under
+      applicable certificate trust requirements.
+
+  - key: secret-management-provider
+    revision: 1
+    title: Secret Management Provider
+    status: draft
+    definition: >
+      A participant providing storage, access,
+      or lifecycle management of operational secrets.
+
+  - key: backup-provider
+    revision: 1
+    title: Backup Provider
+    status: draft
+    definition: >
+      A participant providing backup or
+      operational recovery functionality.
+
+  - key: time-source-provider
+    revision: 1
+    title: Time Source Provider
+    status: draft
+    definition: >
+      A participant supplying temporal information
+      used by security-relevant operations.
+
+  - key: notification-provider
+    revision: 1
+    title: Notification Provider
+    status: draft
+    definition: >
+      A participant delivering notifications
+      associated with identity or security operations.
+
+  # Administrative and Operational Actors
+
+  - key: administrator
+    revision: 1
+    title: Administrator
+    status: draft
+    definition: >
+      A participant authorized to perform applicable
+      management or administrative operations.
+    limitations:
+      - Does not imply unrestricted authority.
+      - Does not require a named administrative role.
+
+  - key: system-administrator
+    revision: 1
+    title: System Administrator
+    status: draft
+    definition: >
+      A participant authorized to manage applicable
+      system-wide configuration or operational state.
+
+  - key: tenant-administrator
+    revision: 1
+    title: Tenant Administrator
+    status: draft
+    definition: >
+      A participant authorized to perform administrative
+      operations within an applicable tenant boundary.
+
+  - key: security-administrator
+    revision: 1
+    title: Security Administrator
+    status: draft
+    definition: >
+      A participant authorized to manage applicable
+      security policies, controls, or configuration.
+
+  - key: operator
+    revision: 1
+    title: Operator
+    status: draft
+    definition: >
+      A participant responsible for applicable
+      runtime operation or service continuity.
+
+  - key: security-operator
+    revision: 1
+    title: Security Operator
+    status: draft
+    definition: >
+      A participant performing operational security
+      monitoring, investigation, or response activities.
+
+  - key: support-operator
+    revision: 1
+    title: Support Operator
+    status: draft
+    definition: >
+      A participant assisting users or administrators
+      within applicable support authority boundaries.
+
+  - key: incident-responder
+    revision: 1
+    title: Incident Responder
+    status: draft
+    definition: >
+      A participant responsible for investigating,
+      containing, or responding to security incidents.
+
+  - key: recovery-operator
+    revision: 1
+    title: Recovery Operator
+    status: draft
+    definition: >
+      A participant responsible for applicable
+      operational restoration and recovery activities.
+
+  - key: security-practitioner
+    revision: 1
+    title: Security Practitioner
+    status: draft
+    definition: >
+      A participant performing security engineering,
+      assessment, or assurance-related activities.
+
+  - key: auditor
+    revision: 1
+    title: Auditor
+    status: draft
+    definition: >
+      A participant evaluating recorded evidence
+      against applicable audit requirements.
+    limitations:
+      - Does not independently establish auditor independence.
+
+  # Privacy Actors
+
+  - key: data-subject
+    revision: 1
+    title: Data Subject
+    status: draft
+    definition: >
+      A natural person to whom applicable
+      personal information relates.
+
+  - key: data-controller
+    revision: 1
+    title: Data Controller
+    status: draft
+    definition: >
+      A participant determining applicable purposes
+      and means of personal information processing.
+    limitations:
+      - Legal classification depends on applicable law and actual responsibilities.
+
+  - key: data-processor
+    revision: 1
+    title: Data Processor
+    status: draft
+    definition: >
+      A participant processing personal information
+      on behalf of an applicable data controller.
+    limitations:
+      - Legal classification depends on applicable law and actual responsibilities.
+
+  - key: data-recipient
+    revision: 1
+    title: Data Recipient
+    status: draft
+    definition: >
+      A participant receiving information within
+      an applicable disclosure or processing relationship.
+
+  - key: consent-provider
+    revision: 1
+    title: Consent Provider
+    status: draft
+    definition: >
+      A participant providing consent for an
+      applicable operation or processing purpose.
+
+  # Product and Supply Chain Actors
+
+  - key: product-developer
+    revision: 1
+    title: Product Developer
+    status: draft
+    definition: >
+      A participant developing or modifying
+      the evaluated product.
+
+  - key: application-developer
+    revision: 1
+    title: Application Developer
+    status: draft
+    definition: >
+      A participant integrating or consuming
+      product functionality within an application.
+
+  - key: integrator
+    revision: 1
+    title: Integrator
+    status: draft
+    definition: >
+      A participant establishing interoperability
+      between products, components, or services.
+
+  - key: maintainer
+    revision: 1
+    title: Maintainer
+    status: draft
+    definition: >
+      A participant responsible for applicable
+      product maintenance and evolution activities.
+
+  - key: contributor
+    revision: 1
+    title: Contributor
+    status: draft
+    definition: >
+      A participant supplying changes or other
+      contributions to product development.
+
+  - key: product-provider
+    revision: 1
+    title: Product Provider
+    status: draft
+    definition: >
+      A participant supplying or distributing
+      the evaluated product to consumers.
+
+  - key: product-consumer
+    revision: 1
+    title: Product Consumer
+    status: draft
+    definition: >
+      A participant adopting, integrating, operating,
+      or otherwise consuming the evaluated product.
+
+  - key: dependency-provider
+    revision: 1
+    title: Dependency Provider
+    status: draft
+    definition: >
+      A participant supplying software components
+      or services relied upon by the evaluated product.
+
+  - key: build-operator
+    revision: 1
+    title: Build Operator
+    status: draft
+    definition: >
+      A participant responsible for executing or
+      managing software production processes.
+
+  - key: artifact-publisher
+    revision: 1
+    title: Artifact Publisher
+    status: draft
+    definition: >
+      A participant publishing software artifacts
+      through applicable distribution channels.
+
+  - key: release-authority
+    revision: 1
+    title: Release Authority
+    status: draft
+    definition: >
+      A participant authorized to approve or
+      establish product releases.
+
+  - key: security-researcher
+    revision: 1
+    title: Security Researcher
+    status: draft
+    definition: >
+      A participant investigating security properties,
+      weaknesses, or vulnerabilities.
+
+  - key: vulnerability-reporter
+    revision: 1
+    title: Vulnerability Reporter
+    status: draft
+    definition: >
+      A participant reporting suspected or
+      demonstrated security vulnerabilities.
+
+  # Assessment Actors
+
+  - key: reviewer
+    revision: 1
+    title: Reviewer
+    status: draft
+    definition: >
+      A participant evaluating product evidence
+      against applicable assessment requirements.
+    limitations:
+      - May be human or automated.
+
+  - key: human-reviewer
+    revision: 1
+    title: Human Reviewer
+    status: draft
+    definition: >
+      A human participant performing
+      assessment or verification activities.
+
+  - key: automated-reviewer
+    revision: 1
+    title: Automated Reviewer
+    status: draft
+    definition: >
+      A software participant performing
+      automated assessment or verification activities.
+
+  - key: ai-reviewer
+    revision: 1
+    title: AI Reviewer
+    status: draft
+    definition: >
+      An automated reviewer using artificial intelligence
+      to support evidence interpretation or assessment.
+    limitations:
+      - AI-generated conclusions do not independently establish evidence.
+      - Repeated assessment does not establish reviewer independence.
+
+  - key: independent-reviewer
+    revision: 1
+    title: Independent Reviewer
+    status: draft
+    definition: >
+      A reviewer operating with demonstrated independence
+      appropriate to the applicable assessment requirements.
+
+  - key: evidence-provider
+    revision: 1
+    title: Evidence Provider
+    status: draft
+    definition: >
+      A participant supplying information or artifacts
+      used in an applicable assessment.
+
+  - key: assessment-coordinator
+    revision: 1
+    title: Assessment Coordinator
+    status: draft
+    definition: >
+      A participant coordinating assessment scope,
+      execution, evidence, or result consolidation.
+
+  # Adversarial Actors
+
+  - key: adversarial-actor
+    revision: 1
+    title: Adversarial Actor
+    status: draft
+    definition: >
+      A participant attempting to violate applicable
+      security properties or obtain unauthorized outcomes.
+
+  - key: external-adversary
+    revision: 1
+    title: External Adversary
+    status: draft
+    definition: >
+      An adversarial participant operating outside
+      an applicable trusted security boundary.
+
+  - key: internal-adversary
+    revision: 1
+    title: Internal Adversary
+    status: draft
+    definition: >
+      An adversarial participant operating within
+      an applicable trusted security boundary.
+
+  - key: malicious-insider
+    revision: 1
+    title: Malicious Insider
+    status: draft
+    definition: >
+      A participant intentionally misusing legitimate
+      access or an established trusted position.
+
+  - key: compromised-actor
+    revision: 1
+    title: Compromised Actor
+    status: draft
+    definition: >
+      A participant whose identity, authority,
+      execution, or security material has been compromised.
+    limitations:
+      - Does not imply malicious intent by the legitimate participant.
+
+  - key: compromised-client
+    revision: 1
+    title: Compromised Client
+    status: draft
+    definition: >
+      A client whose execution or applicable
+      security capabilities are under unauthorized influence.
+
+  - key: compromised-service
+    revision: 1
+    title: Compromised Service
+    status: draft
+    definition: >
+      A service whose execution, authority, or
+      security-relevant behavior is under unauthorized influence.
+
+  - key: malicious-intermediary
+    revision: 1
+    title: Malicious Intermediary
+    status: draft
+    definition: >
+      An intermediary intentionally manipulating
+      interactions to produce unauthorized outcomes.
+
+  - key: unauthorized-participant
+    revision: 1
+    title: Unauthorized Participant
+    status: draft
+    definition: >
+      A participant lacking applicable authority
+      for an operation or security relationship.
+    limitations:
+      - Does not necessarily imply adversarial intent.

@@ -1,0 +1,330 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: CFG
+
+description: >
+  Configuration conditions used to establish the
+  applicability, scope, and interpretation of authentication
+  and identity product assessments.
+
+  Configuration conditions describe the circumstances
+  under which product behavior is configured, resolved,
+  and evaluated.
+
+  Configuration classifications are independent of
+  implementation language, configuration mechanism,
+  deployment architecture, delivery model, and
+  product-specific terminology.
+
+  Classification does not independently establish
+  configuration correctness, security, supportability,
+  criterion satisfaction, or production suitability.
+
+entries:
+
+  # Default Configuration
+
+  - key: default-configuration
+    revision: 1
+    title: Default Configuration
+    status: draft
+    definition: >
+      The effective configuration established by a product
+      when no optional configuration overrides are supplied
+      within a defined initialization, integration,
+      or deployment context.
+    examples:
+      - Default authentication protection settings.
+      - Default security material lifetimes.
+      - Default transport security requirements.
+      - Default authorization enforcement behavior.
+      - Default identity lifecycle restrictions.
+      - Default security-sensitive feature activation.
+    limitations:
+      - A product may have multiple context-specific default configurations.
+      - Declared defaults may differ from effective runtime defaults.
+      - Required initialization inputs do not inherently invalidate default classification.
+      - Sample application settings do not automatically represent product defaults.
+      - Default classification does not establish production suitability.
+      - Defaults may depend on delivery model, environment, or selected product profile.
+    non_examples:
+      - A manually hardened configuration presented as the default.
+      - A sample configuration assumed to represent every deployment.
+      - A documented default that differs from effective runtime behavior.
+
+  # Production Configuration
+
+  - key: recommended-production-configuration
+    revision: 1
+    title: Recommended Production Configuration
+    status: draft
+    definition: >
+      A configuration explicitly recommended by the product
+      provider for production operation within a defined
+      responsibility, deployment, and operational context.
+    examples:
+      - Recommended production cryptographic configuration.
+      - Recommended authentication protection settings.
+      - Recommended persistent state configuration.
+      - Recommended distributed deployment configuration.
+      - Recommended security material transport settings.
+      - Recommended production monitoring configuration.
+    limitations:
+      - Production recommendations may vary by operational scenario.
+      - Provider recommendations do not independently establish security.
+      - Recommended configuration may require external infrastructure.
+      - Production recommendations must identify relevant prerequisites.
+      - A secure recommended configuration does not establish secure defaults.
+      - Recommendations must be associated with the evaluated product version.
+    non_examples:
+      - A reviewer-created configuration without provider recommendation.
+      - A development sample described as production-ready without supporting evidence.
+      - An unsupported configuration that happens to operate successfully.
+
+  # Supported Alternative Configuration
+
+  - key: supported-alternative-configuration
+    revision: 1
+    title: Supported Alternative Configuration
+    status: draft
+    definition: >
+      A configuration alternative recognized as supported
+      within the applicable product version, responsibility,
+      and operational context.
+    examples:
+      - Alternative supported security material formats.
+      - Alternative authentication mechanisms.
+      - Alternative session management models.
+      - Alternative supported persistence implementations.
+      - Alternative deployment topologies.
+      - Alternative cryptographic providers.
+      - Alternative security material transport mechanisms.
+    limitations:
+      - Support does not independently establish equivalent security guarantees.
+      - Supported alternatives may provide different functional capabilities.
+      - Security and operational guarantees may vary between alternatives.
+      - Supported configuration combinations must be evaluated explicitly.
+      - Support for individual options does not establish support for every combination.
+      - Alternative configuration does not inherently imply production suitability.
+    non_examples:
+      - Arbitrary source modifications presented as supported configuration.
+      - An undocumented combination assumed to be supported.
+      - An alternative configuration treated as secure solely because another configuration is secure.
+
+  # Development Configuration
+
+  - key: development-configuration
+    revision: 1
+    title: Development Configuration
+    status: draft
+    definition: >
+      A configuration intended for software development,
+      local integration, experimentation, debugging,
+      or other explicitly defined development activities.
+    examples:
+      - Local development endpoints.
+      - Development-oriented diagnostic output.
+      - Temporary development credentials.
+      - Local volatile state storage.
+      - Development-specific dependency configuration.
+      - Local development certificate configuration.
+    limitations:
+      - Development classification does not inherently establish insecurity.
+      - Relaxed security requirements must remain within their intended scope.
+      - Development settings must not be assumed suitable for production.
+      - Development configuration must not silently weaken production guarantees.
+      - Environment classification alone does not establish isolation.
+      - Sensitive development information may still require protection.
+    non_examples:
+      - An insecure production configuration relabeled as development.
+      - A development setting silently activated in production.
+      - A configuration treated as safe solely because it runs locally.
+
+  # Test Configuration
+
+  - key: test-configuration
+    revision: 1
+    title: Test Configuration
+    status: draft
+    definition: >
+      A configuration established to support controlled
+      verification, automated testing, integration testing,
+      security testing, or other defined assessment activities.
+    examples:
+      - Deterministic clock configuration.
+      - Test-specific cryptographic material.
+      - Simulated external dependencies.
+      - Controlled failure injection settings.
+      - Isolated test persistence.
+      - Test-specific security material lifetimes.
+      - Mocked authentication or authorization dependencies.
+    limitations:
+      - Test configuration may differ materially from production configuration.
+      - Mocked dependencies may limit demonstrated security guarantees.
+      - Test-specific bypasses must not be assumed available in production.
+      - Test results must identify relevant configuration differences.
+      - Test configuration does not inherently establish environmental isolation.
+      - Test execution does not independently establish production behavior.
+    non_examples:
+      - Extrapolating mocked persistence behavior to distributed production guarantees.
+      - Treating bypassed authentication as verified authentication behavior.
+      - Reporting test-specific cryptographic settings as production settings.
+
+  # Experimental Configuration
+
+  - key: experimental-configuration
+    revision: 1
+    title: Experimental Configuration
+    status: draft
+    definition: >
+      A configuration explicitly associated with experimental,
+      provisional, or incompletely established product behavior
+      whose stability, supportability, or operational guarantees
+      may remain subject to change.
+    examples:
+      - Experimental authentication mechanisms.
+      - Preview security material formats.
+      - Experimental distributed coordination mechanisms.
+      - Provisional protocol implementations.
+      - Experimental cryptographic integrations.
+      - Preview configuration options.
+    limitations:
+      - Experimental classification does not inherently establish insecurity.
+      - Experimental classification does not excuse demonstrated security deficiencies.
+      - Implemented experimental capabilities must remain distinguishable from established capabilities.
+      - Experimental behavior must not be represented as generally supported without evidence.
+      - Experimental product status and experimental configuration status are distinct.
+      - Production suitability must be evaluated independently.
+    non_examples:
+      - An unimplemented roadmap feature.
+      - A stable supported configuration classified as experimental solely because it is unfamiliar.
+      - An experimental security mechanism assumed secure because it is innovative.
+
+  # Legacy Configuration
+
+  - key: legacy-configuration
+    revision: 1
+    title: Legacy Configuration
+    status: draft
+    definition: >
+      A configuration retained to support historical behavior,
+      compatibility requirements, existing integrations,
+      migration scenarios, or previously established
+      operational environments.
+    examples:
+      - Historical security material formats.
+      - Compatibility-oriented protocol configuration.
+      - Previous configuration contracts.
+      - Historical persistence representations.
+      - Compatibility-oriented authentication mechanisms.
+      - Migration-related acceptance of historical security material.
+    limitations:
+      - Legacy classification does not inherently establish insecurity.
+      - Legacy and deprecated configurations are not necessarily equivalent.
+      - Compatibility requirements do not excuse applicable security deficiencies.
+      - Legacy configuration must not silently weaken unrelated security boundaries.
+      - Historical behavior must be evaluated against applicable current requirements.
+      - Continued support and migration requirements must be identified.
+    non_examples:
+      - A current secure configuration classified as legacy solely because of its age.
+      - An insecure mechanism treated as acceptable solely for compatibility.
+      - A removed configuration represented as currently supported.
+
+  # Explicitly Insecure Configuration
+
+  - key: explicitly-insecure-configuration
+    revision: 1
+    title: Explicitly Insecure Configuration
+    status: draft
+    definition: >
+      A configuration explicitly identified as disabling,
+      bypassing, weakening, or failing to satisfy one or more
+      security requirements within a defined operational
+      context or threat model.
+    examples:
+      - Explicitly disabled security material validation.
+      - Explicitly disabled transport security verification.
+      - Authentication bypass configuration.
+      - Authorization bypass configuration.
+      - Explicitly disabled authentication abuse protection.
+      - Explicitly weakened cryptographic parameters.
+    limitations:
+      - Classification must identify the affected security properties.
+      - Explicit insecurity may be limited to a particular operational context.
+      - A warning does not independently establish adequate containment.
+      - Explicit configuration does not inherently establish informed consumer acceptance.
+      - Classification does not exempt applicable security criteria.
+      - Insecure behavior may also exist in configurations not explicitly identified as insecure.
+      - Security consequences must be evaluated against the actual threat model.
+    non_examples:
+      - An alternative security mechanism classified as insecure solely because it differs from a common mechanism.
+      - A configuration classified as insecure solely because it is used in development.
+      - An unknown configuration treated as confirmed insecure without sufficient evidence.
+      - A disabled control classified as insecure where equivalent protection satisfies the applicable requirement.
+
+  # Custom Configuration
+
+  - key: custom-configuration
+    revision: 1
+    title: Custom Configuration
+    status: draft
+    definition: >
+      A configuration established through consumer-defined
+      settings, policies, extensions, integrations, or other
+      customization mechanisms within an explicitly
+      identified assessment boundary.
+    examples:
+      - Consumer-defined authentication policies.
+      - Custom authorization evaluation rules.
+      - Custom identity lifecycle requirements.
+      - Consumer-defined security material validation settings.
+      - Custom persistence integration.
+      - Custom cryptographic provider integration.
+      - Organization-specific operational configuration.
+    limitations:
+      - Custom configuration may use officially supported extension mechanisms.
+      - Custom classification does not inherently establish unsupported behavior.
+      - Consumer responsibilities must be distinguished from product responsibilities.
+      - Custom implementation correctness must be evaluated within its own scope.
+      - Theoretical customization does not establish implemented capability.
+      - Custom configuration results must not automatically be attributed to the unmodified product.
+      - Product-provided validation and integration safeguards remain independently assessable.
+    non_examples:
+      - An unimplemented customization described as an available capability.
+      - Arbitrary application code credited as native product functionality.
+      - A secure custom implementation used to establish security of the default product.
+
+  # Externally Managed Configuration
+
+  - key: externally-managed-configuration
+    revision: 1
+    title: Externally Managed Configuration
+    status: draft
+    definition: >
+      A configuration whose establishment, modification,
+      resolution, or enforcement is wholly or partially
+      controlled by an external participant, service,
+      infrastructure component, or management authority.
+    examples:
+      - Externally managed cryptographic key configuration.
+      - Managed identity provider configuration.
+      - External authorization policy configuration.
+      - Infrastructure-managed transport security.
+      - Externally managed secret configuration.
+      - Managed service operational settings.
+      - Centrally managed organizational security policies.
+    limitations:
+      - External management does not independently establish secure configuration.
+      - Responsibility allocation must identify relevant controlling participants.
+      - Delegated configuration does not remove remaining product integration obligations.
+      - External configuration visibility may be limited.
+      - Unobservable configuration must not be assumed secure or insecure.
+      - External provider guarantees must be evaluated within their demonstrated scope.
+      - Configuration changes across external boundaries may affect product security guarantees.
+    non_examples:
+      - Assuming an external key management service guarantees correct cryptographic usage.
+      - Treating externally managed settings as automatically outside assessment scope.
+      - Crediting a product with external infrastructure capabilities without evaluating the integration.

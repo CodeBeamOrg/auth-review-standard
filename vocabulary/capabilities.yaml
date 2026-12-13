@@ -1,0 +1,1255 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: CAP
+
+description: >
+  Functional outcomes that authentication and identity
+  products may provide, independently of their
+  implementation mechanisms.
+
+entries:
+
+  # Identity
+
+  - key: identity-creation
+    revision: 1
+    title: Identity Creation
+    status: draft
+    definition: >
+      Ability to establish a new identity representation.
+
+  - key: identity-retrieval
+    revision: 1
+    title: Identity Retrieval
+    status: draft
+    definition: >
+      Ability to retrieve an existing identity representation.
+
+  - key: identity-update
+    revision: 1
+    title: Identity Update
+    status: draft
+    definition: >
+      Ability to modify permitted identity information.
+
+  - key: identity-activation
+    revision: 1
+    title: Identity Activation
+    status: draft
+    definition: >
+      Ability to transition an identity into an active state.
+
+  - key: identity-suspension
+    revision: 1
+    title: Identity Suspension
+    status: draft
+    definition: >
+      Ability to temporarily restrict an identity from
+      applicable operations.
+
+  - key: identity-deactivation
+    revision: 1
+    title: Identity Deactivation
+    status: draft
+    definition: >
+      Ability to disable an identity within the applicable
+      lifecycle model.
+
+  - key: identity-deletion
+    revision: 1
+    title: Identity Deletion
+    status: draft
+    definition: >
+      Ability to remove an identity from active use
+      according to defined deletion semantics.
+    limitations:
+      - Does not independently establish physical data erasure.
+
+  - key: identity-restoration
+    revision: 1
+    title: Identity Restoration
+    status: draft
+    definition: >
+      Ability to restore an identity from a recoverable
+      lifecycle state.
+
+  - key: identity-erasure
+    revision: 1
+    title: Identity Erasure
+    status: draft
+    definition: >
+      Ability to irreversibly remove identity information
+      within a defined data boundary.
+    limitations:
+      - Does not independently establish regulatory compliance.
+
+  - key: identity-proofing
+    revision: 1
+    title: Identity Proofing
+    status: draft
+    definition: >
+      Ability to establish confidence in a claimed
+      real-world identity.
+    non_examples:
+      - Successful authentication alone.
+      - Email address ownership verification alone.
+
+  - key: identity-evidence-validation
+    revision: 1
+    title: Identity Evidence Validation
+    status: draft
+    definition: >
+      Ability to validate evidence presented for
+      identity proofing.
+
+  - key: multiple-identifiers
+    revision: 1
+    title: Multiple Identifiers
+    status: draft
+    definition: >
+      Ability to associate multiple identifiers with
+      an identity.
+
+  - key: identifier-verification
+    revision: 1
+    title: Identifier Verification
+    status: draft
+    definition: >
+      Ability to establish the required validity or
+      control of an identifier.
+
+  - key: identifier-change
+    revision: 1
+    title: Identifier Change
+    status: draft
+    definition: >
+      Ability to replace or modify an identity identifier.
+
+  - key: identity-attribute-management
+    revision: 1
+    title: Identity Attribute Management
+    status: draft
+    definition: >
+      Ability to maintain attributes associated with identities.
+
+  - key: identity-linking
+    revision: 1
+    title: Identity Linking
+    status: draft
+    definition: >
+      Ability to establish associations between
+      identity representations.
+
+  - key: identity-unlinking
+    revision: 1
+    title: Identity Unlinking
+    status: draft
+    definition: >
+      Ability to remove established associations between
+      identity representations.
+
+  - key: identity-group-management
+    revision: 1
+    title: Identity Group Management
+    status: draft
+    definition: >
+      Ability to organize identities through group membership.
+    limitations:
+      - Does not independently establish authorization enforcement.
+
+  - key: organizational-identity-management
+    revision: 1
+    title: Organizational Identity Management
+    status: draft
+    definition: >
+      Ability to associate and manage identities within
+      organizational boundaries.
+
+  - key: tenant-aware-identity-management
+    revision: 1
+    title: Tenant-Aware Identity Management
+    status: draft
+    definition: >
+      Ability to manage identities within distinct
+      tenant contexts.
+    limitations:
+      - Does not independently establish tenant isolation.
+
+  - key: identity-provisioning
+    revision: 1
+    title: Identity Provisioning
+    status: draft
+    definition: >
+      Ability to establish or update identities
+      in target systems.
+
+  - key: identity-deprovisioning
+    revision: 1
+    title: Identity Deprovisioning
+    status: draft
+    definition: >
+      Ability to remove or disable provisioned identity
+      access in target systems.
+
+  - key: identity-synchronization
+    revision: 1
+    title: Identity Synchronization
+    status: draft
+    definition: >
+      Ability to coordinate identity information
+      across systems.
+
+  - key: identity-import
+    revision: 1
+    title: Identity Import
+    status: draft
+    definition: >
+      Ability to incorporate identity information
+      from an external source.
+
+  - key: identity-export
+    revision: 1
+    title: Identity Export
+    status: draft
+    definition: >
+      Ability to extract identity information
+      through supported interfaces.
+
+  # Authentication
+
+  - key: password-authentication
+    revision: 1
+    title: Password Authentication
+    status: draft
+    definition: >
+      Ability to authenticate using password-based evidence.
+
+  - key: passwordless-authentication
+    revision: 1
+    title: Passwordless Authentication
+    status: draft
+    definition: >
+      Ability to authenticate without requiring
+      a password as authentication evidence.
+    limitations:
+      - Does not independently establish multi-factor authentication.
+      - Does not independently establish phishing resistance.
+
+  - key: one-time-code-authentication
+    revision: 1
+    title: One-Time Code Authentication
+    status: draft
+    definition: >
+      Ability to authenticate using a code intended
+      for limited or single use.
+
+  - key: possession-based-authentication
+    revision: 1
+    title: Possession-Based Authentication
+    status: draft
+    definition: >
+      Ability to authenticate through evidence of
+      possession or control of an authenticator.
+
+  - key: public-key-authentication
+    revision: 1
+    title: Public Key Authentication
+    status: draft
+    definition: >
+      Ability to authenticate through cryptographic
+      proof associated with a public key.
+
+  - key: biometric-authentication
+    revision: 1
+    title: Biometric Authentication
+    status: draft
+    definition: >
+      Ability to use biometric verification as part
+      of an authentication process.
+    limitations:
+      - Does not require direct biometric data collection by the product.
+
+  - key: multi-factor-authentication
+    revision: 1
+    title: Multi-Factor Authentication
+    status: draft
+    definition: >
+      Ability to authenticate using evidence from
+      at least two distinct authentication factor categories.
+    non_examples:
+      - Multiple passwords.
+      - Repeated verification of the same factor.
+
+  - key: phishing-resistant-authentication
+    revision: 1
+    title: Phishing-Resistant Authentication
+    status: draft
+    definition: >
+      Ability to authenticate through a process resistant
+      to applicable verifier impersonation attacks.
+    limitations:
+      - Requires demonstration of the relevant security properties.
+      - Is not established by passwordless authentication alone.
+
+  - key: non-human-authentication
+    revision: 1
+    title: Non-Human Authentication
+    status: draft
+    definition: >
+      Ability to authenticate applications, services,
+      workloads, devices, or other non-human identities.
+
+  - key: authenticator-enrollment
+    revision: 1
+    title: Authenticator Enrollment
+    status: draft
+    definition: >
+      Ability to associate an authenticator with an identity.
+
+  - key: multiple-authenticators
+    revision: 1
+    title: Multiple Authenticators
+    status: draft
+    definition: >
+      Ability to maintain multiple authenticators
+      for an identity.
+
+  - key: authenticator-replacement
+    revision: 1
+    title: Authenticator Replacement
+    status: draft
+    definition: >
+      Ability to replace an established authenticator.
+
+  - key: authenticator-revocation
+    revision: 1
+    title: Authenticator Revocation
+    status: draft
+    definition: >
+      Ability to invalidate an authenticator so that
+      its subsequent use is rejected.
+
+  - key: authenticator-inventory
+    revision: 1
+    title: Authenticator Inventory
+    status: draft
+    definition: >
+      Ability to provide visibility into authenticators
+      associated with an identity.
+
+  - key: multi-step-authentication
+    revision: 1
+    title: Multi-Step Authentication
+    status: draft
+    definition: >
+      Ability to coordinate authentication through
+      multiple interaction steps.
+    limitations:
+      - Multiple steps do not independently establish multiple factors.
+
+  - key: authentication-challenge
+    revision: 1
+    title: Authentication Challenge
+    status: draft
+    definition: >
+      Ability to establish and process an authentication
+      challenge.
+
+  - key: authentication-flow-continuation
+    revision: 1
+    title: Authentication Flow Continuation
+    status: draft
+    definition: >
+      Ability to continue an incomplete authentication
+      interaction across supported boundaries.
+
+  - key: authentication-assurance-representation
+    revision: 1
+    title: Authentication Assurance Representation
+    status: draft
+    definition: >
+      Ability to represent established authentication
+      assurance properties.
+
+  - key: authentication-assurance-enforcement
+    revision: 1
+    title: Authentication Assurance Enforcement
+    status: draft
+    definition: >
+      Ability to require authentication evidence
+      meeting defined assurance requirements.
+
+  - key: reauthentication
+    revision: 1
+    title: Reauthentication
+    status: draft
+    definition: >
+      Ability to obtain new authentication evidence
+      after an earlier authentication event.
+    non_examples:
+      - Token renewal without new authentication evidence.
+
+  - key: step-up-authentication
+    revision: 1
+    title: Step-Up Authentication
+    status: draft
+    definition: >
+      Ability to obtain additional authentication
+      assurance when required.
+
+  - key: account-recovery
+    revision: 1
+    title: Account Recovery
+    status: draft
+    definition: >
+      Ability to restore authorized authentication
+      access following loss of normal access.
+
+  - key: password-reset
+    revision: 1
+    title: Password Reset
+    status: draft
+    definition: >
+      Ability to establish a replacement password
+      through an authorized reset process.
+
+  - key: recovery-material-issuance
+    revision: 1
+    title: Recovery Material Issuance
+    status: draft
+    definition: >
+      Ability to issue material intended for
+      subsequent authentication recovery.
+
+  - key: authentication-attempt-restriction
+    revision: 1
+    title: Authentication Attempt Restriction
+    status: draft
+    definition: >
+      Ability to restrict authentication attempts
+      according to defined protective conditions.
+    limitations:
+      - Does not prescribe a rate-limiting algorithm.
+
+  - key: authentication-lockout
+    revision: 1
+    title: Authentication Lockout
+    status: draft
+    definition: >
+      Ability to restrict authentication for an identity
+      or applicable authentication context.
+
+  - key: authentication-unlock
+    revision: 1
+    title: Authentication Unlock
+    status: draft
+    definition: >
+      Ability to remove an applicable authentication
+      lockout restriction.
+
+  - key: compromised-authenticator-detection
+    revision: 1
+    title: Compromised Authenticator Detection
+    status: draft
+    definition: >
+      Ability to identify authenticators or authentication
+      material associated with known or suspected compromise.
+
+  - key: authentication-risk-evaluation
+    revision: 1
+    title: Authentication Risk Evaluation
+    status: draft
+    definition: >
+      Ability to evaluate relevant risk conditions
+      associated with authentication.
+
+  - key: adaptive-authentication
+    revision: 1
+    title: Adaptive Authentication
+    status: draft
+    definition: >
+      Ability to adjust authentication requirements
+      according to evaluated conditions.
+    limitations:
+      - Does not require artificial intelligence.
+
+  # Session and Token Management
+
+  - key: access-establishment
+    revision: 1
+    title: Access Establishment
+    status: draft
+    definition: >
+      Ability to establish an access context for
+      subsequent interactions.
+
+  - key: security-material-issuance
+    revision: 1
+    title: Security Material Issuance
+    status: draft
+    definition: >
+      Ability to issue material representing or
+      enabling established access.
+    limitations:
+      - Does not prescribe a token format.
+
+  - key: security-material-validation
+    revision: 1
+    title: Security Material Validation
+    status: draft
+    definition: >
+      Ability to determine whether presented security
+      material is acceptable.
+    non_examples:
+      - Decoding a token without validating its acceptability.
+
+  - key: access-continuity
+    revision: 1
+    title: Access Continuity
+    status: draft
+    definition: >
+      Ability to maintain established access across
+      multiple interactions.
+    limitations:
+      - Does not require persistent server-side session state.
+
+  - key: access-renewal
+    revision: 1
+    title: Access Renewal
+    status: draft
+    definition: >
+      Ability to extend or replace established access
+      under applicable conditions.
+    limitations:
+      - Does not require refresh tokens.
+
+  - key: automatic-access-renewal
+    revision: 1
+    title: Automatic Access Renewal
+    status: draft
+    definition: >
+      Ability to initiate access renewal without
+      requiring explicit consumer intervention.
+
+  - key: security-material-replacement
+    revision: 1
+    title: Security Material Replacement
+    status: draft
+    definition: >
+      Ability to replace previously issued security
+      material with newly issued material.
+
+  - key: access-expiration
+    revision: 1
+    title: Access Expiration
+    status: draft
+    definition: >
+      Ability to terminate acceptance of established
+      access according to defined time limits.
+
+  - key: inactivity-expiration
+    revision: 1
+    title: Inactivity Expiration
+    status: draft
+    definition: >
+      Ability to expire established access after
+      a defined period of inactivity.
+
+  - key: access-termination
+    revision: 1
+    title: Access Termination
+    status: draft
+    definition: >
+      Ability to end an established access context.
+
+  - key: access-revocation
+    revision: 1
+    title: Access Revocation
+    status: draft
+    definition: >
+      Ability to prevent subsequent acceptance of
+      revoked access within defined guarantees.
+    limitations:
+      - Does not independently require immediate global invalidation.
+    non_examples:
+      - Removing client-side material without affecting its acceptance.
+
+  - key: access-renewal-invalidation
+    revision: 1
+    title: Access Renewal Invalidation
+    status: draft
+    definition: >
+      Ability to prevent further renewal of
+      invalidated access.
+
+  - key: selective-access-revocation
+    revision: 1
+    title: Selective Access Revocation
+    status: draft
+    definition: >
+      Ability to revoke selected access instances
+      without unnecessarily revoking unrelated access.
+
+  - key: identity-wide-access-revocation
+    revision: 1
+    title: Identity-Wide Access Revocation
+    status: draft
+    definition: >
+      Ability to revoke applicable established access
+      associated with an identity.
+
+  - key: access-context-representation
+    revision: 1
+    title: Access Context Representation
+    status: draft
+    definition: >
+      Ability to represent context associated with
+      established access.
+
+  - key: device-associated-access
+    revision: 1
+    title: Device-Associated Access
+    status: draft
+    definition: >
+      Ability to associate established access
+      with a device context.
+    limitations:
+      - Does not independently establish cryptographic device binding.
+
+  - key: sender-constrained-access
+    revision: 1
+    title: Sender-Constrained Access
+    status: draft
+    definition: >
+      Ability to restrict acceptance of security material
+      to a sender demonstrating the required binding proof.
+    non_examples:
+      - A freely reproducible device identifier alone.
+
+  - key: access-inventory
+    revision: 1
+    title: Access Inventory
+    status: draft
+    definition: >
+      Ability to provide visibility into established
+      access instances within a defined scope.
+
+  - key: concurrent-access-restriction
+    revision: 1
+    title: Concurrent Access Restriction
+    status: draft
+    definition: >
+      Ability to restrict simultaneous access instances
+      according to defined conditions.
+
+  - key: access-freshness-evaluation
+    revision: 1
+    title: Access Freshness Evaluation
+    status: draft
+    definition: >
+      Ability to evaluate whether established access
+      meets applicable freshness requirements.
+
+  - key: access-state-query
+    revision: 1
+    title: Access State Query
+    status: draft
+    definition: >
+      Ability to retrieve information about the
+      current state of established access.
+
+  # Authorization
+
+  - key: role-based-access-control
+    revision: 1
+    title: Role-Based Access Control
+    status: draft
+    definition: >
+      Ability to govern access through roles associated
+      with permissions or authority.
+
+  - key: attribute-based-access-control
+    revision: 1
+    title: Attribute-Based Access Control
+    status: draft
+    definition: >
+      Ability to govern access through evaluation
+      of applicable attributes.
+
+  - key: relationship-based-access-control
+    revision: 1
+    title: Relationship-Based Access Control
+    status: draft
+    definition: >
+      Ability to govern access through relationships
+      between relevant entities.
+
+  - key: resource-level-access-control
+    revision: 1
+    title: Resource-Level Access Control
+    status: draft
+    definition: >
+      Ability to govern access to individual resources
+      or defined resource collections.
+
+  - key: operation-level-access-control
+    revision: 1
+    title: Operation-Level Access Control
+    status: draft
+    definition: >
+      Ability to distinguish authority for different
+      operations on protected resources.
+
+  - key: field-level-access-control
+    revision: 1
+    title: Field-Level Access Control
+    status: draft
+    definition: >
+      Ability to govern access to individual fields
+      or properties within a resource.
+
+  - key: tenant-isolation
+    revision: 1
+    title: Tenant Isolation
+    status: draft
+    definition: >
+      Ability to prevent unauthorized access across
+      applicable tenant boundaries.
+    non_examples:
+      - Storing a tenant identifier without enforcing isolation.
+
+  - key: authorization-policy-management
+    revision: 1
+    title: Authorization Policy Management
+    status: draft
+    definition: >
+      Ability to establish and maintain rules
+      governing permitted access.
+
+  - key: entitlement-assignment
+    revision: 1
+    title: Entitlement Assignment
+    status: draft
+    definition: >
+      Ability to associate access entitlements
+      with applicable subjects.
+
+  - key: entitlement-revocation
+    revision: 1
+    title: Entitlement Revocation
+    status: draft
+    definition: >
+      Ability to remove previously assigned
+      access entitlements.
+
+  - key: hierarchical-authority
+    revision: 1
+    title: Hierarchical Authority
+    status: draft
+    definition: >
+      Ability to derive authority through defined
+      hierarchical relationships.
+
+  - key: conditional-authority
+    revision: 1
+    title: Conditional Authority
+    status: draft
+    definition: >
+      Ability to grant or restrict authority according
+      to defined conditions.
+
+  - key: time-limited-authority
+    revision: 1
+    title: Time-Limited Authority
+    status: draft
+    definition: >
+      Ability to establish authority with defined
+      temporal restrictions.
+
+  - key: authorization-decision
+    revision: 1
+    title: Authorization Decision
+    status: draft
+    definition: >
+      Ability to determine whether a requested
+      operation is permitted.
+    limitations:
+      - Does not independently establish enforcement.
+
+  - key: authorization-enforcement
+    revision: 1
+    title: Authorization Enforcement
+    status: draft
+    definition: >
+      Ability to enforce applicable authorization
+      decisions at relevant access boundaries.
+
+  - key: batch-authorization-evaluation
+    revision: 1
+    title: Batch Authorization Evaluation
+    status: draft
+    definition: >
+      Ability to evaluate multiple authorization
+      requests through a supported operation.
+
+  - key: authorization-decision-explanation
+    revision: 1
+    title: Authorization Decision Explanation
+    status: draft
+    definition: >
+      Ability to provide permitted information explaining
+      an authorization decision.
+
+  - key: delegated-authority
+    revision: 1
+    title: Delegated Authority
+    status: draft
+    definition: >
+      Ability to establish authority exercised by
+      an authorized delegate.
+
+  - key: authority-attenuation
+    revision: 1
+    title: Authority Attenuation
+    status: draft
+    definition: >
+      Ability to restrict delegated authority
+      to an allowed subset.
+
+  - key: controlled-impersonation
+    revision: 1
+    title: Controlled Impersonation
+    status: draft
+    definition: >
+      Ability to permit authorized actions under
+      another identity context.
+
+  - key: temporary-privilege-elevation
+    revision: 1
+    title: Temporary Privilege Elevation
+    status: draft
+    definition: >
+      Ability to establish elevated authority
+      for a limited period or operation.
+
+  - key: contextual-authorization
+    revision: 1
+    title: Contextual Authorization
+    status: draft
+    definition: >
+      Ability to evaluate access according to
+      relevant contextual conditions.
+
+  - key: continuous-access-evaluation
+    revision: 1
+    title: Continuous Access Evaluation
+    status: draft
+    definition: >
+      Ability to re-evaluate established access
+      in response to relevant changes.
+    limitations:
+      - Does not prescribe a signaling mechanism.
+      - Does not independently establish immediate enforcement.
+
+  - key: authorization-state-invalidation
+    revision: 1
+    title: Authorization State Invalidation
+    status: draft
+    definition: >
+      Ability to prevent continued reliance on
+      invalidated authorization state.
+
+  # Protocols and Federation
+
+  - key: delegated-authorization-issuance
+    revision: 1
+    title: Delegated Authorization Issuance
+    status: draft
+    definition: >
+      Ability to issue authority for delegated access
+      across applicable participant boundaries.
+
+  - key: delegated-authorization-consumption
+    revision: 1
+    title: Delegated Authorization Consumption
+    status: draft
+    definition: >
+      Ability to obtain or use authority established
+      through a delegated authorization interaction.
+
+  - key: authorization-consent
+    revision: 1
+    title: Authorization Consent
+    status: draft
+    definition: >
+      Ability to obtain and represent an applicable
+      authorization approval from an authorized party.
+
+  - key: authorization-consent-withdrawal
+    revision: 1
+    title: Authorization Consent Withdrawal
+    status: draft
+    definition: >
+      Ability to withdraw previously established
+      authorization consent.
+
+  - key: federated-identity-issuance
+    revision: 1
+    title: Federated Identity Issuance
+    status: draft
+    definition: >
+      Ability to provide identity or authentication
+      information across established trust boundaries.
+
+  - key: federated-identity-consumption
+    revision: 1
+    title: Federated Identity Consumption
+    status: draft
+    definition: >
+      Ability to consume and validate identity information
+      provided by a federated participant.
+
+  - key: federated-authentication
+    revision: 1
+    title: Federated Authentication
+    status: draft
+    definition: >
+      Ability to establish authentication through
+      a trusted external identity participant.
+    limitations:
+      - Does not prescribe OpenID Connect or SAML.
+
+  - key: single-sign-on
+    revision: 1
+    title: Single Sign-On
+    status: draft
+    definition: >
+      Ability to establish access across multiple
+      participating applications without independently
+      repeating primary authentication for each application.
+    non_examples:
+      - Using the same password in unrelated applications.
+
+  - key: coordinated-logout
+    revision: 1
+    title: Coordinated Logout
+    status: draft
+    definition: >
+      Ability to coordinate logout across applicable
+      participating systems.
+    limitations:
+      - Logout notification alone does not establish access invalidation.
+
+  - key: identity-brokering
+    revision: 1
+    title: Identity Brokering
+    status: draft
+    definition: >
+      Ability to mediate identity interactions
+      between participating systems.
+
+  - key: federated-account-linking
+    revision: 1
+    title: Federated Account Linking
+    status: draft
+    definition: >
+      Ability to associate local and federated
+      identity representations.
+
+  - key: federation-trust-establishment
+    revision: 1
+    title: Federation Trust Establishment
+    status: draft
+    definition: >
+      Ability to establish trust relationships
+      between federation participants.
+
+  - key: federation-trust-management
+    revision: 1
+    title: Federation Trust Management
+    status: draft
+    definition: >
+      Ability to maintain, update, or terminate
+      federation trust relationships.
+
+  - key: security-material-exchange
+    revision: 1
+    title: Security Material Exchange
+    status: draft
+    definition: >
+      Ability to exchange security material for
+      other security material across applicable boundaries.
+
+  - key: protocol-metadata-discovery
+    revision: 1
+    title: Protocol Metadata Discovery
+    status: draft
+    definition: >
+      Ability to discover metadata required
+      for supported protocol interactions.
+    limitations:
+      - Discovery does not independently establish trust.
+
+  - key: protocol-participant-registration
+    revision: 1
+    title: Protocol Participant Registration
+    status: draft
+    definition: >
+      Ability to establish participant registrations
+      for supported protocol interactions.
+
+  - key: security-signal-transmission
+    revision: 1
+    title: Security Signal Transmission
+    status: draft
+    definition: >
+      Ability to transmit security-relevant signals
+      to applicable external participants.
+
+  - key: security-signal-consumption
+    revision: 1
+    title: Security Signal Consumption
+    status: draft
+    definition: >
+      Ability to receive and process security-relevant
+      signals from applicable external participants.
+    limitations:
+      - Does not independently establish downstream enforcement.
+
+  - key: security-signal-mediation
+    revision: 1
+    title: Security Signal Mediation
+    status: draft
+    definition: >
+      Ability to relay or transform security-relevant
+      signals between participants.
+
+  - key: independent-protocol-interoperability
+    revision: 1
+    title: Independent Protocol Interoperability
+    status: draft
+    definition: >
+      Ability to complete supported protocol interactions
+      with independently implemented participants.
+    non_examples:
+      - Successful communication exclusively between bundled components.
+
+  # Infrastructure
+
+  - key: embedded-operation
+    revision: 1
+    title: Embedded Operation
+    status: draft
+    definition: >
+      Ability to operate within a supported host application.
+
+  - key: standalone-operation
+    revision: 1
+    title: Standalone Operation
+    status: draft
+    definition: >
+      Ability to operate as an independently deployed
+      service or application.
+
+  - key: multi-instance-operation
+    revision: 1
+    title: Multi-Instance Operation
+    status: draft
+    definition: >
+      Ability to operate through multiple instances
+      within a supported deployment configuration.
+
+  - key: distributed-operation
+    revision: 1
+    title: Distributed Operation
+    status: draft
+    definition: >
+      Ability to operate across distributed components
+      under defined operating conditions.
+
+  - key: persistent-state-storage
+    revision: 1
+    title: Persistent State Storage
+    status: draft
+    definition: >
+      Ability to maintain applicable state beyond
+      the lifetime of an individual process.
+    limitations:
+      - Does not prescribe a database technology.
+
+  - key: replaceable-state-storage
+    revision: 1
+    title: Replaceable State Storage
+    status: draft
+    definition: >
+      Ability to use alternative supported state
+      storage implementations.
+
+  - key: shared-state-operation
+    revision: 1
+    title: Shared State Operation
+    status: draft
+    definition: >
+      Ability to coordinate access to shared
+      security-relevant state.
+
+  - key: atomic-state-transition
+    revision: 1
+    title: Atomic State Transition
+    status: draft
+    definition: >
+      Ability to perform related state changes as
+      an indivisible transition within defined guarantees.
+    limitations:
+      - Does not require relational database transactions.
+
+  - key: concurrent-operation-coordination
+    revision: 1
+    title: Concurrent Operation Coordination
+    status: draft
+    definition: >
+      Ability to coordinate operations that may
+      execute concurrently.
+
+  - key: horizontal-scaling
+    revision: 1
+    title: Horizontal Scaling
+    status: draft
+    definition: >
+      Ability to expand processing capacity through
+      additional operating instances.
+
+  - key: service-failover
+    revision: 1
+    title: Service Failover
+    status: draft
+    definition: >
+      Ability to transfer applicable service operation
+      following component or instance failure.
+
+  - key: state-backup
+    revision: 1
+    title: State Backup
+    status: draft
+    definition: >
+      Ability to establish recoverable copies of
+      applicable persistent state.
+
+  - key: state-restoration
+    revision: 1
+    title: State Restoration
+    status: draft
+    definition: >
+      Ability to restore applicable state from
+      supported recovery material.
+
+  - key: security-state-reconciliation
+    revision: 1
+    title: Security State Reconciliation
+    status: draft
+    definition: >
+      Ability to reconcile security-relevant state
+      following disruption or restoration.
+
+  - key: cryptographic-key-generation
+    revision: 1
+    title: Cryptographic Key Generation
+    status: draft
+    definition: >
+      Ability to generate cryptographic keys
+      for supported purposes.
+
+  - key: cryptographic-key-import
+    revision: 1
+    title: Cryptographic Key Import
+    status: draft
+    definition: >
+      Ability to incorporate externally established
+      cryptographic keys.
+
+  - key: cryptographic-key-rotation
+    revision: 1
+    title: Cryptographic Key Rotation
+    status: draft
+    definition: >
+      Ability to transition cryptographic operations
+      from existing keys to replacement keys.
+
+  - key: cryptographic-key-revocation
+    revision: 1
+    title: Cryptographic Key Revocation
+    status: draft
+    definition: >
+      Ability to prevent applicable continued reliance
+      on revoked cryptographic keys.
+
+  - key: external-key-management
+    revision: 1
+    title: External Key Management
+    status: draft
+    definition: >
+      Ability to integrate with external cryptographic
+      key management facilities.
+
+  - key: cryptographic-agility
+    revision: 1
+    title: Cryptographic Agility
+    status: draft
+    definition: >
+      Ability to transition between supported
+      cryptographic mechanisms and parameters.
+    limitations:
+      - Algorithm selection alone does not establish safe migration.
+
+  - key: post-quantum-cryptographic-operation
+    revision: 1
+    title: Post-Quantum Cryptographic Operation
+    status: draft
+    definition: >
+      Ability to perform applicable cryptographic operations
+      using mechanisms designed to resist quantum attacks.
+    limitations:
+      - Does not independently establish product-wide quantum resistance.
+
+  - key: external-secret-management
+    revision: 1
+    title: External Secret Management
+    status: draft
+    definition: >
+      Ability to obtain or manage operational secrets
+      through supported external facilities.
+
+  - key: infrastructure-isolation
+    revision: 1
+    title: Infrastructure Isolation
+    status: draft
+    definition: >
+      Ability to maintain defined isolation boundaries
+      between infrastructure participants or environments.
+
+  - key: health-reporting
+    revision: 1
+    title: Health Reporting
+    status: draft
+    definition: >
+      Ability to expose information concerning
+      operational health.
+
+  - key: operational-metrics
+    revision: 1
+    title: Operational Metrics
+    status: draft
+    definition: >
+      Ability to expose measurable information
+      concerning operational behavior.
+
+  - key: operational-diagnostics
+    revision: 1
+    title: Operational Diagnostics
+    status: draft
+    definition: >
+      Ability to provide information supporting
+      investigation of operational conditions.

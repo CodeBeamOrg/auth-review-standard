@@ -1,0 +1,2437 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: THR
+
+description: >
+  Threat categories relevant to authentication and identity
+  products, including adversarial actions, unsafe state
+  transitions, trust failures, and security-relevant
+  operational conditions. Threat registration does not
+  establish product vulnerability, exploitability,
+  applicability, severity, or criterion failure.
+
+entries:
+
+  # Fundamental Security Threats
+
+  - key: unauthorized-access
+    revision: 1
+    title: Unauthorized Access
+    status: draft
+    definition: >
+      Obtaining or exercising access without satisfying
+      applicable authorization requirements.
+
+  - key: unauthorized-disclosure
+    revision: 1
+    title: Unauthorized Disclosure
+    status: draft
+    definition: >
+      Exposure of protected information to participants
+      or contexts not authorized to receive it.
+
+  - key: unauthorized-modification
+    revision: 1
+    title: Unauthorized Modification
+    status: draft
+    definition: >
+      Modification of information or security-relevant
+      state without applicable authority.
+
+  - key: unauthorized-deletion
+    revision: 1
+    title: Unauthorized Deletion
+    status: draft
+    definition: >
+      Removal or destruction of information or
+      security-relevant state without applicable authority.
+
+  - key: impersonation
+    revision: 1
+    title: Impersonation
+    status: draft
+    definition: >
+      Unauthorized representation of another identity,
+      participant, or trusted component.
+
+  - key: trust-boundary-violation
+    revision: 1
+    title: Trust Boundary Violation
+    status: draft
+    definition: >
+      Unauthorized crossing or misuse of an applicable
+      security or trust boundary.
+
+  - key: security-control-bypass
+    revision: 1
+    title: Security Control Bypass
+    status: draft
+    definition: >
+      Circumvention of an applicable security control
+      without satisfying its intended requirements.
+
+  - key: security-context-confusion
+    revision: 1
+    title: Security Context Confusion
+    status: draft
+    definition: >
+      Incorrect association or interpretation of information,
+      authority, or operations across security contexts.
+
+  - key: information-leakage
+    revision: 1
+    title: Information Leakage
+    status: draft
+    definition: >
+      Unintended exposure of security-relevant information
+      through observable system behavior or interfaces.
+
+  - key: denial-of-service
+    revision: 1
+    title: Denial of Service
+    status: draft
+    definition: >
+      Unauthorized disruption of legitimate access to
+      applicable functionality or resources.
+
+  # Identity Threats
+
+  - key: identity-spoofing
+    revision: 1
+    title: Identity Spoofing
+    status: draft
+    definition: >
+      Unauthorized presentation of fabricated or
+      misrepresented identity information.
+
+  - key: identity-theft
+    revision: 1
+    title: Identity Theft
+    status: draft
+    definition: >
+      Unauthorized acquisition or use of identity information
+      to represent or act as another identity.
+
+  - key: identity-confusion
+    revision: 1
+    title: Identity Confusion
+    status: draft
+    definition: >
+      Incorrect association of operations or security
+      information with an unintended identity.
+
+  - key: identity-collision
+    revision: 1
+    title: Identity Collision
+    status: draft
+    definition: >
+      Unintended ambiguity between distinct identities
+      within an applicable identification scope.
+
+  - key: identifier-collision
+    revision: 1
+    title: Identifier Collision
+    status: draft
+    definition: >
+      Conflicting identifier values within a scope
+      requiring their distinguishability.
+
+  - key: identifier-substitution
+    revision: 1
+    title: Identifier Substitution
+    status: draft
+    definition: >
+      Unauthorized replacement of an identity identifier
+      with a value associated with another context or identity.
+
+  - key: identifier-reassignment-abuse
+    revision: 1
+    title: Identifier Reassignment Abuse
+    status: draft
+    definition: >
+      Exploitation of identifier reassignment or reuse
+      to obtain unintended identity associations or authority.
+
+  - key: identifier-normalization-confusion
+    revision: 1
+    title: Identifier Normalization Confusion
+    status: draft
+    definition: >
+      Incorrect identity resolution caused by inconsistent
+      or ambiguous identifier normalization behavior.
+
+  - key: identity-enumeration
+    revision: 1
+    title: Identity Enumeration
+    status: draft
+    definition: >
+      Unauthorized discovery of identity existence or
+      identity-related information through system interactions.
+
+  - key: identity-proofing-fraud
+    revision: 1
+    title: Identity Proofing Fraud
+    status: draft
+    definition: >
+      Establishment of identity assurance through fraudulent,
+      fabricated, or improperly associated evidence.
+
+  - key: identity-evidence-substitution
+    revision: 1
+    title: Identity Evidence Substitution
+    status: draft
+    definition: >
+      Unauthorized replacement or reassociation of
+      evidence used during identity proofing.
+
+  - key: synthetic-identity-fraud
+    revision: 1
+    title: Synthetic Identity Fraud
+    status: draft
+    definition: >
+      Fraudulent establishment or use of an identity
+      constructed from fabricated or combined identity information.
+
+  - key: biometric-presentation-attack
+    revision: 1
+    title: Biometric Presentation Attack
+    status: draft
+    definition: >
+      Presentation of manipulated or deceptive biometric
+      characteristics to influence biometric verification.
+
+  - key: unauthorized-identity-linking
+    revision: 1
+    title: Unauthorized Identity Linking
+    status: draft
+    definition: >
+      Establishment of identity associations without
+      satisfying applicable linking requirements.
+
+  - key: unauthorized-identity-unlinking
+    revision: 1
+    title: Unauthorized Identity Unlinking
+    status: draft
+    definition: >
+      Removal of identity associations without
+      satisfying applicable authorization requirements.
+
+  - key: unauthorized-identity-mutation
+    revision: 1
+    title: Unauthorized Identity Mutation
+    status: draft
+    definition: >
+      Unauthorized modification of identity attributes,
+      associations, or lifecycle state.
+
+  - key: identity-lifecycle-bypass
+    revision: 1
+    title: Identity Lifecycle Bypass
+    status: draft
+    definition: >
+      Circumvention of restrictions associated with
+      identity lifecycle conditions.
+
+  - key: disabled-identity-access
+    revision: 1
+    title: Disabled Identity Access
+    status: draft
+    definition: >
+      Continued or newly established access associated
+      with an identity subject to applicable disablement restrictions.
+
+  - key: deleted-identity-access
+    revision: 1
+    title: Deleted Identity Access
+    status: draft
+    definition: >
+      Continued or newly established access associated
+      with an identity subject to applicable deletion restrictions.
+
+  - key: unauthorized-identity-restoration
+    revision: 1
+    title: Unauthorized Identity Restoration
+    status: draft
+    definition: >
+      Restoration of identity state or associated authority
+      without satisfying applicable restoration requirements.
+
+  - key: provisioning-abuse
+    revision: 1
+    title: Provisioning Abuse
+    status: draft
+    definition: >
+      Exploitation of identity provisioning operations
+      to establish unauthorized identities or associations.
+
+  - key: provisioning-state-conflict
+    revision: 1
+    title: Provisioning State Conflict
+    status: draft
+    definition: >
+      Inconsistent provisioning state resulting in
+      incorrect identity or authority associations.
+
+  - key: incomplete-deprovisioning
+    revision: 1
+    title: Incomplete Deprovisioning
+    status: draft
+    definition: >
+      Retention of access, authority, or identity associations
+      beyond applicable deprovisioning guarantees.
+
+  - key: orphaned-identity-authority
+    revision: 1
+    title: Orphaned Identity Authority
+    status: draft
+    definition: >
+      Retention of usable authority without a valid
+      corresponding identity or ownership relationship.
+
+  # Authentication Threats
+
+  - key: authentication-bypass
+    revision: 1
+    title: Authentication Bypass
+    status: draft
+    definition: >
+      Establishment of authenticated status without
+      satisfying applicable authentication requirements.
+
+  - key: account-takeover
+    revision: 1
+    title: Account Takeover
+    status: draft
+    definition: >
+      Unauthorized acquisition or exercise of control
+      over an existing identity account.
+
+  - key: credential-theft
+    revision: 1
+    title: Credential Theft
+    status: draft
+    definition: >
+      Unauthorized acquisition of credentials or
+      associated authentication secret material.
+
+  - key: credential-guessing
+    revision: 1
+    title: Credential Guessing
+    status: draft
+    definition: >
+      Attempted discovery of valid credentials
+      through candidate value evaluation.
+
+  - key: online-credential-guessing
+    revision: 1
+    title: Online Credential Guessing
+    status: draft
+    definition: >
+      Credential guessing performed through an
+      available authentication verification interface.
+
+  - key: offline-credential-guessing
+    revision: 1
+    title: Offline Credential Guessing
+    status: draft
+    definition: >
+      Credential guessing performed against obtained
+      verification material outside normal verification interfaces.
+
+  - key: brute-force-attack
+    revision: 1
+    title: Brute Force Attack
+    status: draft
+    definition: >
+      Systematic evaluation of candidate values
+      to discover acceptable security material.
+
+  - key: dictionary-attack
+    revision: 1
+    title: Dictionary Attack
+    status: draft
+    definition: >
+      Evaluation of candidate values selected from
+      collections of likely credentials or secrets.
+
+  - key: credential-stuffing
+    revision: 1
+    title: Credential Stuffing
+    status: draft
+    definition: >
+      Attempted authentication using credentials
+      obtained from unrelated systems or compromise sources.
+
+  - key: password-spraying
+    revision: 1
+    title: Password Spraying
+    status: draft
+    definition: >
+      Attempted authentication across multiple identities
+      using a limited set of candidate passwords.
+
+  - key: compromised-credential-reuse
+    revision: 1
+    title: Compromised Credential Reuse
+    status: draft
+    definition: >
+      Continued acceptance or use of credentials
+      known or reasonably established to be compromised.
+
+  - key: authentication-factor-bypass
+    revision: 1
+    title: Authentication Factor Bypass
+    status: draft
+    definition: >
+      Circumvention of an authentication factor
+      required by the applicable authentication process.
+
+  - key: authentication-factor-compromise
+    revision: 1
+    title: Authentication Factor Compromise
+    status: draft
+    definition: >
+      Unauthorized acquisition or control of material
+      or capabilities representing an authentication factor.
+
+  - key: correlated-factor-compromise
+    revision: 1
+    title: Correlated Factor Compromise
+    status: draft
+    definition: >
+      Compromise of multiple authentication factors
+      through shared or insufficiently separated dependencies.
+
+  - key: authentication-assurance-downgrade
+    revision: 1
+    title: Authentication Assurance Downgrade
+    status: draft
+    definition: >
+      Unauthorized reduction of applicable
+      authentication assurance requirements.
+
+  - key: authentication-assurance-misrepresentation
+    revision: 1
+    title: Authentication Assurance Misrepresentation
+    status: draft
+    definition: >
+      Representation of authentication assurance
+      exceeding or differing from the assurance actually established.
+
+  - key: authenticator-cloning
+    revision: 1
+    title: Authenticator Cloning
+    status: draft
+    definition: >
+      Unauthorized duplication of protected
+      authenticator material or capabilities.
+
+  - key: authenticator-theft
+    revision: 1
+    title: Authenticator Theft
+    status: draft
+    definition: >
+      Unauthorized acquisition of an authenticator
+      or control over its authentication capabilities.
+
+  - key: unauthorized-authenticator-enrollment
+    revision: 1
+    title: Unauthorized Authenticator Enrollment
+    status: draft
+    definition: >
+      Association of an authenticator with an identity
+      without satisfying applicable enrollment requirements.
+
+  - key: unauthorized-authenticator-replacement
+    revision: 1
+    title: Unauthorized Authenticator Replacement
+    status: draft
+    definition: >
+      Replacement of authentication material or associations
+      without satisfying applicable authorization requirements.
+
+  - key: authenticator-binding-confusion
+    revision: 1
+    title: Authenticator Binding Confusion
+    status: draft
+    definition: >
+      Incorrect association of an authenticator
+      with an unintended identity or security context.
+
+  - key: revoked-authenticator-use
+    revision: 1
+    title: Revoked Authenticator Use
+    status: draft
+    definition: >
+      Successful unauthorized use of an authenticator
+      beyond applicable revocation guarantees.
+
+  - key: phishing
+    revision: 1
+    title: Phishing
+    status: draft
+    definition: >
+      Deceptive interaction intended to obtain sensitive
+      information or induce unauthorized security actions.
+
+  - key: verifier-impersonation
+    revision: 1
+    title: Verifier Impersonation
+    status: draft
+    definition: >
+      Unauthorized representation of a trusted
+      authentication verifier.
+
+  - key: social-engineering
+    revision: 1
+    title: Social Engineering
+    status: draft
+    definition: >
+      Manipulation of participants into disclosing information
+      or performing unauthorized security-relevant actions.
+
+  - key: authentication-fatigue
+    revision: 1
+    title: Authentication Fatigue
+    status: draft
+    definition: >
+      Exploitation of repeated authentication requests
+      or approval interactions to induce unauthorized acceptance.
+
+  - key: authentication-challenge-replay
+    revision: 1
+    title: Authentication Challenge Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of authentication challenge
+      or response material across interactions.
+
+  - key: authentication-challenge-substitution
+    revision: 1
+    title: Authentication Challenge Substitution
+    status: draft
+    definition: >
+      Replacement or reassociation of authentication
+      challenge material with an unintended interaction.
+
+  - key: authentication-flow-bypass
+    revision: 1
+    title: Authentication Flow Bypass
+    status: draft
+    definition: >
+      Circumvention of required authentication steps,
+      transitions, or completion conditions.
+
+  - key: authentication-transaction-confusion
+    revision: 1
+    title: Authentication Transaction Confusion
+    status: draft
+    definition: >
+      Incorrect association of authentication evidence
+      or state between distinct authentication transactions.
+
+  - key: automated-authentication-abuse
+    revision: 1
+    title: Automated Authentication Abuse
+    status: draft
+    definition: >
+      Automated exploitation of authentication interfaces
+      or interactions beyond their intended authorized use.
+
+  - key: account-lockout-abuse
+    revision: 1
+    title: Account Lockout Abuse
+    status: draft
+    definition: >
+      Exploitation of authentication protection behavior
+      to prevent legitimate identities from authenticating.
+
+  - key: rate-limit-bypass
+    revision: 1
+    title: Rate Limit Bypass
+    status: draft
+    definition: >
+      Circumvention of applicable operation frequency
+      or consumption restrictions.
+
+  - key: verification-material-compromise
+    revision: 1
+    title: Verification Material Compromise
+    status: draft
+    definition: >
+      Unauthorized disclosure, modification, or acquisition
+      of authentication verification material.
+
+  - key: risk-signal-manipulation
+    revision: 1
+    title: Risk Signal Manipulation
+    status: draft
+    definition: >
+      Unauthorized modification, fabrication, or suppression
+      of information used in security risk evaluation.
+
+  - key: adaptive-authentication-evasion
+    revision: 1
+    title: Adaptive Authentication Evasion
+    status: draft
+    definition: >
+      Circumvention of applicable adaptive authentication
+      requirements through manipulation or misuse of context.
+
+  # Authentication Recovery Threats
+
+  - key: authentication-recovery-bypass
+    revision: 1
+    title: Authentication Recovery Bypass
+    status: draft
+    definition: >
+      Establishment of recovered authentication capability
+      without satisfying applicable recovery requirements.
+
+  - key: recovery-material-theft
+    revision: 1
+    title: Recovery Material Theft
+    status: draft
+    definition: >
+      Unauthorized acquisition of recovery secrets,
+      codes, links, or associated security material.
+
+  - key: recovery-material-replay
+    revision: 1
+    title: Recovery Material Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of previously accepted
+      authentication recovery material.
+
+  - key: recovery-channel-compromise
+    revision: 1
+    title: Recovery Channel Compromise
+    status: draft
+    definition: >
+      Unauthorized control or observation of communication
+      channels used for authentication recovery.
+
+  - key: recovery-identity-confusion
+    revision: 1
+    title: Recovery Identity Confusion
+    status: draft
+    definition: >
+      Incorrect association of recovery operations
+      or evidence with an unintended identity.
+
+  - key: recovery-assurance-downgrade
+    revision: 1
+    title: Recovery Assurance Downgrade
+    status: draft
+    definition: >
+      Use of recovery behavior to circumvent applicable
+      authentication assurance requirements.
+
+  - key: unauthorized-credential-reset
+    revision: 1
+    title: Unauthorized Credential Reset
+    status: draft
+    definition: >
+      Modification or replacement of credentials
+      without satisfying applicable reset requirements.
+
+  - key: recovery-operation-abuse
+    revision: 1
+    title: Recovery Operation Abuse
+    status: draft
+    definition: >
+      Exploitation of recovery operations to obtain
+      unauthorized access or disrupt legitimate authentication.
+
+  # Session and Security Material Threats
+
+  - key: token-theft
+    revision: 1
+    title: Token Theft
+    status: draft
+    definition: >
+      Unauthorized acquisition of security tokens
+      or equivalent access material.
+
+  - key: token-forgery
+    revision: 1
+    title: Token Forgery
+    status: draft
+    definition: >
+      Unauthorized creation or modification of security
+      tokens intended to be accepted as valid.
+
+  - key: token-replay
+    revision: 1
+    title: Token Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of previously observed
+      or obtained security token material.
+    limitations:
+      - Legitimate reuse of reusable tokens is not inherently replay abuse.
+
+  - key: token-substitution
+    revision: 1
+    title: Token Substitution
+    status: draft
+    definition: >
+      Replacement of expected security material with
+      material associated with an unintended context.
+
+  - key: token-type-confusion
+    revision: 1
+    title: Token Type Confusion
+    status: draft
+    definition: >
+      Acceptance or processing of security material
+      as an unintended token or artifact type.
+
+  - key: token-purpose-confusion
+    revision: 1
+    title: Token Purpose Confusion
+    status: draft
+    definition: >
+      Acceptance of security material for a purpose
+      outside its intended security scope.
+
+  - key: token-prediction
+    revision: 1
+    title: Token Prediction
+    status: draft
+    definition: >
+      Unauthorized prediction of acceptable
+      security token values.
+
+  - key: token-validation-bypass
+    revision: 1
+    title: Token Validation Bypass
+    status: draft
+    definition: >
+      Acceptance of security tokens without satisfying
+      applicable validation requirements.
+
+  - key: issuer-confusion
+    revision: 1
+    title: Issuer Confusion
+    status: draft
+    definition: >
+      Incorrect interpretation or acceptance of
+      security material originating from an unintended issuer.
+
+  - key: audience-confusion
+    revision: 1
+    title: Audience Confusion
+    status: draft
+    definition: >
+      Acceptance of security material outside
+      its intended recipient or resource scope.
+
+  - key: subject-confusion
+    revision: 1
+    title: Subject Confusion
+    status: draft
+    definition: >
+      Incorrect association of security material
+      or authority with an unintended subject.
+
+  - key: session-hijacking
+    revision: 1
+    title: Session Hijacking
+    status: draft
+    definition: >
+      Unauthorized acquisition or exercise of an
+      established session or access context.
+
+  - key: session-fixation
+    revision: 1
+    title: Session Fixation
+    status: draft
+    definition: >
+      Unauthorized establishment or control of session
+      identifiers subsequently associated with authenticated access.
+
+  - key: session-identifier-prediction
+    revision: 1
+    title: Session Identifier Prediction
+    status: draft
+    definition: >
+      Unauthorized prediction of identifiers
+      representing established session contexts.
+
+  - key: session-context-confusion
+    revision: 1
+    title: Session Context Confusion
+    status: draft
+    definition: >
+      Incorrect association of session information
+      with an unintended identity or access context.
+
+  - key: session-state-manipulation
+    revision: 1
+    title: Session State Manipulation
+    status: draft
+    definition: >
+      Unauthorized modification of information
+      governing established session behavior.
+
+  - key: sender-binding-bypass
+    revision: 1
+    title: Sender Binding Bypass
+    status: draft
+    definition: >
+      Acceptance of security material without the
+      required evidence of its intended sender association.
+
+  - key: device-identifier-spoofing
+    revision: 1
+    title: Device Identifier Spoofing
+    status: draft
+    definition: >
+      Unauthorized representation of another device
+      through fabricated or reproduced device identifiers.
+
+  - key: device-binding-bypass
+    revision: 1
+    title: Device Binding Bypass
+    status: draft
+    definition: >
+      Acceptance of access outside applicable
+      device association requirements.
+
+  - key: expiration-bypass
+    revision: 1
+    title: Expiration Bypass
+    status: draft
+    definition: >
+      Acceptance of security material or access
+      beyond applicable validity boundaries.
+
+  - key: unauthorized-access-renewal
+    revision: 1
+    title: Unauthorized Access Renewal
+    status: draft
+    definition: >
+      Establishment of renewed access without
+      satisfying applicable renewal requirements.
+
+  - key: refresh-token-theft
+    revision: 1
+    title: Refresh Token Theft
+    status: draft
+    definition: >
+      Unauthorized acquisition of security material
+      used to obtain renewed access.
+
+  - key: refresh-token-replay
+    revision: 1
+    title: Refresh Token Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of refresh token material
+      in violation of applicable renewal conditions.
+
+  - key: rotation-bypass
+    revision: 1
+    title: Rotation Bypass
+    status: draft
+    definition: >
+      Circumvention of required security material
+      replacement or invalidation behavior.
+
+  - key: single-use-material-reuse
+    revision: 1
+    title: Single-Use Material Reuse
+    status: draft
+    definition: >
+      Multiple successful uses of security material
+      intended to be accepted only once.
+
+  - key: invalidation-bypass
+    revision: 1
+    title: Invalidation Bypass
+    status: draft
+    definition: >
+      Continued acceptance or exercise of access
+      despite applicable invalidation requirements.
+
+  - key: revocation-propagation-failure
+    revision: 1
+    title: Revocation Propagation Failure
+    status: draft
+    definition: >
+      Failure to enforce revocation across applicable
+      components within required propagation guarantees.
+
+  - key: stale-access-state
+    revision: 1
+    title: Stale Access State
+    status: draft
+    definition: >
+      Reliance on access-related state that no longer
+      satisfies applicable freshness or lifecycle requirements.
+
+  - key: access-state-resurrection
+    revision: 1
+    title: Access State Resurrection
+    status: draft
+    definition: >
+      Unintended restoration of previously invalidated
+      access through lifecycle or operational transitions.
+
+  - key: incomplete-logout
+    revision: 1
+    title: Incomplete Logout
+    status: draft
+    definition: >
+      Retention of usable access beyond the termination
+      guarantees associated with an applicable logout operation.
+    limitations:
+      - Must be evaluated against the defined logout scope.
+
+  - key: unauthorized-concurrent-access
+    revision: 1
+    title: Unauthorized Concurrent Access
+    status: draft
+    definition: >
+      Establishment or continuation of access exceeding
+      applicable simultaneous access restrictions.
+
+  - key: access-limit-bypass
+    revision: 1
+    title: Access Limit Bypass
+    status: draft
+    definition: >
+      Circumvention of applicable session, device,
+      or access instance restrictions.
+
+  # Request and Communication Threats
+
+  - key: replay-attack
+    revision: 1
+    title: Replay Attack
+    status: draft
+    definition: >
+      Unauthorized reuse of previously observed
+      security-relevant messages or interactions.
+
+  - key: request-forgery
+    revision: 1
+    title: Request Forgery
+    status: draft
+    definition: >
+      Fabrication or unauthorized initiation of requests
+      within an applicable security context.
+
+  - key: cross-site-request-forgery
+    revision: 1
+    title: Cross-Site Request Forgery
+    status: draft
+    definition: >
+      Unauthorized initiation of security-relevant requests
+      through a client context carrying existing authority.
+
+  - key: login-csrf
+    revision: 1
+    title: Login CSRF
+    status: draft
+    definition: >
+      Unauthorized establishment of a client authentication
+      context through cross-site request forgery.
+
+  - key: cross-site-scripting
+    revision: 1
+    title: Cross-Site Scripting
+    status: draft
+    definition: >
+      Unauthorized script execution within a
+      trusted web application context.
+
+  - key: injection-attack
+    revision: 1
+    title: Injection Attack
+    status: draft
+    definition: >
+      Unauthorized interpretation of supplied data
+      as executable commands or control instructions.
+
+  - key: sql-injection
+    revision: 1
+    title: SQL Injection
+    status: draft
+    definition: >
+      Unauthorized influence over SQL statement
+      interpretation through supplied data.
+
+  - key: directory-query-injection
+    revision: 1
+    title: Directory Query Injection
+    status: draft
+    definition: >
+      Unauthorized influence over directory query
+      interpretation through supplied data.
+
+  - key: command-injection
+    revision: 1
+    title: Command Injection
+    status: draft
+    definition: >
+      Unauthorized execution or modification of
+      commands through supplied data.
+
+  - key: unsafe-deserialization
+    revision: 1
+    title: Unsafe Deserialization
+    status: draft
+    definition: >
+      Security-relevant effects resulting from unsafe
+      interpretation of serialized input.
+
+  - key: parser-confusion
+    revision: 1
+    title: Parser Confusion
+    status: draft
+    definition: >
+      Security-relevant differences or ambiguities
+      in interpretation of structured information.
+
+  - key: request-smuggling
+    revision: 1
+    title: Request Smuggling
+    status: draft
+    definition: >
+      Unauthorized request interpretation resulting
+      from inconsistent message boundary processing.
+
+  - key: server-side-request-forgery
+    revision: 1
+    title: Server-Side Request Forgery
+    status: draft
+    definition: >
+      Unauthorized influence over server-initiated
+      requests to unintended destinations or resources.
+
+  - key: open-redirect-abuse
+    revision: 1
+    title: Open Redirect Abuse
+    status: draft
+    definition: >
+      Exploitation of redirect behavior to direct
+      participants toward unauthorized destinations.
+
+  - key: origin-confusion
+    revision: 1
+    title: Origin Confusion
+    status: draft
+    definition: >
+      Incorrect trust or security decisions resulting
+      from misinterpretation of origin information.
+
+  - key: cross-origin-data-exposure
+    revision: 1
+    title: Cross-Origin Data Exposure
+    status: draft
+    definition: >
+      Unauthorized exposure of protected information
+      across applicable origin boundaries.
+
+  - key: host-header-manipulation
+    revision: 1
+    title: Host Header Manipulation
+    status: draft
+    definition: >
+      Unauthorized influence over security-relevant
+      behavior through manipulated host information.
+
+  - key: trusted-proxy-confusion
+    revision: 1
+    title: Trusted Proxy Confusion
+    status: draft
+    definition: >
+      Incorrect reliance on intermediary-provided
+      information outside its applicable trust boundary.
+
+  - key: communication-interception
+    revision: 1
+    title: Communication Interception
+    status: draft
+    definition: >
+      Unauthorized observation of information
+      transmitted between communicating participants.
+
+  - key: communication-tampering
+    revision: 1
+    title: Communication Tampering
+    status: draft
+    definition: >
+      Unauthorized modification or substitution
+      of transmitted information.
+
+  - key: adversary-in-the-middle
+    revision: 1
+    title: Adversary in the Middle
+    status: draft
+    definition: >
+      Unauthorized interposition between communicating
+      participants to observe or manipulate interactions.
+
+  - key: endpoint-impersonation
+    revision: 1
+    title: Endpoint Impersonation
+    status: draft
+    definition: >
+      Unauthorized representation of an intended
+      trusted communication endpoint.
+
+  - key: transport-downgrade
+    revision: 1
+    title: Transport Downgrade
+    status: draft
+    definition: >
+      Unauthorized reduction of applicable
+      communication security protections.
+
+  - key: security-material-leakage
+    revision: 1
+    title: Security Material Leakage
+    status: draft
+    definition: >
+      Unintended exposure of sensitive security material
+      through communication, storage, or diagnostic channels.
+
+  # Authorization Threats
+
+  - key: authorization-bypass
+    revision: 1
+    title: Authorization Bypass
+    status: draft
+    definition: >
+      Access to protected resources or operations
+      without satisfying applicable authorization requirements.
+
+  - key: privilege-escalation
+    revision: 1
+    title: Privilege Escalation
+    status: draft
+    definition: >
+      Unauthorized acquisition or exercise of
+      authority beyond the permitted scope.
+
+  - key: horizontal-privilege-escalation
+    revision: 1
+    title: Horizontal Privilege Escalation
+    status: draft
+    definition: >
+      Unauthorized acquisition or exercise of authority
+      associated with another subject at a comparable privilege level.
+
+  - key: vertical-privilege-escalation
+    revision: 1
+    title: Vertical Privilege Escalation
+    status: draft
+    definition: >
+      Unauthorized acquisition or exercise of
+      elevated privileges.
+
+  - key: broken-object-level-authorization
+    revision: 1
+    title: Broken Object-Level Authorization
+    status: draft
+    definition: >
+      Unauthorized access to protected objects resulting
+      from inadequate object-specific authorization enforcement.
+
+  - key: broken-property-level-authorization
+    revision: 1
+    title: Broken Property-Level Authorization
+    status: draft
+    definition: >
+      Unauthorized reading or modification of protected
+      object properties.
+
+  - key: broken-function-level-authorization
+    revision: 1
+    title: Broken Function-Level Authorization
+    status: draft
+    definition: >
+      Unauthorized invocation of protected
+      functions or operations.
+
+  - key: unauthorized-entitlement-assignment
+    revision: 1
+    title: Unauthorized Entitlement Assignment
+    status: draft
+    definition: >
+      Establishment or modification of access entitlements
+      without satisfying applicable authority requirements.
+
+  - key: unauthorized-policy-modification
+    revision: 1
+    title: Unauthorized Policy Modification
+    status: draft
+    definition: >
+      Modification of authorization policies
+      without applicable authority.
+
+  - key: policy-evaluation-confusion
+    revision: 1
+    title: Policy Evaluation Confusion
+    status: draft
+    definition: >
+      Incorrect authorization outcomes resulting
+      from ambiguous or inconsistent policy interpretation.
+
+  - key: policy-conflict-abuse
+    revision: 1
+    title: Policy Conflict Abuse
+    status: draft
+    definition: >
+      Exploitation of conflicting authorization policies
+      or their combination behavior.
+
+  - key: excessive-privilege
+    revision: 1
+    title: Excessive Privilege
+    status: draft
+    definition: >
+      Exposure arising from authority exceeding
+      the scope required for an authorized purpose.
+
+  - key: separation-of-duties-violation
+    revision: 1
+    title: Separation of Duties Violation
+    status: draft
+    definition: >
+      Unauthorized combination of authority or
+      responsibilities required to remain separated.
+
+  - key: confused-deputy
+    revision: 1
+    title: Confused Deputy
+    status: draft
+    definition: >
+      Misuse of an authorized intermediary's authority
+      on behalf of another participant.
+
+  - key: delegation-abuse
+    revision: 1
+    title: Delegation Abuse
+    status: draft
+    definition: >
+      Unauthorized establishment, expansion, transfer,
+      or exercise of delegated authority.
+
+  - key: authority-amplification
+    revision: 1
+    title: Authority Amplification
+    status: draft
+    definition: >
+      Unauthorized expansion of authority during
+      delegation, derivation, or exchange.
+
+  - key: unauthorized-impersonation
+    revision: 1
+    title: Unauthorized Impersonation
+    status: draft
+    definition: >
+      Exercise of identity representation or impersonation
+      outside applicable authorization conditions.
+
+  - key: actor-attribution-confusion
+    revision: 1
+    title: Actor Attribution Confusion
+    status: draft
+    definition: >
+      Incorrect association of security-relevant actions
+      with acting, represented, or delegating identities.
+
+  - key: authorization-context-manipulation
+    revision: 1
+    title: Authorization Context Manipulation
+    status: draft
+    definition: >
+      Unauthorized influence over information used
+      in contextual authorization decisions.
+
+  - key: stale-authorization-state
+    revision: 1
+    title: Stale Authorization State
+    status: draft
+    definition: >
+      Reliance on authorization information outside
+      applicable freshness guarantees.
+
+  - key: authorization-revocation-bypass
+    revision: 1
+    title: Authorization Revocation Bypass
+    status: draft
+    definition: >
+      Continued exercise of authority beyond
+      applicable revocation guarantees.
+
+  - key: continuous-enforcement-bypass
+    revision: 1
+    title: Continuous Enforcement Bypass
+    status: draft
+    definition: >
+      Continued unauthorized access despite security-relevant
+      changes requiring restriction or termination.
+
+  # Isolation and Privacy Threats
+
+  - key: cross-tenant-access
+    revision: 1
+    title: Cross-Tenant Access
+    status: draft
+    definition: >
+      Unauthorized access to information, resources,
+      or authority across tenant boundaries.
+
+  - key: tenant-context-confusion
+    revision: 1
+    title: Tenant Context Confusion
+    status: draft
+    definition: >
+      Incorrect association of operations or security
+      information with an unintended tenant.
+
+  - key: cross-tenant-state-contamination
+    revision: 1
+    title: Cross-Tenant State Contamination
+    status: draft
+    definition: >
+      Unauthorized influence of one tenant's state
+      over another tenant's security-relevant behavior.
+
+  - key: cross-security-domain-access
+    revision: 1
+    title: Cross-Security Domain Access
+    status: draft
+    definition: >
+      Unauthorized access or authority exercise
+      across distinct security domains.
+
+  - key: cross-context-data-exposure
+    revision: 1
+    title: Cross-Context Data Exposure
+    status: draft
+    definition: >
+      Unauthorized disclosure of information
+      between distinct execution or security contexts.
+
+  - key: shared-state-contamination
+    revision: 1
+    title: Shared State Contamination
+    status: draft
+    definition: >
+      Incorrect sharing or modification of security-relevant
+      state across otherwise distinct contexts.
+
+  - key: cache-poisoning
+    revision: 1
+    title: Cache Poisoning
+    status: draft
+    definition: >
+      Unauthorized influence over cached information
+      subsequently relied upon by legitimate operations.
+
+  - key: cross-environment-access
+    revision: 1
+    title: Cross-Environment Access
+    status: draft
+    definition: >
+      Unauthorized use of credentials, information,
+      or authority across operating environments.
+
+  - key: excessive-data-collection
+    revision: 1
+    title: Excessive Data Collection
+    status: draft
+    definition: >
+      Collection of identity or security information
+      beyond applicable necessity and purpose requirements.
+
+  - key: excessive-data-disclosure
+    revision: 1
+    title: Excessive Data Disclosure
+    status: draft
+    definition: >
+      Disclosure of information beyond the scope
+      required or authorized for an interaction.
+
+  - key: unauthorized-identity-correlation
+    revision: 1
+    title: Unauthorized Identity Correlation
+    status: draft
+    definition: >
+      Unauthorized association of identity information
+      across distinct contexts or relationships.
+
+  - key: unauthorized-secondary-data-use
+    revision: 1
+    title: Unauthorized Secondary Data Use
+    status: draft
+    definition: >
+      Use of collected information outside
+      applicable authorized processing purposes.
+
+  - key: excessive-data-retention
+    revision: 1
+    title: Excessive Data Retention
+    status: draft
+    definition: >
+      Retention of information beyond applicable
+      retention requirements.
+
+  - key: residual-data-exposure
+    revision: 1
+    title: Residual Data Exposure
+    status: draft
+    definition: >
+      Unauthorized exposure of information remaining
+      after applicable deletion or erasure operations.
+
+  - key: consent-manipulation
+    revision: 1
+    title: Consent Manipulation
+    status: draft
+    definition: >
+      Unauthorized fabrication, modification, or misuse
+      of represented consent information.
+
+  # Protocol and Federation Threats
+
+  - key: protocol-confusion
+    revision: 1
+    title: Protocol Confusion
+    status: draft
+    definition: >
+      Incorrect interpretation of messages or authority
+      across protocol types, roles, or contexts.
+
+  - key: protocol-mix-up
+    revision: 1
+    title: Protocol Mix-Up
+    status: draft
+    definition: >
+      Incorrect association of protocol interactions
+      with unintended participants, issuers, or endpoints.
+
+  - key: protocol-downgrade
+    revision: 1
+    title: Protocol Downgrade
+    status: draft
+    definition: >
+      Unauthorized transition to weaker protocol
+      versions, modes, or security requirements.
+
+  - key: protocol-state-manipulation
+    revision: 1
+    title: Protocol State Manipulation
+    status: draft
+    definition: >
+      Unauthorized modification or substitution
+      of protocol interaction state.
+
+  - key: protocol-message-replay
+    revision: 1
+    title: Protocol Message Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of protocol messages
+      outside their permitted interaction conditions.
+
+  - key: protocol-message-substitution
+    revision: 1
+    title: Protocol Message Substitution
+    status: draft
+    definition: >
+      Unauthorized replacement of protocol messages
+      with messages from unintended contexts.
+
+  - key: authorization-code-interception
+    revision: 1
+    title: Authorization Code Interception
+    status: draft
+    definition: >
+      Unauthorized acquisition of authorization codes
+      during an applicable protocol interaction.
+
+  - key: authorization-code-injection
+    revision: 1
+    title: Authorization Code Injection
+    status: draft
+    definition: >
+      Unauthorized introduction of an authorization code
+      associated with an unintended interaction.
+
+  - key: authorization-code-replay
+    revision: 1
+    title: Authorization Code Replay
+    status: draft
+    definition: >
+      Unauthorized repeated redemption of
+      authorization code material.
+
+  - key: authorization-response-substitution
+    revision: 1
+    title: Authorization Response Substitution
+    status: draft
+    definition: >
+      Replacement of an expected authorization response
+      with one associated with an unintended interaction.
+
+  - key: redirect-uri-manipulation
+    revision: 1
+    title: Redirect URI Manipulation
+    status: draft
+    definition: >
+      Unauthorized modification or misuse of protocol
+      redirect destinations.
+
+  - key: client-impersonation
+    revision: 1
+    title: Client Impersonation
+    status: draft
+    definition: >
+      Unauthorized representation of an intended
+      trusted or registered protocol client.
+
+  - key: unauthorized-client-registration
+    revision: 1
+    title: Unauthorized Client Registration
+    status: draft
+    definition: >
+      Establishment or modification of client registrations
+      outside applicable registration requirements.
+
+  - key: protocol-metadata-poisoning
+    revision: 1
+    title: Protocol Metadata Poisoning
+    status: draft
+    definition: >
+      Unauthorized influence over metadata used
+      to establish protocol configuration or trust.
+
+  - key: trust-anchor-substitution
+    revision: 1
+    title: Trust Anchor Substitution
+    status: draft
+    definition: >
+      Unauthorized replacement or reassociation
+      of trusted security anchors.
+
+  - key: federation-trust-confusion
+    revision: 1
+    title: Federation Trust Confusion
+    status: draft
+    definition: >
+      Incorrect establishment or interpretation
+      of federation trust relationships.
+
+  - key: assertion-forgery
+    revision: 1
+    title: Assertion Forgery
+    status: draft
+    definition: >
+      Unauthorized creation or modification of
+      assertions intended to be accepted as valid.
+
+  - key: assertion-replay
+    revision: 1
+    title: Assertion Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of previously observed
+      or accepted assertion material.
+
+  - key: assertion-substitution
+    revision: 1
+    title: Assertion Substitution
+    status: draft
+    definition: >
+      Unauthorized replacement of assertions with
+      assertions associated with unintended contexts.
+
+  - key: assertion-validation-bypass
+    revision: 1
+    title: Assertion Validation Bypass
+    status: draft
+    definition: >
+      Acceptance of assertions without satisfying
+      applicable validation requirements.
+
+  - key: signature-wrapping
+    revision: 1
+    title: Signature Wrapping
+    status: draft
+    definition: >
+      Manipulation of structured signed information
+      causing verified content to differ from processed content.
+
+  - key: federated-identity-misbinding
+    revision: 1
+    title: Federated Identity Misbinding
+    status: draft
+    definition: >
+      Incorrect association of federated identity
+      information with a local or external identity.
+
+  - key: federated-account-takeover
+    revision: 1
+    title: Federated Account Takeover
+    status: draft
+    definition: >
+      Unauthorized acquisition of account control
+      through federation or identity linking interactions.
+
+  - key: token-exchange-abuse
+    revision: 1
+    title: Token Exchange Abuse
+    status: draft
+    definition: >
+      Unauthorized acquisition or expansion of
+      authority through security token exchange.
+
+  - key: cross-system-authority-confusion
+    revision: 1
+    title: Cross-System Authority Confusion
+    status: draft
+    definition: >
+      Incorrect interpretation of authority across
+      participating systems or trust domains.
+
+  - key: federated-logout-failure
+    revision: 1
+    title: Federated Logout Failure
+    status: draft
+    definition: >
+      Retention of access beyond applicable coordinated
+      logout guarantees across participating systems.
+
+  - key: security-signal-forgery
+    revision: 1
+    title: Security Signal Forgery
+    status: draft
+    definition: >
+      Unauthorized creation or modification of
+      security-relevant signals.
+
+  - key: security-signal-replay
+    revision: 1
+    title: Security Signal Replay
+    status: draft
+    definition: >
+      Unauthorized reuse of security signals outside
+      applicable processing conditions.
+
+  - key: security-signal-suppression
+    revision: 1
+    title: Security Signal Suppression
+    status: draft
+    definition: >
+      Unauthorized prevention or delay of required
+      security signal delivery or processing.
+
+  - key: security-signal-misassociation
+    revision: 1
+    title: Security Signal Misassociation
+    status: draft
+    definition: >
+      Incorrect association of security signals
+      with unintended identities, resources, or contexts.
+
+  # Cryptographic Threats
+
+  - key: cryptographic-key-compromise
+    revision: 1
+    title: Cryptographic Key Compromise
+    status: draft
+    definition: >
+      Unauthorized disclosure, acquisition, modification,
+      or use of cryptographic key material.
+
+  - key: key-substitution
+    revision: 1
+    title: Key Substitution
+    status: draft
+    definition: >
+      Unauthorized replacement of cryptographic keys
+      with unintended or untrusted key material.
+
+  - key: key-confusion
+    revision: 1
+    title: Key Confusion
+    status: draft
+    definition: >
+      Incorrect association or interpretation of
+      cryptographic keys across security contexts.
+
+  - key: unauthorized-key-use
+    revision: 1
+    title: Unauthorized Key Use
+    status: draft
+    definition: >
+      Use of cryptographic keys outside
+      applicable authorization or purpose restrictions.
+
+  - key: revoked-key-use
+    revision: 1
+    title: Revoked Key Use
+    status: draft
+    definition: >
+      Unauthorized reliance on cryptographic keys
+      beyond applicable revocation guarantees.
+
+  - key: key-rotation-failure
+    revision: 1
+    title: Key Rotation Failure
+    status: draft
+    definition: >
+      Loss of required security properties during
+      transitions between cryptographic keys.
+
+  - key: algorithm-confusion
+    revision: 1
+    title: Algorithm Confusion
+    status: draft
+    definition: >
+      Incorrect interpretation or selection of cryptographic
+      algorithms across processing or trust contexts.
+
+  - key: cryptographic-downgrade
+    revision: 1
+    title: Cryptographic Downgrade
+    status: draft
+    definition: >
+      Unauthorized reduction of cryptographic
+      protection strength or requirements.
+
+  - key: signature-forgery
+    revision: 1
+    title: Signature Forgery
+    status: draft
+    definition: >
+      Unauthorized production of digital signatures
+      intended to be accepted as authentic.
+
+  - key: signature-validation-bypass
+    revision: 1
+    title: Signature Validation Bypass
+    status: draft
+    definition: >
+      Acceptance of signed information without
+      satisfying applicable signature validation requirements.
+
+  - key: message-authentication-bypass
+    revision: 1
+    title: Message Authentication Bypass
+    status: draft
+    definition: >
+      Acceptance of protected messages without
+      satisfying applicable message authentication requirements.
+
+  - key: cryptographic-prediction
+    revision: 1
+    title: Cryptographic Prediction
+    status: draft
+    definition: >
+      Unauthorized prediction of security-relevant
+      cryptographic values.
+
+  - key: randomness-compromise
+    revision: 1
+    title: Randomness Compromise
+    status: draft
+    definition: >
+      Loss of required security properties of
+      generated random or pseudorandom material.
+
+  - key: cryptographic-nonce-reuse
+    revision: 1
+    title: Cryptographic Nonce Reuse
+    status: draft
+    definition: >
+      Reuse of nonce values in violation of
+      applicable cryptographic uniqueness requirements.
+
+  - key: cryptographic-cross-purpose-use
+    revision: 1
+    title: Cryptographic Cross-Purpose Use
+    status: draft
+    definition: >
+      Use of cryptographic material across purposes
+      or contexts requiring separation.
+
+  - key: ciphertext-manipulation
+    revision: 1
+    title: Ciphertext Manipulation
+    status: draft
+    definition: >
+      Unauthorized modification of encrypted information
+      intended to influence processing or disclosure.
+
+  - key: cryptographic-oracle-abuse
+    revision: 1
+    title: Cryptographic Oracle Abuse
+    status: draft
+    definition: >
+      Exploitation of observable cryptographic processing
+      behavior to obtain unauthorized information or effects.
+
+  - key: side-channel-attack
+    revision: 1
+    title: Side-Channel Attack
+    status: draft
+    definition: >
+      Unauthorized extraction of information through
+      observable implementation characteristics.
+
+  - key: timing-attack
+    revision: 1
+    title: Timing Attack
+    status: draft
+    definition: >
+      Unauthorized inference of sensitive information
+      through observable execution timing.
+
+  - key: certificate-trust-bypass
+    revision: 1
+    title: Certificate Trust Bypass
+    status: draft
+    definition: >
+      Acceptance of certificate-associated trust
+      without satisfying applicable validation requirements.
+
+  - key: cryptographic-migration-failure
+    revision: 1
+    title: Cryptographic Migration Failure
+    status: draft
+    definition: >
+      Loss of required security properties during
+      transitions between cryptographic mechanisms.
+
+  - key: quantum-cryptanalytic-attack
+    revision: 1
+    title: Quantum Cryptanalytic Attack
+    status: draft
+    definition: >
+      Attack against cryptographic protections using
+      applicable quantum computational capabilities.
+
+  - key: harvest-now-decrypt-later
+    revision: 1
+    title: Harvest Now Decrypt Later
+    status: draft
+    definition: >
+      Collection of protected information for subsequent
+      decryption when relevant cryptanalytic capabilities become available.
+
+  # State and Concurrency Threats
+
+  - key: race-condition
+    revision: 1
+    title: Race Condition
+    status: draft
+    definition: >
+      Security-relevant behavior dependent on uncontrolled
+      ordering or timing of concurrent operations.
+    limitations:
+      - Not every concurrency defect constitutes an exploitable vulnerability.
+
+  - key: time-of-check-time-of-use
+    revision: 1
+    title: Time-of-Check Time-of-Use
+    status: draft
+    definition: >
+      Loss of required security conditions between
+      their evaluation and dependent operation execution.
+
+  - key: non-atomic-security-transition
+    revision: 1
+    title: Non-Atomic Security Transition
+    status: draft
+    definition: >
+      Partial or independently visible execution of
+      related security state changes requiring atomic behavior.
+
+  - key: security-invariant-violation
+    revision: 1
+    title: Security Invariant Violation
+    status: draft
+    definition: >
+      Occurrence of state or behavior inconsistent
+      with an applicable required security invariant.
+
+  - key: lost-update
+    revision: 1
+    title: Lost Update
+    status: draft
+    definition: >
+      Unintended loss of a security-relevant state
+      modification during overlapping operations.
+
+  - key: stale-state-use
+    revision: 1
+    title: Stale State Use
+    status: draft
+    definition: >
+      Reliance on security-relevant state outside
+      applicable freshness guarantees.
+
+  - key: security-state-rollback
+    revision: 1
+    title: Security State Rollback
+    status: draft
+    definition: >
+      Restoration of obsolete security-relevant state
+      resulting in loss of applicable security properties.
+
+  - key: duplicate-operation-execution
+    revision: 1
+    title: Duplicate Operation Execution
+    status: draft
+    definition: >
+      Repeated execution of equivalent operations
+      producing unintended security-relevant effects.
+
+  - key: out-of-order-operation-processing
+    revision: 1
+    title: Out-of-Order Operation Processing
+    status: draft
+    definition: >
+      Processing of security-relevant operations in
+      an order inconsistent with required lifecycle semantics.
+
+  - key: concurrent-lifecycle-conflict
+    revision: 1
+    title: Concurrent Lifecycle Conflict
+    status: draft
+    definition: >
+      Overlapping lifecycle operations resulting in
+      inconsistent or unauthorized security state.
+
+  - key: distributed-state-divergence
+    revision: 1
+    title: Distributed State Divergence
+    status: draft
+    definition: >
+      Differences between distributed state representations
+      exceeding applicable consistency guarantees.
+
+  - key: replication-lag-abuse
+    revision: 1
+    title: Replication Lag Abuse
+    status: draft
+    definition: >
+      Exploitation of delayed state propagation to
+      obtain outcomes prohibited by applicable requirements.
+
+  - key: coordination-failure
+    revision: 1
+    title: Coordination Failure
+    status: draft
+    definition: >
+      Loss of required ownership, ordering, or
+      mutual exclusion guarantees between operations.
+
+  - key: split-brain
+    revision: 1
+    title: Split Brain
+    status: draft
+    definition: >
+      Conflicting independent operation of participants
+      requiring coordinated authority or state management.
+
+  - key: stale-coordination-ownership
+    revision: 1
+    title: Stale Coordination Ownership
+    status: draft
+    definition: >
+      Continued exercise of coordination authority
+      after the applicable ownership relationship becomes invalid.
+
+  - key: security-state-loss
+    revision: 1
+    title: Security State Loss
+    status: draft
+    definition: >
+      Loss of security-relevant information required
+      to preserve applicable security guarantees.
+
+  # Infrastructure and Operational Threats
+
+  - key: fail-open-behavior
+    revision: 1
+    title: Fail-Open Behavior
+    status: draft
+    definition: >
+      Permitting access or operations during failure
+      in violation of applicable security requirements.
+    limitations:
+      - Authorized fallback behavior preserving required
+        security properties is not inherently fail-open behavior.
+
+  - key: partial-operation-failure
+    revision: 1
+    title: Partial Operation Failure
+    status: draft
+    definition: >
+      Incomplete execution of related operations
+      resulting in loss of required security properties.
+
+  - key: dependency-failure
+    revision: 1
+    title: Dependency Failure
+    status: draft
+    definition: >
+      Dependency unavailability or incorrect behavior
+      capable of affecting applicable security guarantees.
+
+  - key: network-partition
+    revision: 1
+    title: Network Partition
+    status: draft
+    definition: >
+      Communication separation between participants
+      capable of affecting required security behavior.
+
+  - key: unsafe-failover
+    revision: 1
+    title: Unsafe Failover
+    status: draft
+    definition: >
+      Loss of required security properties during
+      transfer of operation between components.
+
+  - key: resource-exhaustion
+    revision: 1
+    title: Resource Exhaustion
+    status: draft
+    definition: >
+      Consumption of computational, storage, communication,
+      or operational resources beyond sustainable limits.
+
+  - key: resource-amplification
+    revision: 1
+    title: Resource Amplification
+    status: draft
+    definition: >
+      Disproportionate resource consumption induced
+      by relatively limited external operations.
+
+  - key: retry-storm
+    revision: 1
+    title: Retry Storm
+    status: draft
+    definition: >
+      Excessive repeated operation execution contributing
+      to resource exhaustion or security-relevant instability.
+
+  - key: unsafe-retry
+    revision: 1
+    title: Unsafe Retry
+    status: draft
+    definition: >
+      Repeated operation execution resulting in
+      unintended security-relevant effects.
+
+  - key: clock-manipulation
+    revision: 1
+    title: Clock Manipulation
+    status: draft
+    definition: >
+      Unauthorized influence over temporal information
+      used in security-relevant decisions.
+
+  - key: clock-inconsistency
+    revision: 1
+    title: Clock Inconsistency
+    status: draft
+    definition: >
+      Differences in temporal information exceeding
+      applicable security processing tolerances.
+
+  - key: backup-compromise
+    revision: 1
+    title: Backup Compromise
+    status: draft
+    definition: >
+      Unauthorized disclosure, modification, or destruction
+      of backup and recovery information.
+
+  - key: unsafe-state-restoration
+    revision: 1
+    title: Unsafe State Restoration
+    status: draft
+    definition: >
+      Restoration of operational state without preserving
+      applicable current security requirements.
+
+  - key: revoked-state-resurrection
+    revision: 1
+    title: Revoked State Resurrection
+    status: draft
+    definition: >
+      Unintended restoration of revoked credentials,
+      access, authority, or trust relationships.
+
+  - key: recovery-state-conflict
+    revision: 1
+    title: Recovery State Conflict
+    status: draft
+    definition: >
+      Inconsistency between restored and current state
+      affecting applicable security requirements.
+
+  - key: infrastructure-isolation-bypass
+    revision: 1
+    title: Infrastructure Isolation Bypass
+    status: draft
+    definition: >
+      Circumvention of applicable infrastructure
+      execution, storage, or communication boundaries.
+
+  - key: insecure-upgrade-transition
+    revision: 1
+    title: Insecure Upgrade Transition
+    status: draft
+    definition: >
+      Loss of required security properties during
+      software or infrastructure upgrades.
+
+  - key: insecure-version-rollback
+    revision: 1
+    title: Insecure Version Rollback
+    status: draft
+    definition: >
+      Restoration of software or configuration versions
+      violating applicable security requirements.
+
+  # Configuration and Administration Threats
+
+  - key: insecure-configuration
+    revision: 1
+    title: Insecure Configuration
+    status: draft
+    definition: >
+      Configuration state that fails to preserve
+      applicable security requirements.
+
+  - key: insecure-default-configuration
+    revision: 1
+    title: Insecure Default Configuration
+    status: draft
+    definition: >
+      Default configuration behavior violating applicable
+      baseline security requirements in its declared context.
+
+  - key: configuration-tampering
+    revision: 1
+    title: Configuration Tampering
+    status: draft
+    definition: >
+      Unauthorized modification of security-relevant
+      configuration or its effective interpretation.
+
+  - key: configuration-precedence-confusion
+    revision: 1
+    title: Configuration Precedence Confusion
+    status: draft
+    definition: >
+      Incorrect security behavior resulting from ambiguous
+      or inconsistent configuration precedence.
+
+  - key: configuration-enforcement-bypass
+    revision: 1
+    title: Configuration Enforcement Bypass
+    status: draft
+    definition: >
+      Runtime behavior circumventing applicable
+      security configuration requirements.
+
+  - key: unauthorized-administration
+    revision: 1
+    title: Unauthorized Administration
+    status: draft
+    definition: >
+      Exercise of administrative operations without
+      satisfying applicable authority requirements.
+
+  - key: administrative-privilege-abuse
+    revision: 1
+    title: Administrative Privilege Abuse
+    status: draft
+    definition: >
+      Misuse of administrative authority outside
+      its applicable authorized purposes or restrictions.
+
+  - key: insider-abuse
+    revision: 1
+    title: Insider Abuse
+    status: draft
+    definition: >
+      Misuse of legitimate access or trusted position
+      to produce unauthorized security-relevant outcomes.
+
+  - key: operational-secret-exposure
+    revision: 1
+    title: Operational Secret Exposure
+    status: draft
+    definition: >
+      Unauthorized disclosure of secrets used
+      in operational environments.
+
+  - key: audit-event-tampering
+    revision: 1
+    title: Audit Event Tampering
+    status: draft
+    definition: >
+      Unauthorized modification, substitution, or
+      removal of security-relevant audit information.
+
+  - key: audit-event-suppression
+    revision: 1
+    title: Audit Event Suppression
+    status: draft
+    definition: >
+      Prevention of required security-relevant events
+      from being recorded or made available.
+
+  - key: audit-attribution-confusion
+    revision: 1
+    title: Audit Attribution Confusion
+    status: draft
+    definition: >
+      Incorrect association of recorded security events
+      with actors, operations, or affected resources.
+
+  - key: sensitive-log-data-exposure
+    revision: 1
+    title: Sensitive Log Data Exposure
+    status: draft
+    definition: >
+      Unauthorized disclosure of sensitive information
+      through logs or diagnostic interfaces.
+
+  - key: security-monitoring-evasion
+    revision: 1
+    title: Security Monitoring Evasion
+    status: draft
+    definition: >
+      Circumvention or manipulation of applicable
+      security observation and detection capabilities.
+
+  # Software Supply Chain Threats
+
+  - key: supply-chain-compromise
+    revision: 1
+    title: Supply Chain Compromise
+    status: draft
+    definition: >
+      Unauthorized influence over software components,
+      production processes, or distribution relationships.
+
+  - key: dependency-compromise
+    revision: 1
+    title: Dependency Compromise
+    status: draft
+    definition: >
+      Compromise of a software dependency or its
+      applicable production and distribution mechanisms.
+
+  - key: dependency-confusion
+    revision: 1
+    title: Dependency Confusion
+    status: draft
+    definition: >
+      Resolution of unintended software dependencies
+      through ambiguous or manipulated dependency sources.
+
+  - key: package-impersonation
+    revision: 1
+    title: Package Impersonation
+    status: draft
+    definition: >
+      Distribution of software packages falsely
+      representing intended trusted packages.
+
+  - key: vulnerable-dependency-exposure
+    revision: 1
+    title: Vulnerable Dependency Exposure
+    status: draft
+    definition: >
+      Security exposure arising from applicable
+      vulnerabilities in software dependencies.
+    limitations:
+      - Dependency vulnerability presence does not independently
+        establish product-level exploitability.
+
+  - key: build-environment-compromise
+    revision: 1
+    title: Build Environment Compromise
+    status: draft
+    definition: >
+      Unauthorized control or modification of
+      software build environments.
+
+  - key: build-input-tampering
+    revision: 1
+    title: Build Input Tampering
+    status: draft
+    definition: >
+      Unauthorized modification of source, dependencies,
+      configuration, or other software build inputs.
+
+  - key: artifact-tampering
+    revision: 1
+    title: Artifact Tampering
+    status: draft
+    definition: >
+      Unauthorized modification or substitution
+      of produced or distributed software artifacts.
+
+  - key: provenance-forgery
+    revision: 1
+    title: Provenance Forgery
+    status: draft
+    definition: >
+      Fabrication or unauthorized modification of
+      software origin and production information.
+
+  - key: release-channel-compromise
+    revision: 1
+    title: Release Channel Compromise
+    status: draft
+    definition: >
+      Unauthorized control or modification of
+      software publication and distribution channels.
+
+  - key: update-channel-compromise
+    revision: 1
+    title: Update Channel Compromise
+    status: draft
+    definition: >
+      Unauthorized influence over mechanisms used
+      to distribute or apply software updates.
+
+  - key: development-credential-compromise
+    revision: 1
+    title: Development Credential Compromise
+    status: draft
+    definition: >
+      Unauthorized acquisition or use of credentials
+      governing development, build, or publication operations.
+
+  - key: unauthorized-source-modification
+    revision: 1
+    title: Unauthorized Source Modification
+    status: draft
+    definition: >
+      Modification of software source artifacts
+      outside applicable authorization requirements.
+
+  - key: security-fix-regression
+    revision: 1
+    title: Security Fix Regression
+    status: draft
+    definition: >
+      Reintroduction of previously corrected
+      security-relevant behavior.
+
+  # Emerging and Autonomous Identity Threats
+
+  - key: autonomous-agent-impersonation
+    revision: 1
+    title: Autonomous Agent Impersonation
+    status: draft
+    definition: >
+      Unauthorized representation of an autonomous
+      agent or its established identity.
+
+  - key: autonomous-authority-expansion
+    revision: 1
+    title: Autonomous Authority Expansion
+    status: draft
+    definition: >
+      Unauthorized expansion of authority exercised
+      through autonomous operations or delegation.
+
+  - key: autonomous-delegation-confusion
+    revision: 1
+    title: Autonomous Delegation Confusion
+    status: draft
+    definition: >
+      Incorrect interpretation of authority relationships
+      between autonomous agents and represented participants.
+
+  - key: autonomous-action-misattribution
+    revision: 1
+    title: Autonomous Action Misattribution
+    status: draft
+    definition: >
+      Incorrect association of autonomous actions
+      with responsible agents or represented identities.
+
+  - key: instruction-manipulation
+    revision: 1
+    title: Instruction Manipulation
+    status: draft
+    definition: >
+      Unauthorized influence over instructions governing
+      security-relevant automated or autonomous behavior.
+
+  - key: prompt-injection
+    revision: 1
+    title: Prompt Injection
+    status: draft
+    definition: >
+      Manipulation of model-directed instructions or
+      contextual information to induce unintended behavior.
+    limitations:
+      - Applies only where model-driven behavior is relevant
+        to the evaluated security boundary.
+
+  - key: workload-identity-impersonation
+    revision: 1
+    title: Workload Identity Impersonation
+    status: draft
+    definition: >
+      Unauthorized representation of an application,
+      service, or execution workload identity.
+
+  - key: workload-attestation-spoofing
+    revision: 1
+    title: Workload Attestation Spoofing
+    status: draft
+    definition: >
+      Fabrication or manipulation of evidence used
+      to establish workload identity or trust.
+
+  - key: unauthorized-credential-presentation
+    revision: 1
+    title: Unauthorized Credential Presentation
+    status: draft
+    definition: >
+      Presentation of identity credentials outside
+      applicable holder, purpose, or consent requirements.
+
+  - key: credential-holder-misbinding
+    revision: 1
+    title: Credential Holder Misbinding
+    status: draft
+    definition: >
+      Incorrect association of identity credentials
+      with an unintended holder or presentation context.
+
+  - key: decentralized-trust-manipulation
+    revision: 1
+    title: Decentralized Trust Manipulation
+    status: draft
+    definition: >
+      Unauthorized influence over distributed identity
+      resolution or trust establishment information.

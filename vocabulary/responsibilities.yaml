@@ -1,0 +1,916 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: RSP
+
+description: >
+  Product and component responsibilities used to establish
+  assessment boundaries and criterion applicability.
+
+entries:
+
+  # Identity
+
+  - key: identity-representation
+    revision: 1
+    title: Identity Representation
+    status: draft
+    definition: >
+      Responsibility for maintaining distinguishable
+      representations of identities.
+    limitations:
+      - Does not prescribe an identity data model.
+      - Does not require persistent storage.
+
+  - key: identity-identification
+    revision: 1
+    title: Identity Identification
+    status: draft
+    definition: >
+      Responsibility for resolving or associating operations
+      with intended identities.
+
+  - key: identity-lifecycle-management
+    revision: 1
+    title: Identity Lifecycle Management
+    status: draft
+    definition: >
+      Responsibility for managing identity state transitions.
+
+  - key: identity-enrollment
+    revision: 1
+    title: Identity Enrollment
+    status: draft
+    definition: >
+      Responsibility for establishing identities within
+      an applicable system.
+
+  - key: identity-proofing
+    revision: 1
+    title: Identity Proofing
+    status: draft
+    definition: >
+      Responsibility for establishing confidence in
+      claimed real-world identities.
+    non_examples:
+      - Email address ownership verification alone.
+      - Successful authentication alone.
+
+  - key: identity-attribute-management
+    revision: 1
+    title: Identity Attribute Management
+    status: draft
+    definition: >
+      Responsibility for maintaining identity attributes.
+
+  - key: identifier-management
+    revision: 1
+    title: Identifier Management
+    status: draft
+    definition: >
+      Responsibility for managing identifiers associated
+      with identities.
+
+  - key: identifier-verification
+    revision: 1
+    title: Identifier Verification
+    status: draft
+    definition: >
+      Responsibility for establishing control or validity
+      of identifiers.
+
+  - key: identity-relationship-management
+    revision: 1
+    title: Identity Relationship Management
+    status: draft
+    definition: >
+      Responsibility for maintaining relationships
+      between identities.
+
+  - key: identity-organization
+    revision: 1
+    title: Identity Organization
+    status: draft
+    definition: >
+      Responsibility for organizing identities within
+      groups or organizational structures.
+
+  - key: identity-provisioning
+    revision: 1
+    title: Identity Provisioning
+    status: draft
+    definition: >
+      Responsibility for establishing or updating
+      identities in target systems.
+
+  - key: identity-deprovisioning
+    revision: 1
+    title: Identity Deprovisioning
+    status: draft
+    definition: >
+      Responsibility for removing or disabling provisioned
+      identity access in target systems.
+
+  - key: identity-synchronization
+    revision: 1
+    title: Identity Synchronization
+    status: draft
+    definition: >
+      Responsibility for coordinating identity information
+      across systems.
+
+  - key: identity-linking
+    revision: 1
+    title: Identity Linking
+    status: draft
+    definition: >
+      Responsibility for establishing relationships
+      between identity representations.
+
+  - key: identity-data-protection
+    revision: 1
+    title: Identity Data Protection
+    status: draft
+    definition: >
+      Responsibility for protecting identity information
+      within the evaluated responsibility boundary.
+
+  # Authentication
+
+  - key: authentication-attempt-processing
+    revision: 1
+    title: Authentication Attempt Processing
+    status: draft
+    definition: >
+      Responsibility for processing attempts to establish
+      authenticated identity.
+    limitations:
+      - Does not require a particular authentication method.
+      - Does not require a particular flow architecture.
+      - Does not establish successful authentication protection.
+
+  - key: authenticator-enrollment
+    revision: 1
+    title: Authenticator Enrollment
+    status: draft
+    definition: >
+      Responsibility for establishing authenticators
+      for subsequent authentication.
+
+  - key: authenticator-management
+    revision: 1
+    title: Authenticator Management
+    status: draft
+    definition: >
+      Responsibility for maintaining authenticator
+      associations and state.
+
+  - key: authenticator-verification
+    revision: 1
+    title: Authenticator Verification
+    status: draft
+    definition: >
+      Responsibility for verifying evidence presented
+      through authenticators.
+
+  - key: authenticator-invalidation
+    revision: 1
+    title: Authenticator Invalidation
+    status: draft
+    definition: >
+      Responsibility for preventing further accepted
+      use of invalidated authenticators.
+
+  - key: authentication-flow-management
+    revision: 1
+    title: Authentication Flow Management
+    status: draft
+    definition: >
+      Responsibility for coordinating authentication
+      interactions and transitions.
+    limitations:
+      - Does not require an explicit flow engine.
+
+  - key: authentication-challenge-management
+    revision: 1
+    title: Authentication Challenge Management
+    status: draft
+    definition: >
+      Responsibility for establishing and processing
+      authentication challenges.
+
+  - key: authentication-assurance-evaluation
+    revision: 1
+    title: Authentication Assurance Evaluation
+    status: draft
+    definition: >
+      Responsibility for determining relevant
+      authentication assurance properties.
+
+  - key: authentication-assurance-enforcement
+    revision: 1
+    title: Authentication Assurance Enforcement
+    status: draft
+    definition: >
+      Responsibility for enforcing required
+      authentication assurance.
+
+  - key: authentication-abuse-protection
+    revision: 1
+    title: Authentication Abuse Protection
+    status: draft
+    definition: >
+      Responsibility for protecting authentication
+      interfaces against automated or unauthorized attempts.
+    limitations:
+      - Does not require a dedicated rate limiter.
+      - Remains a responsibility when protection is absent or defective.
+
+  - key: password-verification-material-storage
+    revision: 1
+    title: Password Verification Material Storage
+    status: draft
+    definition: >
+      Responsibility for maintaining material used
+      to verify password-based authentication.
+
+  - key: password-verification
+    revision: 1
+    title: Password Verification
+    status: draft
+    definition: >
+      Responsibility for verifying password-based
+      authentication evidence.
+
+  - key: authentication-recovery
+    revision: 1
+    title: Authentication Recovery
+    status: draft
+    definition: >
+      Responsibility for establishing authorized
+      recovery of authentication access.
+
+  - key: authentication-risk-evaluation
+    revision: 1
+    title: Authentication Risk Evaluation
+    status: draft
+    definition: >
+      Responsibility for evaluating risk associated
+      with authentication attempts.
+
+  - key: authentication-adaptation
+    revision: 1
+    title: Authentication Adaptation
+    status: draft
+    definition: >
+      Responsibility for adjusting authentication
+      requirements according to applicable conditions.
+
+  - key: reauthentication
+    revision: 1
+    title: Reauthentication
+    status: draft
+    definition: >
+      Responsibility for re-establishing authentication
+      evidence when required.
+    non_examples:
+      - Access token renewal without new authentication evidence.
+
+  # Session and Token Management
+
+  - key: access-establishment
+    revision: 1
+    title: Access Establishment
+    status: draft
+    definition: >
+      Responsibility for establishing authenticated
+      or authorized access continuity.
+
+  - key: access-representation
+    revision: 1
+    title: Access Representation
+    status: draft
+    definition: >
+      Responsibility for representing established access
+      through security-relevant material.
+
+  - key: security-material-issuance
+    revision: 1
+    title: Security Material Issuance
+    status: draft
+    definition: >
+      Responsibility for issuing material used to establish,
+      represent, or continue access.
+
+  - key: security-material-validation
+    revision: 1
+    title: Security Material Validation
+    status: draft
+    definition: >
+      Responsibility for determining whether presented
+      security material is acceptable.
+    non_examples:
+      - Parsing a token without determining its acceptability.
+
+  - key: security-material-protection
+    revision: 1
+    title: Security Material Protection
+    status: draft
+    definition: >
+      Responsibility for protecting security material
+      against applicable threats.
+
+  - key: security-material-transport
+    revision: 1
+    title: Security Material Transport
+    status: draft
+    definition: >
+      Responsibility for transferring security material
+      across relevant boundaries.
+
+  - key: security-material-storage
+    revision: 1
+    title: Security Material Storage
+    status: draft
+    definition: >
+      Responsibility for maintaining security material
+      within an applicable storage boundary.
+
+  - key: access-validation
+    revision: 1
+    title: Access Validation
+    status: draft
+    definition: >
+      Responsibility for determining whether established
+      access remains acceptable.
+
+  - key: access-continuity
+    revision: 1
+    title: Access Continuity
+    status: draft
+    definition: >
+      Responsibility for maintaining established access
+      across interactions.
+    limitations:
+      - Does not require server-maintained session state.
+      - Does not prescribe a token format.
+
+  - key: access-renewal
+    revision: 1
+    title: Access Renewal
+    status: draft
+    definition: >
+      Responsibility for extending or replacing established
+      access under applicable conditions.
+    limitations:
+      - Does not require refresh tokens.
+      - Does not independently establish reauthentication.
+
+  - key: access-expiration
+    revision: 1
+    title: Access Expiration
+    status: draft
+    definition: >
+      Responsibility for enforcing time-related limits
+      on established access.
+
+  - key: access-termination
+    revision: 1
+    title: Access Termination
+    status: draft
+    definition: >
+      Responsibility for ending established access.
+
+  - key: access-invalidation
+    revision: 1
+    title: Access Invalidation
+    status: draft
+    definition: >
+      Responsibility for preventing subsequent acceptance
+      of invalidated access under applicable guarantees.
+    limitations:
+      - Does not prescribe an invalidation mechanism.
+      - Does not independently require immediate global revocation.
+    non_examples:
+      - Client-side credential removal alone.
+
+  - key: access-context-management
+    revision: 1
+    title: Access Context Management
+    status: draft
+    definition: >
+      Responsibility for maintaining context associated
+      with established access.
+
+  - key: access-binding
+    revision: 1
+    title: Access Binding
+    status: draft
+    definition: >
+      Responsibility for associating access with a required
+      entity, key, context, or other binding property.
+
+  - key: access-inventory
+    revision: 1
+    title: Access Inventory
+    status: draft
+    definition: >
+      Responsibility for providing visibility into
+      established access instances.
+
+  - key: concurrent-access-management
+    revision: 1
+    title: Concurrent Access Management
+    status: draft
+    definition: >
+      Responsibility for managing simultaneous
+      access instances.
+
+  - key: access-state-reconciliation
+    revision: 1
+    title: Access State Reconciliation
+    status: draft
+    definition: >
+      Responsibility for reconciling access state across
+      relevant components or transitions.
+
+  # Authorization
+
+  - key: authorization-policy-management
+    revision: 1
+    title: Authorization Policy Management
+    status: draft
+    definition: >
+      Responsibility for maintaining rules governing
+      permitted access.
+
+  - key: entitlement-management
+    revision: 1
+    title: Entitlement Management
+    status: draft
+    definition: >
+      Responsibility for maintaining assigned or
+      derived access entitlements.
+
+  - key: authorization-context-management
+    revision: 1
+    title: Authorization Context Management
+    status: draft
+    definition: >
+      Responsibility for maintaining information
+      used in authorization decisions.
+
+  - key: authorization-decision
+    revision: 1
+    title: Authorization Decision
+    status: draft
+    definition: >
+      Responsibility for determining whether a
+      requested operation is permitted.
+    limitations:
+      - Does not require a separately deployed policy engine.
+      - Does not independently establish enforcement.
+
+  - key: authorization-enforcement
+    revision: 1
+    title: Authorization Enforcement
+    status: draft
+    definition: >
+      Responsibility for enforcing an applicable
+      authorization decision.
+    non_examples:
+      - Hiding an interface element without enforcing access restrictions.
+
+  - key: resource-access-control
+    revision: 1
+    title: Resource Access Control
+    status: draft
+    definition: >
+      Responsibility for restricting access to
+      protected resources.
+
+  - key: administrative-access-control
+    revision: 1
+    title: Administrative Access Control
+    status: draft
+    definition: >
+      Responsibility for restricting privileged
+      administrative operations.
+
+  - key: delegation-management
+    revision: 1
+    title: Delegation Management
+    status: draft
+    definition: >
+      Responsibility for establishing and maintaining
+      delegated authority.
+
+  - key: authority-attenuation
+    revision: 1
+    title: Authority Attenuation
+    status: draft
+    definition: >
+      Responsibility for restricting delegated
+      authority to an allowed subset.
+
+  - key: impersonation-management
+    revision: 1
+    title: Impersonation Management
+    status: draft
+    definition: >
+      Responsibility for governing authorized actions
+      performed under another identity context.
+
+  - key: privileged-access-management
+    revision: 1
+    title: Privileged Access Management
+    status: draft
+    definition: >
+      Responsibility for governing elevated
+      or sensitive authority.
+
+  - key: contextual-access-evaluation
+    revision: 1
+    title: Contextual Access Evaluation
+    status: draft
+    definition: >
+      Responsibility for evaluating access according
+      to relevant contextual conditions.
+
+  - key: continuous-access-evaluation
+    revision: 1
+    title: Continuous Access Evaluation
+    status: draft
+    definition: >
+      Responsibility for re-evaluating established access
+      when relevant conditions change.
+    limitations:
+      - Does not require a particular signaling mechanism.
+      - Does not prescribe a particular evaluation frequency.
+
+  - key: authorization-state-invalidation
+    revision: 1
+    title: Authorization State Invalidation
+    status: draft
+    definition: >
+      Responsibility for preventing continued reliance
+      on invalid authorization state.
+
+  # Protocols and Federation
+
+  - key: protocol-message-processing
+    revision: 1
+    title: Protocol Message Processing
+    status: draft
+    definition: >
+      Responsibility for processing messages within
+      an applicable security protocol.
+
+  - key: delegated-authorization-provider
+    revision: 1
+    title: Delegated Authorization Provider
+    status: draft
+    definition: >
+      Responsibility for providing delegated
+      authorization authority.
+
+  - key: delegated-authorization-consumer
+    revision: 1
+    title: Delegated Authorization Consumer
+    status: draft
+    definition: >
+      Responsibility for obtaining or using
+      delegated authority.
+
+  - key: protected-resource-operation
+    revision: 1
+    title: Protected Resource Operation
+    status: draft
+    definition: >
+      Responsibility for providing resources governed
+      by applicable access authority.
+
+  - key: federation-identity-provider
+    revision: 1
+    title: Federation Identity Provider
+    status: draft
+    definition: >
+      Responsibility for providing identity or authentication
+      assertions across trust boundaries.
+
+  - key: federation-relying-party
+    revision: 1
+    title: Federation Relying Party
+    status: draft
+    definition: >
+      Responsibility for consuming and validating
+      federated identity information.
+
+  - key: federation-brokering
+    revision: 1
+    title: Federation Brokering
+    status: draft
+    definition: >
+      Responsibility for mediating identity
+      federation interactions.
+
+  - key: federation-trust-management
+    revision: 1
+    title: Federation Trust Management
+    status: draft
+    definition: >
+      Responsibility for establishing and maintaining
+      federation trust relationships.
+
+  - key: federation-account-linking
+    revision: 1
+    title: Federation Account Linking
+    status: draft
+    definition: >
+      Responsibility for associating local and
+      federated identity representations.
+
+  - key: federation-session-coordination
+    revision: 1
+    title: Federation Session Coordination
+    status: draft
+    definition: >
+      Responsibility for coordinating access continuity
+      across federated participants.
+
+  - key: federation-logout-coordination
+    revision: 1
+    title: Federation Logout Coordination
+    status: draft
+    definition: >
+      Responsibility for coordinating logout-related
+      operations across participants.
+
+  - key: security-material-exchange
+    revision: 1
+    title: Security Material Exchange
+    status: draft
+    definition: >
+      Responsibility for exchanging security material
+      across applicable trust boundaries.
+
+  - key: protocol-metadata-management
+    revision: 1
+    title: Protocol Metadata Management
+    status: draft
+    definition: >
+      Responsibility for maintaining metadata required
+      for protocol interactions.
+
+  - key: security-signal-transmission
+    revision: 1
+    title: Security Signal Transmission
+    status: draft
+    definition: >
+      Responsibility for transmitting
+      security-relevant signals.
+
+  - key: security-signal-reception
+    revision: 1
+    title: Security Signal Reception
+    status: draft
+    definition: >
+      Responsibility for receiving and processing
+      security-relevant signals.
+    limitations:
+      - Does not independently establish downstream enforcement.
+
+  - key: security-signal-mediation
+    revision: 1
+    title: Security Signal Mediation
+    status: draft
+    definition: >
+      Responsibility for relaying or transforming
+      security-relevant signals.
+
+  # Infrastructure
+
+  - key: deployment-management
+    revision: 1
+    title: Deployment Management
+    status: draft
+    definition: >
+      Responsibility for providing or governing
+      supported deployment behavior.
+
+  - key: persistent-state-management
+    revision: 1
+    title: Persistent State Management
+    status: draft
+    definition: >
+      Responsibility for maintaining persistent
+      security-relevant state.
+
+  - key: volatile-state-management
+    revision: 1
+    title: Volatile State Management
+    status: draft
+    definition: >
+      Responsibility for maintaining non-persistent
+      security-relevant state.
+
+  - key: distributed-state-management
+    revision: 1
+    title: Distributed State Management
+    status: draft
+    definition: >
+      Responsibility for coordinating state across
+      distributed components.
+
+  - key: state-consistency-management
+    revision: 1
+    title: State Consistency Management
+    status: draft
+    definition: >
+      Responsibility for preserving required
+      consistency properties.
+    limitations:
+      - Does not universally require strong consistency.
+
+  - key: transaction-management
+    revision: 1
+    title: Transaction Management
+    status: draft
+    definition: >
+      Responsibility for coordinating operations requiring
+      defined atomicity or consistency.
+    limitations:
+      - Does not require relational database transactions.
+      - Does not prescribe a particular persistence technology.
+
+  - key: concurrency-management
+    revision: 1
+    title: Concurrency Management
+    status: draft
+    definition: >
+      Responsibility for governing concurrent
+      operations and state changes.
+
+  - key: cryptographic-key-generation
+    revision: 1
+    title: Cryptographic Key Generation
+    status: draft
+    definition: >
+      Responsibility for generating cryptographic keys.
+
+  - key: cryptographic-key-storage
+    revision: 1
+    title: Cryptographic Key Storage
+    status: draft
+    definition: >
+      Responsibility for maintaining cryptographic keys.
+
+  - key: cryptographic-key-distribution
+    revision: 1
+    title: Cryptographic Key Distribution
+    status: draft
+    definition: >
+      Responsibility for distributing cryptographic keys
+      across authorized boundaries.
+
+  - key: cryptographic-key-lifecycle-management
+    revision: 1
+    title: Cryptographic Key Lifecycle Management
+    status: draft
+    definition: >
+      Responsibility for governing cryptographic
+      key lifecycle transitions.
+
+  - key: secret-management
+    revision: 1
+    title: Secret Management
+    status: draft
+    definition: >
+      Responsibility for protecting and maintaining
+      operational secrets.
+
+  - key: infrastructure-isolation
+    revision: 1
+    title: Infrastructure Isolation
+    status: draft
+    definition: >
+      Responsibility for maintaining applicable
+      infrastructure isolation boundaries.
+
+  - key: service-availability-management
+    revision: 1
+    title: Service Availability Management
+    status: draft
+    definition: >
+      Responsibility for maintaining defined
+      service availability properties.
+
+  - key: recovery-management
+    revision: 1
+    title: Recovery Management
+    status: draft
+    definition: >
+      Responsibility for restoring service and
+      security-relevant state.
+    limitations:
+      - Service restoration alone does not establish security recovery.
+
+  - key: operational-diagnostics
+    revision: 1
+    title: Operational Diagnostics
+    status: draft
+    definition: >
+      Responsibility for providing operational visibility
+      and diagnostic information.
+
+  # Product Assessment
+
+  - key: product-integration-support
+    revision: 1
+    title: Product Integration Support
+    status: draft
+    definition: >
+      Responsibility for supporting integration into
+      intended consumer environments.
+
+  - key: product-configuration-support
+    revision: 1
+    title: Product Configuration Support
+    status: draft
+    definition: >
+      Responsibility for providing understandable
+      and effective configuration mechanisms.
+
+  - key: product-documentation
+    revision: 1
+    title: Product Documentation
+    status: draft
+    definition: >
+      Responsibility for providing information necessary
+      to understand and use the product.
+
+  - key: product-maintenance
+    revision: 1
+    title: Product Maintenance
+    status: draft
+    definition: >
+      Responsibility for maintaining supported
+      product versions and behavior.
+
+  - key: compatibility-management
+    revision: 1
+    title: Compatibility Management
+    status: draft
+    definition: >
+      Responsibility for governing compatibility across
+      supported versions and environments.
+
+  - key: security-governance
+    revision: 1
+    title: Security Governance
+    status: draft
+    definition: >
+      Responsibility for maintaining product-level
+      security processes.
+
+  - key: vulnerability-response
+    revision: 1
+    title: Vulnerability Response
+    status: draft
+    definition: >
+      Responsibility for receiving, evaluating, and
+      addressing security vulnerability reports.
+
+  - key: verification-governance
+    revision: 1
+    title: Verification Governance
+    status: draft
+    definition: >
+      Responsibility for maintaining product-level
+      verification and assurance processes.
+
+  - key: dependency-management
+    revision: 1
+    title: Dependency Management
+    status: draft
+    definition: >
+      Responsibility for governing product development
+      and distribution dependencies.
+
+  - key: release-integrity-management
+    revision: 1
+    title: Release Integrity Management
+    status: draft
+    definition: >
+      Responsibility for protecting the integrity
+      of distributed product releases.
+
+  - key: security-monitoring
+    revision: 1
+    title: Security Monitoring
+    status: draft
+    definition: >
+      Responsibility for providing applicable security
+      event visibility and monitoring support.

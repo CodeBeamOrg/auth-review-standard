@@ -1,0 +1,531 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: VFM
+
+description: >
+  Verification methods used to establish evidence for
+  authentication and identity product assessments.
+  Verification methods describe how relevant properties
+  are investigated, observed, analyzed, or demonstrated.
+  Method selection is criterion-dependent and independent
+  of product architecture, implementation language,
+  delivery model, and reviewer type.
+  Performing a verification method does not independently
+  establish evidence sufficiency, criterion satisfaction,
+  or assessment confidence.
+
+entries:
+
+  # Documentation and Contract Verification
+
+  - key: documentation-inspection
+    revision: 1
+    title: Documentation Inspection
+    status: draft
+    definition: >
+      Examine product documentation, specifications,
+      integration guidance, operational instructions,
+      security statements, and other documented information
+      to establish evidence relevant to an assessment.
+    examples:
+      - Examine documented authentication requirements.
+      - Review session expiration and revocation guarantees.
+      - Inspect production deployment guidance.
+      - Evaluate documented security configuration requirements.
+      - Identify supported and unsupported operational scenarios.
+      - Examine documented integration responsibilities.
+    limitations:
+      - Documented behavior does not independently establish implemented behavior.
+      - Documentation may be incomplete, outdated, or configuration-specific.
+      - Marketing statements do not establish security guarantees.
+      - Documentation absence does not independently establish capability absence.
+      - Documentation quality may itself be directly assessed.
+    non_examples:
+      - Treating a documented feature as a verified implementation.
+      - Assuming undocumented behavior is unsupported.
+      - Treating a roadmap statement as an available capability.
+
+  - key: interface-inspection
+    revision: 1
+    title: Interface Inspection
+    status: draft
+    definition: >
+      Examine exposed product interfaces and interaction
+      contracts to establish evidence concerning available
+      operations, accepted inputs, represented outputs,
+      integration boundaries, and consumer-facing behavior.
+    examples:
+      - Inspect public APIs and SDK contracts.
+      - Examine endpoint definitions and protocol interfaces.
+      - Review command-line and administrative interfaces.
+      - Inspect configuration contracts and extension points.
+      - Examine error representations and response contracts.
+      - Identify security-relevant interface restrictions.
+    limitations:
+      - Interface availability does not establish correct implementation.
+      - Method names do not establish actual lifecycle effects.
+      - Interface visibility does not establish authorization enforcement.
+      - Interface contracts may differ from runtime behavior.
+      - Private implementation details may remain unobservable.
+    non_examples:
+      - Treating a method named Revoke as proof of revocation enforcement.
+      - Assuming a hidden administrative interface cannot be accessed.
+      - Treating an extension interface as an implemented integration.
+
+  # Implementation and Configuration Verification
+
+  - key: implementation-analysis
+    revision: 1
+    title: Implementation Analysis
+    status: draft
+    definition: >
+      Examine available implementation artifacts and
+      their relationships to determine whether relevant
+      functional, security, lifecycle, and operational
+      properties are supported by implemented behavior.
+    examples:
+      - Trace authentication and authorization decision paths.
+      - Examine security material issuance and validation.
+      - Analyze state transitions and lifecycle invariants.
+      - Inspect cryptographic mechanism usage.
+      - Trace dependency and component interactions.
+      - Examine exception handling and failure behavior.
+      - Review test implementations and assertion quality.
+      - Analyze reachable alternative processing paths.
+    limitations:
+      - Source availability does not establish implementation correctness.
+      - Inspection does not independently establish runtime execution.
+      - Analysis must account for configuration and dependency behavior.
+      - Unexamined paths remain outside verified coverage.
+      - Reviewing test code does not establish that tests were executed.
+      - Generated or dynamically loaded behavior may require additional evidence.
+      - Equivalent behavioral or independent evidence may be used where source is unavailable.
+    non_examples:
+      - Searching for a cryptographic algorithm name and assuming secure usage.
+      - Reviewing only a successful authentication path.
+      - Treating test existence as a successful test execution.
+      - Inferring correctness from architecture patterns or coding conventions.
+
+  - key: configuration-analysis
+    revision: 1
+    title: Configuration Analysis
+    status: draft
+    definition: >
+      Examine configuration definitions, defaults,
+      precedence rules, effective settings, validation
+      behavior, and supported configuration combinations
+      to determine their security and operational effects.
+    examples:
+      - Examine default authentication protection settings.
+      - Determine effective security material lifetimes.
+      - Analyze configuration precedence and overrides.
+      - Inspect production and development configuration differences.
+      - Evaluate invalid or conflicting configuration handling.
+      - Examine supported security-sensitive configuration alternatives.
+      - Inspect environment-specific dependency configuration.
+    limitations:
+      - Configuration availability does not establish effective enforcement.
+      - Declared defaults may differ from effective runtime settings.
+      - One secure configuration does not establish security across all configurations.
+      - Configuration conclusions must identify the evaluated operating context.
+      - Explicitly insecure development settings must not be represented as production guarantees.
+    non_examples:
+      - Treating a configurable security control as enabled by default.
+      - Assuming configuration documentation matches runtime resolution.
+      - Evaluating only the strongest available configuration.
+
+  # Behavioral and Functional Verification
+
+  - key: behavioral-verification
+    revision: 1
+    title: Behavioral Verification
+    status: draft
+    definition: >
+      Observe actual product behavior within a defined
+      environment to establish evidence concerning
+      functional outcomes, security properties,
+      interaction effects, or operational characteristics.
+    examples:
+      - Observe successful authentication behavior.
+      - Inspect actual security material acceptance.
+      - Observe the effects of identity suspension.
+      - Verify effective configuration behavior.
+      - Examine administrative operation outcomes.
+      - Observe behavior through externally accessible interfaces.
+    limitations:
+      - Observations apply to the evaluated version and environment.
+      - Observed behavior does not establish correctness of unexamined paths.
+      - A successful observation does not establish a universal invariant.
+      - Environmental and dependency effects must be identified.
+      - Manual observations require sufficient reproducibility information.
+    non_examples:
+      - Inferring runtime behavior solely from documentation.
+      - Treating an example response as an observed response.
+      - Extrapolating one successful interaction to every supported configuration.
+
+  - key: positive-functional-testing
+    revision: 1
+    title: Positive Functional Testing
+    status: draft
+    definition: >
+      Execute defined valid operations and evaluate
+      whether expected functional outcomes are achieved
+      under applicable requirements and operating conditions.
+    examples:
+      - Authenticate using valid authentication evidence.
+      - Establish access under satisfied authorization requirements.
+      - Renew eligible access.
+      - Restore an eligible identity.
+      - Complete a supported federation interaction.
+      - Execute authorized administrative operations.
+    limitations:
+      - Successful valid operations do not establish rejection of invalid operations.
+      - Functional success does not independently establish security correctness.
+      - Assertions must evaluate the intended outcome.
+      - Mocked dependencies may limit the demonstrated integration scope.
+    non_examples:
+      - Checking only that an operation returns a successful status.
+      - Treating successful login as proof of authentication security.
+      - Counting passing tests without examining their assertions.
+
+  - key: negative-functional-testing
+    revision: 1
+    title: Negative Functional Testing
+    status: draft
+    definition: >
+      Execute operations involving invalid inputs,
+      unsatisfied requirements, prohibited transitions,
+      or unsupported conditions to evaluate rejection,
+      error handling, and preservation of required state.
+    examples:
+      - Attempt authentication with invalid evidence.
+      - Attempt renewal using expired access material.
+      - Attempt restoration of an ineligible identity.
+      - Submit conflicting configuration values.
+      - Attempt unsupported lifecycle transitions.
+      - Verify that rejected operations do not produce prohibited side effects.
+    limitations:
+      - Rejection alone does not establish absence of harmful side effects.
+      - Tested invalid conditions do not represent every possible invalid condition.
+      - Expected rejection behavior must be criterion-specific.
+      - Failure responses must be distinguished from environmental failures.
+    non_examples:
+      - Treating an unexpected server error as successful security enforcement.
+      - Verifying rejection without examining relevant resulting state.
+      - Assuming all invalid inputs are covered by one negative test.
+
+  # Security Verification
+
+  - key: security-testing
+    revision: 1
+    title: Security Testing
+    status: draft
+    definition: >
+      Execute authorized and controlled verification
+      activities intended to evaluate whether applicable
+      security properties resist relevant threats,
+      unauthorized behavior, and security boundary violations.
+    examples:
+      - Evaluate authentication bypass resistance.
+      - Verify authorization boundary enforcement.
+      - Evaluate security material replay resistance.
+      - Verify identity and tenant isolation.
+      - Evaluate security-sensitive input handling.
+      - Verify protection against unauthorized lifecycle operations.
+      - Evaluate trust boundary and protocol validation behavior.
+    limitations:
+      - Testing must remain within authorized assessment scope.
+      - Absence of observed vulnerabilities does not establish vulnerability absence.
+      - Automated scanner output requires interpretation and validation.
+      - Security conclusions must identify relevant threat assumptions.
+      - Security testing must not unnecessarily expose sensitive information.
+      - Unverified exploitability claims must remain distinguishable from confirmed findings.
+    non_examples:
+      - Treating a clean vulnerability scanner report as proof of security.
+      - Testing unauthorized production systems.
+      - Reporting a suspected weakness as a confirmed vulnerability without sufficient evidence.
+      - Treating the absence of published vulnerabilities as successful security testing.
+
+  # Lifecycle and Interaction Verification
+
+  - key: lifecycle-analysis
+    revision: 1
+    title: Lifecycle Analysis
+    status: draft
+    definition: >
+      Examine security-relevant operations, state
+      transitions, temporal conditions, and relationships
+      between lifecycle stages to determine whether
+      applicable invariants and security guarantees
+      are preserved throughout the evaluated lifecycle.
+    examples:
+      - Analyze authentication following identity suspension.
+      - Evaluate access validity following credential revocation.
+      - Examine restoration of previously deleted identities.
+      - Analyze predecessor acceptance during security material rotation.
+      - Evaluate authorization following entitlement removal.
+      - Examine security state following backup restoration.
+      - Analyze interactions between identity, authentication, access, and authorization lifecycles.
+    limitations:
+      - Individual operation correctness does not establish lifecycle correctness.
+      - Lifecycle analysis must identify applicable initial and resulting conditions.
+      - Temporal and propagation guarantees must be considered.
+      - A documented lifecycle model does not establish implementation correctness.
+      - Analysis alone must not be represented as executed lifecycle testing.
+      - No particular state machine or persistence architecture is required.
+    non_examples:
+      - Reviewing only identity creation and deletion independently.
+      - Assuming restoration safely preserves previous revocation decisions.
+      - Treating a lifecycle diagram as implementation verification.
+      - Ignoring interactions between dependent security components.
+
+  - key: concurrency-testing
+    revision: 1
+    title: Concurrency Testing
+    status: draft
+    definition: >
+      Execute overlapping or concurrent operations
+      under defined conditions to evaluate preservation
+      of applicable consistency, isolation, atomicity,
+      coordination, and security invariants.
+    examples:
+      - Evaluate concurrent access renewal and revocation.
+      - Evaluate authentication concurrent with identity disablement.
+      - Verify concurrent single-use security material consumption.
+      - Examine simultaneous entitlement modification and access evaluation.
+      - Evaluate concurrent identifier assignment.
+      - Verify overlapping credential replacement operations.
+      - Evaluate concurrent operations across supported execution participants.
+    limitations:
+      - A finite set of executions does not establish correctness for every possible interleaving.
+      - Concurrent execution must be demonstrated rather than assumed.
+      - Relevant synchronization and observation boundaries must be identified.
+      - Mocked storage may not demonstrate actual persistence guarantees.
+      - Single-instance testing does not establish distributed correctness.
+      - Required consistency guarantees are criterion-dependent.
+      - Deterministic coordination and repeated execution may provide complementary evidence.
+    non_examples:
+      - Executing two operations sequentially and labeling them concurrent.
+      - Assuming a database transaction prevents every race condition.
+      - Treating the absence of exceptions as preservation of security invariants.
+      - Treating one successful concurrent execution as proof of universal correctness.
+
+  - key: failure-condition-testing
+    revision: 1
+    title: Failure Condition Testing
+    status: draft
+    definition: >
+      Execute or simulate defined operational failures,
+      dependency disruptions, incomplete operations,
+      and recovery conditions to evaluate preservation
+      of applicable functional and security guarantees.
+    examples:
+      - Evaluate access validation during dependency unavailability.
+      - Examine interrupted security material issuance.
+      - Verify behavior following persistence failures.
+      - Evaluate partially completed lifecycle operations.
+      - Examine recovery following service restart.
+      - Verify security guarantees during supported failover.
+      - Evaluate stale or unavailable security state.
+      - Examine restoration from retained historical state.
+    limitations:
+      - Simulated failures may differ from actual infrastructure failures.
+      - Failure models must identify affected components and assumptions.
+      - Successful recovery does not independently establish security preservation.
+      - Availability and security outcomes must be distinguished.
+      - Failure injection must remain within authorized and controlled environments.
+      - Unsupported failure scenarios must not be treated as universally required.
+    non_examples:
+      - Treating service restart as comprehensive disaster recovery verification.
+      - Assuming an exception handler provides safe rollback.
+      - Verifying service availability without evaluating resulting security state.
+
+  # Protocol and Interoperability Verification
+
+  - key: interoperability-testing
+    revision: 1
+    title: Interoperability Testing
+    status: draft
+    definition: >
+      Execute interactions between independently
+      identifiable products, components, implementations,
+      or protocol participants to evaluate applicable
+      compatibility, interaction correctness, and
+      cross-boundary security requirements.
+    examples:
+      - Evaluate federation with an independent implementation.
+      - Verify security material acceptance across supported participants.
+      - Examine delegated authorization interactions.
+      - Verify supported identity provisioning exchanges.
+      - Evaluate security signal transmission and processing.
+      - Test protocol interactions across supported implementation variants.
+    limitations:
+      - Interoperability with one implementation does not establish universal interoperability.
+      - Successful interaction does not independently establish standards conformance.
+      - Product-specific integrations must be distinguished from independent interoperability.
+      - Evaluated protocol versions, roles, profiles, and extensions must be identified.
+      - Security properties require appropriate verification beyond successful message exchange.
+    non_examples:
+      - Treating interaction between two product-owned components as independent interoperability.
+      - Assuming JWT acceptance establishes OpenID Connect conformance.
+      - Treating successful protocol negotiation as comprehensive security verification.
+
+  # Performance and Operational Verification
+
+  - key: performance-measurement
+    revision: 1
+    title: Performance Measurement
+    status: draft
+    definition: >
+      Measure product behavior under defined workloads
+      and operating conditions to establish evidence
+      concerning latency, throughput, resource consumption,
+      scalability, or other applicable performance properties.
+    examples:
+      - Measure authentication latency under defined workloads.
+      - Measure security material validation throughput.
+      - Evaluate resource consumption during access renewal.
+      - Measure authorization evaluation performance.
+      - Evaluate scaling behavior across supported deployment configurations.
+      - Measure operational behavior under sustained or burst workloads.
+      - Measure revocation propagation latency.
+    limitations:
+      - Measurements apply to the evaluated environment and workload.
+      - Comparisons require materially equivalent security guarantees.
+      - Hardware, dependencies, configuration, and workload must be recorded.
+      - Averages alone may conceal significant latency variation.
+      - Synthetic workloads may not represent production behavior.
+      - Intentional security-related computational cost must be interpreted in context.
+      - Performance claims must not exceed the demonstrated operational envelope.
+    non_examples:
+      - Comparing password verification implementations with materially different security parameters.
+      - Treating an unexecuted benchmark as performance evidence.
+      - Extrapolating single-instance throughput to distributed deployment capacity.
+      - Reporting performance without relevant workload and environment information.
+
+  # Experience Verification
+
+  - key: accessibility-assessment
+    revision: 1
+    title: Accessibility Assessment
+    status: draft
+    definition: >
+      Evaluate whether applicable product interfaces,
+      interactions, and security workflows can be used
+      by intended participants with relevant accessibility
+      needs under defined accessibility requirements.
+    examples:
+      - Evaluate keyboard-accessible authentication workflows.
+      - Examine assistive technology compatibility.
+      - Evaluate accessible authentication error communication.
+      - Examine alternatives to interaction-specific barriers.
+      - Evaluate accessibility of administrative security workflows.
+      - Inspect applicable authentication-related accessibility requirements.
+    limitations:
+      - Applicable requirements depend on interface and consumer scope.
+      - Automated accessibility checks do not establish complete accessibility.
+      - Accessible presentation does not independently establish secure task completion.
+      - Accessibility assessment does not require a graphical interface where none is applicable.
+      - Standards conformance claims require applicable version-specific verification.
+    non_examples:
+      - Treating the presence of accessibility attributes as complete accessibility.
+      - Evaluating only visual appearance.
+      - Penalizing a programmatic product solely for lacking a graphical interface.
+
+  - key: workflow-assessment
+    revision: 1
+    title: Workflow Assessment
+    status: draft
+    definition: >
+      Evaluate how intended consumers complete
+      applicable product tasks, including integration,
+      configuration, administration, operation, and
+      security-sensitive interactions, under defined
+      consumer and operating conditions.
+    examples:
+      - Complete a representative product integration.
+      - Configure a supported production deployment.
+      - Implement an applicable authentication workflow.
+      - Perform identity administration tasks.
+      - Investigate and resolve configuration errors.
+      - Execute supported recovery and maintenance workflows.
+      - Evaluate the discoverability of secure integration guidance.
+      - Examine whether common mistakes are prevented or clearly communicated.
+    limitations:
+      - Reviewer familiarity must not be treated as product quality.
+      - Fewer steps or less code do not independently establish better experience.
+      - Necessary security requirements must not be penalized merely for adding complexity.
+      - Evaluated consumer roles and prerequisites must be identified.
+      - A successful expert workflow may not establish suitability for other intended consumers.
+      - Documentation-only workflow review must be distinguished from actual task execution.
+    non_examples:
+      - Ranking integration quality solely by lines of code.
+      - Assuming graphical interfaces are superior to programmatic interfaces.
+      - Treating reviewer preference as objective experience evidence.
+      - Rewarding insecure shortcuts because they reduce setup time.
+
+  # Independent and Formal Verification
+
+  - key: independent-assurance-review
+    revision: 1
+    title: Independent Assurance Review
+    status: draft
+    definition: >
+      Examine relevant assessment results, assurance
+      artifacts, or independently established verification
+      evidence to determine whether they support
+      applicable criterion requirements within their
+      demonstrated scope and limitations.
+    examples:
+      - Examine an independent security assessment.
+      - Review applicable certification evidence.
+      - Evaluate independently reproduced security findings.
+      - Examine third-party protocol conformance results.
+      - Review independent operational assurance evidence.
+      - Evaluate independently established implementation analysis.
+    limitations:
+      - Independence must be established rather than assumed.
+      - Assurance scope, product version, methodology, and date must be identified.
+      - Certification does not establish properties outside its certified scope.
+      - Historical assessments may not represent current implementation behavior.
+      - Reviewer reputation alone does not establish evidence sufficiency.
+      - Repeated passes by the same reviewer do not establish independence.
+      - Multiple AI-generated conclusions do not inherently establish independent assurance.
+    non_examples:
+      - Treating a product's self-declared compliance as independent assurance.
+      - Treating a certification logo as sufficient verification evidence.
+      - Treating repeated AI reviews of the same evidence as independent assessments.
+      - Applying an assessment of one component to the entire product.
+
+  - key: formal-analysis
+    revision: 1
+    title: Formal Analysis
+    status: draft
+    definition: >
+      Apply explicit mathematical, logical, or
+      formally defined analytical methods to evaluate
+      applicable security properties, correctness
+      conditions, invariants, or protocol behavior
+      under stated models and assumptions.
+    examples:
+      - Evaluate a formally specified authentication protocol.
+      - Verify security invariants through model checking.
+      - Examine formally established authorization properties.
+      - Analyze state transition correctness using formal specifications.
+      - Evaluate cryptographic protocol properties under explicit assumptions.
+      - Examine formally demonstrated concurrency guarantees.
+    limitations:
+      - Conclusions are limited to the evaluated model and assumptions.
+      - Model correctness does not independently establish implementation correctness.
+      - Abstraction may omit relevant operational or implementation behavior.
+      - Formal verification artifacts require appropriate interpretation.
+      - A claimed proof must not be represented as independently verified without examination.
+      - Formal methods are not universally required for every criterion.
+    non_examples:
+      - Treating an architecture diagram as a formal proof.
+      - Treating ordinary source code inspection as formal verification.
+      - Assuming a formally analyzed protocol guarantees a secure implementation.
+      - Claiming mathematical correctness without an explicit model or supporting analysis.

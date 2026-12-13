@@ -1,0 +1,2351 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: MEC
+
+description: >
+  Implementation mechanisms, architectural approaches,
+  protocols, algorithms, and technical methods relevant
+  to authentication and identity product assessments.
+  Mechanism presence does not independently establish
+  capability satisfaction, security, quality, or conformance.
+
+entries:
+
+  # Identity Representation and Management
+
+  - key: persistent-identity-record
+    revision: 1
+    title: Persistent Identity Record
+    status: draft
+    definition: >
+      Representation of identity information through
+      persistently maintained records.
+
+  - key: external-identity-reference
+    revision: 1
+    title: External Identity Reference
+    status: draft
+    definition: >
+      Representation of an identity through a reference
+      to an external identity system.
+
+  - key: globally-unique-identifier
+    revision: 1
+    title: Globally Unique Identifier
+    status: draft
+    definition: >
+      Identifier generated or allocated within a scheme
+      intended to provide global uniqueness.
+    limitations:
+      - Uniqueness does not independently establish unpredictability.
+      - Identifier possession does not establish authority.
+
+  - key: scoped-identifier
+    revision: 1
+    title: Scoped Identifier
+    status: draft
+    definition: >
+      Identifier whose uniqueness or interpretation
+      is limited to a defined scope.
+
+  - key: pairwise-identifier
+    revision: 1
+    title: Pairwise Identifier
+    status: draft
+    definition: >
+      Identifier derived or allocated separately for
+      different relying parties or relationship scopes.
+
+  - key: identifier-normalization
+    revision: 1
+    title: Identifier Normalization
+    status: draft
+    definition: >
+      Transformation of identifier values into a
+      defined comparison or storage representation.
+
+  - key: soft-delete
+    revision: 1
+    title: Soft Delete
+    status: draft
+    definition: >
+      Logical deletion that retains underlying information
+      while restricting its treatment as active data.
+    limitations:
+      - Does not establish physical data erasure.
+      - Does not independently establish access revocation.
+
+  - key: physical-deletion
+    revision: 1
+    title: Physical Deletion
+    status: draft
+    definition: >
+      Removal of stored records from an applicable
+      storage representation.
+    limitations:
+      - Does not independently establish removal from backups or replicas.
+
+  - key: tombstone-record
+    revision: 1
+    title: Tombstone Record
+    status: draft
+    definition: >
+      Retained marker representing a deletion or
+      invalidation event.
+
+  - key: identity-directory
+    revision: 1
+    title: Identity Directory
+    status: draft
+    definition: >
+      Structured repository used to maintain and
+      retrieve identity information.
+
+  - key: ldap
+    revision: 1
+    title: Lightweight Directory Access Protocol
+    status: draft
+    definition: >
+      Protocol for accessing and managing
+      directory information.
+
+  - key: scim
+    revision: 1
+    title: System for Cross-domain Identity Management
+    status: draft
+    definition: >
+      Standardized schemas and protocol mechanisms
+      for cross-system identity provisioning.
+
+  - key: just-in-time-provisioning
+    revision: 1
+    title: Just-in-Time Provisioning
+    status: draft
+    definition: >
+      Establishment or update of identity records
+      in response to an applicable runtime interaction.
+
+  - key: event-driven-provisioning
+    revision: 1
+    title: Event-Driven Provisioning
+    status: draft
+    definition: >
+      Identity provisioning initiated through
+      relevant events or notifications.
+
+  - key: document-based-identity-proofing
+    revision: 1
+    title: Document-Based Identity Proofing
+    status: draft
+    definition: >
+      Identity proofing using documentary
+      identity evidence.
+
+  - key: authoritative-source-verification
+    revision: 1
+    title: Authoritative Source Verification
+    status: draft
+    definition: >
+      Verification of identity information against
+      an applicable authoritative source.
+
+  # Authentication Methods
+
+  - key: password
+    revision: 1
+    title: Password
+    status: draft
+    definition: >
+      Memorized secret presented or used as part
+      of an authentication process.
+
+  - key: personal-identification-number
+    revision: 1
+    title: Personal Identification Number
+    status: draft
+    definition: >
+      Numeric or similarly constrained secret used
+      for authentication or authenticator activation.
+    limitations:
+      - Factor classification depends on its actual use.
+
+  - key: hotp
+    revision: 1
+    title: HMAC-Based One-Time Password
+    status: draft
+    definition: >
+      One-time password mechanism based on
+      a shared secret and counter.
+
+  - key: totp
+    revision: 1
+    title: Time-Based One-Time Password
+    status: draft
+    definition: >
+      One-time password mechanism based on
+      a shared secret and time-derived counter.
+
+  - key: email-one-time-code
+    revision: 1
+    title: Email One-Time Code
+    status: draft
+    definition: >
+      Delivery of limited-use authentication
+      or verification codes through email.
+
+  - key: sms-one-time-code
+    revision: 1
+    title: SMS One-Time Code
+    status: draft
+    definition: >
+      Delivery of limited-use authentication
+      or verification codes through SMS.
+
+  - key: magic-link
+    revision: 1
+    title: Magic Link
+    status: draft
+    definition: >
+      Link containing or referencing material used
+      to complete an authentication interaction.
+    limitations:
+      - Does not independently establish phishing resistance.
+      - Security depends on delivery and redemption behavior.
+
+  - key: push-authentication
+    revision: 1
+    title: Push Authentication
+    status: draft
+    definition: >
+      Authentication interaction involving a
+      notification delivered to an associated authenticator.
+
+  - key: number-matching
+    revision: 1
+    title: Number Matching
+    status: draft
+    definition: >
+      Authentication interaction requiring correspondence
+      between a presented value and an approval interaction.
+
+  - key: public-key-challenge-response
+    revision: 1
+    title: Public Key Challenge-Response
+    status: draft
+    definition: >
+      Authentication mechanism involving cryptographic
+      proof of control of a corresponding private key.
+
+  - key: webauthn
+    revision: 1
+    title: Web Authentication
+    status: draft
+    definition: >
+      Public-key credential mechanisms exposed through
+      the Web Authentication specification.
+
+  - key: ctap
+    revision: 1
+    title: Client to Authenticator Protocol
+    status: draft
+    definition: >
+      Protocol mechanisms supporting communication
+      between clients and compatible authenticators.
+
+  - key: passkey
+    revision: 1
+    title: Passkey
+    status: draft
+    definition: >
+      FIDO credential used for passwordless
+      public-key authentication.
+    limitations:
+      - Actual assurance depends on authenticator and verification behavior.
+
+  - key: device-bound-credential
+    revision: 1
+    title: Device-Bound Credential
+    status: draft
+    definition: >
+      Credential whose use or private material is
+      restricted to a particular authenticator or device.
+
+  - key: synchronized-credential
+    revision: 1
+    title: Synchronized Credential
+    status: draft
+    definition: >
+      Credential whose use is supported across
+      multiple devices through synchronization or transfer.
+
+  - key: certificate-authentication
+    revision: 1
+    title: Certificate Authentication
+    status: draft
+    definition: >
+      Authentication based on certificate-associated
+      identity information and required cryptographic proof.
+
+  - key: biometric-verification
+    revision: 1
+    title: Biometric Verification
+    status: draft
+    definition: >
+      Verification involving comparison of
+      biometric characteristics.
+    limitations:
+      - Does not independently establish remote authentication assurance.
+
+  - key: local-user-verification
+    revision: 1
+    title: Local User Verification
+    status: draft
+    definition: >
+      Verification performed locally by an authenticator
+      or trusted client component.
+
+  - key: authenticator-attestation
+    revision: 1
+    title: Authenticator Attestation
+    status: draft
+    definition: >
+      Evidence concerning authenticator origin,
+      characteristics, or security properties.
+    limitations:
+      - Attestation does not independently establish trustworthy runtime behavior.
+
+  - key: shared-secret-authentication
+    revision: 1
+    title: Shared Secret Authentication
+    status: draft
+    definition: >
+      Authentication involving evidence derived from
+      a secret shared between relevant participants.
+
+  - key: api-key
+    revision: 1
+    title: API Key
+    status: draft
+    definition: >
+      Security material issued or configured for
+      programmatic identification or access.
+    limitations:
+      - Does not independently establish human identity.
+      - Does not independently establish sender binding.
+
+  - key: signed-client-assertion
+    revision: 1
+    title: Signed Client Assertion
+    status: draft
+    definition: >
+      Cryptographically signed assertion used as
+      evidence in client authentication.
+
+  - key: password-authenticated-key-exchange
+    revision: 1
+    title: Password-Authenticated Key Exchange
+    status: draft
+    definition: >
+      Cryptographic protocol family establishing
+      authenticated key agreement using password-related evidence.
+
+  - key: opaque-pake
+    revision: 1
+    title: OPAQUE
+    status: draft
+    definition: >
+      Augmented password-authenticated key exchange
+      protocol known as OPAQUE.
+    limitations:
+      - Distinct from opaque access tokens.
+
+  # Authentication Flow and Protection
+
+  - key: authentication-challenge
+    revision: 1
+    title: Authentication Challenge
+    status: draft
+    definition: >
+      Challenge material or interaction requiring
+      a corresponding authentication response.
+
+  - key: authentication-transaction-state
+    revision: 1
+    title: Authentication Transaction State
+    status: draft
+    definition: >
+      State maintained to associate and coordinate
+      steps of an authentication interaction.
+
+  - key: authentication-flow-identifier
+    revision: 1
+    title: Authentication Flow Identifier
+    status: draft
+    definition: >
+      Identifier used to correlate operations
+      belonging to an authentication interaction.
+
+  - key: recovery-code
+    revision: 1
+    title: Recovery Code
+    status: draft
+    definition: >
+      Pre-established or issued secret material
+      intended for authentication recovery.
+
+  - key: password-reset-token
+    revision: 1
+    title: Password Reset Token
+    status: draft
+    definition: >
+      Security material used to authorize or
+      continue a password reset interaction.
+
+  - key: recovery-link
+    revision: 1
+    title: Recovery Link
+    status: draft
+    definition: >
+      Link containing or referencing material used
+      to continue an authentication recovery interaction.
+
+  - key: security-question
+    revision: 1
+    title: Security Question
+    status: draft
+    definition: >
+      Authentication or recovery interaction based
+      on answers to predetermined questions.
+    limitations:
+      - Mechanism registration does not imply security suitability.
+
+  - key: rate-limiting
+    revision: 1
+    title: Rate Limiting
+    status: draft
+    definition: >
+      Restriction of operation frequency within
+      defined counting or time boundaries.
+
+  - key: fixed-window-rate-limiting
+    revision: 1
+    title: Fixed Window Rate Limiting
+    status: draft
+    definition: >
+      Rate limiting using discrete counting windows.
+
+  - key: sliding-window-rate-limiting
+    revision: 1
+    title: Sliding Window Rate Limiting
+    status: draft
+    definition: >
+      Rate limiting using a moving observation window.
+
+  - key: token-bucket
+    revision: 1
+    title: Token Bucket
+    status: draft
+    definition: >
+      Rate control mechanism based on replenishable
+      operation allowances.
+
+  - key: progressive-delay
+    revision: 1
+    title: Progressive Delay
+    status: draft
+    definition: >
+      Increasing delay applied according to
+      repeated operations or protective conditions.
+
+  - key: exponential-backoff
+    revision: 1
+    title: Exponential Backoff
+    status: draft
+    definition: >
+      Retry delay mechanism using exponentially
+      increasing waiting intervals.
+
+  - key: account-lockout
+    revision: 1
+    title: Account Lockout
+    status: draft
+    definition: >
+      Restriction of authentication attempts
+      associated with an identity or account.
+
+  - key: captcha
+    revision: 1
+    title: CAPTCHA
+    status: draft
+    definition: >
+      Challenge mechanism intended to distinguish
+      certain automated interactions from human interactions.
+    limitations:
+      - Does not independently establish effective abuse prevention.
+
+  - key: compromised-password-screening
+    revision: 1
+    title: Compromised Password Screening
+    status: draft
+    definition: >
+      Comparison of password-related information against
+      known compromised or prohibited password information.
+
+  - key: device-fingerprinting
+    revision: 1
+    title: Device Fingerprinting
+    status: draft
+    definition: >
+      Derivation of device-related characteristics
+      for recognition or contextual evaluation.
+    limitations:
+      - Does not independently establish cryptographic device identity.
+
+  - key: behavioral-risk-analysis
+    revision: 1
+    title: Behavioral Risk Analysis
+    status: draft
+    definition: >
+      Evaluation of observed behavior to derive
+      security-relevant risk information.
+
+  - key: risk-scoring
+    revision: 1
+    title: Risk Scoring
+    status: draft
+    definition: >
+      Representation of evaluated risk through
+      numerical or ordinal values.
+
+  # Security Material Formats and Representations
+
+  - key: opaque-token
+    revision: 1
+    title: Opaque Token
+    status: draft
+    definition: >
+      Token whose relevant contents are not directly
+      interpretable by the applicable consumer.
+    limitations:
+      - Does not independently establish server-side state.
+      - Does not independently establish cryptographic strength.
+
+  - key: reference-token
+    revision: 1
+    title: Reference Token
+    status: draft
+    definition: >
+      Token referencing security-relevant information
+      maintained outside the token itself.
+
+  - key: self-contained-token
+    revision: 1
+    title: Self-Contained Token
+    status: draft
+    definition: >
+      Token containing information sufficient for
+      defined processing without retrieving all represented data.
+    limitations:
+      - Does not independently establish stateless validation.
+
+  - key: jwt
+    revision: 1
+    title: JSON Web Token
+    status: draft
+    definition: >
+      Token format representing claims through
+      the JSON Web Token specification.
+    limitations:
+      - JWT usage does not independently establish signature validation.
+      - JWT usage does not independently establish stateless operation.
+      - JWT usage does not establish OpenID Connect conformance.
+
+  - key: cwt
+    revision: 1
+    title: CBOR Web Token
+    status: draft
+    definition: >
+      Token format representing claims through
+      the CBOR Web Token specification.
+
+  - key: jws
+    revision: 1
+    title: JSON Web Signature
+    status: draft
+    definition: >
+      Representation of digitally signed or
+      message-authenticated content using JWS.
+
+  - key: jwe
+    revision: 1
+    title: JSON Web Encryption
+    status: draft
+    definition: >
+      Representation of encrypted content using
+      JSON Web Encryption.
+
+  - key: cose
+    revision: 1
+    title: CBOR Object Signing and Encryption
+    status: draft
+    definition: >
+      CBOR-based cryptographic message
+      protection structures.
+
+  - key: session-identifier
+    revision: 1
+    title: Session Identifier
+    status: draft
+    definition: >
+      Identifier used to associate operations
+      with an established session context.
+
+  - key: access-token
+    revision: 1
+    title: Access Token
+    status: draft
+    definition: >
+      Security material representing authority
+      to access applicable protected resources.
+
+  - key: refresh-token
+    revision: 1
+    title: Refresh Token
+    status: draft
+    definition: >
+      Security material used to obtain replacement
+      or renewed access material.
+
+  - key: bearer-token
+    revision: 1
+    title: Bearer Token
+    status: draft
+    definition: >
+      Token usable by a holder without requiring
+      additional proof of possession of a bound key.
+
+  - key: proof-of-possession-token
+    revision: 1
+    title: Proof-of-Possession Token
+    status: draft
+    definition: >
+      Token whose accepted use requires applicable
+      proof of possession of associated key material.
+
+  - key: signed-assertion
+    revision: 1
+    title: Signed Assertion
+    status: draft
+    definition: >
+      Assertion protected through a digital signature
+      or applicable message authentication mechanism.
+
+  # Security Material Transport and Storage
+
+  - key: http-cookie
+    revision: 1
+    title: HTTP Cookie
+    status: draft
+    definition: >
+      HTTP state management mechanism through which
+      clients store and transmit cookie values.
+
+  - key: http-authorization-header
+    revision: 1
+    title: HTTP Authorization Header
+    status: draft
+    definition: >
+      HTTP request header used to convey
+      authentication or authorization credentials.
+
+  - key: custom-http-header
+    revision: 1
+    title: Custom HTTP Header
+    status: draft
+    definition: >
+      Application-defined HTTP header used to
+      convey security-relevant information.
+
+  - key: url-query-parameter
+    revision: 1
+    title: URL Query Parameter
+    status: draft
+    definition: >
+      Transmission of information through
+      the query component of a URL.
+    limitations:
+      - Registration does not imply suitability for sensitive material.
+
+  - key: http-request-body
+    revision: 1
+    title: HTTP Request Body
+    status: draft
+    definition: >
+      Transmission of security-relevant information
+      within an HTTP request body.
+
+  - key: browser-local-storage
+    revision: 1
+    title: Browser Local Storage
+    status: draft
+    definition: >
+      Origin-associated browser storage retaining
+      data beyond individual browsing sessions.
+
+  - key: browser-session-storage
+    revision: 1
+    title: Browser Session Storage
+    status: draft
+    definition: >
+      Browser storage associated with an applicable
+      origin and browsing context.
+
+  - key: browser-memory-storage
+    revision: 1
+    title: Browser Memory Storage
+    status: draft
+    definition: >
+      Retention of information in browser-side
+      runtime memory.
+
+  - key: operating-system-secure-storage
+    revision: 1
+    title: Operating System Secure Storage
+    status: draft
+    definition: >
+      Storage using operating-system facilities
+      intended to protect sensitive material.
+    limitations:
+      - Actual protection depends on platform guarantees and usage.
+
+  - key: server-side-security-material-storage
+    revision: 1
+    title: Server-Side Security Material Storage
+    status: draft
+    definition: >
+      Retention of security material within
+      a server-side storage boundary.
+
+  # Session and Access Management
+
+  - key: server-maintained-session
+    revision: 1
+    title: Server-Maintained Session
+    status: draft
+    definition: >
+      Session context maintained through
+      server-side state.
+
+  - key: stateful-validation
+    revision: 1
+    title: Stateful Validation
+    status: draft
+    definition: >
+      Validation requiring access to security-relevant
+      state beyond the presented material and static trust configuration.
+
+  - key: stateless-validation
+    revision: 1
+    title: Stateless Validation
+    status: draft
+    definition: >
+      Validation performed without retrieving
+      per-access or per-session runtime state.
+    limitations:
+      - Does not imply that the entire product is stateless.
+      - Does not independently establish revocation behavior.
+
+  - key: selective-stateful-validation
+    revision: 1
+    title: Selective Stateful Validation
+    status: draft
+    definition: >
+      Validation approach applying additional
+      runtime state verification under defined conditions.
+
+  - key: local-validation
+    revision: 1
+    title: Local Validation
+    status: draft
+    definition: >
+      Validation performed within the evaluating
+      component without a remote validation request.
+
+  - key: remote-validation
+    revision: 1
+    title: Remote Validation
+    status: draft
+    definition: >
+      Validation involving a request to an
+      external or separately deployed component.
+
+  - key: token-introspection
+    revision: 1
+    title: Token Introspection
+    status: draft
+    definition: >
+      Retrieval of token status or associated
+      security information from an applicable authority.
+
+  - key: absolute-expiration
+    revision: 1
+    title: Absolute Expiration
+    status: draft
+    definition: >
+      Expiration based on a defined maximum
+      validity boundary.
+
+  - key: sliding-expiration
+    revision: 1
+    title: Sliding Expiration
+    status: draft
+    definition: >
+      Adjustment of an expiration boundary
+      according to qualifying activity.
+
+  - key: inactivity-timeout
+    revision: 1
+    title: Inactivity Timeout
+    status: draft
+    definition: >
+      Expiration or restriction triggered by
+      a defined period without qualifying activity.
+
+  - key: token-rotation
+    revision: 1
+    title: Token Rotation
+    status: draft
+    definition: >
+      Replacement of previously issued token material
+      with newly issued material under defined lifecycle rules.
+    limitations:
+      - Replacement alone does not establish replay detection.
+
+  - key: refresh-token-rotation
+    revision: 1
+    title: Refresh Token Rotation
+    status: draft
+    definition: >
+      Replacement of refresh token material
+      during an applicable renewal operation.
+
+  - key: token-family
+    revision: 1
+    title: Token Family
+    status: draft
+    definition: >
+      Association of related tokens through
+      a common issuance or renewal relationship.
+
+  - key: session-lineage
+    revision: 1
+    title: Session Lineage
+    status: draft
+    definition: >
+      Representation of relationships between
+      session instances and lifecycle transitions.
+    limitations:
+      - Does not require a particular lineage hierarchy.
+      - Does not independently establish revocation correctness.
+
+  - key: revocation-list
+    revision: 1
+    title: Revocation List
+    status: draft
+    definition: >
+      Maintained information identifying
+      invalidated security material or access instances.
+
+  - key: security-state-version
+    revision: 1
+    title: Security State Version
+    status: draft
+    definition: >
+      Version value used to distinguish
+      security-relevant state revisions.
+
+  - key: security-stamp
+    revision: 1
+    title: Security Stamp
+    status: draft
+    definition: >
+      Security-relevant marker used to detect
+      changes affecting previously established access.
+
+  - key: device-identifier
+    revision: 1
+    title: Device Identifier
+    status: draft
+    definition: >
+      Value used to identify or correlate
+      a device context.
+    limitations:
+      - Does not independently establish device authenticity.
+      - Does not independently establish proof of possession.
+
+  - key: cryptographic-device-binding
+    revision: 1
+    title: Cryptographic Device Binding
+    status: draft
+    definition: >
+      Association of security material or access
+      with device-associated cryptographic key material.
+
+  - key: reactive-renewal
+    revision: 1
+    title: Reactive Renewal
+    status: draft
+    definition: >
+      Access renewal initiated in response to
+      an applicable access failure or renewal indication.
+
+  - key: proactive-renewal
+    revision: 1
+    title: Proactive Renewal
+    status: draft
+    definition: >
+      Access renewal initiated before an expected
+      access expiration or continuity failure.
+
+  - key: scheduled-renewal
+    revision: 1
+    title: Scheduled Renewal
+    status: draft
+    definition: >
+      Access renewal initiated through
+      scheduled or timer-based execution.
+
+  # Request and Transaction Protection
+
+  - key: nonce
+    revision: 1
+    title: Nonce
+    status: draft
+    definition: >
+      Value intended to distinguish a particular
+      cryptographic or protocol interaction.
+
+  - key: timestamp-validation
+    revision: 1
+    title: Timestamp Validation
+    status: draft
+    definition: >
+      Evaluation of temporal information against
+      applicable validity conditions.
+
+  - key: replay-cache
+    revision: 1
+    title: Replay Cache
+    status: draft
+    definition: >
+      Maintained information used to detect
+      previously observed security-relevant material.
+
+  - key: single-use-material
+    revision: 1
+    title: Single-Use Material
+    status: draft
+    definition: >
+      Security material intended to be accepted
+      no more than once within its defined scope.
+
+  - key: csrf-token
+    revision: 1
+    title: CSRF Token
+    status: draft
+    definition: >
+      Request-associated material used to
+      distinguish authorized request interactions.
+
+  - key: origin-validation
+    revision: 1
+    title: Origin Validation
+    status: draft
+    definition: >
+      Evaluation of origin information against
+      applicable trust or request policies.
+
+  - key: referer-validation
+    revision: 1
+    title: Referer Validation
+    status: draft
+    definition: >
+      Evaluation of HTTP Referer information
+      against applicable request policies.
+
+  - key: same-site-cookie-policy
+    revision: 1
+    title: SameSite Cookie Policy
+    status: draft
+    definition: >
+      Cookie behavior controlling transmission
+      in applicable cross-site contexts.
+
+  - key: secure-cookie-attribute
+    revision: 1
+    title: Secure Cookie Attribute
+    status: draft
+    definition: >
+      Cookie attribute restricting transmission
+      according to secure transport requirements.
+
+  - key: http-only-cookie-attribute
+    revision: 1
+    title: HttpOnly Cookie Attribute
+    status: draft
+    definition: >
+      Cookie attribute restricting access through
+      applicable non-HTTP browser interfaces.
+
+  - key: cors
+    revision: 1
+    title: Cross-Origin Resource Sharing
+    status: draft
+    definition: >
+      Browser-related mechanism governing permitted
+      cross-origin access to responses.
+    limitations:
+      - Does not independently establish authorization.
+      - Does not independently establish CSRF protection.
+
+  - key: redirect-target-validation
+    revision: 1
+    title: Redirect Target Validation
+    status: draft
+    definition: >
+      Evaluation of redirect destinations against
+      applicable destination restrictions.
+
+  - key: request-signature
+    revision: 1
+    title: Request Signature
+    status: draft
+    definition: >
+      Cryptographic protection associating a request
+      or selected request properties with signing material.
+
+  - key: dpop
+    revision: 1
+    title: Demonstrating Proof of Possession
+    status: draft
+    definition: >
+      Application-layer proof-of-possession mechanism
+      defined for applicable OAuth interactions.
+
+  - key: mutual-tls
+    revision: 1
+    title: Mutual TLS
+    status: draft
+    definition: >
+      TLS communication involving certificate-based
+      authentication of both participating endpoints.
+
+  # Authorization Mechanisms
+
+  - key: rbac
+    revision: 1
+    title: Role-Based Access Control
+    status: draft
+    definition: >
+      Access control approach associating
+      authority with roles.
+
+  - key: abac
+    revision: 1
+    title: Attribute-Based Access Control
+    status: draft
+    definition: >
+      Access control approach evaluating
+      applicable subject, resource, action, or environment attributes.
+
+  - key: rebac
+    revision: 1
+    title: Relationship-Based Access Control
+    status: draft
+    definition: >
+      Access control approach evaluating
+      relationships between relevant entities.
+
+  - key: discretionary-access-control
+    revision: 1
+    title: Discretionary Access Control
+    status: draft
+    definition: >
+      Access control approach allowing authorized
+      parties to exercise defined discretion over access.
+
+  - key: mandatory-access-control
+    revision: 1
+    title: Mandatory Access Control
+    status: draft
+    definition: >
+      Access control approach enforcing centrally
+      governed restrictions outside ordinary subject discretion.
+
+  - key: access-control-list
+    revision: 1
+    title: Access Control List
+    status: draft
+    definition: >
+      Representation associating protected entities
+      with applicable access entries.
+
+  - key: capability-based-access-control
+    revision: 1
+    title: Capability-Based Access Control
+    status: draft
+    definition: >
+      Access control approach using protected
+      references or material conveying specific authority.
+    limitations:
+      - Distinct from ARS evaluation capability terminology.
+
+  - key: scope-based-authorization
+    revision: 1
+    title: Scope-Based Authorization
+    status: draft
+    definition: >
+      Authorization approach evaluating
+      represented scopes of authority.
+
+  - key: claim-based-authorization
+    revision: 1
+    title: Claim-Based Authorization
+    status: draft
+    definition: >
+      Authorization approach evaluating
+      applicable claims.
+
+  - key: policy-expression
+    revision: 1
+    title: Policy Expression
+    status: draft
+    definition: >
+      Structured representation of conditions
+      governing authorization decisions.
+
+  - key: policy-decision-point
+    revision: 1
+    title: Policy Decision Point
+    status: draft
+    definition: >
+      Logical function responsible for
+      evaluating authorization decisions.
+    limitations:
+      - Does not require a separately deployed service.
+
+  - key: policy-enforcement-point
+    revision: 1
+    title: Policy Enforcement Point
+    status: draft
+    definition: >
+      Logical function responsible for
+      enforcing applicable authorization decisions.
+
+  - key: policy-information-point
+    revision: 1
+    title: Policy Information Point
+    status: draft
+    definition: >
+      Logical function supplying information
+      relevant to authorization evaluation.
+
+  - key: policy-administration-point
+    revision: 1
+    title: Policy Administration Point
+    status: draft
+    definition: >
+      Logical function supporting administration
+      of authorization policies.
+
+  - key: default-deny
+    revision: 1
+    title: Default Deny
+    status: draft
+    definition: >
+      Authorization behavior denying access
+      in the absence of applicable permission.
+
+  - key: deny-overrides
+    revision: 1
+    title: Deny Overrides
+    status: draft
+    definition: >
+      Policy combination behavior in which
+      applicable denial takes precedence under defined rules.
+
+  - key: permit-overrides
+    revision: 1
+    title: Permit Overrides
+    status: draft
+    definition: >
+      Policy combination behavior in which
+      applicable permission takes precedence under defined rules.
+    limitations:
+      - Suitability depends on the governing policy semantics.
+
+  - key: just-in-time-privilege
+    revision: 1
+    title: Just-in-Time Privilege
+    status: draft
+    definition: >
+      Establishment of elevated authority
+      when required for a defined purpose or interval.
+
+  - key: authorization-decision-cache
+    revision: 1
+    title: Authorization Decision Cache
+    status: draft
+    definition: >
+      Retention of authorization decisions
+      for subsequent reuse.
+
+  # Protocols and Federation
+
+  - key: oauth-2
+    revision: 1
+    title: OAuth 2.0
+    status: draft
+    definition: >
+      Authorization framework for obtaining
+      limited access to protected resources.
+    limitations:
+      - Does not independently define end-user authentication.
+
+  - key: authorization-code-flow
+    revision: 1
+    title: Authorization Code Flow
+    status: draft
+    definition: >
+      Authorization interaction using an intermediate
+      authorization code exchanged for security material.
+
+  - key: client-credentials-grant
+    revision: 1
+    title: Client Credentials Grant
+    status: draft
+    definition: >
+      OAuth grant mechanism involving client
+      authentication for applicable access authority.
+
+  - key: device-authorization-grant
+    revision: 1
+    title: Device Authorization Grant
+    status: draft
+    definition: >
+      OAuth authorization mechanism supporting
+      applicable input-constrained client interactions.
+
+  - key: pkce
+    revision: 1
+    title: Proof Key for Code Exchange
+    status: draft
+    definition: >
+      Mechanism binding authorization code redemption
+      to a corresponding verifier established during initiation.
+
+  - key: oauth-state-parameter
+    revision: 1
+    title: OAuth State Parameter
+    status: draft
+    definition: >
+      Parameter used to maintain or correlate
+      state across applicable OAuth interactions.
+
+  - key: pushed-authorization-request
+    revision: 1
+    title: Pushed Authorization Request
+    status: draft
+    definition: >
+      OAuth mechanism for submitting authorization
+      request information directly to an authorization server.
+
+  - key: jwt-secured-authorization-request
+    revision: 1
+    title: JWT-Secured Authorization Request
+    status: draft
+    definition: >
+      OAuth mechanism representing authorization
+      request information through protected JWT request objects.
+
+  - key: rich-authorization-request
+    revision: 1
+    title: Rich Authorization Request
+    status: draft
+    definition: >
+      OAuth mechanism representing detailed
+      authorization requirements through structured information.
+
+  - key: resource-indicator
+    revision: 1
+    title: Resource Indicator
+    status: draft
+    definition: >
+      Protocol parameter identifying an intended
+      protected resource or resource location.
+
+  - key: openid-connect
+    revision: 1
+    title: OpenID Connect
+    status: draft
+    definition: >
+      Identity layer defined over OAuth 2.0
+      for applicable authentication and identity interactions.
+
+  - key: id-token
+    revision: 1
+    title: ID Token
+    status: draft
+    definition: >
+      OpenID Connect security token representing
+      claims concerning an authentication event and subject.
+
+  - key: openid-connect-discovery
+    revision: 1
+    title: OpenID Connect Discovery
+    status: draft
+    definition: >
+      Mechanism for discovering OpenID Connect
+      provider configuration and related information.
+
+  - key: dynamic-client-registration
+    revision: 1
+    title: Dynamic Client Registration
+    status: draft
+    definition: >
+      Protocol mechanism for establishing
+      client registrations through defined interfaces.
+
+  - key: saml
+    revision: 1
+    title: Security Assertion Markup Language
+    status: draft
+    definition: >
+      Framework for exchanging applicable
+      authentication, attribute, and authorization assertions.
+
+  - key: saml-assertion
+    revision: 1
+    title: SAML Assertion
+    status: draft
+    definition: >
+      Structured assertion represented using
+      Security Assertion Markup Language.
+
+  - key: kerberos
+    revision: 1
+    title: Kerberos
+    status: draft
+    definition: >
+      Network authentication protocol using
+      trusted authority and ticket-based mechanisms.
+
+  - key: ws-federation
+    revision: 1
+    title: WS-Federation
+    status: draft
+    definition: >
+      Federation mechanisms supporting
+      security token and trust interactions.
+
+  - key: ciba
+    revision: 1
+    title: Client Initiated Backchannel Authentication
+    status: draft
+    definition: >
+      OpenID Connect mechanism supporting
+      authentication initiated through a backchannel interaction.
+
+  - key: front-channel-logout
+    revision: 1
+    title: Front-Channel Logout
+    status: draft
+    definition: >
+      Logout coordination through
+      user-agent-mediated interactions.
+
+  - key: back-channel-logout
+    revision: 1
+    title: Back-Channel Logout
+    status: draft
+    definition: >
+      Logout coordination through
+      direct participant-to-participant communication.
+
+  - key: relying-party-initiated-logout
+    revision: 1
+    title: Relying Party Initiated Logout
+    status: draft
+    definition: >
+      Logout interaction initiated by
+      an applicable relying party.
+
+  - key: oauth-token-exchange
+    revision: 1
+    title: OAuth Token Exchange
+    status: draft
+    definition: >
+      Standardized OAuth mechanism for exchanging
+      security tokens under defined conditions.
+
+  - key: security-event-token
+    revision: 1
+    title: Security Event Token
+    status: draft
+    definition: >
+      Token representation conveying
+      security event information.
+
+  - key: shared-signals-framework
+    revision: 1
+    title: Shared Signals Framework
+    status: draft
+    definition: >
+      Framework for exchanging security-relevant
+      signals between participating systems.
+
+  - key: caep
+    revision: 1
+    title: Continuous Access Evaluation Protocol
+    status: draft
+    definition: >
+      Protocol defining security events relevant
+      to continuous access evaluation.
+    limitations:
+      - Signal exchange does not independently establish enforcement.
+
+  - key: risc
+    revision: 1
+    title: Risk Incident Sharing and Coordination
+    status: draft
+    definition: >
+      Specifications supporting exchange of
+      identity-related risk and security incident information.
+
+  - key: webhook
+    revision: 1
+    title: Webhook
+    status: draft
+    definition: >
+      Event notification delivered through
+      an applicable HTTP callback.
+
+  - key: event-polling
+    revision: 1
+    title: Event Polling
+    status: draft
+    definition: >
+      Retrieval of available events through
+      repeated consumer-initiated requests.
+
+  - key: openid-federation
+    revision: 1
+    title: OpenID Federation
+    status: draft
+    definition: >
+      Federation trust mechanisms defined
+      by the OpenID Federation specifications.
+
+  - key: verifiable-credential
+    revision: 1
+    title: Verifiable Credential
+    status: draft
+    definition: >
+      Credential containing claims supported
+      by applicable verification mechanisms.
+
+  - key: decentralized-identifier
+    revision: 1
+    title: Decentralized Identifier
+    status: draft
+    definition: >
+      Identifier represented through an applicable
+      decentralized identifier method.
+
+  - key: openid-for-verifiable-presentations
+    revision: 1
+    title: OpenID for Verifiable Presentations
+    status: draft
+    definition: >
+      Protocol mechanisms supporting
+      presentation of verifiable credentials.
+
+  - key: openid-for-verifiable-credential-issuance
+    revision: 1
+    title: OpenID for Verifiable Credential Issuance
+    status: draft
+    definition: >
+      Protocol mechanisms supporting
+      issuance of verifiable credentials.
+
+  - key: gnap
+    revision: 1
+    title: Grant Negotiation and Authorization Protocol
+    status: draft
+    definition: >
+      Protocol framework for negotiating
+      and managing applicable access authority.
+
+  - key: spiffe
+    revision: 1
+    title: Secure Production Identity Framework for Everyone
+    status: draft
+    definition: >
+      Specifications for establishing and
+      representing workload identities.
+
+  # Cryptographic Mechanisms
+
+  - key: cryptographic-hash
+    revision: 1
+    title: Cryptographic Hash
+    status: draft
+    definition: >
+      Cryptographic transformation producing
+      a digest from input data.
+
+  - key: password-hashing
+    revision: 1
+    title: Password Hashing
+    status: draft
+    definition: >
+      Derivation of password verification material
+      using a password-oriented hashing or derivation mechanism.
+
+  - key: argon2id
+    revision: 1
+    title: Argon2id
+    status: draft
+    definition: >
+      Argon2 password hashing and key derivation
+      variant combining applicable memory access approaches.
+
+  - key: bcrypt
+    revision: 1
+    title: bcrypt
+    status: draft
+    definition: >
+      Password hashing mechanism based on
+      an adaptive computational cost construction.
+
+  - key: scrypt
+    revision: 1
+    title: scrypt
+    status: draft
+    definition: >
+      Password-based key derivation mechanism
+      incorporating memory cost requirements.
+
+  - key: pbkdf2
+    revision: 1
+    title: PBKDF2
+    status: draft
+    definition: >
+      Password-based key derivation mechanism
+      using iterative pseudorandom function evaluation.
+
+  - key: cryptographic-salt
+    revision: 1
+    title: Cryptographic Salt
+    status: draft
+    definition: >
+      Additional value used to diversify
+      applicable cryptographic derivations.
+
+  - key: password-pepper
+    revision: 1
+    title: Password Pepper
+    status: draft
+    definition: >
+      Secret material used in addition to
+      password-related verification inputs.
+
+  - key: cryptographic-random-generation
+    revision: 1
+    title: Cryptographic Random Generation
+    status: draft
+    definition: >
+      Generation of random or pseudorandom material
+      intended for cryptographic security requirements.
+
+  - key: symmetric-encryption
+    revision: 1
+    title: Symmetric Encryption
+    status: draft
+    definition: >
+      Encryption using shared secret key material.
+
+  - key: asymmetric-encryption
+    revision: 1
+    title: Asymmetric Encryption
+    status: draft
+    definition: >
+      Encryption using related public
+      and private key material.
+
+  - key: authenticated-encryption
+    revision: 1
+    title: Authenticated Encryption
+    status: draft
+    definition: >
+      Encryption providing confidentiality
+      and applicable ciphertext authentication properties.
+
+  - key: aes
+    revision: 1
+    title: Advanced Encryption Standard
+    status: draft
+    definition: >
+      Symmetric block cipher standardized as AES.
+    limitations:
+      - Algorithm presence does not establish secure mode or parameter selection.
+
+  - key: aes-gcm
+    revision: 1
+    title: AES-GCM
+    status: draft
+    definition: >
+      Authenticated encryption mechanism using
+      AES in Galois/Counter Mode.
+
+  - key: chacha20-poly1305
+    revision: 1
+    title: ChaCha20-Poly1305
+    status: draft
+    definition: >
+      Authenticated encryption construction using
+      ChaCha20 and Poly1305.
+
+  - key: hmac
+    revision: 1
+    title: Hash-Based Message Authentication Code
+    status: draft
+    definition: >
+      Keyed message authentication mechanism
+      constructed using a cryptographic hash function.
+
+  - key: digital-signature
+    revision: 1
+    title: Digital Signature
+    status: draft
+    definition: >
+      Asymmetric cryptographic mechanism supporting
+      verification of signed data using public key material.
+
+  - key: rsa
+    revision: 1
+    title: RSA
+    status: draft
+    definition: >
+      Public-key cryptographic algorithm family
+      based on integer factorization-related assumptions.
+    limitations:
+      - Security depends on construction, parameters, and implementation.
+
+  - key: ecdsa
+    revision: 1
+    title: Elliptic Curve Digital Signature Algorithm
+    status: draft
+    definition: >
+      Digital signature mechanism based on
+      elliptic curve cryptography.
+
+  - key: eddsa
+    revision: 1
+    title: Edwards-Curve Digital Signature Algorithm
+    status: draft
+    definition: >
+      Digital signature mechanism based on
+      applicable Edwards-curve constructions.
+
+  - key: elliptic-curve-key-agreement
+    revision: 1
+    title: Elliptic Curve Key Agreement
+    status: draft
+    definition: >
+      Key agreement using elliptic
+      curve cryptographic constructions.
+
+  - key: hkdf
+    revision: 1
+    title: HMAC-Based Extract-and-Expand Key Derivation
+    status: draft
+    definition: >
+      Key derivation mechanism using
+      extract-and-expand operations based on HMAC.
+
+  - key: ml-kem
+    revision: 1
+    title: Module-Lattice-Based Key Encapsulation Mechanism
+    status: draft
+    definition: >
+      Post-quantum key encapsulation mechanism
+      standardized as ML-KEM.
+
+  - key: ml-dsa
+    revision: 1
+    title: Module-Lattice-Based Digital Signature Algorithm
+    status: draft
+    definition: >
+      Post-quantum digital signature mechanism
+      standardized as ML-DSA.
+
+  - key: slh-dsa
+    revision: 1
+    title: Stateless Hash-Based Digital Signature Algorithm
+    status: draft
+    definition: >
+      Post-quantum digital signature mechanism
+      standardized as SLH-DSA.
+
+  - key: hybrid-post-quantum-cryptography
+    revision: 1
+    title: Hybrid Post-Quantum Cryptography
+    status: draft
+    definition: >
+      Cryptographic construction combining
+      conventional and post-quantum mechanisms.
+    limitations:
+      - Combined security depends on the construction and integration.
+
+  - key: constant-time-comparison
+    revision: 1
+    title: Constant-Time Comparison
+    status: draft
+    definition: >
+      Comparison intended to avoid revealing
+      sensitive information through input-dependent execution timing.
+
+  # Cryptographic Infrastructure
+
+  - key: software-key-store
+    revision: 1
+    title: Software Key Store
+    status: draft
+    definition: >
+      Software-managed facility for maintaining
+      cryptographic key material.
+
+  - key: hardware-security-module
+    revision: 1
+    title: Hardware Security Module
+    status: draft
+    definition: >
+      Hardware-based facility intended to protect
+      cryptographic keys and operations.
+
+  - key: key-management-service
+    revision: 1
+    title: Key Management Service
+    status: draft
+    definition: >
+      Service providing applicable cryptographic
+      key management operations.
+
+  - key: trusted-platform-module
+    revision: 1
+    title: Trusted Platform Module
+    status: draft
+    definition: >
+      Platform security component supporting
+      protected cryptographic and trust operations.
+
+  - key: public-key-infrastructure
+    revision: 1
+    title: Public Key Infrastructure
+    status: draft
+    definition: >
+      Infrastructure supporting certificate-based
+      public-key trust establishment and lifecycle management.
+
+  - key: x509-certificate
+    revision: 1
+    title: X.509 Certificate
+    status: draft
+    definition: >
+      Certificate representation associating
+      public key material with asserted information.
+
+  - key: certificate-revocation-list
+    revision: 1
+    title: Certificate Revocation List
+    status: draft
+    definition: >
+      Published information identifying
+      revoked certificates within an applicable scope.
+
+  - key: ocsp
+    revision: 1
+    title: Online Certificate Status Protocol
+    status: draft
+    definition: >
+      Protocol for obtaining applicable
+      certificate status information.
+
+  - key: jwk
+    revision: 1
+    title: JSON Web Key
+    status: draft
+    definition: >
+      JSON representation of
+      cryptographic key information.
+
+  - key: jwks
+    revision: 1
+    title: JSON Web Key Set
+    status: draft
+    definition: >
+      JSON representation containing
+      a collection of JSON Web Keys.
+
+  - key: key-identifier
+    revision: 1
+    title: Key Identifier
+    status: draft
+    definition: >
+      Identifier used to distinguish or
+      select applicable cryptographic keys.
+    limitations:
+      - Key identification does not establish key trust.
+
+  - key: key-rotation
+    revision: 1
+    title: Key Rotation
+    status: draft
+    definition: >
+      Transition from existing cryptographic
+      keys to replacement keys.
+
+  - key: envelope-encryption
+    revision: 1
+    title: Envelope Encryption
+    status: draft
+    definition: >
+      Encryption approach protecting data encryption
+      keys through additional key protection mechanisms.
+
+  - key: secret-management-service
+    revision: 1
+    title: Secret Management Service
+    status: draft
+    definition: >
+      Service supporting storage, retrieval,
+      and lifecycle management of operational secrets.
+
+  - key: tls
+    revision: 1
+    title: Transport Layer Security
+    status: draft
+    definition: >
+      Cryptographic protocol family providing
+      applicable transport security properties.
+
+  # Persistence and State Infrastructure
+
+  - key: in-memory-storage
+    revision: 1
+    title: In-Memory Storage
+    status: draft
+    definition: >
+      Storage primarily maintaining information
+      in runtime memory.
+    limitations:
+      - Does not independently establish durability.
+
+  - key: file-based-storage
+    revision: 1
+    title: File-Based Storage
+    status: draft
+    definition: >
+      Storage maintaining information
+      through file representations.
+
+  - key: relational-database
+    revision: 1
+    title: Relational Database
+    status: draft
+    definition: >
+      Data storage based on
+      relational data representations.
+
+  - key: document-database
+    revision: 1
+    title: Document Database
+    status: draft
+    definition: >
+      Data storage based on
+      document-oriented representations.
+
+  - key: key-value-store
+    revision: 1
+    title: Key-Value Store
+    status: draft
+    definition: >
+      Data storage associating
+      keys with corresponding values.
+
+  - key: distributed-cache
+    revision: 1
+    title: Distributed Cache
+    status: draft
+    definition: >
+      Cache accessible across
+      multiple operating components.
+
+  - key: local-cache
+    revision: 1
+    title: Local Cache
+    status: draft
+    definition: >
+      Cache maintained within
+      a local execution boundary.
+
+  - key: append-only-storage
+    revision: 1
+    title: Append-Only Storage
+    status: draft
+    definition: >
+      Storage model representing changes
+      through appended records.
+    limitations:
+      - Does not independently establish tamper resistance.
+
+  - key: event-sourcing
+    revision: 1
+    title: Event Sourcing
+    status: draft
+    definition: >
+      State representation derived from
+      recorded events and their interpretation.
+
+  - key: database-transaction
+    revision: 1
+    title: Database Transaction
+    status: draft
+    definition: >
+      Database operation boundary providing
+      defined transactional properties.
+    limitations:
+      - Transaction presence does not establish correct transaction scope.
+      - Guarantees depend on isolation and implementation behavior.
+
+  - key: atomic-conditional-write
+    revision: 1
+    title: Atomic Conditional Write
+    status: draft
+    definition: >
+      Indivisible write operation dependent
+      on an applicable condition.
+
+  - key: compare-and-swap
+    revision: 1
+    title: Compare-and-Swap
+    status: draft
+    definition: >
+      Conditional state update based on
+      comparison with an expected existing value.
+
+  - key: optimistic-concurrency-control
+    revision: 1
+    title: Optimistic Concurrency Control
+    status: draft
+    definition: >
+      Concurrency approach detecting conflicting
+      state changes before accepting an update.
+
+  - key: pessimistic-concurrency-control
+    revision: 1
+    title: Pessimistic Concurrency Control
+    status: draft
+    definition: >
+      Concurrency approach restricting conflicting
+      operations through coordination before completion.
+
+  - key: distributed-lock
+    revision: 1
+    title: Distributed Lock
+    status: draft
+    definition: >
+      Coordination mechanism intended to restrict
+      concurrent operations across distributed participants.
+    limitations:
+      - Does not independently establish safe behavior after lease expiration.
+
+  - key: fencing-token
+    revision: 1
+    title: Fencing Token
+    status: draft
+    definition: >
+      Ordered coordination value used to reject
+      operations associated with obsolete ownership.
+
+  - key: lease-based-coordination
+    revision: 1
+    title: Lease-Based Coordination
+    status: draft
+    definition: >
+      Coordination based on ownership or authority
+      granted for a bounded validity interval.
+
+  - key: idempotency-key
+    revision: 1
+    title: Idempotency Key
+    status: draft
+    definition: >
+      Identifier used to associate repeated
+      requests with an intended operation.
+    limitations:
+      - Key presence does not independently establish idempotent behavior.
+
+  - key: transactional-outbox
+    revision: 1
+    title: Transactional Outbox
+    status: draft
+    definition: >
+      Mechanism associating persistent state changes
+      with records intended for subsequent message delivery.
+
+  - key: compensating-transaction
+    revision: 1
+    title: Compensating Transaction
+    status: draft
+    definition: >
+      Operation intended to compensate for
+      effects of a previous operation.
+    limitations:
+      - Compensation does not independently establish atomicity.
+
+  - key: synchronous-replication
+    revision: 1
+    title: Synchronous Replication
+    status: draft
+    definition: >
+      Replication requiring defined replica
+      participation before operation completion.
+
+  - key: asynchronous-replication
+    revision: 1
+    title: Asynchronous Replication
+    status: draft
+    definition: >
+      Replication allowing propagation
+      after an originating operation completes.
+
+  - key: cache-invalidation
+    revision: 1
+    title: Cache Invalidation
+    status: draft
+    definition: >
+      Removal or invalidation of cached information
+      following applicable conditions.
+
+  - key: publish-subscribe
+    revision: 1
+    title: Publish-Subscribe
+    status: draft
+    definition: >
+      Communication approach distributing
+      published information to applicable subscribers.
+
+  - key: message-queue
+    revision: 1
+    title: Message Queue
+    status: draft
+    definition: >
+      Infrastructure mechanism retaining messages
+      for applicable delivery or processing.
+
+  # Deployment and Operational Infrastructure
+
+  - key: embedded-deployment
+    revision: 1
+    title: Embedded Deployment
+    status: draft
+    definition: >
+      Execution of product functionality
+      within a host application.
+
+  - key: standalone-service-deployment
+    revision: 1
+    title: Standalone Service Deployment
+    status: draft
+    definition: >
+      Execution through an independently
+      deployed service boundary.
+
+  - key: containerization
+    revision: 1
+    title: Containerization
+    status: draft
+    definition: >
+      Packaging and execution through
+      container-based environments.
+
+  - key: container-orchestration
+    revision: 1
+    title: Container Orchestration
+    status: draft
+    definition: >
+      Coordination of container deployment,
+      scheduling, and lifecycle operations.
+
+  - key: reverse-proxy
+    revision: 1
+    title: Reverse Proxy
+    status: draft
+    definition: >
+      Intermediary receiving requests on behalf
+      of applicable backend services.
+
+  - key: api-gateway
+    revision: 1
+    title: API Gateway
+    status: draft
+    definition: >
+      Intermediary governing access to
+      applicable API interfaces.
+
+  - key: backend-for-frontend
+    revision: 1
+    title: Backend for Frontend
+    status: draft
+    definition: >
+      Backend component mediating interactions
+      for a particular frontend application.
+
+  - key: load-balancing
+    revision: 1
+    title: Load Balancing
+    status: draft
+    definition: >
+      Distribution of requests or work
+      across operating instances.
+
+  - key: session-affinity
+    revision: 1
+    title: Session Affinity
+    status: draft
+    definition: >
+      Routing approach associating related
+      interactions with a particular operating instance.
+
+  - key: circuit-breaker
+    revision: 1
+    title: Circuit Breaker
+    status: draft
+    definition: >
+      Mechanism restricting calls to an
+      unhealthy or unavailable dependency.
+
+  - key: retry-policy
+    revision: 1
+    title: Retry Policy
+    status: draft
+    definition: >
+      Defined conditions governing repeated
+      execution of unsuccessful operations.
+
+  - key: active-passive-failover
+    revision: 1
+    title: Active-Passive Failover
+    status: draft
+    definition: >
+      Failover approach involving standby
+      components assuming active operation.
+
+  - key: active-active-deployment
+    revision: 1
+    title: Active-Active Deployment
+    status: draft
+    definition: >
+      Deployment approach involving multiple
+      concurrently active operating components.
+
+  - key: point-in-time-recovery
+    revision: 1
+    title: Point-in-Time Recovery
+    status: draft
+    definition: >
+      Restoration of stored state to
+      a selected historical recovery point.
+    limitations:
+      - Does not independently establish restoration of current security state.
+
+  - key: rolling-update
+    revision: 1
+    title: Rolling Update
+    status: draft
+    definition: >
+      Deployment transition updating
+      operating instances incrementally.
+
+  - key: blue-green-deployment
+    revision: 1
+    title: Blue-Green Deployment
+    status: draft
+    definition: >
+      Deployment transition between
+      separately maintained operating environments.
+
+  - key: logical-tenant-partitioning
+    revision: 1
+    title: Logical Tenant Partitioning
+    status: draft
+    definition: >
+      Separation of tenant information through
+      logical boundaries within shared infrastructure.
+
+  - key: dedicated-tenant-storage
+    revision: 1
+    title: Dedicated Tenant Storage
+    status: draft
+    definition: >
+      Allocation of distinct storage boundaries
+      to applicable tenants.
+    limitations:
+      - Dedicated storage does not independently establish complete tenant isolation.
+
+  - key: row-level-security
+    revision: 1
+    title: Row-Level Security
+    status: draft
+    definition: >
+      Data access restrictions enforced
+      at the level of individual stored rows.
+
+  - key: network-segmentation
+    revision: 1
+    title: Network Segmentation
+    status: draft
+    definition: >
+      Separation of network communication
+      through defined connectivity boundaries.
+
+  - key: service-mesh
+    revision: 1
+    title: Service Mesh
+    status: draft
+    definition: >
+      Infrastructure layer governing applicable
+      service-to-service communication.
+
+  - key: structured-logging
+    revision: 1
+    title: Structured Logging
+    status: draft
+    definition: >
+      Representation of log events through
+      structured fields and associated values.
+
+  - key: distributed-tracing
+    revision: 1
+    title: Distributed Tracing
+    status: draft
+    definition: >
+      Correlation of operation execution
+      across distributed components.
+
+  - key: health-check
+    revision: 1
+    title: Health Check
+    status: draft
+    definition: >
+      Operation evaluating defined
+      component or service health conditions.
+
+  # Product Assurance and Supply Chain
+
+  - key: static-application-security-testing
+    revision: 1
+    title: Static Application Security Testing
+    status: draft
+    definition: >
+      Security analysis of implementation artifacts
+      without requiring normal application execution.
+
+  - key: dynamic-application-security-testing
+    revision: 1
+    title: Dynamic Application Security Testing
+    status: draft
+    definition: >
+      Security analysis involving interaction
+      with an executing application.
+
+  - key: software-composition-analysis
+    revision: 1
+    title: Software Composition Analysis
+    status: draft
+    definition: >
+      Analysis of software components,
+      dependencies, and associated information.
+
+  - key: software-bill-of-materials
+    revision: 1
+    title: Software Bill of Materials
+    status: draft
+    definition: >
+      Structured inventory of software
+      components and associated relationships.
+    limitations:
+      - Inventory presence does not establish dependency security.
+
+  - key: artifact-signing
+    revision: 1
+    title: Artifact Signing
+    status: draft
+    definition: >
+      Cryptographic signing of
+      distributed software artifacts.
+
+  - key: build-provenance
+    revision: 1
+    title: Build Provenance
+    status: draft
+    definition: >
+      Information describing the origin
+      and production of software artifacts.
+
+  - key: reproducible-build
+    revision: 1
+    title: Reproducible Build
+    status: draft
+    definition: >
+      Build process intended to produce
+      equivalent artifacts from defined inputs.
+    limitations:
+      - Reproducibility does not independently establish software security.
+
+  - key: dependency-pinning
+    revision: 1
+    title: Dependency Pinning
+    status: draft
+    definition: >
+      Restriction of dependency resolution
+      to explicitly identified versions or artifacts.
+
+  - key: automated-dependency-updates
+    revision: 1
+    title: Automated Dependency Updates
+    status: draft
+    definition: >
+      Automated identification or preparation
+      of applicable dependency changes.
+
+  - key: secret-scanning
+    revision: 1
+    title: Secret Scanning
+    status: draft
+    definition: >
+      Inspection of artifacts for potentially
+      exposed secret material.
+
+  - key: continuous-integration
+    revision: 1
+    title: Continuous Integration
+    status: draft
+    definition: >
+      Automated integration and verification
+      activities associated with software changes.

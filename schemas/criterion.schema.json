@@ -1,0 +1,821 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARS Atomic Evaluation Criterion",
+  "description": "Structural schema for Auth Review Standard atomic evaluation criteria.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "revision",
+    "title",
+    "status",
+    "classification",
+    "maturity",
+    "requirement",
+    "rationale",
+    "applicability",
+    "assessment",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/criterionId"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "status": {
+      "$ref": "#/$defs/criterionStatus"
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "maturity": {
+      "$ref": "#/$defs/maturity"
+    },
+    "requirement": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "rationale": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "expected_outcomes": {
+      "$ref": "#/$defs/stringList"
+    },
+    "applicability": {
+      "$ref": "#/$defs/applicability"
+    },
+    "assessment": {
+      "$ref": "#/$defs/assessment"
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    },
+    "equivalence": {
+      "$ref": "#/$defs/equivalence"
+    },
+    "relationships": {
+      "$ref": "#/$defs/relationships"
+    },
+    "security": {
+      "$ref": "#/$defs/security"
+    },
+    "references": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/referenceMapping"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/slug"
+      }
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/lifecycle"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "properties": {
+              "assessment_type": {
+                "const": "technical"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/technicalCriterionId"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "properties": {
+              "assessment_type": {
+                "const": "product"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/productCriterionId"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "deprecated",
+              "retired"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "lifecycle": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "candidate",
+              "active"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expected_outcomes",
+          "equivalence",
+          "references"
+        ],
+        "properties": {
+          "expected_outcomes": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "references": {
+            "items": {
+              "properties": {
+                "verification_status": {
+                  "const": "verified"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "technicalCriterionId": {
+      "type": "string",
+      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])-(C|Q|E)-(?!000)[0-9]{3,}$"
+    },
+    "productCriterionId": {
+      "type": "string",
+      "pattern": "^PRA-(0[1-9]|[1-9][0-9])-(?!000)[0-9]{3,}$"
+    },
+    "criterionId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/technicalCriterionId"
+        },
+        {
+          "$ref": "#/$defs/productCriterionId"
+        }
+      ]
+    },
+    "criterionIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/criterionId"
+      }
+    },
+    "criterionStatus": {
+      "enum": [
+        "draft",
+        "candidate",
+        "active",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "domain": {
+      "enum": [
+        "IDN",
+        "ATH",
+        "STM",
+        "AZN",
+        "PFD",
+        "INF"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "capability",
+        "quality",
+        "experience"
+      ]
+    },
+    "maturity": {
+      "enum": [
+        "baseline",
+        "established",
+        "advanced",
+        "emerging"
+      ]
+    },
+    "classification": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/technicalClassification"
+        },
+        {
+          "$ref": "#/$defs/productClassification"
+        }
+      ]
+    },
+    "technicalClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_type",
+        "domain",
+        "subdomain",
+        "topic",
+        "dimension"
+      ],
+      "properties": {
+        "assessment_type": {
+          "const": "technical"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "subdomain": {
+          "type": "string",
+          "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])$"
+        },
+        "topic": {
+          "$ref": "#/$defs/slug"
+        },
+        "dimension": {
+          "$ref": "#/$defs/dimension"
+        }
+      }
+    },
+    "productClassification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_type",
+        "area",
+        "topic"
+      ],
+      "properties": {
+        "assessment_type": {
+          "const": "product"
+        },
+        "area": {
+          "type": "string",
+          "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])$"
+        },
+        "topic": {
+          "$ref": "#/$defs/slug"
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "expression"
+      ],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expression": {
+          "$ref": "#/$defs/applicabilityExpression"
+        }
+      }
+    },
+    "applicabilityExpression": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/universalCondition"
+        },
+        {
+          "$ref": "#/$defs/condition"
+        },
+        {
+          "$ref": "#/$defs/allCondition"
+        },
+        {
+          "$ref": "#/$defs/anyCondition"
+        },
+        {
+          "$ref": "#/$defs/notCondition"
+        }
+      ]
+    },
+    "universalCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "universal"
+      ],
+      "properties": {
+        "universal": {
+          "const": true
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "profile",
+            "role",
+            "responsibility",
+            "delivery-model",
+            "context",
+            "required-capability",
+            "implemented-capability",
+            "mechanism",
+            "conformance-claim",
+            "configuration",
+            "scenario"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "allCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all"
+      ],
+      "properties": {
+        "all": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/applicabilityExpression"
+          }
+        }
+      }
+    },
+    "anyCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "any"
+      ],
+      "properties": {
+        "any": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/applicabilityExpression"
+          }
+        }
+      }
+    },
+    "notCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "not"
+      ],
+      "properties": {
+        "not": {
+          "$ref": "#/$defs/applicabilityExpression"
+        }
+      }
+    },
+    "assessment": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ordinalAssessment"
+        },
+        {
+          "$ref": "#/$defs/binaryAssessment"
+        }
+      ]
+    },
+    "ordinalAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "anchors"
+      ],
+      "properties": {
+        "model": {
+          "const": "ordinal"
+        },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "properties": {
+            "0": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "1": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "2": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "3": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "4": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      }
+    },
+    "binaryAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "anchors"
+      ],
+      "properties": {
+        "model": {
+          "const": "binary"
+        },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "4"
+          ],
+          "properties": {
+            "0": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "4": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      }
+    },
+    "verificationMethod": {
+      "enum": [
+        "documentation-inspection",
+        "interface-inspection",
+        "implementation-analysis",
+        "configuration-analysis",
+        "behavioral-verification",
+        "positive-functional-testing",
+        "negative-functional-testing",
+        "security-testing",
+        "lifecycle-analysis",
+        "concurrency-testing",
+        "failure-condition-testing",
+        "interoperability-testing",
+        "performance-measurement",
+        "accessibility-assessment",
+        "workflow-assessment",
+        "independent-assurance-review",
+        "formal-analysis"
+      ]
+    },
+    "verificationMethodList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/verificationMethod"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_properties",
+        "minimum_evidence",
+        "verification_methods"
+      ],
+      "properties": {
+        "expected_properties": {
+          "$ref": "#/$defs/stringList",
+          "minItems": 1
+        },
+        "minimum_evidence": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "verification_methods": {
+          "$ref": "#/$defs/verificationMethodList"
+        },
+        "verification_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/verificationPath"
+          }
+        },
+        "positive_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "negative_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lifecycle_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "configuration_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "verificationPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "methods"
+      ],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "methods": {
+          "$ref": "#/$defs/verificationMethodList"
+        }
+      }
+    },
+    "equivalence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed",
+        "description"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "required_properties": {
+          "$ref": "#/$defs/stringList"
+        },
+        "illustrative_mechanisms": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "relationships": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "related": {
+          "$ref": "#/$defs/criterionIdList"
+        },
+        "prerequisites": {
+          "$ref": "#/$defs/criterionIdList"
+        },
+        "shared_evidence": {
+          "$ref": "#/$defs/criterionIdList"
+        },
+        "cross_domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/domain"
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevant"
+      ],
+      "properties": {
+        "relevant": {
+          "type": "boolean"
+        },
+        "properties": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        },
+        "threats": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        },
+        "gate_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gateCondition"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "relevant": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "properties": {
+                "maxItems": 0
+              },
+              "threats": {
+                "maxItems": 0
+              },
+              "gate_conditions": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gateCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_id",
+        "condition"
+      ],
+      "properties": {
+        "gate_id": {
+          "type": "string",
+          "pattern": "^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "condition": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "referenceMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_id",
+        "version",
+        "section",
+        "role",
+        "relationship",
+        "applicability",
+        "verification_status"
+      ],
+      "properties": {
+        "reference_id": {
+          "type": "string",
+          "pattern": "^REF-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "section": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "enum": [
+            "NR",
+            "VG",
+            "RP",
+            "QF",
+            "RT",
+            "EP"
+          ]
+        },
+        "relationship": {
+          "enum": [
+            "direct",
+            "partial",
+            "composite",
+            "derived",
+            "verification",
+            "contextual"
+          ]
+        },
+        "applicability": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "interpretation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "verification_status": {
+          "enum": [
+            "unverified",
+            "verified"
+          ]
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "introduced_in": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "deprecated_in": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "retired_in": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "replaces": {
+          "$ref": "#/$defs/criterionIdList"
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/criterionIdList"
+        }
+      }
+    }
+  }
+}

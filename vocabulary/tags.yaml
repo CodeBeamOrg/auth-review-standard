@@ -1,0 +1,1406 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: TAG
+
+description: >
+  Classification tags used to organize, discover,
+  filter, and associate authentication and identity
+  product assessment criteria.
+
+  Tags support cross-domain assessments, reporting,
+  criterion discovery, evidence organization, and
+  analytical views without modifying the primary
+  assessment hierarchy.
+
+  Tags do not independently establish applicability,
+  capability availability, security properties,
+  criterion satisfaction, maturity, scoring weights,
+  standards conformance, or scenario suitability.
+
+  Tag assignment must reflect the actual requirement
+  or assessment relevance of a criterion rather than
+  product terminology, implementation mechanisms,
+  or reviewer preference.
+
+entries:
+
+  # General Security Classification
+
+  - key: security
+    revision: 1
+    title: Security
+    status: draft
+    definition: >
+      Criteria materially related to the protection
+      of identities, resources, information, authority,
+      or security-relevant operations.
+    limitations:
+      - Does not independently identify a security-critical criterion.
+      - Does not establish a security gate.
+
+  - key: confidentiality
+    revision: 1
+    title: Confidentiality
+    status: draft
+    definition: >
+      Criteria related to protection against
+      unauthorized information disclosure.
+
+  - key: integrity
+    revision: 1
+    title: Integrity
+    status: draft
+    definition: >
+      Criteria related to protection against
+      unauthorized or unintended modification
+      of information, state, or security decisions.
+
+  - key: authenticity
+    revision: 1
+    title: Authenticity
+    status: draft
+    definition: >
+      Criteria related to establishing or preserving
+      the authenticity of participants, information,
+      security material, or interactions.
+
+  - key: accountability
+    revision: 1
+    title: Accountability
+    status: draft
+    definition: >
+      Criteria related to attribution of actions,
+      decisions, authority, and security-relevant
+      operations to applicable responsible participants.
+
+  - key: trust-boundary
+    revision: 1
+    title: Trust Boundary
+    status: draft
+    definition: >
+      Criteria related to security assumptions,
+      validation requirements, or enforcement
+      across independently defined trust boundaries.
+
+  - key: isolation
+    revision: 1
+    title: Isolation
+    status: draft
+    definition: >
+      Criteria related to preservation of applicable
+      separation between identities, resources,
+      execution contexts, or security domains.
+
+  - key: defense-in-depth
+    revision: 1
+    title: Defense in Depth
+    status: draft
+    definition: >
+      Criteria related to complementary protections
+      intended to limit the consequences of individual
+      control failures or security boundary violations.
+    limitations:
+      - The number of security mechanisms does not establish effective defense in depth.
+
+  # Identity Classification
+
+  - key: identity-model
+    revision: 1
+    title: Identity Model
+    status: draft
+    definition: >
+      Criteria related to identity representation,
+      relationships, semantics, and identity boundaries.
+
+  - key: identity-identification
+    revision: 1
+    title: Identity Identification
+    status: draft
+    definition: >
+      Criteria related to distinguishing and
+      consistently identifying relevant identities.
+
+  - key: identity-lifecycle
+    revision: 1
+    title: Identity Lifecycle
+    status: draft
+    definition: >
+      Criteria related to establishment, modification,
+      suspension, restoration, removal, or other
+      lifecycle transitions of identities.
+
+  - key: identity-proofing
+    revision: 1
+    title: Identity Proofing
+    status: draft
+    definition: >
+      Criteria related to establishing confidence
+      in claimed identities through applicable evidence.
+
+  - key: identifier-management
+    revision: 1
+    title: Identifier Management
+    status: draft
+    definition: >
+      Criteria related to assignment, verification,
+      modification, uniqueness, and lifecycle
+      management of identity identifiers.
+
+  - key: attribute-management
+    revision: 1
+    title: Attribute Management
+    status: draft
+    definition: >
+      Criteria related to representation, validation,
+      modification, and use of identity attributes.
+
+  - key: identity-organization
+    revision: 1
+    title: Identity Organization
+    status: draft
+    definition: >
+      Criteria related to organization of identities
+      into applicable groups, memberships, tenants,
+      or other organizational relationships.
+
+  - key: identity-provisioning
+    revision: 1
+    title: Identity Provisioning
+    status: draft
+    definition: >
+      Criteria related to establishment, synchronization,
+      modification, or withdrawal of identity
+      representations across applicable systems.
+
+  - key: account-linking
+    revision: 1
+    title: Account Linking
+    status: draft
+    definition: >
+      Criteria related to establishment, validation,
+      management, or removal of associations
+      between identity representations.
+
+  - key: non-human-identity
+    revision: 1
+    title: Non-Human Identity
+    status: draft
+    definition: >
+      Criteria related to identities associated with
+      applications, services, workloads, devices,
+      autonomous agents, or other non-human participants.
+
+  # Authentication Classification
+
+  - key: authentication
+    revision: 1
+    title: Authentication
+    status: draft
+    definition: >
+      Criteria related to establishment or verification
+      of applicable authenticated status.
+
+  - key: authentication-methods
+    revision: 1
+    title: Authentication Methods
+    status: draft
+    definition: >
+      Criteria related to supported approaches
+      for establishing authenticated status.
+
+  - key: authenticator-lifecycle
+    revision: 1
+    title: Authenticator Lifecycle
+    status: draft
+    definition: >
+      Criteria related to enrollment, replacement,
+      modification, suspension, revocation, or
+      retirement of authenticators.
+
+  - key: credential-protection
+    revision: 1
+    title: Credential Protection
+    status: draft
+    definition: >
+      Criteria related to protection of authentication
+      credentials and associated verification material.
+
+  - key: authentication-flows
+    revision: 1
+    title: Authentication Flows
+    status: draft
+    definition: >
+      Criteria related to coordination, progression,
+      completion, interruption, or failure of
+      authentication interactions.
+
+  - key: authentication-assurance
+    revision: 1
+    title: Authentication Assurance
+    status: draft
+    definition: >
+      Criteria related to confidence in authentication
+      evidence and applicable resistance to
+      authentication threats.
+
+  - key: multi-factor-authentication
+    revision: 1
+    title: Multi-Factor Authentication
+    status: draft
+    definition: >
+      Criteria related to authentication involving
+      applicable independent authentication factors.
+
+  - key: passwordless-authentication
+    revision: 1
+    title: Passwordless Authentication
+    status: draft
+    definition: >
+      Criteria related to authentication approaches
+      that do not require presentation of a password
+      for the evaluated authentication interaction.
+    limitations:
+      - Passwordless authentication does not inherently establish phishing resistance.
+
+  - key: phishing-resistance
+    revision: 1
+    title: Phishing Resistance
+    status: draft
+    definition: >
+      Criteria related to resistance against applicable
+      phishing and verifier impersonation threats.
+
+  - key: account-recovery
+    revision: 1
+    title: Account Recovery
+    status: draft
+    definition: >
+      Criteria related to restoration of legitimate
+      account control or authentication capability.
+
+  - key: authentication-protection
+    revision: 1
+    title: Authentication Protection
+    status: draft
+    definition: >
+      Criteria related to prevention, detection,
+      limitation, or safe handling of unauthorized
+      authentication behavior and authentication abuse.
+
+  - key: automated-abuse
+    revision: 1
+    title: Automated Abuse
+    status: draft
+    definition: >
+      Criteria related to resistance against automated
+      misuse of identity, authentication, recovery,
+      or access-related operations.
+
+  - key: credential-guessing
+    revision: 1
+    title: Credential Guessing
+    status: draft
+    definition: >
+      Criteria related to resistance against attempts
+      to discover valid authentication credentials
+      through guessing or systematic enumeration.
+
+  - key: account-enumeration
+    revision: 1
+    title: Account Enumeration
+    status: draft
+    definition: >
+      Criteria related to unauthorized discovery
+      of identity or account existence.
+
+  - key: adaptive-authentication
+    revision: 1
+    title: Adaptive Authentication
+    status: draft
+    definition: >
+      Criteria related to adjustment of authentication
+      requirements based on applicable contextual,
+      security, or risk-related conditions.
+
+  - key: reauthentication
+    revision: 1
+    title: Reauthentication
+    status: draft
+    definition: >
+      Criteria related to renewed establishment
+      of authenticated status or authentication assurance.
+
+  # Session and Token Classification
+
+  - key: session-security
+    revision: 1
+    title: Session Security
+    status: draft
+    definition: >
+      Criteria related to protection of established
+      access contexts and their applicable lifecycle.
+
+  - key: security-material
+    revision: 1
+    title: Security Material
+    status: draft
+    definition: >
+      Criteria related to representations used to
+      establish, convey, validate, or continue
+      applicable security authority or status.
+
+  - key: access-establishment
+    revision: 1
+    title: Access Establishment
+    status: draft
+    definition: >
+      Criteria related to establishment of access
+      following satisfaction of applicable requirements.
+
+  - key: access-validation
+    revision: 1
+    title: Access Validation
+    status: draft
+    definition: >
+      Criteria related to evaluation of established
+      access representations and their applicable
+      validity conditions.
+
+  - key: access-continuity
+    revision: 1
+    title: Access Continuity
+    status: draft
+    definition: >
+      Criteria related to legitimate continuation
+      of previously established access.
+
+  - key: access-renewal
+    revision: 1
+    title: Access Renewal
+    status: draft
+    definition: >
+      Criteria related to extension or replacement
+      of access representations or validity conditions.
+
+  - key: access-expiration
+    revision: 1
+    title: Access Expiration
+    status: draft
+    definition: >
+      Criteria related to termination of access
+      eligibility following applicable temporal
+      or inactivity conditions.
+
+  - key: access-invalidation
+    revision: 1
+    title: Access Invalidation
+    status: draft
+    definition: >
+      Criteria related to preventing continued
+      acceptance of access that has become invalid
+      under applicable security requirements.
+
+  - key: access-revocation
+    revision: 1
+    title: Access Revocation
+    status: draft
+    definition: >
+      Criteria related to intentional withdrawal
+      of previously established access authority.
+
+  - key: access-freshness
+    revision: 1
+    title: Access Freshness
+    status: draft
+    definition: >
+      Criteria related to temporal relevance
+      of access representations, authentication
+      evidence, or security state.
+
+  - key: replay-resistance
+    revision: 1
+    title: Replay Resistance
+    status: draft
+    definition: >
+      Criteria related to prevention or limitation
+      of unauthorized reuse of previously observed
+      security material or interactions.
+    limitations:
+      - Legitimate reuse is not inherently a replay violation.
+
+  - key: security-material-transport
+    revision: 1
+    title: Security Material Transport
+    status: draft
+    definition: >
+      Criteria related to transmission and reception
+      of security material across applicable boundaries.
+
+  - key: security-material-storage
+    revision: 1
+    title: Security Material Storage
+    status: draft
+    definition: >
+      Criteria related to retention and protection
+      of security material within applicable
+      storage or execution environments.
+
+  - key: device-associated-access
+    revision: 1
+    title: Device-Associated Access
+    status: draft
+    definition: >
+      Criteria related to association of established
+      access with relevant device contexts.
+    limitations:
+      - Device association does not inherently establish cryptographic device binding.
+
+  - key: sender-constrained-access
+    revision: 1
+    title: Sender-Constrained Access
+    status: draft
+    definition: >
+      Criteria related to restricting use of access
+      material to an applicable authorized sender.
+
+  # Authorization Classification
+
+  - key: authorization
+    revision: 1
+    title: Authorization
+    status: draft
+    definition: >
+      Criteria related to establishment, evaluation,
+      enforcement, or withdrawal of access authority.
+
+  - key: access-control-model
+    revision: 1
+    title: Access Control Model
+    status: draft
+    definition: >
+      Criteria related to representation and
+      interpretation of access control relationships,
+      rules, policies, or authority.
+
+  - key: policy-management
+    revision: 1
+    title: Policy Management
+    status: draft
+    definition: >
+      Criteria related to establishment, modification,
+      validation, distribution, or retirement
+      of security and authorization policies.
+
+  - key: entitlement-management
+    revision: 1
+    title: Entitlement Management
+    status: draft
+    definition: >
+      Criteria related to assignment, representation,
+      modification, or withdrawal of entitlements.
+
+  - key: access-decision
+    revision: 1
+    title: Access Decision
+    status: draft
+    definition: >
+      Criteria related to determination of whether
+      applicable access requirements are satisfied.
+
+  - key: access-enforcement
+    revision: 1
+    title: Access Enforcement
+    status: draft
+    definition: >
+      Criteria related to application of access
+      decisions at relevant enforcement boundaries.
+
+  - key: least-privilege
+    revision: 1
+    title: Least Privilege
+    status: draft
+    definition: >
+      Criteria related to limiting authority
+      to applicable operational requirements.
+
+  - key: privilege-escalation
+    revision: 1
+    title: Privilege Escalation
+    status: draft
+    definition: >
+      Criteria related to prevention or limitation
+      of unauthorized acquisition or exercise
+      of additional authority.
+
+  - key: delegation
+    revision: 1
+    title: Delegation
+    status: draft
+    definition: >
+      Criteria related to establishment, restriction,
+      exercise, or withdrawal of delegated authority.
+
+  - key: impersonation
+    revision: 1
+    title: Impersonation
+    status: draft
+    definition: >
+      Criteria related to authorized or unauthorized
+      representation of another identity or participant.
+
+  - key: privileged-access
+    revision: 1
+    title: Privileged Access
+    status: draft
+    definition: >
+      Criteria related to authority capable of
+      materially affecting protected resources
+      or security boundaries.
+
+  - key: contextual-authorization
+    revision: 1
+    title: Contextual Authorization
+    status: draft
+    definition: >
+      Criteria related to access decisions based
+      on applicable contextual information.
+
+  - key: continuous-access
+    revision: 1
+    title: Continuous Access
+    status: draft
+    definition: >
+      Criteria related to reevaluation or enforcement
+      of established access following applicable
+      changes in security or operational conditions.
+
+  - key: fine-grained-authorization
+    revision: 1
+    title: Fine-Grained Authorization
+    status: draft
+    definition: >
+      Criteria related to authorization at explicitly
+      defined resource, operation, relationship,
+      attribute, or information boundaries.
+
+  # Protocol and Federation Classification
+
+  - key: protocol-security
+    revision: 1
+    title: Protocol Security
+    status: draft
+    definition: >
+      Criteria related to security properties of
+      interactions governed by defined protocols.
+
+  - key: delegated-authorization
+    revision: 1
+    title: Delegated Authorization
+    status: draft
+    definition: >
+      Criteria related to cross-participant establishment
+      and exercise of constrained access authority.
+
+  - key: identity-federation
+    revision: 1
+    title: Identity Federation
+    status: draft
+    definition: >
+      Criteria related to reliance on identity
+      information or authentication outcomes
+      across applicable trust boundaries.
+
+  - key: single-sign-on
+    revision: 1
+    title: Single Sign-On
+    status: draft
+    definition: >
+      Criteria related to use of established
+      authentication across applicable participants.
+
+  - key: coordinated-logout
+    revision: 1
+    title: Coordinated Logout
+    status: draft
+    definition: >
+      Criteria related to coordination of logout
+      or applicable access termination across systems.
+
+  - key: identity-brokering
+    revision: 1
+    title: Identity Brokering
+    status: draft
+    definition: >
+      Criteria related to intermediary coordination
+      of identity and authentication relationships.
+
+  - key: cross-system-trust
+    revision: 1
+    title: Cross-System Trust
+    status: draft
+    definition: >
+      Criteria related to establishment, validation,
+      restriction, or withdrawal of trust
+      between independently defined systems.
+
+  - key: security-material-exchange
+    revision: 1
+    title: Security Material Exchange
+    status: draft
+    definition: >
+      Criteria related to exchange, transformation,
+      or replacement of security material
+      across applicable participant boundaries.
+
+  - key: security-signal-exchange
+    revision: 1
+    title: Security Signal Exchange
+    status: draft
+    definition: >
+      Criteria related to transmission, reception,
+      validation, or processing of security-relevant
+      events and signals across system boundaries.
+
+  - key: interoperability
+    revision: 1
+    title: Interoperability
+    status: draft
+    definition: >
+      Criteria related to correct interaction
+      between independently identifiable products,
+      components, or implementations.
+
+  - key: standards-alignment
+    revision: 1
+    title: Standards Alignment
+    status: draft
+    definition: >
+      Criteria relevant to evaluation against
+      identified external standards or specifications.
+    limitations:
+      - Tag assignment does not establish conformance.
+      - Normative mappings must be independently recorded.
+
+  # Lifecycle and State Classification
+
+  - key: lifecycle-integrity
+    revision: 1
+    title: Lifecycle Integrity
+    status: draft
+    definition: >
+      Criteria related to preservation of applicable
+      invariants across security-relevant lifecycle
+      operations and state transitions.
+
+  - key: state-management
+    revision: 1
+    title: State Management
+    status: draft
+    definition: >
+      Criteria related to representation, retention,
+      modification, coordination, or removal
+      of relevant operational or security state.
+
+  - key: consistency
+    revision: 1
+    title: Consistency
+    status: draft
+    definition: >
+      Criteria related to preservation of applicable
+      consistency guarantees across observations,
+      operations, participants, or state transitions.
+    limitations:
+      - Does not prescribe a universal consistency model.
+
+  - key: atomicity
+    revision: 1
+    title: Atomicity
+    status: draft
+    definition: >
+      Criteria related to indivisibility of applicable
+      operations or state transitions.
+
+  - key: concurrency
+    revision: 1
+    title: Concurrency
+    status: draft
+    definition: >
+      Criteria related to correctness and security
+      under overlapping or concurrent operations.
+
+  - key: durability
+    revision: 1
+    title: Durability
+    status: draft
+    definition: >
+      Criteria related to preservation of required
+      state across applicable operational failures
+      or execution lifecycle changes.
+
+  - key: temporal-guarantees
+    revision: 1
+    title: Temporal Guarantees
+    status: draft
+    definition: >
+      Criteria related to explicitly defined timing,
+      validity, propagation, expiration, or
+      completion requirements.
+
+  - key: state-reconciliation
+    revision: 1
+    title: State Reconciliation
+    status: draft
+    definition: >
+      Criteria related to resolution of inconsistent,
+      incomplete, historical, or divergent state.
+
+  - key: failure-safety
+    revision: 1
+    title: Failure Safety
+    status: draft
+    definition: >
+      Criteria related to preservation of applicable
+      security and correctness requirements during
+      failures or incomplete operations.
+
+  # Infrastructure and Operations Classification
+
+  - key: deployment
+    revision: 1
+    title: Deployment
+    status: draft
+    definition: >
+      Criteria related to establishment and operation
+      of supported product deployment environments.
+
+  - key: persistence
+    revision: 1
+    title: Persistence
+    status: draft
+    definition: >
+      Criteria related to retention and retrieval
+      of required information or security state.
+
+  - key: distributed-operation
+    revision: 1
+    title: Distributed Operation
+    status: draft
+    definition: >
+      Criteria related to operation across multiple
+      execution, processing, or infrastructure participants.
+
+  - key: scalability
+    revision: 1
+    title: Scalability
+    status: draft
+    definition: >
+      Criteria related to adaptation to changing
+      workload, capacity, or resource requirements.
+
+  - key: performance
+    revision: 1
+    title: Performance
+    status: draft
+    definition: >
+      Criteria related to latency, throughput,
+      responsiveness, or processing efficiency.
+
+  - key: resource-efficiency
+    revision: 1
+    title: Resource Efficiency
+    status: draft
+    definition: >
+      Criteria related to consumption of computational,
+      storage, network, or other operational resources.
+
+  - key: availability
+    revision: 1
+    title: Availability
+    status: draft
+    definition: >
+      Criteria related to accessibility of required
+      product functions under applicable conditions.
+
+  - key: resilience
+    revision: 1
+    title: Resilience
+    status: draft
+    definition: >
+      Criteria related to continued or restored
+      operation under applicable disruptions,
+      failures, or adverse conditions.
+
+  - key: failover
+    revision: 1
+    title: Failover
+    status: draft
+    definition: >
+      Criteria related to transfer of operational
+      responsibility following applicable failures
+      or participant unavailability.
+
+  - key: disaster-recovery
+    revision: 1
+    title: Disaster Recovery
+    status: draft
+    definition: >
+      Criteria related to restoration of required
+      functionality and security state following
+      significant operational disruption.
+
+  - key: observability
+    revision: 1
+    title: Observability
+    status: draft
+    definition: >
+      Criteria related to understanding product
+      behavior and operational state through
+      available observations and diagnostic information.
+
+  - key: auditability
+    revision: 1
+    title: Auditability
+    status: draft
+    definition: >
+      Criteria related to examination and
+      reconstruction of relevant actions,
+      decisions, and security events.
+
+  - key: security-monitoring
+    revision: 1
+    title: Security Monitoring
+    status: draft
+    definition: >
+      Criteria related to observation, detection,
+      interpretation, or communication of
+      security-relevant conditions and events.
+
+  - key: multi-tenancy
+    revision: 1
+    title: Multi-Tenancy
+    status: draft
+    definition: >
+      Criteria related to operation across
+      multiple tenant contexts.
+
+  - key: tenant-isolation
+    revision: 1
+    title: Tenant Isolation
+    status: draft
+    definition: >
+      Criteria related to preservation of applicable
+      security and information boundaries between tenants.
+
+  - key: disconnected-operation
+    revision: 1
+    title: Disconnected Operation
+    status: draft
+    definition: >
+      Criteria related to operation under absent,
+      restricted, or intermittent connectivity.
+
+  # Cryptography Classification
+
+  - key: cryptography
+    revision: 1
+    title: Cryptography
+    status: draft
+    definition: >
+      Criteria related to selection, application,
+      validation, or management of cryptographic mechanisms.
+
+  - key: cryptographic-key-management
+    revision: 1
+    title: Cryptographic Key Management
+    status: draft
+    definition: >
+      Criteria related to establishment, protection,
+      distribution, use, rotation, revocation,
+      or retirement of cryptographic keys.
+
+  - key: secret-management
+    revision: 1
+    title: Secret Management
+    status: draft
+    definition: >
+      Criteria related to protection and lifecycle
+      management of security-sensitive secret material.
+
+  - key: cryptographic-agility
+    revision: 1
+    title: Cryptographic Agility
+    status: draft
+    definition: >
+      Criteria related to controlled adaptation
+      of cryptographic mechanisms, parameters,
+      providers, or trust dependencies.
+
+  - key: post-quantum-readiness
+    revision: 1
+    title: Post-Quantum Readiness
+    status: draft
+    definition: >
+      Criteria relevant to preparation for or
+      operation under applicable quantum-related
+      cryptographic threat requirements.
+    limitations:
+      - Algorithm support alone does not establish readiness.
+      - Complete dependency and migration boundaries must be considered.
+
+  - key: transport-security
+    revision: 1
+    title: Transport Security
+    status: draft
+    definition: >
+      Criteria related to protection of information
+      and interactions during transmission.
+
+  - key: randomness
+    revision: 1
+    title: Randomness
+    status: draft
+    definition: >
+      Criteria related to generation and use of
+      unpredictable values where required
+      for applicable security properties.
+
+  # Configuration Classification
+
+  - key: secure-by-default
+    revision: 1
+    title: Secure by Default
+    status: draft
+    definition: >
+      Criteria related to satisfaction of applicable
+      security requirements under effective
+      default configurations.
+
+  - key: secure-by-design
+    revision: 1
+    title: Secure by Design
+    status: draft
+    definition: >
+      Criteria related to security properties
+      established through product design,
+      implementation, and security boundaries.
+
+  - key: configuration-safety
+    revision: 1
+    title: Configuration Safety
+    status: draft
+    definition: >
+      Criteria related to prevention, detection,
+      communication, or safe handling of
+      invalid and security-sensitive configurations.
+
+  - key: configuration-management
+    revision: 1
+    title: Configuration Management
+    status: draft
+    definition: >
+      Criteria related to establishment, resolution,
+      modification, validation, and interpretation
+      of effective product configuration.
+
+  - key: production-readiness
+    revision: 1
+    title: Production Readiness
+    status: draft
+    definition: >
+      Criteria relevant to safe and supported
+      operation under explicitly defined
+      production requirements.
+    limitations:
+      - Does not establish production suitability independently.
+      - Production requirements must identify an operational context.
+
+  # Privacy Classification
+
+  - key: privacy
+    revision: 1
+    title: Privacy
+    status: draft
+    definition: >
+      Criteria related to protection of applicable
+      privacy interests and identity-related information.
+
+  - key: data-minimization
+    revision: 1
+    title: Data Minimization
+    status: draft
+    definition: >
+      Criteria related to limiting collection,
+      processing, retention, or disclosure
+      of information to applicable requirements.
+
+  - key: data-retention
+    revision: 1
+    title: Data Retention
+    status: draft
+    definition: >
+      Criteria related to duration and conditions
+      of information retention.
+
+  - key: data-erasure
+    revision: 1
+    title: Data Erasure
+    status: draft
+    definition: >
+      Criteria related to removal of information
+      under applicable erasure requirements.
+
+  - key: selective-disclosure
+    revision: 1
+    title: Selective Disclosure
+    status: draft
+    definition: >
+      Criteria related to restriction of information
+      disclosure to applicable authorized or
+      necessary information elements.
+
+  - key: information-exposure
+    revision: 1
+    title: Information Exposure
+    status: draft
+    definition: >
+      Criteria related to prevention or limitation
+      of unintended or unauthorized information disclosure.
+
+  # Experience Classification
+
+  - key: developer-experience
+    revision: 1
+    title: Developer Experience
+    status: draft
+    definition: >
+      Criteria related to completion of applicable
+      development and integration tasks.
+
+  - key: administrator-experience
+    revision: 1
+    title: Administrator Experience
+    status: draft
+    definition: >
+      Criteria related to completion of applicable
+      administrative and management tasks.
+
+  - key: operator-experience
+    revision: 1
+    title: Operator Experience
+    status: draft
+    definition: >
+      Criteria related to completion of applicable
+      deployment, operation, maintenance,
+      and recovery tasks.
+
+  - key: end-user-experience
+    revision: 1
+    title: End-User Experience
+    status: draft
+    definition: >
+      Criteria related to completion of applicable
+      identity, authentication, recovery,
+      and access tasks by end users.
+
+  - key: security-practitioner-experience
+    revision: 1
+    title: Security Practitioner Experience
+    status: draft
+    definition: >
+      Criteria related to completion of applicable
+      security assessment, investigation,
+      configuration, and response tasks.
+
+  - key: accessibility
+    revision: 1
+    title: Accessibility
+    status: draft
+    definition: >
+      Criteria related to usability of applicable
+      product interactions by participants
+      with relevant accessibility needs.
+
+  - key: integration
+    revision: 1
+    title: Integration
+    status: draft
+    definition: >
+      Criteria related to incorporation of product
+      capabilities into applicable systems
+      and operational environments.
+
+  - key: extensibility
+    revision: 1
+    title: Extensibility
+    status: draft
+    definition: >
+      Criteria related to supported extension
+      or adaptation of product behavior.
+
+  - key: documentation
+    revision: 1
+    title: Documentation
+    status: draft
+    definition: >
+      Criteria related to accuracy, completeness,
+      discoverability, or usability of
+      applicable product documentation.
+
+  - key: error-handling
+    revision: 1
+    title: Error Handling
+    status: draft
+    definition: >
+      Criteria related to detection, interpretation,
+      communication, and safe handling of errors.
+
+  - key: usability
+    revision: 1
+    title: Usability
+    status: draft
+    definition: >
+      Criteria related to effective and understandable
+      completion of applicable consumer tasks.
+
+  # Product Assessment Classification
+
+  - key: product-architecture
+    revision: 1
+    title: Product Architecture
+    status: draft
+    definition: >
+      Criteria related to product-wide structural
+      organization, boundaries, and design properties.
+
+  - key: maintainability
+    revision: 1
+    title: Maintainability
+    status: draft
+    definition: >
+      Criteria related to safe understanding,
+      modification, correction, and evolution
+      of the product.
+
+  - key: compatibility
+    revision: 1
+    title: Compatibility
+    status: draft
+    definition: >
+      Criteria related to preservation of applicable
+      interaction, integration, or behavioral contracts.
+
+  - key: migration
+    revision: 1
+    title: Migration
+    status: draft
+    definition: >
+      Criteria related to transition between
+      product versions, implementations,
+      or operational environments.
+
+  - key: release-management
+    revision: 1
+    title: Release Management
+    status: draft
+    definition: >
+      Criteria related to establishment, communication,
+      distribution, and maintenance of product releases.
+
+  - key: security-governance
+    revision: 1
+    title: Security Governance
+    status: draft
+    definition: >
+      Criteria related to product-wide security
+      responsibilities, policies, and management practices.
+
+  - key: vulnerability-management
+    revision: 1
+    title: Vulnerability Management
+    status: draft
+    definition: >
+      Criteria related to identification, assessment,
+      remediation, and communication of vulnerabilities.
+
+  - key: security-disclosure
+    revision: 1
+    title: Security Disclosure
+    status: draft
+    definition: >
+      Criteria related to responsible reporting
+      and communication of security findings.
+
+  - key: incident-response
+    revision: 1
+    title: Incident Response
+    status: draft
+    definition: >
+      Criteria related to preparation for and
+      management of applicable security incidents.
+
+  - key: verification-and-assurance
+    revision: 1
+    title: Verification and Assurance
+    status: draft
+    definition: >
+      Criteria related to product-wide practices
+      supporting verification and assurance.
+
+  - key: regression-protection
+    revision: 1
+    title: Regression Protection
+    status: draft
+    definition: >
+      Criteria related to prevention or detection
+      of unintended degradation of previously
+      established product behavior.
+
+  - key: software-supply-chain
+    revision: 1
+    title: Software Supply Chain
+    status: draft
+    definition: >
+      Criteria related to protection and integrity
+      of software development, build, dependency,
+      distribution, and release processes.
+
+  - key: dependency-management
+    revision: 1
+    title: Dependency Management
+    status: draft
+    definition: >
+      Criteria related to identification, evaluation,
+      maintenance, and safe use of product dependencies.
+
+  - key: artifact-integrity
+    revision: 1
+    title: Artifact Integrity
+    status: draft
+    definition: >
+      Criteria related to integrity and authenticity
+      of distributed software artifacts.
+
+  - key: build-provenance
+    revision: 1
+    title: Build Provenance
+    status: draft
+    definition: >
+      Criteria related to traceability of software
+      artifacts to applicable build inputs,
+      processes, and environments.
+
+  # Cross-Domain and Emerging Classification
+
+  - key: zero-trust
+    revision: 1
+    title: Zero Trust
+    status: draft
+    definition: >
+      Criteria relevant to explicit trust evaluation,
+      resource-oriented protection, constrained
+      authority, and applicable access reevaluation.
+    limitations:
+      - Does not establish zero trust architecture conformance.
+      - Does not require a particular network architecture.
+
+  - key: enterprise-readiness
+    revision: 1
+    title: Enterprise Readiness
+    status: draft
+    definition: >
+      Criteria relevant to explicitly defined
+      organizational, operational, integration,
+      governance, or security requirements.
+    limitations:
+      - Does not define a universal enterprise requirement set.
+      - Enterprise suitability requires a defined scenario.
+
+  - key: regulatory-alignment
+    revision: 1
+    title: Regulatory Alignment
+    status: draft
+    definition: >
+      Criteria relevant to identified legal,
+      regulatory, contractual, or sector-specific
+      requirements.
+    limitations:
+      - Does not establish legal compliance.
+      - Applicable obligations must be independently identified.
+
+  - key: future-readiness
+    revision: 1
+    title: Future Readiness
+    status: draft
+    definition: >
+      Criteria relevant to adaptation to emerging
+      identity, authentication, authorization,
+      cryptographic, or operational requirements.
+    limitations:
+      - Does not independently determine criterion maturity.
+      - Roadmap declarations do not establish implemented readiness.
+
+  - key: workload-identity
+    revision: 1
+    title: Workload Identity
+    status: draft
+    definition: >
+      Criteria related to identity and access
+      responsibilities associated with executing
+      computational workloads.
+
+  - key: autonomous-agent-identity
+    revision: 1
+    title: Autonomous Agent Identity
+    status: draft
+    definition: >
+      Criteria related to identification, authentication,
+      trust, authority, or lifecycle management
+      of autonomous computational agents.
+
+  - key: autonomous-agent-access
+    revision: 1
+    title: Autonomous Agent Access
+    status: draft
+    definition: >
+      Criteria related to constrained, accountable,
+      and security-sensitive access by autonomous
+      or semi-autonomous computational agents.
+
+  - key: decentralized-identity
+    revision: 1
+    title: Decentralized Identity
+    status: draft
+    definition: >
+      Criteria related to identity interactions
+      that do not require exclusive reliance
+      on a single centralized identity authority.
+
+  - key: verifiable-credentials
+    revision: 1
+    title: Verifiable Credentials
+    status: draft
+    definition: >
+      Criteria related to issuance, presentation,
+      verification, trust, or lifecycle management
+      of verifiable credential representations.
+
+  - key: security-automation
+    revision: 1
+    title: Security Automation
+    status: draft
+    definition: >
+      Criteria related to automated execution
+      of applicable security evaluation,
+      enforcement, management, or response activities.
+
+  - key: risk-based-security
+    revision: 1
+    title: Risk-Based Security
+    status: draft
+    definition: >
+      Criteria related to adaptation of security
+      decisions or requirements based on
+      applicable risk-related information.

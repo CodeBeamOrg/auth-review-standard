@@ -1,0 +1,750 @@
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: SCN
+
+description: >
+  Scenario families representing relevant usage,
+  integration, security, and operational contexts
+  for authentication and identity products.
+
+  Scenario families provide technology-neutral
+  classifications from which versioned scenario
+  requirement sets may be established.
+
+  Scenario families do not independently define
+  mandatory capabilities, criterion applicability,
+  scoring weights, security assurance levels,
+  regulatory obligations, or production suitability.
+
+  Concrete assessment requirements must be established
+  through explicitly defined and versioned scenario
+  requirement sets.
+
+entries:
+
+  # Authentication and Interaction Scenarios
+
+  - key: interactive-human-authentication
+    revision: 1
+    title: Interactive Human Authentication
+    status: draft
+    definition: >
+      Scenarios in which human participants interact
+      with authentication processes to establish
+      applicable authenticated status or access.
+    examples:
+      - Consumer application authentication.
+      - Workforce application authentication.
+      - Customer portal authentication.
+      - Interactive account recovery.
+    limitations:
+      - Does not prescribe password-based authentication.
+      - Does not require a graphical user interface.
+      - Does not independently establish assurance requirements.
+
+  - key: administrative-authentication
+    revision: 1
+    title: Administrative Authentication
+    status: draft
+    definition: >
+      Scenarios involving authentication of participants
+      responsible for administrative, operational,
+      management, or security-sensitive functions.
+    examples:
+      - Identity administration.
+      - Infrastructure administration.
+      - Security policy administration.
+      - Product configuration management.
+    limitations:
+      - Administrative status does not independently define privilege scope.
+      - Authentication and authorization requirements remain distinct.
+      - Required assurance must be established by the scenario requirement set.
+
+  - key: non-human-authentication
+    revision: 1
+    title: Non-Human Authentication
+    status: draft
+    definition: >
+      Scenarios in which applications, services,
+      workloads, devices, or other non-human
+      participants establish authenticated status.
+    examples:
+      - Background service authentication.
+      - Automated processing authentication.
+      - Device authentication.
+      - Workload authentication.
+    limitations:
+      - Human authentication assurance models do not automatically apply.
+      - Does not prescribe shared secrets or asymmetric cryptography.
+      - Does not require interactive authentication.
+
+  - key: high-assurance-authentication
+    revision: 1
+    title: High-Assurance Authentication
+    status: draft
+    definition: >
+      Scenarios requiring elevated confidence in
+      authentication evidence and resistance to
+      explicitly defined authentication threats.
+    examples:
+      - Authentication for sensitive financial operations.
+      - Authentication for critical infrastructure administration.
+      - Authentication for access to sensitive information.
+      - Authentication under elevated identity assurance requirements.
+    limitations:
+      - Does not independently establish a formal assurance level.
+      - Multi-factor authentication alone does not establish high assurance.
+      - Required threat resistance must be explicitly defined.
+      - Formal assurance claims require separate standards alignment.
+
+  - key: account-recovery
+    revision: 1
+    title: Account Recovery
+    status: draft
+    definition: >
+      Scenarios involving restoration of legitimate
+      account control or authentication capability
+      following loss, compromise, or unavailability
+      of established authentication mechanisms.
+    examples:
+      - Lost authenticator recovery.
+      - Credential reset.
+      - Recovery following suspected account compromise.
+      - Administratively assisted account recovery.
+    limitations:
+      - Does not prescribe a particular recovery mechanism.
+      - Recovery must not automatically inherit ordinary authentication assurance.
+      - Recovery requirements depend on the protected account and threat model.
+
+  # Client and Application Scenarios
+
+  - key: public-client-access
+    revision: 1
+    title: Public Client Access
+    status: draft
+    definition: >
+      Scenarios involving clients that cannot
+      reliably maintain the confidentiality of
+      credentials assigned to the client itself.
+    examples:
+      - Browser-executed applications.
+      - Publicly distributed native applications.
+      - Public command-line applications.
+    limitations:
+      - Public client classification does not imply anonymous access.
+      - Client classification depends on actual confidentiality capabilities.
+      - Does not independently require a particular protocol.
+
+  - key: confidential-client-access
+    revision: 1
+    title: Confidential Client Access
+    status: draft
+    definition: >
+      Scenarios involving clients capable of
+      protecting client authentication material
+      within an applicable trust and execution boundary.
+    examples:
+      - Server-side web applications.
+      - Protected backend services.
+      - Centrally managed application clients.
+    limitations:
+      - Confidential client classification does not establish secure secret management.
+      - Actual confidentiality guarantees must be evaluated.
+      - Does not prescribe a particular client authentication mechanism.
+
+  - key: browser-based-access
+    revision: 1
+    title: Browser-Based Access
+    status: draft
+    definition: >
+      Scenarios in which web browsers participate
+      in authentication, identity, authorization,
+      or continuing access interactions.
+    examples:
+      - Traditional web applications.
+      - Single-page applications.
+      - Browser-based administrative interfaces.
+      - Browser applications using backend intermediaries.
+    limitations:
+      - Does not prescribe client-side or server-side rendering.
+      - Does not prescribe cookie-based or token-based access.
+      - Browser participation does not independently determine client classification.
+      - Applicable browser security boundaries must be identified.
+
+  - key: native-application-access
+    revision: 1
+    title: Native Application Access
+    status: draft
+    definition: >
+      Scenarios involving applications executing
+      within native operating system environments
+      and participating in authentication or access.
+    examples:
+      - Mobile applications.
+      - Desktop applications.
+      - Native administrative applications.
+      - Platform-integrated applications.
+    limitations:
+      - Does not prescribe an operating system or application framework.
+      - Native execution does not independently establish secure storage.
+      - Does not require a particular authentication protocol.
+
+  - key: service-to-service-access
+    revision: 1
+    title: Service-to-Service Access
+    status: draft
+    definition: >
+      Scenarios involving authenticated or authorized
+      interactions between independently identifiable
+      services or application components.
+    examples:
+      - Backend API communication.
+      - Internal service communication.
+      - External service integration.
+      - Automated service processing.
+    limitations:
+      - Does not require microservice architecture.
+      - Does not prescribe network topology.
+      - Does not require delegated end-user identity.
+
+  - key: workload-identity
+    revision: 1
+    title: Workload Identity
+    status: draft
+    definition: >
+      Scenarios involving establishment, verification,
+      management, and use of identities associated
+      with executing computational workloads.
+    examples:
+      - Containerized workloads.
+      - Virtual machine workloads.
+      - Serverless functions.
+      - Automated build workloads.
+      - Scheduled processing workloads.
+    limitations:
+      - Does not require container orchestration.
+      - Does not prescribe a workload identity framework.
+      - Workload identity and application identity may have different scopes.
+
+  - key: device-identity
+    revision: 1
+    title: Device Identity
+    status: draft
+    definition: >
+      Scenarios involving identification,
+      authentication, trust establishment,
+      or access management for devices.
+    examples:
+      - Managed enterprise devices.
+      - Connected equipment.
+      - Embedded devices.
+      - Internet of Things devices.
+    limitations:
+      - Device identifiers do not independently establish device authenticity.
+      - Does not require hardware-backed credentials.
+      - Device trust and human authentication remain distinct.
+
+  # Identity Management Scenarios
+
+  - key: consumer-identity-management
+    revision: 1
+    title: Consumer Identity Management
+    status: draft
+    definition: >
+      Scenarios involving management of identities
+      associated with customers, consumers, or
+      external application participants.
+    examples:
+      - Customer-facing applications.
+      - Online service accounts.
+      - Consumer account registration.
+      - Customer self-service identity management.
+    limitations:
+      - Does not prescribe self-service registration.
+      - Does not require identity proofing for every consumer.
+      - Scale and privacy requirements must be explicitly defined.
+
+  - key: workforce-identity-management
+    revision: 1
+    title: Workforce Identity Management
+    status: draft
+    definition: >
+      Scenarios involving identities associated
+      with employees, contractors, organizational
+      members, and other workforce participants.
+    examples:
+      - Employee onboarding.
+      - Organizational application access.
+      - Workforce identity administration.
+      - Employee offboarding.
+    limitations:
+      - Does not require centralized directory architecture.
+      - Does not prescribe organizational hierarchy.
+      - Employment status and authorization remain distinct.
+
+  - key: identity-proofing
+    revision: 1
+    title: Identity Proofing
+    status: draft
+    definition: >
+      Scenarios requiring establishment or evaluation
+      of evidence concerning claimed identities
+      and their association with relevant subjects.
+    examples:
+      - Verified account enrollment.
+      - Regulated identity onboarding.
+      - Remote identity verification.
+      - Identity evidence reassessment.
+    limitations:
+      - Does not prescribe government-issued identity documents.
+      - Identifier verification alone does not establish identity proofing.
+      - Formal identity assurance requirements must be separately defined.
+
+  - key: cross-system-identity-provisioning
+    revision: 1
+    title: Cross-System Identity Provisioning
+    status: draft
+    definition: >
+      Scenarios involving establishment, modification,
+      synchronization, or withdrawal of identity
+      representations across system boundaries.
+    examples:
+      - Workforce provisioning.
+      - Application account synchronization.
+      - Cross-system identity lifecycle management.
+      - Automated deprovisioning.
+    limitations:
+      - Does not require SCIM or a particular provisioning protocol.
+      - Synchronization does not independently establish consistency.
+      - Deprovisioning effects must be explicitly defined.
+
+  # Federation and Delegated Access Scenarios
+
+  - key: federated-identity-access
+    revision: 1
+    title: Federated Identity Access
+    status: draft
+    definition: >
+      Scenarios in which identity-related information
+      or authentication outcomes are relied upon
+      across independently defined trust boundaries.
+    examples:
+      - Enterprise identity federation.
+      - Cross-organization application access.
+      - External identity provider integration.
+      - Federated identity brokering.
+    limitations:
+      - Does not prescribe OpenID Connect or SAML.
+      - Cross-system communication alone does not establish federation.
+      - Trust and interoperability requirements must be explicitly defined.
+
+  - key: delegated-resource-access
+    revision: 1
+    title: Delegated Resource Access
+    status: draft
+    definition: >
+      Scenarios in which a participant receives
+      authority to access resources or perform
+      operations within an applicable delegated scope.
+    examples:
+      - Third-party application access.
+      - Delegated API access.
+      - User-authorized service interactions.
+      - Constrained cross-system authority.
+    limitations:
+      - Does not require OAuth.
+      - Delegation and impersonation remain distinct.
+      - Delegated authority must be evaluated against its applicable constraints.
+
+  - key: cross-organization-access
+    revision: 1
+    title: Cross-Organization Access
+    status: draft
+    definition: >
+      Scenarios involving identity, authentication,
+      or authorization relationships between
+      independently governed organizational boundaries.
+    examples:
+      - Business partner access.
+      - External contractor access.
+      - Cross-enterprise collaboration.
+      - Multi-organization service integration.
+    limitations:
+      - Does not require federation.
+      - Does not require shared identity storage.
+      - Organizational trust and resource authorization remain distinct.
+
+  # Authorization and Security Scenarios
+
+  - key: security-sensitive-administration
+    revision: 1
+    title: Security-Sensitive Administration
+    status: draft
+    definition: >
+      Scenarios involving administrative operations
+      capable of materially affecting identity,
+      authentication, authorization, trust,
+      or other security-relevant state.
+    examples:
+      - Authenticator replacement.
+      - Privileged entitlement assignment.
+      - Identity suspension and restoration.
+      - Cryptographic key management.
+      - Security policy modification.
+    limitations:
+      - Does not prescribe a particular administrative interface.
+      - Administrative authentication alone does not establish operation authorization.
+      - Required approval and assurance conditions must be explicitly defined.
+
+  - key: continuous-access-management
+    revision: 1
+    title: Continuous Access Management
+    status: draft
+    definition: >
+      Scenarios requiring previously established
+      access to remain subject to applicable
+      changes in security state, policy, risk,
+      trust, or contextual conditions.
+    examples:
+      - Access restriction following identity suspension.
+      - Access reevaluation following entitlement changes.
+      - Security signal-driven access restriction.
+      - Context-sensitive continuing access.
+    limitations:
+      - Does not require a particular continuous access protocol.
+      - Does not universally require immediate global invalidation.
+      - Required evaluation and enforcement latency must be explicitly defined.
+      - Continuous evaluation does not inherently require session termination.
+
+  - key: fine-grained-resource-authorization
+    revision: 1
+    title: Fine-Grained Resource Authorization
+    status: draft
+    definition: >
+      Scenarios requiring access decisions at
+      explicitly defined resource, operation,
+      relationship, attribute, or information boundaries.
+    examples:
+      - Individual resource authorization.
+      - Field-level information access.
+      - Relationship-dependent access.
+      - Context-dependent resource operations.
+    limitations:
+      - Does not prescribe RBAC, ABAC, or ReBAC.
+      - Required decision granularity must be explicitly defined.
+      - Policy expressiveness does not independently establish enforcement.
+
+  - key: privileged-access-management
+    revision: 1
+    title: Privileged Access Management
+    status: draft
+    definition: >
+      Scenarios involving establishment, restriction,
+      use, monitoring, or withdrawal of authority
+      capable of materially affecting protected
+      resources or security boundaries.
+    examples:
+      - Temporary administrative elevation.
+      - Privileged infrastructure access.
+      - Restricted security administration.
+      - Emergency administrative access.
+    limitations:
+      - Does not require a standalone privileged access management product.
+      - Does not universally require just-in-time elevation.
+      - Required privilege duration and approval conditions must be defined.
+
+  - key: zero-trust-access
+    revision: 1
+    title: Zero Trust Access
+    status: draft
+    definition: >
+      Scenarios in which access decisions are
+      established through applicable identity,
+      resource, contextual, and security policy
+      requirements rather than implicit trust
+      based solely on network location or ownership.
+    examples:
+      - Identity-aware resource access.
+      - Context-sensitive service access.
+      - Explicitly evaluated cross-boundary access.
+      - Policy-driven workforce access.
+    limitations:
+      - Does not prescribe a particular network architecture.
+      - Does not require a specific vendor or product category.
+      - Zero trust terminology does not establish zero trust properties.
+      - Concrete requirements must be defined independently.
+
+  # Deployment and Operational Scenarios
+
+  - key: single-instance-operation
+    revision: 1
+    title: Single-Instance Operation
+    status: draft
+    definition: >
+      Scenarios in which applicable product
+      responsibilities are fulfilled within
+      a single active execution instance.
+    examples:
+      - Embedded application authentication.
+      - Single-server deployments.
+      - Small standalone identity services.
+      - Locally hosted application security components.
+    limitations:
+      - Does not prescribe monolithic architecture.
+      - Does not require local persistence.
+      - Single-instance operation does not inherently establish low quality.
+
+  - key: multi-tenant-operation
+    revision: 1
+    title: Multi-Tenant Operation
+    status: draft
+    definition: >
+      Scenarios in which a product serves
+      multiple tenant contexts requiring
+      applicable separation of identity,
+      security state, policy, configuration,
+      or resource access.
+    examples:
+      - Multi-tenant software services.
+      - Shared identity platforms.
+      - Tenant-specific authentication policies.
+      - Tenant-scoped administrative operations.
+    limitations:
+      - Does not prescribe shared or dedicated databases.
+      - Does not require a particular tenant representation.
+      - Tenant isolation requirements must be explicitly defined.
+      - Multiple tenants do not inherently require distributed deployment.
+
+  - key: distributed-access-management
+    revision: 1
+    title: Distributed Access Management
+    status: draft
+    definition: >
+      Scenarios in which access establishment,
+      validation, continuation, authorization,
+      or invalidation occurs across multiple
+      execution or processing participants.
+    examples:
+      - Multiple application instances.
+      - Distributed resource services.
+      - Distributed authentication services.
+      - Cross-region access validation.
+    limitations:
+      - Does not require centralized or distributed session storage.
+      - Does not prescribe a particular consistency model.
+      - Security-relevant coordination guarantees must be defined.
+      - Stateless processing does not inherently establish distributed correctness.
+
+  - key: disconnected-operation
+    revision: 1
+    title: Disconnected Operation
+    status: draft
+    definition: >
+      Scenarios in which applicable identity,
+      authentication, or access operations must
+      continue under absent, restricted, or
+      intermittent connectivity.
+    examples:
+      - Offline-capable applications.
+      - Intermittently connected devices.
+      - Remote operational environments.
+      - Temporarily disconnected resource services.
+    limitations:
+      - Does not require indefinite offline access.
+      - Does not prescribe locally stored security material.
+      - Freshness and invalidation limitations must be explicitly identified.
+      - Offline availability does not establish current authorization.
+
+  - key: high-availability-operation
+    revision: 1
+    title: High-Availability Operation
+    status: draft
+    definition: >
+      Scenarios requiring continued availability
+      of applicable identity and access functions
+      under explicitly defined operational failures,
+      disruptions, or maintenance conditions.
+    examples:
+      - Redundant authentication services.
+      - Continuously available access validation.
+      - Failure-tolerant identity infrastructure.
+      - Service continuity during maintenance.
+    limitations:
+      - Does not establish a universal availability target.
+      - Does not prescribe active-active or active-passive deployment.
+      - Availability must not be achieved through prohibited security bypasses.
+      - Required failure conditions must be explicitly defined.
+
+  - key: high-throughput-operation
+    revision: 1
+    title: High-Throughput Operation
+    status: draft
+    definition: >
+      Scenarios requiring identity, authentication,
+      authorization, or access operations to
+      satisfy explicitly defined workload and
+      resource consumption requirements.
+    examples:
+      - High-volume access validation.
+      - Large-scale authentication workloads.
+      - Burst authentication traffic.
+      - High-frequency authorization evaluation.
+    limitations:
+      - Does not define a universal throughput threshold.
+      - Workload characteristics and operating conditions must be specified.
+      - Comparisons must preserve materially equivalent security guarantees.
+      - Performance requirements may differ between operation types.
+
+  - key: disaster-recovery
+    revision: 1
+    title: Disaster Recovery
+    status: draft
+    definition: >
+      Scenarios requiring restoration of applicable
+      identity and access functions following
+      significant operational disruption,
+      infrastructure loss, or state loss.
+    examples:
+      - Recovery following storage failure.
+      - Recovery following regional disruption.
+      - Restoration from retained state.
+      - Reconstruction of security infrastructure.
+    limitations:
+      - Does not require a particular backup mechanism.
+      - Recovery objectives must be explicitly defined.
+      - Recovery must account for applicable security state changes.
+      - Restored historical state does not inherently establish current validity.
+
+  # Privacy and Regulatory Scenarios
+
+  - key: privacy-sensitive-identity-management
+    revision: 1
+    title: Privacy-Sensitive Identity Management
+    status: draft
+    definition: >
+      Scenarios requiring explicit protection of
+      identity-related information, privacy interests,
+      processing boundaries, or information disclosure.
+    examples:
+      - Identity systems processing sensitive information.
+      - Privacy-preserving identity interactions.
+      - Restricted identity attribute disclosure.
+      - Identity data retention and erasure.
+    limitations:
+      - Does not prescribe a particular privacy-enhancing technology.
+      - Privacy requirements depend on the processing context.
+      - Pseudonymization does not independently establish anonymity.
+      - Technical privacy properties do not independently establish legal compliance.
+
+  - key: regulated-identity-operation
+    revision: 1
+    title: Regulated Identity Operation
+    status: draft
+    definition: >
+      Scenarios in which identity or access
+      responsibilities are subject to explicitly
+      identified legal, regulatory, contractual,
+      or sector-specific requirements.
+    examples:
+      - Financial services identity systems.
+      - Healthcare identity systems.
+      - Public sector identity services.
+      - Contractually regulated access environments.
+    limitations:
+      - Does not establish a universal regulatory requirement set.
+      - Jurisdiction and regulatory scope must be identified.
+      - Technical assessment does not independently establish legal compliance.
+      - Formal certification requirements must be evaluated separately.
+      - Applicable obligations must be bound to identified source versions.
+
+  # Migration and Evolution Scenarios
+
+  - key: identity-system-migration
+    revision: 1
+    title: Identity System Migration
+    status: draft
+    definition: >
+      Scenarios involving transition of identity,
+      authentication, authorization, or access
+      responsibilities between product versions,
+      implementations, or operational systems.
+    examples:
+      - Migration from an existing identity product.
+      - Credential representation migration.
+      - Identity storage migration.
+      - Phased authentication infrastructure replacement.
+    limitations:
+      - Does not require migration from every existing product.
+      - Migration requirements depend on the source and target environments.
+      - Compatibility must not silently weaken applicable security guarantees.
+      - Existing security state must be handled according to defined requirements.
+
+  - key: cryptographic-migration
+    revision: 1
+    title: Cryptographic Migration
+    status: draft
+    definition: >
+      Scenarios requiring transition between
+      cryptographic algorithms, parameters,
+      key representations, providers, or
+      trust mechanisms while preserving
+      applicable security and operational guarantees.
+    examples:
+      - Cryptographic algorithm replacement.
+      - Key infrastructure migration.
+      - Transition to post-quantum cryptography.
+      - Retirement of obsolete cryptographic mechanisms.
+    limitations:
+      - Does not prescribe a universal migration strategy.
+      - Algorithm availability does not establish migration readiness.
+      - Routine rotation and compromise response remain distinct.
+      - Migration requirements must identify affected cryptographic dependencies.
+
+  # Autonomous and Emerging Identity Scenarios
+
+  - key: autonomous-agent-access
+    revision: 1
+    title: Autonomous Agent Access
+    status: draft
+    definition: >
+      Scenarios in which autonomous or
+      semi-autonomous computational agents
+      establish identity, receive authority,
+      perform operations, or interact with
+      protected resources under applicable
+      security and accountability requirements.
+    examples:
+      - AI agents accessing protected APIs.
+      - Autonomous workflow execution.
+      - Agents acting on behalf of human participants.
+      - Agent-to-agent service interactions.
+      - Dynamically delegated agent operations.
+    limitations:
+      - Does not prescribe an AI model or agent framework.
+      - Agent identity and represented human identity remain distinct.
+      - Autonomous execution does not establish delegated authority.
+      - Agent termination does not independently invalidate previously established access.
+      - Required delegation and accountability properties must be explicitly defined.
+
+  - key: decentralized-identity-interaction
+    revision: 1
+    title: Decentralized Identity Interaction
+    status: draft
+    definition: >
+      Scenarios involving identity representations,
+      credentials, proofs, or trust relationships
+      that may operate without exclusive reliance
+      on a single centralized identity authority.
+    examples:
+      - Holder-mediated credential presentation.
+      - Verifiable credential interactions.
+      - Distributed identity trust relationships.
+      - Selective identity information disclosure.
+    limitations:
+      - Does not require blockchain infrastructure.
+      - Does not prescribe decentralized identifiers.
+      - Decentralization does not independently establish trust or privacy.
+      - Credential validity and issuer trust remain independently assessable.

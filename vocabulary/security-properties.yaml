@@ -1,0 +1,1831 @@
+
+# yaml-language-server: $schema=../schemas/vocabulary.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+category: SEC
+
+description: >
+  Security properties and guarantees relevant to authentication
+  and identity products. Properties describe required or
+  demonstrated security outcomes independently of the mechanisms
+  used to achieve them. Property registration does not establish
+  universal applicability, criterion satisfaction, or security
+  assurance.
+
+entries:
+
+  # Fundamental Security Properties
+
+  - key: confidentiality
+    revision: 1
+    title: Confidentiality
+    status: draft
+    definition: >
+      Protection of information against unauthorized disclosure
+      within a defined security boundary.
+
+  - key: integrity
+    revision: 1
+    title: Integrity
+    status: draft
+    definition: >
+      Protection of information and security-relevant state
+      against unauthorized or unintended modification.
+
+  - key: authenticity
+    revision: 1
+    title: Authenticity
+    status: draft
+    definition: >
+      Assurance that an entity, message, or security artifact
+      corresponds to its asserted origin or identity.
+
+  - key: availability
+    revision: 1
+    title: Availability
+    status: draft
+    definition: >
+      Accessibility of applicable functionality and information
+      to authorized participants within defined operating conditions.
+    limitations:
+      - Does not require unrestricted availability during security failures.
+
+  - key: accountability
+    revision: 1
+    title: Accountability
+    status: draft
+    definition: >
+      Ability to associate security-relevant actions and decisions
+      with responsible actors or execution contexts.
+
+  - key: non-repudiation
+    revision: 1
+    title: Non-Repudiation
+    status: draft
+    definition: >
+      Provision of evidence supporting resistance to false denial
+      of an action or communication within a defined trust model.
+    limitations:
+      - Digital signatures alone do not establish legal non-repudiation.
+      - Depends on identity, key control, and evidence assumptions.
+
+  - key: unpredictability
+    revision: 1
+    title: Unpredictability
+    status: draft
+    definition: >
+      Resistance to unauthorized prediction of security-relevant
+      values within applicable computational assumptions.
+
+  - key: uniqueness
+    revision: 1
+    title: Uniqueness
+    status: draft
+    definition: >
+      Distinguishability of values or entities within
+      their required uniqueness scope.
+    limitations:
+      - Does not independently establish unpredictability.
+
+  - key: freshness
+    revision: 1
+    title: Freshness
+    status: draft
+    definition: >
+      Assurance that information or security evidence satisfies
+      applicable temporal or interaction-specific validity requirements.
+
+  - key: security-context-binding
+    revision: 1
+    title: Security Context Binding
+    status: draft
+    definition: >
+      Restriction of security-relevant information or operations
+      to their intended security context.
+
+  - key: trust-boundary-enforcement
+    revision: 1
+    title: Trust Boundary Enforcement
+    status: draft
+    definition: >
+      Prevention of unauthorized trust transitions across
+      defined component, participant, or security boundaries.
+
+  # Identity Security
+
+  - key: identity-integrity
+    revision: 1
+    title: Identity Integrity
+    status: draft
+    definition: >
+      Preservation of the correctness and authorized state
+      of identity representations and associations.
+
+  - key: identity-distinguishability
+    revision: 1
+    title: Identity Distinguishability
+    status: draft
+    definition: >
+      Prevention of unintended identity ambiguity or substitution
+      within applicable identity scopes.
+
+  - key: identity-reference-stability
+    revision: 1
+    title: Identity Reference Stability
+    status: draft
+    definition: >
+      Preservation of intended identity references across
+      applicable attribute and lifecycle changes.
+
+  - key: identifier-ownership-assurance
+    revision: 1
+    title: Identifier Ownership Assurance
+    status: draft
+    definition: >
+      Assurance that the required control or ownership relationship
+      between an identifier and an identity has been established.
+    limitations:
+      - Does not independently establish real-world identity.
+
+  - key: identifier-binding-integrity
+    revision: 1
+    title: Identifier Binding Integrity
+    status: draft
+    definition: >
+      Protection against unauthorized reassignment, substitution,
+      or modification of identity identifier associations.
+
+  - key: identity-proofing-assurance
+    revision: 1
+    title: Identity Proofing Assurance
+    status: draft
+    definition: >
+      Confidence that identity proofing evidence and verification
+      satisfy the applicable identity establishment requirements.
+    limitations:
+      - Does not independently establish a specific standardized assurance level.
+
+  - key: identity-evidence-integrity
+    revision: 1
+    title: Identity Evidence Integrity
+    status: draft
+    definition: >
+      Protection of identity proofing evidence against unauthorized
+      modification, substitution, or misassociation.
+
+  - key: identity-linking-integrity
+    revision: 1
+    title: Identity Linking Integrity
+    status: draft
+    definition: >
+      Assurance that identity associations are established,
+      modified, and removed only under authorized conditions.
+
+  - key: identity-lifecycle-integrity
+    revision: 1
+    title: Identity Lifecycle Integrity
+    status: draft
+    definition: >
+      Preservation of required security invariants throughout
+      identity lifecycle transitions.
+
+  - key: identity-state-enforcement
+    revision: 1
+    title: Identity State Enforcement
+    status: draft
+    definition: >
+      Enforcement of applicable identity lifecycle restrictions
+      across operations that depend on identity state.
+
+  - key: identity-restoration-safety
+    revision: 1
+    title: Identity Restoration Safety
+    status: draft
+    definition: >
+      Prevention of unintended restoration of invalidated authority,
+      authenticators, access, or conflicting identity associations.
+
+  - key: deprovisioning-effectiveness
+    revision: 1
+    title: Deprovisioning Effectiveness
+    status: draft
+    definition: >
+      Assurance that applicable identity access and authority
+      are removed or restricted within defined deprovisioning guarantees.
+
+  - key: provisioning-integrity
+    revision: 1
+    title: Provisioning Integrity
+    status: draft
+    definition: >
+      Preservation of authorized identity information, associations,
+      and lifecycle semantics during provisioning operations.
+
+  # Authentication Security
+
+  - key: authentication-integrity
+    revision: 1
+    title: Authentication Integrity
+    status: draft
+    definition: >
+      Assurance that successful authentication results are established
+      only when applicable authentication requirements are satisfied.
+
+  - key: authentication-evidence-binding
+    revision: 1
+    title: Authentication Evidence Binding
+    status: draft
+    definition: >
+      Association of authentication evidence with its intended
+      identity, authenticator, interaction, and verification context.
+
+  - key: authentication-bypass-resistance
+    revision: 1
+    title: Authentication Bypass Resistance
+    status: draft
+    definition: >
+      Resistance to obtaining authenticated status without
+      satisfying applicable authentication requirements.
+
+  - key: authentication-assurance-integrity
+    revision: 1
+    title: Authentication Assurance Integrity
+    status: draft
+    definition: >
+      Preservation of the correctness of represented and enforced
+      authentication assurance properties.
+
+  - key: authentication-freshness
+    revision: 1
+    title: Authentication Freshness
+    status: draft
+    definition: >
+      Assurance that authentication evidence satisfies
+      applicable recency requirements.
+    limitations:
+      - Token renewal does not independently establish authentication freshness.
+
+  - key: factor-independence
+    revision: 1
+    title: Factor Independence
+    status: draft
+    definition: >
+      Separation of authentication factor categories and their
+      relevant compromise dependencies within the applicable
+      multi-factor authentication model.
+    limitations:
+      - Does not universally require separate physical devices.
+
+  - key: authenticator-binding-integrity
+    revision: 1
+    title: Authenticator Binding Integrity
+    status: draft
+    definition: >
+      Assurance that authenticators are associated with their
+      intended identities under authorized conditions.
+
+  - key: authenticator-lifecycle-integrity
+    revision: 1
+    title: Authenticator Lifecycle Integrity
+    status: draft
+    definition: >
+      Preservation of security requirements throughout authenticator
+      enrollment, replacement, suspension, and revocation.
+
+  - key: authenticator-revocation-effectiveness
+    revision: 1
+    title: Authenticator Revocation Effectiveness
+    status: draft
+    definition: >
+      Prevention of subsequent unauthorized acceptance of revoked
+      authenticators within defined enforcement guarantees.
+
+  - key: authenticator-secret-confidentiality
+    revision: 1
+    title: Authenticator Secret Confidentiality
+    status: draft
+    definition: >
+      Protection of secret authenticator material against
+      unauthorized disclosure or extraction.
+
+  - key: authenticator-cloning-resistance
+    revision: 1
+    title: Authenticator Cloning Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized duplication of authenticator
+      capabilities or protected authentication material.
+    limitations:
+      - Authorized credential synchronization is not inherently unauthorized cloning.
+
+  - key: proof-of-possession-assurance
+    revision: 1
+    title: Proof-of-Possession Assurance
+    status: draft
+    definition: >
+      Assurance that a participant demonstrates control of the
+      required secret or private key material.
+    limitations:
+      - Does not independently establish exclusive possession.
+      - Does not independently establish human identity.
+
+  - key: verifier-impersonation-resistance
+    revision: 1
+    title: Verifier Impersonation Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized entities successfully acting
+      as trusted authentication verifiers.
+
+  - key: phishing-resistance
+    revision: 1
+    title: Phishing Resistance
+    status: draft
+    definition: >
+      Resistance to disclosure or unauthorized use of authentication
+      secrets or valid authenticator outputs through fraudulent
+      verifier interactions without relying solely on user vigilance.
+    limitations:
+      - Does not imply resistance to every form of social engineering.
+      - Passwordless authentication alone is insufficient.
+
+  - key: online-guessing-resistance
+    revision: 1
+    title: Online Guessing Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized authentication through repeated
+      guesses submitted to an available verification interface.
+
+  - key: offline-guessing-resistance
+    revision: 1
+    title: Offline Guessing Resistance
+    status: draft
+    definition: >
+      Resistance to recovery of authentication secrets through
+      guessing against obtained verification material outside
+      normal verification interfaces.
+
+  - key: credential-stuffing-resistance
+    revision: 1
+    title: Credential Stuffing Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized authentication using credentials
+      obtained from unrelated systems or compromise sources.
+
+  - key: password-spraying-resistance
+    revision: 1
+    title: Password Spraying Resistance
+    status: draft
+    definition: >
+      Resistance to distributed password guessing across
+      multiple identities or authentication contexts.
+
+  - key: authentication-abuse-resistance
+    revision: 1
+    title: Authentication Abuse Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized or harmful exploitation
+      of authentication interfaces and interactions.
+
+  - key: authentication-enumeration-resistance
+    revision: 1
+    title: Authentication Enumeration Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized discovery of identity existence
+      or authentication-related state through observable behavior.
+
+  - key: authentication-flow-integrity
+    revision: 1
+    title: Authentication Flow Integrity
+    status: draft
+    definition: >
+      Preservation of required authentication conditions across
+      all applicable interaction steps and completion paths.
+
+  - key: challenge-response-binding
+    revision: 1
+    title: Challenge-Response Binding
+    status: draft
+    definition: >
+      Assurance that a response corresponds to its intended
+      challenge and applicable verification context.
+
+  - key: authentication-recovery-integrity
+    revision: 1
+    title: Authentication Recovery Integrity
+    status: draft
+    definition: >
+      Assurance that authentication recovery establishes access
+      only through authorized recovery conditions.
+
+  - key: recovery-material-confidentiality
+    revision: 1
+    title: Recovery Material Confidentiality
+    status: draft
+    definition: >
+      Protection of recovery secrets and security material
+      against unauthorized disclosure.
+
+  - key: recovery-abuse-resistance
+    revision: 1
+    title: Recovery Abuse Resistance
+    status: draft
+    definition: >
+      Resistance to exploitation of recovery interactions
+      to obtain unauthorized access or disrupt legitimate access.
+
+  - key: assurance-downgrade-resistance
+    revision: 1
+    title: Assurance Downgrade Resistance
+    status: draft
+    definition: >
+      Prevention of unauthorized reduction of required
+      authentication or access assurance.
+
+  - key: risk-signal-integrity
+    revision: 1
+    title: Risk Signal Integrity
+    status: draft
+    definition: >
+      Protection of security-relevant risk information against
+      unauthorized modification, fabrication, or misassociation.
+
+  - key: adaptive-decision-integrity
+    revision: 1
+    title: Adaptive Decision Integrity
+    status: draft
+    definition: >
+      Assurance that adaptive security decisions apply the
+      intended requirements to valid and applicable contextual evidence.
+
+  # Session and Security Material Protection
+
+  - key: security-material-confidentiality
+    revision: 1
+    title: Security Material Confidentiality
+    status: draft
+    definition: >
+      Protection of security material requiring secrecy
+      against unauthorized disclosure.
+    limitations:
+      - Not every security artifact requires confidential representation.
+
+  - key: security-material-integrity
+    revision: 1
+    title: Security Material Integrity
+    status: draft
+    definition: >
+      Protection against unauthorized modification or substitution
+      of security material and its security-relevant meaning.
+
+  - key: security-material-authenticity
+    revision: 1
+    title: Security Material Authenticity
+    status: draft
+    definition: >
+      Assurance that accepted security material originates
+      from an applicable trusted source.
+
+  - key: security-material-unpredictability
+    revision: 1
+    title: Security Material Unpredictability
+    status: draft
+    definition: >
+      Resistance to unauthorized prediction or generation
+      of acceptable security material.
+
+  - key: security-material-unforgeability
+    revision: 1
+    title: Security Material Unforgeability
+    status: draft
+    definition: >
+      Resistance to unauthorized creation or modification
+      of security material that would be accepted as valid.
+
+  - key: security-material-validation-integrity
+    revision: 1
+    title: Security Material Validation Integrity
+    status: draft
+    definition: >
+      Assurance that security material is accepted only when
+      all applicable validation requirements are satisfied.
+
+  - key: issuer-binding
+    revision: 1
+    title: Issuer Binding
+    status: draft
+    definition: >
+      Restriction of accepted security material to its
+      applicable trusted issuing authority.
+
+  - key: audience-binding
+    revision: 1
+    title: Audience Binding
+    status: draft
+    definition: >
+      Restriction of security material to its intended
+      recipient or protected resource scope.
+
+  - key: subject-binding
+    revision: 1
+    title: Subject Binding
+    status: draft
+    definition: >
+      Association of security material or authority with
+      its intended subject without unauthorized substitution.
+
+  - key: purpose-binding
+    revision: 1
+    title: Purpose Binding
+    status: draft
+    definition: >
+      Restriction of security material to its intended
+      security purpose or operation.
+
+  - key: sender-binding
+    revision: 1
+    title: Sender Binding
+    status: draft
+    definition: >
+      Restriction of accepted security material use to a
+      sender demonstrating the required binding evidence.
+    limitations:
+      - Freely reproducible identifiers alone are insufficient.
+
+  - key: device-binding-integrity
+    revision: 1
+    title: Device Binding Integrity
+    status: draft
+    definition: >
+      Preservation of the required association between
+      security material and its intended device context.
+    limitations:
+      - The assurance provided depends on the binding evidence.
+      - Device correlation is not necessarily cryptographic binding.
+
+  - key: transaction-binding
+    revision: 1
+    title: Transaction Binding
+    status: draft
+    definition: >
+      Restriction of security-relevant messages, responses,
+      and material to their intended interaction or transaction.
+
+  - key: replay-resistance
+    revision: 1
+    title: Replay Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized reuse of previously
+      observed security-relevant material or interactions.
+    limitations:
+      - Legitimate repeated use of reusable material is not inherently replay abuse.
+
+  - key: replay-detection
+    revision: 1
+    title: Replay Detection
+    status: draft
+    definition: >
+      Identification of repeated security material use or
+      interaction execution that violates applicable reuse conditions.
+    limitations:
+      - Detection does not independently establish prevention or containment.
+
+  - key: replay-containment
+    revision: 1
+    title: Replay Containment
+    status: draft
+    definition: >
+      Restriction of the security consequences of detected
+      or otherwise identified unauthorized replay.
+
+  - key: single-use-enforcement
+    revision: 1
+    title: Single-Use Enforcement
+    status: draft
+    definition: >
+      Prevention of multiple successful uses of material
+      or operations intended for single use.
+
+  - key: session-fixation-resistance
+    revision: 1
+    title: Session Fixation Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized establishment or control
+      of session identifiers subsequently associated with authenticated access.
+
+  - key: session-hijacking-resistance
+    revision: 1
+    title: Session Hijacking Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized acquisition or use
+      of an established access context.
+
+  - key: access-context-integrity
+    revision: 1
+    title: Access Context Integrity
+    status: draft
+    definition: >
+      Preservation of the correctness and authorized associations
+      of information representing established access.
+
+  - key: expiration-enforcement
+    revision: 1
+    title: Expiration Enforcement
+    status: draft
+    definition: >
+      Prevention of acceptance of security material or access
+      beyond applicable validity boundaries.
+
+  - key: renewal-integrity
+    revision: 1
+    title: Renewal Integrity
+    status: draft
+    definition: >
+      Assurance that renewed access is established only
+      under applicable renewal and lifecycle requirements.
+
+  - key: rotation-integrity
+    revision: 1
+    title: Rotation Integrity
+    status: draft
+    definition: >
+      Preservation of required security invariants when
+      security material is replaced or rotated.
+
+  - key: revocation-effectiveness
+    revision: 1
+    title: Revocation Effectiveness
+    status: draft
+    definition: >
+      Prevention of subsequent unauthorized acceptance
+      of revoked access within defined enforcement guarantees.
+
+  - key: revocation-consistency
+    revision: 1
+    title: Revocation Consistency
+    status: draft
+    definition: >
+      Consistent enforcement of revocation across applicable
+      validation paths, components, and lifecycle operations
+      within defined propagation guarantees.
+    limitations:
+      - Does not universally require instantaneous global propagation.
+
+  - key: renewal-invalidation-effectiveness
+    revision: 1
+    title: Renewal Invalidation Effectiveness
+    status: draft
+    definition: >
+      Prevention of renewed access through security material
+      or access relationships that have been invalidated.
+
+  - key: invalidated-access-non-resurrection
+    revision: 1
+    title: Invalidated Access Non-Resurrection
+    status: draft
+    definition: >
+      Prevention of unintended restoration of invalidated access
+      through renewal, rotation, recovery, or lifecycle transitions.
+
+  - key: selective-revocation-integrity
+    revision: 1
+    title: Selective Revocation Integrity
+    status: draft
+    definition: >
+      Assurance that revocation affects its intended access scope
+      without unauthorized retention or unintended expansion.
+
+  - key: access-lifecycle-integrity
+    revision: 1
+    title: Access Lifecycle Integrity
+    status: draft
+    definition: >
+      Preservation of required security invariants across
+      access establishment, continuation, renewal, and termination.
+
+  - key: concurrent-access-limit-enforcement
+    revision: 1
+    title: Concurrent Access Limit Enforcement
+    status: draft
+    definition: >
+      Consistent enforcement of applicable simultaneous
+      access restrictions under supported execution conditions.
+
+  # Request and Communication Security
+
+  - key: transport-confidentiality
+    revision: 1
+    title: Transport Confidentiality
+    status: draft
+    definition: >
+      Protection of transmitted information against
+      unauthorized disclosure along applicable communication paths.
+
+  - key: transport-integrity
+    revision: 1
+    title: Transport Integrity
+    status: draft
+    definition: >
+      Protection of transmitted information against
+      unauthorized modification along applicable communication paths.
+
+  - key: endpoint-authenticity
+    revision: 1
+    title: Endpoint Authenticity
+    status: draft
+    definition: >
+      Assurance that a communication endpoint corresponds
+      to the intended trusted participant.
+
+  - key: request-integrity
+    revision: 1
+    title: Request Integrity
+    status: draft
+    definition: >
+      Protection of security-relevant request information
+      against unauthorized modification or substitution.
+
+  - key: request-context-integrity
+    revision: 1
+    title: Request Context Integrity
+    status: draft
+    definition: >
+      Assurance that security decisions use request context
+      associated with the intended interaction and trust boundary.
+
+  - key: cross-site-request-forgery-resistance
+    revision: 1
+    title: Cross-Site Request Forgery Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized cross-site initiation of
+      security-relevant requests using an existing client context.
+
+  - key: cross-site-scripting-resistance
+    revision: 1
+    title: Cross-Site Scripting Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized script execution through
+      product-controlled interfaces and content processing.
+
+  - key: injection-resistance
+    revision: 1
+    title: Injection Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized interpretation of supplied
+      data as executable commands, expressions, or control instructions.
+
+  - key: redirect-integrity
+    revision: 1
+    title: Redirect Integrity
+    status: draft
+    definition: >
+      Assurance that security-relevant redirects are restricted
+      to destinations permitted by applicable requirements.
+
+  - key: origin-boundary-enforcement
+    revision: 1
+    title: Origin Boundary Enforcement
+    status: draft
+    definition: >
+      Enforcement of applicable security restrictions between
+      distinct origins and origin-associated execution contexts.
+
+  - key: security-material-leakage-resistance
+    revision: 1
+    title: Security Material Leakage Resistance
+    status: draft
+    definition: >
+      Resistance to unintended disclosure of sensitive security
+      material through transport, storage, logging, or interaction channels.
+
+  - key: message-substitution-resistance
+    revision: 1
+    title: Message Substitution Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized replacement of security-relevant
+      messages with messages from another context or participant.
+
+  # Authorization Security
+
+  - key: authorization-integrity
+    revision: 1
+    title: Authorization Integrity
+    status: draft
+    definition: >
+      Assurance that granted and exercised authority conforms
+      to applicable authorization requirements.
+
+  - key: authorization-decision-integrity
+    revision: 1
+    title: Authorization Decision Integrity
+    status: draft
+    definition: >
+      Assurance that authorization decisions correctly reflect
+      applicable policies, authority, and validated context.
+
+  - key: authorization-enforcement-completeness
+    revision: 1
+    title: Authorization Enforcement Completeness
+    status: draft
+    definition: >
+      Enforcement of applicable authorization requirements across
+      all relevant protected operation and resource access paths.
+
+  - key: authorization-bypass-resistance
+    revision: 1
+    title: Authorization Bypass Resistance
+    status: draft
+    definition: >
+      Resistance to accessing protected resources or operations
+      without satisfying applicable authorization requirements.
+
+  - key: least-privilege
+    revision: 1
+    title: Least Privilege
+    status: draft
+    definition: >
+      Restriction of authority to the scope necessary
+      for an applicable authorized purpose.
+
+  - key: separation-of-duties
+    revision: 1
+    title: Separation of Duties
+    status: draft
+    definition: >
+      Enforcement of required separation between authority,
+      responsibilities, or security-relevant operations.
+
+  - key: horizontal-privilege-escalation-resistance
+    revision: 1
+    title: Horizontal Privilege Escalation Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized access to resources or authority
+      belonging to another subject at a comparable privilege level.
+
+  - key: vertical-privilege-escalation-resistance
+    revision: 1
+    title: Vertical Privilege Escalation Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized acquisition or exercise
+      of elevated authority.
+
+  - key: resource-boundary-enforcement
+    revision: 1
+    title: Resource Boundary Enforcement
+    status: draft
+    definition: >
+      Restriction of resource access to applicable
+      authorized subjects, operations, and contexts.
+
+  - key: policy-integrity
+    revision: 1
+    title: Policy Integrity
+    status: draft
+    definition: >
+      Protection of authorization policies against unauthorized
+      modification, substitution, or interpretation changes.
+
+  - key: entitlement-integrity
+    revision: 1
+    title: Entitlement Integrity
+    status: draft
+    definition: >
+      Preservation of the correctness and authorized assignment
+      of access entitlements.
+
+  - key: authorization-state-freshness
+    revision: 1
+    title: Authorization State Freshness
+    status: draft
+    definition: >
+      Assurance that authorization decisions rely on state
+      satisfying applicable freshness requirements.
+
+  - key: authorization-revocation-effectiveness
+    revision: 1
+    title: Authorization Revocation Effectiveness
+    status: draft
+    definition: >
+      Prevention of continued exercise of revoked authority
+      within defined enforcement guarantees.
+
+  - key: delegation-integrity
+    revision: 1
+    title: Delegation Integrity
+    status: draft
+    definition: >
+      Assurance that delegated authority is established
+      and exercised under authorized delegation conditions.
+
+  - key: authority-attenuation-integrity
+    revision: 1
+    title: Authority Attenuation Integrity
+    status: draft
+    definition: >
+      Prevention of unauthorized expansion of authority
+      during delegation, exchange, or derivation.
+
+  - key: confused-deputy-resistance
+    revision: 1
+    title: Confused Deputy Resistance
+    status: draft
+    definition: >
+      Resistance to inducing an authorized intermediary
+      to misuse its authority on behalf of another participant.
+
+  - key: impersonation-integrity
+    revision: 1
+    title: Impersonation Integrity
+    status: draft
+    definition: >
+      Assurance that supported impersonation occurs only
+      within authorized scope and applicable restrictions.
+
+  - key: actor-attribution-integrity
+    revision: 1
+    title: Actor Attribution Integrity
+    status: draft
+    definition: >
+      Preservation of accurate distinctions between acting,
+      represented, delegating, and affected identities.
+
+  - key: privilege-elevation-integrity
+    revision: 1
+    title: Privilege Elevation Integrity
+    status: draft
+    definition: >
+      Assurance that elevated authority is established,
+      exercised, and terminated according to applicable requirements.
+
+  - key: contextual-decision-integrity
+    revision: 1
+    title: Contextual Decision Integrity
+    status: draft
+    definition: >
+      Assurance that contextual authorization decisions use
+      valid, applicable, and sufficiently current information.
+
+  - key: continuous-enforcement-integrity
+    revision: 1
+    title: Continuous Enforcement Integrity
+    status: draft
+    definition: >
+      Assurance that relevant changes affecting established
+      authority are reflected in enforcement within defined guarantees.
+
+  # Isolation and Privacy
+
+  - key: identity-isolation
+    revision: 1
+    title: Identity Isolation
+    status: draft
+    definition: >
+      Prevention of unauthorized interaction or information
+      access across distinct identity boundaries.
+
+  - key: tenant-isolation
+    revision: 1
+    title: Tenant Isolation
+    status: draft
+    definition: >
+      Prevention of unauthorized information access, authority
+      exercise, or security-relevant interference across tenant boundaries.
+    limitations:
+      - Tenant identifiers alone do not establish isolation.
+      - Does not require a particular storage topology.
+
+  - key: security-domain-isolation
+    revision: 1
+    title: Security Domain Isolation
+    status: draft
+    definition: >
+      Prevention of unauthorized trust or authority transitions
+      between distinct security domains.
+
+  - key: execution-isolation
+    revision: 1
+    title: Execution Isolation
+    status: draft
+    definition: >
+      Protection of execution contexts against unauthorized
+      access or interference from other execution contexts.
+
+  - key: state-isolation
+    revision: 1
+    title: State Isolation
+    status: draft
+    definition: >
+      Protection of security-relevant state against unauthorized
+      access or modification across applicable boundaries.
+
+  - key: cache-isolation
+    revision: 1
+    title: Cache Isolation
+    status: draft
+    definition: >
+      Prevention of unauthorized information reuse or disclosure
+      through shared or incorrectly scoped cached state.
+
+  - key: environment-isolation
+    revision: 1
+    title: Environment Isolation
+    status: draft
+    definition: >
+      Separation of security-relevant information, credentials,
+      and authority between distinct operating environments.
+
+  - key: data-minimization
+    revision: 1
+    title: Data Minimization
+    status: draft
+    definition: >
+      Restriction of collected, processed, retained, and disclosed
+      information to what is necessary for applicable purposes.
+
+  - key: selective-disclosure
+    revision: 1
+    title: Selective Disclosure
+    status: draft
+    definition: >
+      Restriction of disclosed identity or security information
+      to the subset permitted and required for an interaction.
+
+  - key: unlinkability
+    revision: 1
+    title: Unlinkability
+    status: draft
+    definition: >
+      Resistance to unauthorized correlation of identities,
+      identifiers, or interactions across defined contexts.
+
+  - key: purpose-limitation
+    revision: 1
+    title: Purpose Limitation
+    status: draft
+    definition: >
+      Restriction of information processing and use
+      to applicable authorized purposes.
+
+  - key: retention-limitation
+    revision: 1
+    title: Retention Limitation
+    status: draft
+    definition: >
+      Restriction of information retention according
+      to applicable retention requirements.
+
+  - key: erasure-effectiveness
+    revision: 1
+    title: Erasure Effectiveness
+    status: draft
+    definition: >
+      Prevention of subsequent recovery or use of information
+      required to be irreversibly removed within a defined boundary.
+    limitations:
+      - Does not independently establish regulatory compliance.
+      - Scope must account for applicable copies, replicas, and backups.
+
+  - key: consent-integrity
+    revision: 1
+    title: Consent Integrity
+    status: draft
+    definition: >
+      Preservation of the authenticity, scope, and applicable
+      lifecycle state of represented consent.
+
+  # Protocol and Federation Security
+
+  - key: protocol-interaction-integrity
+    revision: 1
+    title: Protocol Interaction Integrity
+    status: draft
+    definition: >
+      Preservation of required security conditions throughout
+      an applicable protocol interaction.
+
+  - key: protocol-participant-authenticity
+    revision: 1
+    title: Protocol Participant Authenticity
+    status: draft
+    definition: >
+      Assurance that participating entities correspond
+      to their asserted and applicable trusted identities.
+
+  - key: federation-trust-integrity
+    revision: 1
+    title: Federation Trust Integrity
+    status: draft
+    definition: >
+      Preservation of authorized trust relationships and
+      trust evaluation requirements between federation participants.
+
+  - key: assertion-validation-integrity
+    revision: 1
+    title: Assertion Validation Integrity
+    status: draft
+    definition: >
+      Assurance that assertions are accepted only when
+      applicable authenticity, validity, and context requirements are met.
+
+  - key: assertion-substitution-resistance
+    revision: 1
+    title: Assertion Substitution Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized use of assertions originating
+      from a different subject, participant, purpose, or interaction.
+
+  - key: protocol-mix-up-resistance
+    revision: 1
+    title: Protocol Mix-Up Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized confusion of protocol
+      participants, issuers, endpoints, or interaction contexts.
+
+  - key: protocol-downgrade-resistance
+    revision: 1
+    title: Protocol Downgrade Resistance
+    status: draft
+    definition: >
+      Prevention of unauthorized transition to weaker
+      protocol versions, modes, or security requirements.
+
+  - key: authorization-response-binding
+    revision: 1
+    title: Authorization Response Binding
+    status: draft
+    definition: >
+      Assurance that authorization responses correspond
+      to their intended initiating interactions.
+
+  - key: authorization-code-binding
+    revision: 1
+    title: Authorization Code Binding
+    status: draft
+    definition: >
+      Restriction of authorization code redemption to
+      the applicable authorized participant and transaction context.
+
+  - key: protocol-metadata-integrity
+    revision: 1
+    title: Protocol Metadata Integrity
+    status: draft
+    definition: >
+      Assurance that protocol metadata is obtained, interpreted,
+      and applied according to applicable trust requirements.
+
+  - key: federated-identity-binding
+    revision: 1
+    title: Federated Identity Binding
+    status: draft
+    definition: >
+      Assurance that federated identity information is associated
+      with the correct participant and subject representation.
+
+  - key: cross-system-authority-integrity
+    revision: 1
+    title: Cross-System Authority Integrity
+    status: draft
+    definition: >
+      Preservation of applicable authority restrictions
+      during cross-system delegation and exchange.
+
+  - key: coordinated-logout-effectiveness
+    revision: 1
+    title: Coordinated Logout Effectiveness
+    status: draft
+    definition: >
+      Assurance that coordinated logout produces its required
+      access termination effects across participating systems
+      within defined guarantees.
+    limitations:
+      - Notification delivery alone does not establish effectiveness.
+
+  - key: security-signal-authenticity
+    revision: 1
+    title: Security Signal Authenticity
+    status: draft
+    definition: >
+      Assurance that accepted security signals originate
+      from applicable authorized sources.
+
+  - key: security-signal-integrity
+    revision: 1
+    title: Security Signal Integrity
+    status: draft
+    definition: >
+      Protection of security signals against unauthorized
+      modification, substitution, or misassociation.
+
+  - key: security-signal-freshness
+    revision: 1
+    title: Security Signal Freshness
+    status: draft
+    definition: >
+      Assurance that security signals satisfy applicable
+      temporal and lifecycle validity requirements.
+
+  - key: security-signal-processing-integrity
+    revision: 1
+    title: Security Signal Processing Integrity
+    status: draft
+    definition: >
+      Assurance that accepted security signals produce
+      the processing effects required by the participant's responsibility.
+
+  # Cryptographic Security
+
+  - key: cryptographic-strength
+    revision: 1
+    title: Cryptographic Strength
+    status: draft
+    definition: >
+      Resistance of cryptographic mechanisms to applicable
+      attacks under defined parameters, assumptions, and threat models.
+
+  - key: cryptographic-randomness
+    revision: 1
+    title: Cryptographic Randomness
+    status: draft
+    definition: >
+      Suitability of generated random material for its
+      applicable cryptographic security requirements.
+
+  - key: key-confidentiality
+    revision: 1
+    title: Key Confidentiality
+    status: draft
+    definition: >
+      Protection of cryptographic key material requiring
+      secrecy against unauthorized disclosure.
+
+  - key: key-integrity
+    revision: 1
+    title: Key Integrity
+    status: draft
+    definition: >
+      Protection of cryptographic keys and associated security
+      metadata against unauthorized modification or substitution.
+
+  - key: key-authenticity
+    revision: 1
+    title: Key Authenticity
+    status: draft
+    definition: >
+      Assurance that cryptographic keys correspond to
+      their intended trusted sources and associations.
+
+  - key: key-usage-restriction
+    revision: 1
+    title: Key Usage Restriction
+    status: draft
+    definition: >
+      Restriction of cryptographic key use to its
+      applicable authorized purposes and operations.
+
+  - key: key-separation
+    revision: 1
+    title: Key Separation
+    status: draft
+    definition: >
+      Separation of cryptographic key material or derivation
+      contexts where required to prevent cross-purpose compromise.
+
+  - key: key-lifecycle-integrity
+    revision: 1
+    title: Key Lifecycle Integrity
+    status: draft
+    definition: >
+      Preservation of required security properties throughout
+      cryptographic key generation, activation, use, rotation,
+      revocation, and destruction.
+
+  - key: key-rotation-safety
+    revision: 1
+    title: Key Rotation Safety
+    status: draft
+    definition: >
+      Preservation of required trust and security properties
+      during transitions between cryptographic keys.
+
+  - key: key-revocation-effectiveness
+    revision: 1
+    title: Key Revocation Effectiveness
+    status: draft
+    definition: >
+      Prevention of unauthorized continued reliance on revoked
+      cryptographic keys within defined enforcement guarantees.
+
+  - key: key-compromise-containment
+    revision: 1
+    title: Key Compromise Containment
+    status: draft
+    definition: >
+      Restriction of the scope and consequences of
+      cryptographic key compromise.
+
+  - key: algorithm-selection-integrity
+    revision: 1
+    title: Algorithm Selection Integrity
+    status: draft
+    definition: >
+      Assurance that cryptographic operations use algorithms
+      permitted by applicable trusted security requirements.
+
+  - key: cryptographic-parameter-integrity
+    revision: 1
+    title: Cryptographic Parameter Integrity
+    status: draft
+    definition: >
+      Assurance that cryptographic parameters satisfy
+      applicable security and operation requirements.
+
+  - key: cryptographic-downgrade-resistance
+    revision: 1
+    title: Cryptographic Downgrade Resistance
+    status: draft
+    definition: >
+      Prevention of unauthorized selection of weaker
+      cryptographic algorithms, parameters, or protection modes.
+
+  - key: forward-secrecy
+    revision: 1
+    title: Forward Secrecy
+    status: draft
+    definition: >
+      Protection of previously established session secrets
+      against specified subsequent long-term key compromises
+      under the applicable threat model.
+
+  - key: post-compromise-security
+    revision: 1
+    title: Post-Compromise Security
+    status: draft
+    definition: >
+      Ability to restore applicable cryptographic security
+      guarantees after compromise under defined recovery assumptions.
+
+  - key: side-channel-resistance
+    revision: 1
+    title: Side-Channel Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized extraction of sensitive
+      information through observable implementation characteristics.
+
+  - key: timing-leakage-resistance
+    revision: 1
+    title: Timing Leakage Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized inference of sensitive
+      information through observable execution timing.
+
+  - key: cryptographic-migration-safety
+    revision: 1
+    title: Cryptographic Migration Safety
+    status: draft
+    definition: >
+      Preservation of applicable security properties during
+      transitions between cryptographic mechanisms and parameters.
+
+  - key: quantum-attack-resistance
+    revision: 1
+    title: Quantum Attack Resistance
+    status: draft
+    definition: >
+      Resistance to applicable attacks involving quantum
+      computational capabilities under defined security assumptions.
+    limitations:
+      - Algorithm presence does not establish product-wide resistance.
+      - Applies to explicitly evaluated operations and dependencies.
+
+  # State and Concurrency Security
+
+  - key: atomicity
+    revision: 1
+    title: Atomicity
+    status: draft
+    definition: >
+      Assurance that related state changes occur as an
+      indivisible operation within a defined transaction boundary.
+    limitations:
+      - Does not prescribe a particular transaction mechanism.
+
+  - key: state-consistency
+    revision: 1
+    title: State Consistency
+    status: draft
+    definition: >
+      Preservation of applicable state relationships and
+      consistency guarantees across supported operations.
+
+  - key: security-invariant-preservation
+    revision: 1
+    title: Security Invariant Preservation
+    status: draft
+    definition: >
+      Preservation of required security conditions throughout
+      applicable operations and state transitions.
+
+  - key: concurrency-safety
+    revision: 1
+    title: Concurrency Safety
+    status: draft
+    definition: >
+      Preservation of required correctness and security
+      properties during concurrent operation execution.
+
+  - key: race-condition-resistance
+    revision: 1
+    title: Race Condition Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized or incorrect security outcomes
+      caused by operation ordering or timing dependencies.
+
+  - key: time-of-check-time-of-use-safety
+    revision: 1
+    title: Time-of-Check Time-of-Use Safety
+    status: draft
+    definition: >
+      Preservation of applicable security conditions between
+      their evaluation and the operations relying on them.
+
+  - key: stale-state-resistance
+    revision: 1
+    title: Stale State Resistance
+    status: draft
+    definition: >
+      Prevention of unauthorized security outcomes caused
+      by reliance on state outside permitted freshness guarantees.
+
+  - key: state-rollback-resistance
+    revision: 1
+    title: State Rollback Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized restoration of obsolete
+      security-relevant state.
+
+  - key: lost-update-resistance
+    revision: 1
+    title: Lost Update Resistance
+    status: draft
+    definition: >
+      Prevention of unintended loss of security-relevant
+      state changes during overlapping operations.
+
+  - key: duplicate-operation-safety
+    revision: 1
+    title: Duplicate Operation Safety
+    status: draft
+    definition: >
+      Preservation of required security properties when
+      equivalent operations are delivered or attempted repeatedly.
+
+  - key: idempotency
+    revision: 1
+    title: Idempotency
+    status: draft
+    definition: >
+      Assurance that repeated equivalent operations do not
+      produce additional intended state effects beyond the first
+      successful application within the defined scope.
+
+  - key: security-state-durability
+    revision: 1
+    title: Security State Durability
+    status: draft
+    definition: >
+      Preservation of committed security-relevant state
+      within applicable persistence and failure guarantees.
+
+  - key: distributed-state-integrity
+    revision: 1
+    title: Distributed State Integrity
+    status: draft
+    definition: >
+      Preservation of required security properties across
+      distributed state representations and participants.
+
+  - key: coordination-integrity
+    revision: 1
+    title: Coordination Integrity
+    status: draft
+    definition: >
+      Assurance that coordination mechanisms preserve
+      required ownership, ordering, and execution restrictions.
+
+  - key: cache-consistency
+    revision: 1
+    title: Cache Consistency
+    status: draft
+    definition: >
+      Preservation of applicable correctness and freshness
+      guarantees for cached security-relevant information.
+
+  # Failure and Recovery Security
+
+  - key: fail-secure-behavior
+    revision: 1
+    title: Fail-Secure Behavior
+    status: draft
+    definition: >
+      Preservation of required security restrictions when
+      applicable operations or dependencies fail.
+    limitations:
+      - Does not universally require denial of every operation.
+      - Permitted fallback behavior must preserve applicable security requirements.
+
+  - key: failure-containment
+    revision: 1
+    title: Failure Containment
+    status: draft
+    definition: >
+      Restriction of failure consequences to permitted
+      component, operation, or security boundaries.
+
+  - key: partial-failure-safety
+    revision: 1
+    title: Partial Failure Safety
+    status: draft
+    definition: >
+      Preservation of required security properties when
+      only a subset of related operations completes successfully.
+
+  - key: dependency-failure-safety
+    revision: 1
+    title: Dependency Failure Safety
+    status: draft
+    definition: >
+      Preservation of applicable security requirements during
+      dependency unavailability, timeout, or invalid responses.
+
+  - key: network-partition-safety
+    revision: 1
+    title: Network Partition Safety
+    status: draft
+    definition: >
+      Preservation of required security properties during
+      applicable communication partitions.
+
+  - key: failover-security-continuity
+    revision: 1
+    title: Failover Security Continuity
+    status: draft
+    definition: >
+      Preservation of required security restrictions when
+      operation transfers between components or instances.
+
+  - key: operational-recovery-integrity
+    revision: 1
+    title: Operational Recovery Integrity
+    status: draft
+    definition: >
+      Preservation of applicable security requirements during
+      restoration of operational systems or security-relevant state.
+
+  - key: backup-confidentiality
+    revision: 1
+    title: Backup Confidentiality
+    status: draft
+    definition: >
+      Protection of sensitive backup information against
+      unauthorized disclosure.
+
+  - key: backup-integrity
+    revision: 1
+    title: Backup Integrity
+    status: draft
+    definition: >
+      Protection of recovery material against unauthorized
+      modification, substitution, or corruption.
+
+  - key: security-state-reconciliation-integrity
+    revision: 1
+    title: Security State Reconciliation Integrity
+    status: draft
+    definition: >
+      Assurance that reconciled state preserves applicable
+      security restrictions following disruption or restoration.
+
+  - key: revocation-preservation-during-recovery
+    revision: 1
+    title: Revocation Preservation During Recovery
+    status: draft
+    definition: >
+      Prevention of unauthorized restoration of revoked access,
+      authenticators, authority, or keys during operational recovery.
+
+  - key: denial-of-service-resistance
+    revision: 1
+    title: Denial-of-Service Resistance
+    status: draft
+    definition: >
+      Resistance to unauthorized disruption of applicable
+      functionality within defined operating and threat conditions.
+
+  - key: resource-exhaustion-resistance
+    revision: 1
+    title: Resource Exhaustion Resistance
+    status: draft
+    definition: >
+      Resistance to harmful consumption of computational,
+      storage, communication, or other operational resources.
+
+  - key: retry-safety
+    revision: 1
+    title: Retry Safety
+    status: draft
+    definition: >
+      Preservation of required security properties during
+      repeated execution following unsuccessful or uncertain operations.
+
+  - key: security-continuity-during-upgrade
+    revision: 1
+    title: Security Continuity During Upgrade
+    status: draft
+    definition: >
+      Preservation of required security properties during
+      supported software, configuration, or infrastructure transitions.
+
+  # Configuration and Operational Security
+
+  - key: secure-default-behavior
+    revision: 1
+    title: Secure Default Behavior
+    status: draft
+    definition: >
+      Assurance that default behavior preserves applicable
+      baseline security requirements within its declared operating context.
+
+  - key: configuration-integrity
+    revision: 1
+    title: Configuration Integrity
+    status: draft
+    definition: >
+      Protection of security-relevant configuration against
+      unauthorized modification or substitution.
+
+  - key: configuration-enforcement-integrity
+    revision: 1
+    title: Configuration Enforcement Integrity
+    status: draft
+    definition: >
+      Assurance that effective runtime behavior reflects
+      applicable security configuration requirements.
+
+  - key: insecure-configuration-detection
+    revision: 1
+    title: Insecure Configuration Detection
+    status: draft
+    definition: >
+      Identification of configuration states violating
+      applicable security constraints.
+
+  - key: administrative-boundary-enforcement
+    revision: 1
+    title: Administrative Boundary Enforcement
+    status: draft
+    definition: >
+      Restriction of administrative operations to
+      appropriately authorized participants and contexts.
+
+  - key: secret-confidentiality
+    revision: 1
+    title: Secret Confidentiality
+    status: draft
+    definition: >
+      Protection of operational secret material against
+      unauthorized disclosure throughout its applicable lifecycle.
+
+  - key: audit-event-integrity
+    revision: 1
+    title: Audit Event Integrity
+    status: draft
+    definition: >
+      Protection of security-relevant audit information against
+      unauthorized modification, substitution, or removal.
+
+  - key: audit-event-completeness
+    revision: 1
+    title: Audit Event Completeness
+    status: draft
+    definition: >
+      Assurance that security-relevant events required by
+      the applicable audit scope are represented.
+
+  - key: audit-event-confidentiality
+    revision: 1
+    title: Audit Event Confidentiality
+    status: draft
+    definition: >
+      Protection of sensitive audit information against
+      unauthorized disclosure.
+
+  - key: audit-attribution-integrity
+    revision: 1
+    title: Audit Attribution Integrity
+    status: draft
+    definition: >
+      Preservation of accurate actor, operation, resource,
+      and context associations in applicable audit information.
+
+  - key: security-event-traceability
+    revision: 1
+    title: Security Event Traceability
+    status: draft
+    definition: >
+      Ability to associate related security events and
+      decisions within an applicable investigation scope.
+
+  - key: sensitive-log-data-protection
+    revision: 1
+    title: Sensitive Log Data Protection
+    status: draft
+    definition: >
+      Prevention of unauthorized exposure of sensitive
+      information through logging and diagnostic interfaces.
+
+  # Software Supply Chain Security
+
+  - key: artifact-integrity
+    revision: 1
+    title: Artifact Integrity
+    status: draft
+    definition: >
+      Protection of software artifacts against unauthorized
+      modification or substitution.
+
+  - key: artifact-authenticity
+    revision: 1
+    title: Artifact Authenticity
+    status: draft
+    definition: >
+      Assurance that software artifacts originate from
+      their intended trusted sources.
+
+  - key: build-integrity
+    revision: 1
+    title: Build Integrity
+    status: draft
+    definition: >
+      Protection of build processes and inputs against
+      unauthorized modification or interference.
+
+  - key: provenance-integrity
+    revision: 1
+    title: Provenance Integrity
+    status: draft
+    definition: >
+      Assurance that represented software origin and build
+      information is authentic and resistant to unauthorized modification.
+
+  - key: dependency-integrity
+    revision: 1
+    title: Dependency Integrity
+    status: draft
+    definition: >
+      Assurance that resolved dependencies correspond
+      to their intended authorized identities and artifacts.
+
+  - key: release-channel-integrity
+    revision: 1
+    title: Release Channel Integrity
+    status: draft
+    definition: >
+      Protection of software publication and distribution
+      channels against unauthorized modification or substitution.
+
+  - key: update-integrity
+    revision: 1
+    title: Update Integrity
+    status: draft
+    definition: >
+      Assurance that accepted software updates satisfy
+      applicable authenticity and integrity requirements.
+
+  - key: development-secret-protection
+    revision: 1
+    title: Development Secret Protection
+    status: draft
+    definition: >
+      Protection of sensitive development, build, and
+      publication credentials against unauthorized disclosure or use.

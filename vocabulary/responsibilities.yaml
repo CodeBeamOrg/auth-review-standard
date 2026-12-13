@@ -137,6 +137,63 @@ entries:
       Responsibility for protecting identity information
       within the evaluated responsibility boundary.
 
+  - key: non-human-subject-attribution
+    revision: 1
+    title: Non-Human Subject Attribution
+    status: draft
+    definition: >-
+      Responsibility for preserving the security-relevant distinction between an acting non-human
+      identity and a different represented or associated subject in required or supported identity
+      interactions.
+    non_examples:
+      - Representing a workload that acts solely as itself.
+      - Storing display-only metadata about a workload owner.
+  - key: external-identity-reference-management
+    revision: 1
+    title: External Identity Reference Management
+    status: draft
+    definition: >-
+      Responsibility for constructing, interpreting or maintaining a reference to an identity
+      maintained under a separate authority.
+    limitations:
+      - Includes product-owned interpretation of delegated references.
+      - >-
+        External reference management alone does not imply that the product owns identity association
+        transitions.
+  - key: identity-representation-consumer-support
+    title: Identity Representation Consumer Support
+    revision: 1
+    status: draft
+    definition: >-
+      Responsibility for an in-scope integrator or operator workflow for representing and consuming
+      digital subjects.
+    limitations:
+      - >-
+        Establish responsibility from the supported consumer contract or the scoped task allocation.
+        Internal-only processing does not establish a consumer workflow.
+  - key: identity-reference-consumer-support
+    title: Identity Reference Consumer Support
+    revision: 1
+    status: draft
+    definition: >-
+      Responsibility for an in-scope integrator or operator workflow for selecting and using canonical
+      identity references.
+    limitations:
+      - >-
+        Establish responsibility from the supported consumer contract or the scoped task allocation.
+        Internal-only processing does not establish a consumer workflow.
+  - key: external-identity-reference-consumer-support
+    title: External Identity Reference Consumer Support
+    revision: 1
+    status: draft
+    definition: >-
+      Responsibility for an in-scope integrator or operator workflow for consuming or managing
+      external identity references.
+    limitations:
+      - >-
+        Establish responsibility from the supported consumer contract or the scoped task allocation.
+        Internal-only processing does not establish a consumer workflow.
+
   # Authentication
 
   - key: authentication-attempt-processing
@@ -914,3 +971,4 @@ entries:
     definition: >
       Responsibility for providing applicable security
       event visibility and monitoring support.
+

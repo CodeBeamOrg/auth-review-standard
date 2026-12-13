@@ -19,7 +19,7 @@ gates:
   # ============================================================
 
   - id: GATE-IDENTITY-CONFUSION
-    revision: 1
+    revision: 2
     title: Identity Boundary Integrity
     status: draft
 
@@ -38,9 +38,10 @@ gates:
     applicability:
       description: >
         Applies where the evaluated product is
-        responsible for representing, identifying,
-        or resolving identities in a security-relevant
-        context.
+        responsible for identity representation, identification,
+        non-human subject attribution, or external identity references.
+        Establish the actual security boundaries of those responsibilities
+        when assessing the prohibited outcome.
 
       expression:
         any:
@@ -49,6 +50,12 @@ gates:
 
           - type: responsibility
             value: identity-identification
+
+          - type: responsibility
+            value: non-human-subject-attribution
+
+          - type: responsibility
+            value: external-identity-reference-management
 
     security_properties:
       - identity-integrity
@@ -78,11 +85,12 @@ gates:
 
       minimum_passage_evidence:
         - Establish the applicable identity identification and resolution boundaries.
-        - Verify relevant identity association and resolution paths.
+        - Verify relevant identity association and resolution paths, including retained handling of delegated results.
         - Verify collision and ambiguity handling where applicable.
         - Verify reference stability across relevant lifecycle transitions.
         - Verify relevant configuration, concurrency, and failure conditions.
-        - Establish that the prohibited condition is absent within the applicable verification scope.
+        - Corroborate boundary enforcement across the identified paths using effective implementation, configuration, or equivalent assurance evidence.
+        - Record missing or unresolved path coverage as undetermined.
 
       verification_approaches:
         - Implementation inspection.
@@ -96,7 +104,10 @@ gates:
 
     related_criteria:
       - IDN-01-Q-001
-      - IDN-01-Q-002
+      - IDN-01-Q-003
+      - IDN-01-Q-004
+      - IDN-01-Q-006
+      - IDN-01-Q-007
 
     limitations:
       - Does not require globally unique identifiers.
@@ -124,7 +135,7 @@ gates:
   # ============================================================
 
   - id: GATE-IDENTITY-LINKING
-    revision: 1
+    revision: 2
     title: Identity Linking Integrity
     status: draft
 
@@ -181,7 +192,8 @@ gates:
         - Verify applicable authorization and trust requirements.
         - Verify ambiguity and conflicting association handling.
         - Verify relevant lifecycle, concurrency, and failure conditions.
-        - Establish that the prohibited condition is absent within the applicable verification scope.
+        - Corroborate boundary enforcement across the identified paths using effective implementation, configuration, or equivalent assurance evidence.
+        - Record missing or unresolved path coverage as undetermined.
 
       verification_approaches:
         - Implementation inspection.
@@ -194,8 +206,12 @@ gates:
         - Formal analysis where applicable.
         - Compatible independent assessment evidence.
 
+    related_criteria:
+      - IDN-01-Q-008
+
     limitations:
       - Does not universally require identity linking capabilities.
+      - Include retained validation responsibilities when association changes are delegated.
       - Does not require a particular federation protocol.
       - Does not require a particular account linking workflow.
       - Does not prohibit authorized administrative identity associations.
@@ -213,3 +229,4 @@ gates:
         Identity association integrity cannot be
         sufficiently established within the
         applicable assessment scope.
+

@@ -1006,7 +1006,7 @@ criteria:
         - identity-integrity
 
   - id: IDN-01-E-001
-    revision: 1
+    revision: 2
     title: Identity Model Usability
     status: draft
     classification:
@@ -1057,9 +1057,9 @@ criteria:
       model: binary
       anchors:
         "0": >-
-          At least one applicable workflow requires undocumented product-specific intervention to
-          complete the task or leaves its result indistinguishable from a relevant unsuccessful
-          outcome.
+          In at least one applicable workflow the intended consumer cannot select a suitable
+          representation, use it in the scoped identity-dependent interaction, or distinguish the
+          result from a relevant unsuccessful outcome using the supported guidance and feedback.
         "4": >-
           The actor can select an applicable representation and use it in an identity-dependent
           interaction. The intended consumer can complete each applicable task and distinguish the
@@ -1510,7 +1510,7 @@ criteria:
             Incorrect identity association produces an unauthorized security outcome within the
             evaluated identity boundary.
   - id: IDN-01-E-002
-    revision: 1
+    revision: 2
     title: Identity Reference Usability
     status: draft
     classification:
@@ -1553,19 +1553,20 @@ criteria:
       model: binary
       anchors:
         "0": >-
-          At least one applicable workflow requires undocumented product-specific intervention to
-          complete the task or leaves its result indistinguishable from a relevant unsuccessful
-          outcome.
+          In at least one applicable workflow the intended consumer cannot distinguish the canonical
+          reference from relevant display or search identifiers, determine its effective namespace
+          or validity interval, use it in the scoped interaction, or distinguish the result from
+          a relevant unsuccessful outcome using the supported guidance and feedback.
         "4": >-
-          The actor can distinguish the canonical reference from display or search identifiers and
-          identify its namespace and lifetime. The intended consumer can complete each applicable task
+          The actor can distinguish the canonical reference from relevant display or search identifiers
+          and identify its effective namespace and validity interval. The intended consumer can complete each applicable task
           and distinguish the result from relevant unsuccessful outcomes using supported guidance and
           feedback.
     evidence:
       expected_properties:
         - >-
-          The actor can distinguish the canonical reference from display or search identifiers and
-          identify its namespace and lifetime. The intended consumer can complete each applicable task
+          The actor can distinguish the canonical reference from relevant display or search identifiers
+          and identify its effective namespace and validity interval. The intended consumer can complete each applicable task
           and distinguish the result from relevant unsuccessful outcomes using supported guidance and
           feedback.
       minimum_evidence: >-
@@ -1894,7 +1895,7 @@ criteria:
             An association transition violates an applicable trust or authorization condition and
             produces an unauthorized security outcome.
   - id: IDN-01-E-003
-    revision: 1
+    revision: 2
     title: External Identity Reference Usability
     status: draft
     classification:
@@ -1937,18 +1938,18 @@ criteria:
       model: binary
       anchors:
         "0": >-
-          At least one applicable workflow requires undocumented product-specific intervention to
-          complete the task or leaves its result indistinguishable from a relevant unsuccessful
-          outcome.
+          In at least one applicable workflow the intended consumer cannot determine the effective
+          external authority, complete the assigned reference task, or distinguish the result from
+          a relevant unsuccessful outcome using the supported guidance and feedback.
         "4": >-
-          The actor can identify the configured authority and distinguish the intended reference
+          The actor can identify the effective external authority and distinguish the intended reference
           result from an unrecognized or ambiguous result. The intended consumer can complete each
           applicable task and distinguish the result from relevant unsuccessful outcomes using
           supported guidance and feedback.
     evidence:
       expected_properties:
         - >-
-          The actor can identify the configured authority and distinguish the intended reference
+          The actor can identify the effective external authority and distinguish the intended reference
           result from an unrecognized or ambiguous result. The intended consumer can complete each
           applicable task and distinguish the result from relevant unsuccessful outcomes using
           supported guidance and feedback.

@@ -35,8 +35,11 @@ for (const file of fs.readdirSync(path.join(root, 'schemas'))) {
 }
 for (const [key, definition] of Object.entries(schema)) ajv.getSchema(definition.$id ?? key + '.schema.json');
 const records = new Map();
+const yamlCounts = [];
 for (const directory of ['criteria/identity', 'vocabulary', 'taxonomy', 'references', 'security-gates']) {
-  for (const file of fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'))) {
+  const files = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'));
+  yamlCounts.push(directory + '=' + files.length);
+  for (const file of files) {
     const name = directory + '/' + file;
     const value = parse(read(name));
     const kind = { 'criteria/identity': 'criterion-catalog', vocabulary: 'vocabulary', taxonomy: 'taxonomy' }[directory];
@@ -151,6 +154,7 @@ for (const gate of gates.values()) {
 }
 console.log(Object.keys(schema).length, 'Draft 2020-12 schemas compiled;', records.size, 'YAML documents parsed;',
   criteria.size, 'criteria;', gates.size, 'draft gates;', references.size, 'candidate reference records');
+console.log('YAML by directory:', yamlCounts.join(', '));
 
 if (process.exitCode) process.exit(process.exitCode);
 

@@ -34,9 +34,9 @@ references:
       - ARS scores do not independently establish NIST conformance.
 
     verification:
-      identity_verified: false
-      publication_status_verified: false
-      version_verified: false
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
       errata_review_completed: false
       supersession_review_completed: false
       criterion_mapping_review_completed: false
@@ -45,7 +45,7 @@ references:
   - id: REF-NIST-800-63A-4
 
     publication_id: NIST SP 800-63A-4
-    title: Identity Proofing and Enrollment
+    title: "Digital Identity Guidelines: Identity Proofing and Enrollment"
     version: July 2025
     published: "2025-07"
     publication_status: Final
@@ -69,10 +69,11 @@ references:
       - Does not universally require identity proofing for all identity management products.
 
     verification:
-      identity_verified: false
-      publication_status_verified: false
-      version_verified: false
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
       errata_review_completed: false
       supersession_review_completed: false
       criterion_mapping_review_completed: false
       license_review_completed: false
+

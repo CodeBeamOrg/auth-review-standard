@@ -32,10 +32,11 @@ references:
       - Equivalent identity management outcomes do not independently establish SCIM conformance.
 
     verification:
-      identity_verified: false
-      publication_status_verified: false
-      version_verified: false
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
       errata_review_completed: false
       supersession_review_completed: false
       criterion_mapping_review_completed: false
       license_review_completed: false
+

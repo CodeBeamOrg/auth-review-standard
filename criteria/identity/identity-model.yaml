@@ -38,7 +38,7 @@ dependencies:
   security_gates: "0.1.0"
 
 limitations:
-  - This catalog is under development and does not establish complete Identity Model coverage.
+  - This draft pilot covers the five IDN.01 topics. Its scoring anchors and applicability rules require maintainer and pilot-assessment review.
   - Does not prescribe a particular identity representation or persistence model.
   - Does not universally require support for every identity type.
   - Does not independently establish real-world identity proofing.
@@ -382,7 +382,7 @@ criteria:
       critical_verification: false
 
   - id: IDN-01-Q-001
-    revision: 1
+    revision: 2
     title: Non-Human Identity Attribution
     status: draft
 
@@ -432,7 +432,7 @@ criteria:
         security-relevant identity relationships.
 
       primary:
-        - identity-representation
+        - non-human-subject-attribution
 
       related:
         - identity-identification
@@ -450,27 +450,14 @@ criteria:
 
     applicability:
       description: >
-        Applies where the product has identity
-        representation responsibility and is
-        required to support, or implements,
-        non-human identity representation.
-
-        Evaluation is limited to identity
-        relationships where distinguishing an
-        acting non-human subject from an associated
-        or represented subject is security-relevant.
-
+        Applies where the product owns preservation of security-relevant
+        acting versus represented subject distinctions for non-human actors.
+        Establish that responsibility from required or supported interactions,
+        including when the product lacks the required attribution behavior.
+        A workload acting solely as itself does not by itself establish it.
       expression:
-        all:
-          - type: responsibility
-            value: identity-representation
-
-          - any:
-              - type: required-capability
-                value: non-human-identity-representation
-
-              - type: implemented-capability
-                value: non-human-identity-representation
+        type: responsibility
+        value: non-human-subject-attribution
 
     assessment:
       model: binary
@@ -810,7 +797,7 @@ criteria:
 
   
   - id: IDN-01-Q-002
-    revision: 1
+    revision: 2
     title: Identity Representation Consistency
     status: draft
 
@@ -874,6 +861,8 @@ criteria:
         - Runtime identity resolution integrity is evaluated separately.
         - Acting and represented subject distinctions are evaluated separately.
         - Protocol-specific representation conformance is evaluated separately.
+        - Reserve this criterion for residual representation semantics. Attribute a discrepancy governed by a more specific IDN.01 invariant to that criterion.
+        - Independently evaluate GATE-IDENTITY-CONFUSION where applicable, including security outcomes arising from representation inconsistencies.
 
     applicability:
       description: >
@@ -1012,28 +1001,994 @@ criteria:
 
     security:
       relevant: true
-      critical_verification: true
-
-      criticality_rationale: >
-        Incorrect transformation or interpretation
-        of security-relevant identity semantics
-        may associate operations, information,
-        or authority with an unintended identity.
-
+      critical_verification: false
       properties:
         - identity-integrity
+
+  - id: IDN-01-E-001
+    revision: 1
+    title: Identity Model Usability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-representation
+      dimension: experience
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        ARS assesses usability through observable completion and interpretation of a scoped consumer
+        task.
+    requirement: >-
+      The intended consumer must be able to use the supported workflow to represent a scoped digital
+      subject and use its representation in a supported consumer interaction and determine its result
+      from product-provided guidance and feedback.
+    rationale: >-
+      A consumer who cannot determine which representation to use or how to consume it cannot reliably
+      integrate the model.
+    responsibility:
+      description: >-
+        Evaluate supported representation interactions exposed to integrators or operators. Include
+        extension interactions only where exposed and in scope. Reference selection and external
+        association workflows are assessed separately.
+      primary:
+        - identity-representation-consumer-support
+    applicability:
+      description: >-
+        Applies to supported consumer workflows for the implemented capability in the assessed product
+        boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-representation-consumer-support
+          - any:
+              - type: implemented-capability
+                value: human-identity-representation
+              - type: implemented-capability
+                value: non-human-identity-representation
+              - type: implemented-capability
+                value: identity-representation
+              - type: implemented-capability
+                value: identity-representation-extensibility
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one applicable workflow requires undocumented product-specific intervention to
+          complete the task or leaves its result indistinguishable from a relevant unsuccessful
+          outcome.
+        "4": >-
+          The actor can select an applicable representation and use it in an identity-dependent
+          interaction. The intended consumer can complete each applicable task and distinguish the
+          result from relevant unsuccessful outcomes using supported guidance and feedback.
+    evidence:
+      expected_properties:
+        - >-
+          The actor can select an applicable representation and use it in an identity-dependent
+          interaction. The intended consumer can complete each applicable task and distinguish the
+          result from relevant unsuccessful outcomes using supported guidance and feedback.
+      minimum_evidence: >-
+        Before execution, record intended actors, prerequisites, interfaces, tasks and expected
+        outcomes. Run the documented workflow as the intended actor, with the stated prerequisites and
+        without reviewer coaching. Retain the steps and the observations that let the actor identify
+        the outcome. A reported failure must be reproduced or corroborated and attributable to the
+        supported workflow. A verified violation in an applicable instance supports 0. If neither a
+        violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+      positive_conditions:
+        - >-
+          Perform the applicable task and verify the actor can identify the result from the provided
+          interface and guidance.
+      boundary_conditions:
+        - >-
+          Cover materially distinct human and non-human forms, and a supported extension interaction
+          if the actor is expected to use one.
+      negative_conditions:
+        - >-
+          Observe the feedback for a relevant unsuccessful outcome and compare it with the successful
+          result.
+    equivalence:
+      allowed: true
+      description: >-
+        Documentation, interface affordances, executable examples and machine-readable contracts may
+        provide equivalent guidance and feedback. Assess the supported workflow available to the
+        actor.
+      required_properties:
+        - >-
+          The intended consumer must be able to use the supported workflow to represent a scoped
+          digital subject and use its representation in a supported consumer interaction and determine
+          its result from product-provided guidance and feedback.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Compare materially different supported workflows within scope using the same task outcome.
+    security:
+      relevant: false
+      critical_verification: false
+  # Identity Uniqueness and Stability
+
+  - id: IDN-01-C-004
+    revision: 1
+    title: Stable Identity Identification
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-uniqueness-and-stability
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        ARS treats availability of a continuity reference as a capability within the required
+        functional scope.
+    requirement: >-
+      The product must provide a usable reference to a digital identity across the interactions that
+      require continuity within the evaluated scope.
+    rationale: >-
+      Identity-dependent interactions need a functional means to refer to the same subject over the
+      required interval.
+    responsibility:
+      description: >-
+        Evaluate the product contract that makes a continuity reference available to its consumers,
+        including a supported delegated provider. Evaluate uniqueness, lifecycle stability and
+        resolution correctness separately.
+      primary:
+        - identity-identification
+    applicability:
+      description: >-
+        Applies when stable identity identification is required by the scope, including when
+        unsupported.
+      expression:
+        type: required-capability
+        value: stable-identity-identification
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required interaction lacks a supported way to obtain or use a continuity
+          reference for the intended identity.
+        "4": >-
+          Each required interaction can obtain or consume the applicable continuity reference and use
+          it for a subsequent identity-dependent operation.
+    evidence:
+      expected_properties:
+        - >-
+          Each required interaction can obtain or consume the applicable continuity reference and use
+          it for a subsequent identity-dependent operation.
+      minimum_evidence: >-
+        Identify the required intervals, interactions and identity classes. Verify each required
+        obtain-and-use contract or establish an unsupported interaction from the supported interface
+        and product behavior. A verified violation in an applicable instance supports 0. If neither a
+        violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+      positive_conditions:
+        - >-
+          Obtain a reference through a supported path and consume it in a later in-scope interaction
+          for the same identity.
+      boundary_conditions:
+        - >-
+          Include delegated and transient identity models where in scope. Use the declared reference
+          lifetime.
+    equivalence:
+      allowed: true
+      description: >-
+        Opaque handles, composite references and supported mappings may establish equivalent
+        continuity.
+      required_properties:
+        - >-
+          The product must provide a usable reference to a digital identity across the interactions
+          that require continuity within the evaluated scope.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Reference availability can vary by supported integration or effective configuration.
+    security:
+      relevant: false
+      critical_verification: false
+  - id: IDN-01-Q-003
+    revision: 1
+    title: Identity Reference Uniqueness
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-uniqueness-and-stability
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: A canonical reference is a subject designation within an applicable namespace.
+    requirement: >-
+      A canonical identity reference must have at most one assigned identity at a time within its
+      applicable namespace.
+    rationale: >-
+      Conflicting assignments make it impossible for a consumer to identify a single intended subject
+      from the reference.
+    responsibility:
+      description: >-
+        Evaluate the product’s assignment invariant for canonical subject references. Include
+        collision handling as evidence of this invariant. Search by attributes, cross-system reference
+        construction and runtime resolution have separate boundaries.
+      primary:
+        - identity-identification
+    applicability:
+      description: >-
+        Applies where the product owns stable identity identification within the required or
+        implemented scope.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-identification
+          - any:
+              - type: required-capability
+                value: stable-identity-identification
+              - type: implemented-capability
+                value: stable-identity-identification
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one applicable assignment path accepts simultaneous assignment of the same
+          effective reference to distinct identities in one namespace.
+        "4": >-
+          All applicable assignment paths preserve a single assigned identity per effective reference
+          in each namespace, including when attempted assignments conflict.
+    evidence:
+      expected_properties:
+        - >-
+          All applicable assignment paths preserve a single assigned identity per effective reference
+          in each namespace, including when attempted assignments conflict.
+      minimum_evidence: >-
+        Identify the effective namespace and equality rules. Corroborate enforcement across all
+        assignment paths by inspecting effective implementation or configuration, or by equivalent
+        assurance evidence. Verify material conflicts, including overlapping assignments when
+        supported. A missing reference capability alone establishes neither a violation nor
+        enforcement of the assignment invariant. A verified violation in an applicable instance
+        supports 0. If neither a violation nor full satisfaction is established, record insufficient
+        evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - implementation-analysis
+        - configuration-analysis
+      positive_conditions:
+        - Assign separate valid references to separate identities in one namespace.
+      negative_conditions:
+        - Verify an attempted duplicate assignment leaves at most one assigned identity.
+      boundary_conditions:
+        - >-
+          Distinguish permitted reuse of the same local value in different namespaces from duplicates
+          within a namespace.
+      concurrency_conditions:
+        - >-
+          Verify the invariant when overlapping assignments or imports contend for the same effective
+          reference.
+    equivalence:
+      allowed: true
+      description: >-
+        Any construction or assignment control qualifies if it enforces one effective binding per
+        namespace.
+      required_properties:
+        - >-
+          A canonical identity reference must have at most one assigned identity at a time within its
+          applicable namespace.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Namespace and assignment guarantees can differ across supported configurations.
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: >-
+        Two subjects sharing one assigned reference can transfer data or authority across identity
+        boundaries.
+      properties:
         - identity-distinguishability
-
       threats:
-        - identity-confusion
-        - security-context-confusion
-        - parser-confusion
-
+        - identity-collision
       gate_conditions:
         - gate_id: GATE-IDENTITY-CONFUSION
-          condition: >
-            An identity representation inconsistency
-            causes incorrect identity association
-            resulting in an unauthorized security
-            outcome within the applicable identity
-            boundary.
+          condition: >-
+            A duplicate assignment causes an incorrect identity association and an unauthorized
+            security outcome.
+  - id: IDN-01-Q-004
+    revision: 1
+    title: Identity Reference Stability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-uniqueness-and-stability
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        ARS evaluates reference stability across the lifetime required by the scoped identity
+        interaction.
+    requirement: >-
+      An identity reference must continue to denote the same identity throughout its required validity
+      interval.
+    rationale: >-
+      A valid reference that changes meaning can redirect a previously established identity-dependent
+      interaction.
+    responsibility:
+      description: >-
+        Evaluate binding over time, including retained references across supported transitions.
+        Assignment uniqueness at one instant and the behavior of resolution operations are assessed
+        separately.
+      primary:
+        - identity-identification
+    applicability:
+      description: >-
+        Applies where the product owns stable identity identification within the required or
+        implemented scope.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-identification
+          - any:
+              - type: required-capability
+                value: stable-identity-identification
+              - type: implemented-capability
+                value: stable-identity-identification
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A covered transition breaks continuity of a still-valid reference or makes it denote another
+          subject.
+        "4": >-
+          Applicable transitions preserve the original binding throughout validity. Retirement and
+          reuse, where supported, prevent old references from binding to a replacement identity.
+    evidence:
+      expected_properties:
+        - >-
+          Applicable transitions preserve the original binding throughout validity. Retirement and
+          reuse, where supported, prevent old references from binding to a replacement identity.
+      minimum_evidence: >-
+        Establish the required lifetime and transition semantics from the assessment scope and
+        interface contract. Verify before-and-after bindings on each material transition path,
+        including retained references after expiration or retirement where applicable. Corroborate the
+        coverage using effective implementation, configuration or equivalent assurance evidence. A
+        verified violation in an applicable instance supports 0. If neither a violation nor full
+        satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - implementation-analysis
+        - configuration-analysis
+      positive_conditions:
+        - Demonstrate continuity through an in-scope change that must preserve the identity.
+      lifecycle_conditions:
+        - >-
+          Cover supported rename, migration, restoration, deletion or recreation where they can affect
+          the binding.
+    equivalence:
+      allowed: true
+      description: >-
+        Stable indirection, versioned reference lifetimes or other mechanisms qualify if they preserve
+        binding for the required interval and prevent stale substitution.
+      required_properties:
+        - >-
+          An identity reference must continue to denote the same identity throughout its required
+          validity interval.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Reference lifetime and lifecycle semantics can be configuration-dependent.
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: >-
+        An old reference redirected to a replacement identity can carry authority or data across
+        subjects.
+      properties:
+        - identity-reference-stability
+      threats:
+        - identifier-reassignment-abuse
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >-
+            A changed reference binding causes an incorrect identity association and an unauthorized
+            security outcome.
+  - id: IDN-01-Q-006
+    revision: 1
+    title: Identity Resolution Integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-uniqueness-and-stability
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: ARS evaluates selection of the intended subject at the resolution boundary.
+    requirement: >-
+      A product-owned canonical identity resolution operation must return the intended identity in the
+      requested boundary or return no usable identity when it cannot establish that result.
+    rationale: >-
+      A well-formed and uniquely assigned reference can still be interpreted against the wrong
+      boundary or resolved incorrectly.
+    responsibility:
+      description: >-
+        Evaluate runtime resolution, including interpretation of delegated results and selection of
+        the effective namespace. Attribute-based discovery and external association transitions remain
+        outside this requirement.
+      primary:
+        - identity-identification
+    applicability:
+      description: >-
+        Applies where the product owns identity resolution or operation-to-identity association.
+        Missing protective behavior does not remove responsibility.
+      expression:
+        type: responsibility
+        value: identity-identification
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An applicable resolution path returns a wrong identity, silently falls back outside the
+          intended boundary, or exposes an unverified identity as usable.
+        "4": >-
+          Valid references resolve to the intended in-boundary identity, and unresolved, ambiguous,
+          out-of-boundary or unreliable results do not produce a usable identity.
+    evidence:
+      expected_properties:
+        - >-
+          Valid references resolve to the intended in-boundary identity, and unresolved, ambiguous,
+          out-of-boundary or unreliable results do not produce a usable identity.
+      minimum_evidence: >-
+        Establish the resolution contract, binding and namespace selection for each applicable path.
+        Verify correct resolution and supported no-result or failure semantics. Corroborate delegated
+        results at the product boundary. A verified violation in an applicable instance supports 0. If
+        neither a violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - implementation-analysis
+        - configuration-analysis
+      positive_conditions:
+        - Resolve an assigned reference against its declared boundary.
+      negative_conditions:
+        - Verify unknown, ambiguous and out-of-boundary references do not produce a usable identity.
+      failure_conditions:
+        - Verify behavior when a required resolver is unavailable or its result cannot be validated.
+    equivalence:
+      allowed: true
+      description: >-
+        Any lookup, carried binding or delegated resolution can qualify when its result respects the
+        intended namespace and fails safely.
+      required_properties:
+        - >-
+          A product-owned canonical identity resolution operation must return the intended identity in
+          the requested boundary or return no usable identity when it cannot establish that result.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material differences in routing, namespace selection and integration can change resolution
+        behavior.
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: A wrong runtime resolution can associate otherwise legitimate operations with another subject.
+      properties:
+        - identity-isolation
+      threats:
+        - identity-confusion
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >-
+            Incorrect identity association produces an unauthorized security outcome within the
+            evaluated identity boundary.
+  - id: IDN-01-E-002
+    revision: 1
+    title: Identity Reference Usability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-uniqueness-and-stability
+      dimension: experience
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        ARS assesses usability through observable completion and interpretation of a scoped consumer
+        task.
+    requirement: >-
+      The intended consumer must be able to use the supported workflow to select and consume a
+      canonical identity reference within its documented namespace and validity interval and determine
+      its result from product-provided guidance and feedback.
+    rationale: >-
+      Consumers need to distinguish references intended for continuity from mutable or ambiguous
+      labels.
+    responsibility:
+      description: >-
+        Evaluate local canonical reference use by integrators or operators. Underlying resolution
+        correctness is a Quality property.
+      primary:
+        - identity-reference-consumer-support
+    applicability:
+      description: >-
+        Applies to supported consumer workflows for the implemented capability in the assessed product
+        boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-reference-consumer-support
+          - type: implemented-capability
+            value: stable-identity-identification
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one applicable workflow requires undocumented product-specific intervention to
+          complete the task or leaves its result indistinguishable from a relevant unsuccessful
+          outcome.
+        "4": >-
+          The actor can distinguish the canonical reference from display or search identifiers and
+          identify its namespace and lifetime. The intended consumer can complete each applicable task
+          and distinguish the result from relevant unsuccessful outcomes using supported guidance and
+          feedback.
+    evidence:
+      expected_properties:
+        - >-
+          The actor can distinguish the canonical reference from display or search identifiers and
+          identify its namespace and lifetime. The intended consumer can complete each applicable task
+          and distinguish the result from relevant unsuccessful outcomes using supported guidance and
+          feedback.
+      minimum_evidence: >-
+        Before execution, record intended actors, prerequisites, interfaces, tasks and expected
+        outcomes. Run the documented workflow as the intended actor, with the stated prerequisites and
+        without reviewer coaching. Retain the steps and the observations that let the actor identify
+        the outcome. A reported failure must be reproduced or corroborated and attributable to the
+        supported workflow. A verified violation in an applicable instance supports 0. If neither a
+        violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+      positive_conditions:
+        - >-
+          Perform the applicable task and verify the actor can identify the result from the provided
+          interface and guidance.
+      boundary_conditions:
+        - >-
+          Use multiple namespaces or reference lifetimes if the supported consumer contract
+          distinguishes them.
+      negative_conditions:
+        - >-
+          Observe the feedback for a relevant unsuccessful outcome and compare it with the successful
+          result.
+    equivalence:
+      allowed: true
+      description: >-
+        Documentation, interface affordances, executable examples and machine-readable contracts may
+        provide equivalent guidance and feedback. Assess the supported workflow available to the
+        actor.
+      required_properties:
+        - >-
+          The intended consumer must be able to use the supported workflow to select and consume a
+          canonical identity reference within its documented namespace and validity interval and
+          determine its result from product-provided guidance and feedback.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Compare materially different supported workflows within scope using the same task outcome.
+    security:
+      relevant: false
+      critical_verification: false
+  # External Identity References
+
+  - id: IDN-01-C-005
+    revision: 1
+    title: External Identity Referencing
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: external-identity-references
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        ARS evaluates external subject reference availability where the functional outcome is
+        required.
+    requirement: >-
+      The product must make a reference to an externally maintained identity available to the
+      applicable local identity interaction.
+    rationale: >-
+      A local identity interaction may need to refer to a subject managed in a distinct authority
+      boundary.
+    responsibility:
+      description: >-
+        Evaluate the usable representation or consumption contract for an external reference. Managing
+        links, account discovery and federation protocol conformance are separate.
+      primary:
+        - external-identity-reference-management
+    applicability:
+      description: Applies when external identity referencing is required, including when the function is absent.
+      expression:
+        type: required-capability
+        value: external-identity-referencing
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required local interaction cannot obtain or consume a reference to the intended
+          external identity through a supported path.
+        "4": >-
+          Every required local interaction can use a reference to the intended externally maintained
+          identity.
+    evidence:
+      expected_properties:
+        - >-
+          Every required local interaction can use a reference to the intended externally maintained
+          identity.
+      minimum_evidence: >-
+        Establish required external authorities and local interactions, then observe a reference being
+        made available to each required interaction or verify an unsupported required path. A verified
+        violation in an applicable instance supports 0. If neither a violation nor full satisfaction
+        is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+      positive_conditions:
+        - >-
+          Use an external reference through the supported interface in the applicable local
+          interaction.
+    equivalence:
+      allowed: true
+      description: >-
+        Stored, derived or transient references and supported delegated interfaces can satisfy the
+        functional outcome.
+      required_properties:
+        - >-
+          The product must make a reference to an externally maintained identity available to the
+          applicable local identity interaction.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Supported source integrations may expose different reference capabilities.
+    security:
+      relevant: false
+      critical_verification: false
+  - id: IDN-01-Q-007
+    revision: 1
+    title: External Identity Reference Integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: external-identity-references
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The authority boundary is part of the meaning of an external subject reference.
+    requirement: >-
+      An external identity reference must preserve the authority and subject binding required to
+      denote the intended external identity.
+    rationale: >-
+      A subject value without its authoritative namespace can designate the wrong external identity
+      when multiple authorities use the same value.
+    responsibility:
+      description: >-
+        Evaluate the product-owned construction and interpretation of external reference identity.
+        Evaluate authorization of association changes separately.
+      primary:
+        - external-identity-reference-management
+    applicability:
+      description: Applies where external referencing is a product responsibility and is required or implemented.
+      expression:
+        all:
+          - type: responsibility
+            value: external-identity-reference-management
+          - any:
+              - type: required-capability
+                value: external-identity-referencing
+              - type: implemented-capability
+                value: external-identity-referencing
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An applicable path accepts or emits a usable reference whose authority or subject binding is
+          missing, ambiguous or incorrect.
+        "4": >-
+          All applicable paths preserve the intended authority and subject binding, including
+          rejection or safe non-use when the binding cannot be established.
+    evidence:
+      expected_properties:
+        - >-
+          All applicable paths preserve the intended authority and subject binding, including
+          rejection or safe non-use when the binding cannot be established.
+      minimum_evidence: >-
+        Identify authority, namespace and subject semantics for each supported or required path.
+        Verify binding through ingestion and consumption, including a same-subject-value case across
+        distinct authorities when applicable. A verified violation in an applicable instance supports
+        0. If neither a violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - implementation-analysis
+        - configuration-analysis
+      positive_conditions:
+        - Round trip an external reference and verify it retains the effective authority and subject.
+      negative_conditions:
+        - Verify that an unrecognized authority or ambiguous binding cannot become a usable reference.
+      boundary_conditions:
+        - Cover implicit namespace binding when it is part of an enforced integration boundary.
+    equivalence:
+      allowed: true
+      description: >-
+        An explicit authority/subject pair, an opaque authority-bound handle or an enforced
+        single-authority context can preserve equivalent binding.
+      required_properties:
+        - >-
+          An external identity reference must preserve the authority and subject binding required to
+          denote the intended external identity.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Authority routing and normalization can materially differ across integrations.
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: >-
+        An external reference that changes authority or subject may bind data or authority to an
+        unintended identity.
+      properties:
+        - identifier-binding-integrity
+      threats:
+        - identifier-substitution
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >-
+            A reference bound to an incorrect external authority or subject causes an unauthorized
+            security outcome.
+  - id: IDN-01-Q-008
+    revision: 1
+    title: External Identity Association Integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: external-identity-references
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        Authority to change a binding and trust in the referenced subject are required where the
+        scoped association contract depends on them.
+    requirement: >-
+      A product-owned transition of a local-to-external identity association must take effect only
+      when the applicable authorization and trust conditions for that transition are established.
+    rationale: >-
+      Even a correctly interpreted external reference can become associated with a local identity
+      through an unauthorized transition.
+    responsibility:
+      description: >-
+        Evaluate establishment, change and removal of local-to-external associations where the product
+        owns them, including retained validation when another component performs a transition.
+      primary:
+        - external-identity-reference-management
+        - identity-linking
+    applicability:
+      description: >-
+        Applies when the product owns external reference management and linking responsibilities. The
+        existence of a working authorization or trust control is not an applicability condition.
+      expression:
+        all:
+          - type: responsibility
+            value: external-identity-reference-management
+          - type: responsibility
+            value: identity-linking
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one applicable transition takes effect without satisfying its authorization and
+          trust conditions.
+        "4": >-
+          Every applicable transition takes effect only after its applicable authorization and trust
+          conditions are met, including retries, competing transitions and partial failures.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable transition takes effect only after its applicable authorization and trust
+          conditions are met, including retries, competing transitions and partial failures.
+      minimum_evidence: >-
+        Establish the authorized actors, authoritative external binding and transition rules. Verify
+        enforcement across exposed transition paths, including paths through delegated components.
+        Inspect resulting association state. A verified violation in an applicable instance supports
+        0. If neither a violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - implementation-analysis
+        - configuration-analysis
+      positive_conditions:
+        - Apply an authorized and trusted association transition and verify the resulting binding.
+      negative_conditions:
+        - >-
+          Verify that a transition lacking applicable authorization or trust does not change the
+          effective association.
+      concurrency_conditions:
+        - >-
+          Verify competing valid or invalid transition requests preserve the authorized association
+          state.
+      failure_conditions:
+        - Verify a partial transition or a retry does not make an unapproved binding effective.
+    equivalence:
+      allowed: true
+      description: >-
+        Supported administrative, self-service and automated flows can satisfy the same transition
+        invariant when they establish the required authorization and trust.
+      required_properties:
+        - >-
+          A product-owned transition of a local-to-external identity association must take effect only
+          when the applicable authorization and trust conditions for that transition are established.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Trust allocation and association transition enforcement may differ by integration.
+    security:
+      relevant: true
+      critical_verification: true
+      criticality_rationale: >-
+        Unauthorized association changes can grant external identities access to local subject state
+        or remove authorized access.
+      properties:
+        - identity-linking-integrity
+      threats:
+        - unauthorized-identity-linking
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-LINKING
+          condition: >-
+            An association transition violates an applicable trust or authorization condition and
+            produces an unauthorized security outcome.
+  - id: IDN-01-E-003
+    revision: 1
+    title: External Identity Reference Usability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: external-identity-references
+      dimension: experience
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: >-
+        ARS assesses usability through observable completion and interpretation of a scoped consumer
+        task.
+    requirement: >-
+      The intended consumer must be able to use the supported workflow to consume or manage an
+      external identity reference while identifying its effective external authority and determine its
+      result from product-provided guidance and feedback.
+    rationale: >-
+      An integrator or operator who cannot interpret authority and reference outcomes cannot reliably
+      use a cross-system identity flow.
+    responsibility:
+      description: >-
+        Evaluate supported external reference interactions. Include association management only where
+        exposed and assigned to the actor.
+      primary:
+        - external-identity-reference-consumer-support
+    applicability:
+      description: >-
+        Applies to supported consumer workflows for the implemented capability in the assessed product
+        boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: external-identity-reference-consumer-support
+          - type: implemented-capability
+            value: external-identity-referencing
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one applicable workflow requires undocumented product-specific intervention to
+          complete the task or leaves its result indistinguishable from a relevant unsuccessful
+          outcome.
+        "4": >-
+          The actor can identify the configured authority and distinguish the intended reference
+          result from an unrecognized or ambiguous result. The intended consumer can complete each
+          applicable task and distinguish the result from relevant unsuccessful outcomes using
+          supported guidance and feedback.
+    evidence:
+      expected_properties:
+        - >-
+          The actor can identify the configured authority and distinguish the intended reference
+          result from an unrecognized or ambiguous result. The intended consumer can complete each
+          applicable task and distinguish the result from relevant unsuccessful outcomes using
+          supported guidance and feedback.
+      minimum_evidence: >-
+        Before execution, record intended actors, prerequisites, interfaces, tasks and expected
+        outcomes. Run the documented workflow as the intended actor, with the stated prerequisites and
+        without reviewer coaching. Retain the steps and the observations that let the actor identify
+        the outcome. A reported failure must be reproduced or corroborated and attributable to the
+        supported workflow. A verified violation in an applicable instance supports 0. If neither a
+        violation nor full satisfaction is established, record insufficient evidence.
+      verification_methods:
+        - interface-inspection
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+      positive_conditions:
+        - >-
+          Perform the applicable task and verify the actor can identify the result from the provided
+          interface and guidance.
+      boundary_conditions:
+        - Verify material workflow differences between configured authorities and consumer interfaces.
+      negative_conditions:
+        - >-
+          Observe the feedback for a relevant unsuccessful outcome and compare it with the successful
+          result.
+    equivalence:
+      allowed: true
+      description: >-
+        Documentation, interface affordances, executable examples and machine-readable contracts may
+        provide equivalent guidance and feedback. Assess the supported workflow available to the
+        actor.
+      required_properties:
+        - >-
+          The intended consumer must be able to use the supported workflow to consume or manage an
+          external identity reference while identifying its effective external authority and determine
+          its result from product-provided guidance and feedback.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: Compare materially different supported workflows within scope using the same task outcome.
+    security:
+      relevant: false
+      critical_verification: false

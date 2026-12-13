@@ -411,7 +411,7 @@ subdomains:
             integrating, and maintaining access model extensions.
 
         limitations:
-          - Does not prescribe a plugin architecture.
+          - Allows alternative mechanisms for supported extension and integration.
           - Arbitrary application code does not independently establish product capability.
           - Extension readiness does not establish every possible extended outcome.
 

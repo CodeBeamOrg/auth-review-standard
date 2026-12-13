@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schemas/vocabulary.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.0"
+catalog_version: "0.1.1"
 
 category: CAP
 
@@ -84,17 +84,24 @@ entries:
       - Does not independently establish collision resistance or correct identity resolution.
 
   - key: external-identity-referencing
-    revision: 1
+    revision: 2
     title: External Identity Referencing
     status: draft
     definition: >
-      Ability to represent references to identities
-      or identity records maintained by external systems.
+      Ability to construct, consume, or retain a reference to an identity whose subject namespace
+      is governed by a separate identity authority. An authority controls subject assignment and
+      identity lifecycle semantics for its namespace.
     limitations:
       - Does not require a particular federation protocol.
       - Does not independently establish trusted identity linking.
       - Does not independently establish external identity ownership.
-      - Does not require a locally persisted identity record.
+      - Does not require a locally persisted identity record or an explicit issuer field.
+    examples:
+      - An authority-scoped subject identifier or opaque handle in an enforced single-authority integration.
+    non_examples:
+      - A row for the same identity stored in a separate repository or database.
+      - An application-owned representation adapted in place under the same identity authority.
+      - A profile, credential, or component record belonging to the same identity.
 
   - key: identity-creation
     revision: 1

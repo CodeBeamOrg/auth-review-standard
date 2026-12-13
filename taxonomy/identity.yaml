@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schemas/taxonomy.schema.json
 
 schema_version: "0.1.0"
-taxonomy_version: "0.1.0"
+taxonomy_version: "0.1.1"
 standard_version: "0.1.0"
 
 taxonomy_id: TAX-IDN
@@ -164,14 +164,14 @@ subdomains:
           - Stability is evaluated within the applicable identity boundary.
 
       - key: external-identity-references
-        revision: 1
+        revision: 2
         title: External Identity References
         status: draft
 
         description: >
-          Representation and management of references
-          associating local identities with identities
-          or identity records maintained by external systems.
+          Representation, interpretation, and management of references to identities in a separately
+          authoritative subject namespace (CAP:external-identity-referencing), including scoped
+          associations where the product undertakes them.
 
         dimension_guidance:
           capability: >

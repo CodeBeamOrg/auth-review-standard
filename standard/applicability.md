@@ -604,6 +604,22 @@ Required capabilities may originate from:
 
 Required capability conditions must not be derived from criterion scores or successful requirement satisfaction.
 
+For Standard Assessment, record each fact with its scope, value (true, false, or unknown), reason, and evidence. Establish purpose, supported scenarios and contracts, undertaken responsibilities and delegation, profile, conformance obligations and independently selected requirements before deciding which outcomes are required. Include obligations evidenced by supported behavior and public contracts even when omitted from the product's self-description. A reviewer need only supply additional requirements for a deliberately selected scenario or comparison.
+
+For IDN.01, derive the baseline required capabilities from existing profiles and responsibilities as follows. Apply additional evidenced scenario, conformance, or comparison obligations independently.
+
+| Capability | When required in the established scope |
+|---|---|
+| Human identity representation | The product undertakes identity representation for human subjects in a supported or required scenario. |
+| Non-human identity representation | The product undertakes representation of the non-human subject types called for by a supported or required scenario. A machine credential alone does not establish a separately represented subject. |
+| Identity representation extensibility | A supported adaptation or extension contract, or an independent obligation, calls for specific additional representation semantics. |
+| Stable identity identification | An undertaken interaction requires a usable reference to the same intended identity across calls, stages, or the declared validity interval. |
+| External identity referencing | An undertaken or required interaction consumes, constructs, or retains a reference to an identity under a separate authority, as defined by [CAP:external-identity-referencing](../vocabulary/capabilities.yaml). |
+
+For a required external, stable, or representation outcome, record the authorities, workflows, intervals, or subject types that make it required. Implementation absence cannot cancel that obligation. Optional supported scenarios participate when they are in the declared assessment scope. A capability can be implemented without being required. Evaluate related criteria using their own responsibility and applicability predicates.
+
+For IDN.01 responsibility facts, trace separately who maintains representations, resolves identities, preserves acting versus represented subjects, manages authority-scoped references, and changes associations. Establish a consumer-support responsibility only where a supported interface or explicit task allocation gives an integrator or operator that task. Record which party controls the relevant namespace and which checks remain at the product boundary. A product may undertake identity resolution without maintaining the authoritative records.
+
 ### 7.8. Implemented Capability Conditions
 
 Implemented capability conditions determine whether a relevant implementation is present.
@@ -618,6 +634,8 @@ Implementation presence does not establish complete, correct, or secure capabili
 A defective implementation may activate implementation-specific Quality requirements.
 
 An implemented capability condition must not require the corresponding Capability criterion to receive a positive score.
+
+Close a fact as false when the versioned scope inventory supplies a reasoned exclusion. For example, a reviewed inventory of supported scenarios, interfaces, configurations, and integrations can establish no undertaking for non-human subjects. For implementation presence, an explicit version-specific exclusion or a reviewed, bounded inventory of the relevant delivery paths can establish absence. Record the inventory and basis for relying on it. Lack of a search hit alone is insufficient. Keep the fact unknown when material contracts, components, configuration, or scope evidence remain missing or contradictory. Record the evidence needed to resolve it. Required and unsupported functionality remains applicable wherever the governing expression requires it.
 
 ### 7.9. Mechanism Conditions
 
@@ -2052,6 +2070,8 @@ Product-wide mechanism or capability support MUST NOT independently establish th
 Configuration-specific implementation presence and product-wide capability availability MUST remain distinguishable.
 
 Evidence established for one configuration MUST NOT automatically establish equivalent behavior in another configuration.
+
+For each criterion, inventory configurations within its declared scope before scoring. Partition them by differences in the evaluated property, effective defaults, implementation or workflow, state and trust boundary, and adverse outcomes. Record each materially distinct instance and which configurations it represents. Reuse evidence across configurations only with a property-specific trace showing the relevant behavior and prerequisites are equivalent. A shared representation can be assessed once while materially different resolution paths remain separate. Apply the declared aggregation to the resulting instances. Keep material unverified variants unresolved and preserve confirmed unfavorable outcomes; a deliberately selected configuration supports only its identified scope.
 
 #### Security Requirements
 

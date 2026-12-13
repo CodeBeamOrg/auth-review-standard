@@ -260,6 +260,8 @@ The execution of a working exploit MUST NOT be universally required to establish
 
 The existence of source code, documentation, test artifacts, certifications, or verification tools MUST NOT independently establish evidence sufficiency.
 
+Apply the same product, authority, and responsibility boundaries as the criterion assessment. With delegated functionality, verify retained trust establishment, validation, enforcement, and failure behavior under the relevant configuration. Where an effective runtime condition is material and inspection or equivalent evidence cannot establish it, keep the gate Undetermined unless a failure is independently established. A provisional, qualified, or complete numerical result may coexist with a Failed or Undetermined gate and must report that outcome independently.
+
 ## 17. Asymmetric Verification Requirements
 
 A sufficiently verified counterexample MAY establish a Failed Security Gate when it demonstrates the gate's defined failure condition within the applicable evaluated scope.

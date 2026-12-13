@@ -1299,7 +1299,7 @@ The following OWASP Cheat Sheets provide supplementary implementation guidance.
 | [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | Operational diagnostics and log protection |
 | [Denial of Service Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html) | Resource exhaustion and availability protection |
 
-Technology-specific guidance may inform technology-neutral criteria where the underlying security properties are generally applicable.
+The Docker and Kubernetes references are illustrative guidance for those platforms. Evaluate the underlying security properties for the product's actual architecture and operating context.
 
 OWASP Cheat Sheets are continuously maintained documents.
 

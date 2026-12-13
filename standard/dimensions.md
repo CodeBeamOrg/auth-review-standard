@@ -748,6 +748,10 @@ Domain-specific task effectiveness belongs to the corresponding technical Experi
 
 Experience must be evaluated through evidence appropriate to the applicable consumer task.
 
+Use a structured walkthrough when product guidance, interfaces, configuration contracts, examples, and implementation establish the interaction outcome. Record the intended actor and expected competence, starting state and prerequisites, allowed supported resources, representative tasks and variants, expected completion and relevant unsuccessful outcomes, and evidence for each material step and feedback signal. Attribute a failure to the product only when it persists with the declared prerequisites and permitted resources. Missing review access is an evidence limitation. Identify inspected and executed walkthroughs explicitly. Use targeted execution when inspection cannot establish a material step or feedback signal. Inspected walkthroughs establish evidence about the interaction contract; observed consumer behavior requires actual observations.
+
+Use Binary anchors for minimum usable outcomes such as completing a task and interpreting its result. Use intermediate anchors only when independently observable levels measure meaningfully different interaction outcomes. Capability existence and correctness of an internal control do not establish that the actor can operate or interpret the supported workflow.
+
 Relevant evidence may include:
 
 - Public API inspection.

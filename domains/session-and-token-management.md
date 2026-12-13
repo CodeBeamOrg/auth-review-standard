@@ -684,7 +684,7 @@ The following OWASP Cheat Sheets provide supplementary implementation guidance.
 | [Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) | Protection of stored sensitive information |
 | [Key Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html) | Cryptographic key protection and lifecycle |
 
-Technology-specific implementation guidance may inform technology-neutral security criteria where its underlying security properties are generally applicable.
+Technology-specific references such as the Java JWT guidance are illustrative. Evaluate the underlying security properties for the product's actual implementation.
 
 OWASP Cheat Sheets are continuously maintained documents.
 

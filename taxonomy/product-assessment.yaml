@@ -63,11 +63,7 @@ areas:
       integration, and adaptability of the product.
 
     limitations:
-      - Does not prescribe Clean Architecture.
-      - Does not prescribe Domain-Driven Design.
-      - Does not prescribe dependency injection.
-      - Does not prescribe object-oriented or functional programming.
-      - Does not prescribe monolithic or distributed architecture.
+      - Architectural style, programming model, composition mechanism, and deployment topology do not independently establish architecture quality.
       - Abstraction count does not independently establish architectural quality.
       - Domain-specific architectural correctness belongs to the relevant technical domain.
 
@@ -102,7 +98,7 @@ areas:
           - Evaluate predictability of component interactions.
           - Evaluate containment of unintended cross-component effects.
         limitations:
-          - Does not universally require separate modules or assemblies.
+          - Allows responsibility boundaries within a component and across components.
           - Component count does not independently establish separation quality.
 
       - key: dependency-management-and-coupling
@@ -151,7 +147,7 @@ areas:
           - Evaluate preservation of security properties during customization.
           - Evaluate isolation of custom behavior from unrelated responsibilities.
         limitations:
-          - Does not universally require a plugin architecture.
+          - Allows alternative mechanisms for supported extension and integration.
           - Theoretical source modification does not establish supported extensibility.
           - Extension points do not establish implemented integrations.
 

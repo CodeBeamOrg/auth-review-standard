@@ -650,9 +650,7 @@ ObservedScore =
     / Sum(w(i), for i in V)
 ```
 
-Where the total verified weight is zero, the Observed Score is unavailable.
-
-It must not be reported as zero.
+Calculate and report the Observed Score whenever the validated scope has positive effective weight represented by assigned scores. When verified weight is zero, the Observed Score is Unavailable. A valid assigned satisfaction of zero contributes verified weight and may yield an Observed Score of zero. Reject invalid weighting or denominator inputs under Section 6. An empty resolved applicable scope follows Section 11.6.
 
 ### 10.3. Interpretation
 
@@ -962,17 +960,13 @@ A zero-width uncertainty interval MUST NOT independently establish verification 
 
 Conditional applicability assumptions MUST remain distinguishable from confirmed applicability decisions.
 
-Publication eligibility MUST be evaluated using unrounded internal values. Display rounding MUST NOT establish threshold satisfaction, complete coverage, or verification completeness.
+Qualification MUST be evaluated using unrounded internal values. Display rounding MUST NOT establish threshold satisfaction, complete coverage, or verification completeness.
 
 When an exact result is known, any displayed difference caused solely by outward rounding MUST NOT be interpreted as underlying uncertainty.
 
 ### 12.8. Undetermined Applicability
 
-Where criterion applicability remains unresolved, the assessment may calculate a provisional range for the confirmed applicable scope.
-
-Such a range must be explicitly identified as conditional on the current applicability interpretation.
-
-It must not be represented as a complete assessment uncertainty range.
+Where criterion applicability remains unresolved, calculate the Observed Score and bounds for the confirmed applicable inventory when those calculations are valid. Apply hierarchical normalization to that inventory and include its unassigned criteria in the bounds denominator. Identify the Observed Score, coverage denominators, and uncertainty bounds as conditional on confirmed applicability. Report undetermined candidates separately. Availability of this result is independent of whether alternative scenarios can be enumerated.
 
 Where practical, alternative admissible applicability scenarios may be evaluated.
 
@@ -980,7 +974,7 @@ Each scenario must apply the corresponding hierarchical weight normalization.
 
 A combined applicability-sensitive range may be established from the minimum lower bound and maximum upper bound across all admissible scenarios.
 
-The assessment must not claim complete scenario coverage unless all materially admissible scenarios have been considered.
+Label a combined range as covering the complete applicability uncertainty only when all materially admissible scenarios are accounted for. When enumeration is incomplete, retain the confirmed-scope bounds with their conditional label. Any partial scenario envelope must identify the scenarios included and cannot stand for the complete applicability range.
 
 ### 12.9. Interpretation Restrictions
 
@@ -1055,6 +1049,8 @@ The assessment must report the applicable domain and dimension results through a
 Each result must retain its associated coverage, uncertainty, and publication status.
 
 Non-applicable and unavailable results must remain distinguishable.
+
+Report each calculable result for the declared scope, evaluated technical domains and subdomains, each evaluated dimension, and evaluated Product Assessment areas. Derive a subdomain view from the applicable criteria within that subdomain, using the governing hierarchy and the same relative dimension weights normalized within the view. Preserve independently calculable lower-level views when a higher-level calculation is unavailable. Keep the scope and limitations of each view attached to its result.
 
 ## 14. Product Assessment Score
 
@@ -1198,7 +1194,7 @@ Emerging criteria MUST NOT contribute to the baseline Overall Assessment unless 
 
 Security gate outcomes MUST remain independently visible and MUST NOT introduce arbitrary numerical score caps or additional numerical penalties.
 
-Numerical satisfaction MUST NOT override security gate restrictions, critical security findings, publication eligibility requirements, or assessment scope limitations.
+Numerical satisfaction MUST NOT override security gate restrictions, critical security findings, qualification requirements, or assessment scope limitations. A Failed or Undetermined gate does not affect numerical availability or qualification.
 
 ### 15.6. Overall Score Interpretation
 
@@ -1439,26 +1435,26 @@ Historical vulnerability handling may support independently applicable Product A
 
 A product must not be penalized merely for transparently publishing security advisories.
 
-## 19. Score Publication
+## 19. Result Status and Qualification
 
-### 19.1. Publication States
+### 19.1. Result States
 
-ARS defines the following initial numerical result publication states.
+ARS reports the following numerical result states. Qualification describes evidence and coverage at the result scope. It is evaluated independently of whether an Observed Score is calculable.
 
 | State | Meaning |
 |---|---|
-| Unavailable | No sufficiently established numerical result exists |
-| Provisional | A numerical result exists but publication requirements remain unmet |
-| Qualified | The result satisfies the applicable publication thresholds but retains unresolved scope or evidence limitations permitted by those thresholds |
+| Unavailable | No valid Observed Score can be calculated for the scope. Bounds may still be calculable |
+| Provisional | A valid Observed Score exists and one or more qualification requirements are unmet or unresolved |
+| Qualified | A valid Observed Score meets the applicable qualification requirements and assessment remains incomplete |
 | Complete | All applicable criteria within the defined result scope have sufficiently established scores |
 
 Complete refers to assessment completeness within the defined scope.
 
 It does not establish absolute product correctness or security.
 
-### 19.2. Initial Publication Thresholds
+### 19.2. Initial Qualification Thresholds
 
-The following thresholds constitute the initial experimental ARS publication configuration.
+The following thresholds constitute the initial experimental ARS qualification configuration.
 
 | Requirement | Qualified Result Threshold |
 |---|---:|
@@ -1475,7 +1471,7 @@ Thresholds must be evaluated relative to the scope of the published result.
 
 ### 19.3. Threshold Interpretation
 
-Publication thresholds establish whether a numerical result has sufficient assessment coverage for qualified publication.
+Qualification thresholds establish whether a numerical result has the coverage and evidence needed for Qualified status.
 
 They do not establish whether the product is good, secure, or suitable.
 
@@ -1485,25 +1481,13 @@ A sufficiently verified high score may qualify for publication while having a Fa
 
 ### 19.4. Provisional Results
 
-A result must remain Provisional where applicable publication thresholds are not satisfied.
+Report every valid Observed Score prominently. If qualification requirements are unmet or unresolved, label the result Provisional. Weighted or count-based coverage at or below half, unassessed applicable dimensions or material areas, unresolved applicability, incomplete scenario enumeration, unexecuted runtime tests, and Failed or Undetermined Security Gates do not independently suppress a valid Observed Score. Report which of these limitations apply and how they affect interpretation, uncertainty, qualification, or security conclusions.
 
-Provisional results may be reported for transparency.
-
-They must clearly identify:
-
-- Observed Score.
-- Verification Coverage.
-- Score Uncertainty Range.
-- Unresolved applicability.
-- Material evidence limitations.
-- Security Gate Status.
-- Unmet publication requirements.
-
-Provisional results must not be represented as complete or qualified product ratings.
+An Observed Score describes the evidenced subset of the identified scope. A sparse result must carry its counts, coverage, bounds, and missing areas alongside the number. If applicability is unresolved, report the conditional Observed Score and label the bounds according to Section 12.8. Use the [Standard Assessment report structure](../assessment/standard-assessment.md#report).
 
 ### 19.5. Qualified Results
 
-A Qualified result may be published where the applicable publication requirements are satisfied.
+Assign Qualified status to an incomplete numerical result meeting all applicable qualification requirements.
 
 The result must retain its Observed Score designation where applicable criteria remain unresolved.
 
@@ -1673,13 +1657,9 @@ Security Gate Status and material security findings must remain visible in produ
 
 A product with a higher Overall Score and a Failed Security Gate Status must not be presented as unconditionally preferable to a product with a lower score and no demonstrated gate failures.
 
-### 22.8. Comparison Eligibility
+### 22.8. Downstream Use
 
-Provisional results may support exploratory comparisons.
-
-They must not be represented as definitive rankings.
-
-Qualified and Complete results may support numerical comparisons where the comparison preconditions are satisfied.
+Consumers may set their own policies for comparison, ranking, procurement, confidence, coverage, security acceptance, certification eligibility, publication, and engineering priorities. A publication may restrict display to Qualified or Complete results, or include Provisional results with their scope and limitations. Such policies leave ARS result availability, scores, and qualification intact. Disclose the policy and preserve the interpretation restrictions in Sections 19 and 22. An exploratory comparison of sparse subsets cannot justify a definitive ordering of complete product results.
 
 ### 22.9. Score Precision
 
@@ -1886,7 +1866,7 @@ LowerBound = 65
 UpperBound = 85
 ```
 
-The result must be reported as a Provisional Observed Score with its uncertainty range.
+Report an Observed Score of 81.25 with Provisional status, 4 of 5 scored criteria, 80% weighted and count-based verification coverage, and bounds of 65 to 85. Disclose any wholly unassessed material areas.
 
 Criterion E must not be assigned a zero score.
 
@@ -2189,20 +2169,22 @@ Publication status MUST describe the completeness and evidential qualification o
 
 Publication status MUST be derived from validated assessment results using the following precedence:
 
-1. **Unavailable:** No eligible observed score can be calculated.
-2. **Complete:** All applicable criteria are sufficiently evidenced and assigned satisfaction results, all applicability decisions are resolved, and all applicable publication requirements are satisfied.
-3. **Qualified:** An eligible observed score exists and all minimum publication requirements are satisfied, but the assessment is not complete.
-4. **Provisional:** An eligible observed score exists, but one or more qualification requirements remain unsatisfied or unresolved.
+A fully resolved empty applicable inventory is Not Applicable under Section 11.6. For other valid assessment records:
+
+1. **Unavailable:** No Observed Score can be calculated.
+2. **Complete:** An Observed Score exists, all applicable criteria have supported scores, and all applicability and qualification requirements are satisfied.
+3. **Qualified:** An Observed Score exists and all minimum qualification requirements are satisfied, with some applicable scores still unassigned.
+4. **Provisional:** An Observed Score exists and one or more qualification requirements remain unsatisfied or unresolved.
 
 Invalid assessment records MUST be rejected or corrected before publication status is assigned.
 
-Publication requirements MUST be evaluated using unrounded internal values.
+Qualification requirements MUST be evaluated using unrounded internal values.
 
 All unsatisfied or unresolved qualification requirements MUST remain independently identifiable. A failed requirement MUST NOT conceal other failed requirements.
 
 Material assessment areas MUST be determined by the governing standard, applicable assessment scope, and established materiality rules rather than observed satisfaction results.
 
-An unresolved material assessment area MUST NOT be silently excluded to establish publication eligibility.
+An unresolved material assessment area MUST NOT be silently excluded to establish qualification.
 
 When no security-critical criteria are applicable, the security-critical verification requirement is satisfied only when the absence of applicable security-critical criteria has been established. An empty denominator MUST NOT be represented as a verified coverage percentage of 100%.
 
@@ -2210,7 +2192,7 @@ Security gate outcomes and confirmed critical security findings MUST remain inde
 
 A Complete or Qualified assessment MAY contain confirmed security failures, including critical security findings. Such publication status MUST NOT override applicable security conclusion restrictions.
 
-Review depth, reviewer type, model capability, reasoning effort, agent count, and reviewer confidence MUST NOT independently establish publication eligibility or modify publication thresholds.
+Review depth, reviewer type, model capability, reasoning effort, agent count, and reviewer confidence MUST NOT independently establish mathematical availability or qualification or modify qualification thresholds.
 
 Publication status applies only to the assessment scope for which it was calculated. Complete baseline assessment publication MUST NOT imply complete verification of independent assessment views, emerging criteria, or broad capability coverage.
 

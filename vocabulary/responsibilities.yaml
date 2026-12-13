@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schemas/vocabulary.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.0"
+catalog_version: "0.1.1"
 
 category: RSP
 
@@ -122,12 +122,14 @@ entries:
       across systems.
 
   - key: identity-linking
-    revision: 1
+    revision: 2
     title: Identity Linking
     status: draft
     definition: >
-      Responsibility for establishing relationships
-      between identity representations.
+      Responsibility for establishing, changing, or removing associations between distinct identity
+      representations. An association may connect local and separately authoritative subjects.
+    non_examples:
+      - Attaching ordinary profile or credential records to the same identity.
 
   - key: identity-data-protection
     revision: 1
@@ -149,12 +151,12 @@ entries:
       - Representing a workload that acts solely as itself.
       - Storing display-only metadata about a workload owner.
   - key: external-identity-reference-management
-    revision: 1
+    revision: 2
     title: External Identity Reference Management
     status: draft
     definition: >-
       Responsibility for constructing, interpreting or maintaining a reference to an identity
-      maintained under a separate authority.
+      in a separately authoritative subject namespace as defined by CAP:external-identity-referencing.
     limitations:
       - Includes product-owned interpretation of delegated references.
       - >-

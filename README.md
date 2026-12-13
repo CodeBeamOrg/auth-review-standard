@@ -1,5 +1,7 @@
 # Auth Review Standard (ARS)
 
+Start a product review with the [Standard Assessment workflow](assessment/standard-assessment.md).
+
 An open, evidence-based evaluation standard for authentication and identity products, designed for human reviewers and AI agents.
 
 ## Overview

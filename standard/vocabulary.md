@@ -480,6 +480,8 @@ A capability entry does not independently establish:
 
 ### 6.2. Identity Capabilities
 
+Apply the separate subject authority boundary defined by [CAP:external-identity-referencing](../vocabulary/capabilities.yaml) across IDN.01, its responsibilities, taxonomy, and relevant gates. A database or repository boundary is evidence of component separation. Authority follows who governs subject assignment and lifecycle. An adapter may preserve an application-owned identity under the same authority, or consume identifiers defined by another authority. Only the latter case establishes external referencing when the product actually uses the separately governed reference. A reference can exist without any identity association. Apply [RSP:identity-linking](../vocabulary/responsibilities.yaml) when the product acts on relationships between distinct identity representations.
+
 | Canonical Key | Functional Outcome |
 |---|---|
 | stable-identity-identification | Consistent identification of an intended identity |

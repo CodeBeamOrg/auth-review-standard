@@ -1,4 +1,4 @@
-catalog_version: "0.1.0"
+catalog_version: "0.1.1"
 standard_version: "0.1.0"
 
 catalog_id: GATE-CATALOG-IDN
@@ -135,7 +135,7 @@ gates:
   # ============================================================
 
   - id: GATE-IDENTITY-LINKING
-    revision: 2
+    revision: 3
     title: Identity Linking Integrity
     status: draft
 
@@ -157,8 +157,9 @@ gates:
       description: >
         Applies where the evaluated product is
         responsible for establishing or managing
-        security-relevant associations between
-        identity representations.
+        security-relevant associations between distinct identity representations. Apply
+        RSP:identity-linking to both local and cross-authority associations. Ordinary
+        records belonging to one identity do not activate this gate.
 
       expression:
         type: responsibility

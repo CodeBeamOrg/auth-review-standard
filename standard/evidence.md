@@ -1307,7 +1307,17 @@ It must not claim comprehensive implementation or security verification.
 
 ### 13.3. Standard Assessment
 
-A Standard Assessment provides structured examination of applicable requirements across the evaluated scope.
+Standard Assessment is the default and primary ARS review mode. Quick, Standard, and Comprehensive apply the same criteria, applicability rules, anchors, and scoring rules. They differ in depth, collection effort, verification coverage, and achievable assurance.
+
+Use public contracts, documentation, effective configuration, implementation and execution-flow analysis, existing verification artifacts, and supported integrations. Trace relevant entry points, component selection and resolution, effective defaults, orchestration, domain logic, effective persistence behavior, validation, enforcement, and adverse paths. Record the version, configuration, supporting locations, and reasoning connecting those paths to the anchor. Names, declarations, and isolated fragments alone cannot establish behavior.
+
+Assign the applicable anchor when the evidence distinguishes it from the alternatives, including when inspection establishes a deficiency. Leave satisfaction unassigned where material uncertainty prevents anchor selection. Record evidence sufficiency and confidence independently. Additional verification can strengthen confidence without changing satisfaction. Equivalent closed-source evidence may establish the same outcome, including version-aligned assurance artifacts and interface observations that cover the required paths and conditions.
+
+Building, deployment, and test execution are conditional activities. Target runtime verification when material behavior cannot be reliably established through inspection or equivalent evidence. Record unmet criterion or gate evidence requirements. Distinguish inspected implementation behavior, inspected test artifacts, executed tests, and deployed observations. Cite the execution record before attributing a test result to an execution. Scored-weight coverage can include inspection and does not indicate how much behavior was exercised at runtime.
+
+Follow the [Standard Assessment workflow](../assessment/standard-assessment.md).
+
+Reuse version-aligned evidence across independently defined criteria when it supports each property and its scope. Record shared evidence once and reference it from each decision. Shared artifacts do not create additional satisfaction credit.
 
 Relevant activities may include:
 
@@ -1851,7 +1861,7 @@ This document defines the initial ARS evidence and verification methodology.
 
 The evidence taxonomy, evidence evaluation properties, verification procedures, confidence model, coverage requirements, and AI-assisted assessment rules remain subject to independent validation and calibration.
 
-Quantitative coverage calculations, score uncertainty, aggregation requirements, and numerical result publication eligibility are defined in the [Scoring and Aggregation Methodology](scoring.md).
+Quantitative coverage calculations, score uncertainty, aggregation requirements, and numerical result availability and qualification are defined in the [Scoring and Aggregation Methodology](scoring.md).
 
 Applicability resolution and its associated coverage requirements are governed by the [Applicability Specification](applicability.md).
 

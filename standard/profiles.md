@@ -137,7 +137,7 @@ An assessment unit identifies the product, component, service, distribution, or 
 
 An assessment unit may represent:
 
-- An individual software package.
+- An individual distribution package or implementation component.
 - A library.
 - A framework.
 - A standalone application.
@@ -145,7 +145,7 @@ An assessment unit may represent:
 - A managed service.
 - A product edition.
 - A supported product configuration.
-- A collection of officially integrated components.
+- A product and its established functional ecosystem.
 - An explicitly defined integrated system.
 
 The assessment unit must be identified before applicability is determined.
@@ -168,7 +168,11 @@ Capabilities and guarantees must be attributed to the assessment unit that actua
 
 A component must not automatically receive credit for functionality provided by another component outside its evaluated scope.
 
-A complete product assessment may include officially integrated components where their availability and integration are demonstrated.
+The primary unit for Standard Assessment is the evaluated product at its identified version and edition, including its established functional ecosystem. A repository, package, deployment unit, or ownership boundary is an input to discovery. It defines the assessment unit only when a component-specific assessment is explicitly in scope.
+
+Include a native implementation component, separately distributed package, maintained community integration, third-party integration, or external service when version-specific evidence establishes actual integration, compatibility, functional availability, prerequisites and effective configuration, identifiable maintenance and support status, and responsibility and trust boundaries. Identify the component and delivery model for each credited outcome. Ownership, authorship, implementation language, runtime, distribution mechanism, and component architecture have no independent effect on satisfaction. An extension point, hypothetical integration, or related repository alone cannot establish availability.
+
+Score equivalent Capability outcomes by the same anchors. Evaluate Quality, Experience, and gate obligations against their own properties. For delegated behavior, identify which guarantees are established for the integrated outcome and which responsibilities remain with the product, including trust establishment, validation, enforcement, and failure handling. Provider-wide assurances do not transfer to the product. Apply configuration aggregation to actual compatible combinations and keep mutually exclusive alternatives visible.
 
 ### 4.3. Product Editions and Distributions
 

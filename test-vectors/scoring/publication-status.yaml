@@ -1,5 +1,5 @@
 schema_version: "0.1.0"
-vector_version: "0.1.0"
+vector_version: "0.1.2"
 
 suite_id: TV-SCR-PUBLICATION-STATUS
 
@@ -33,6 +33,10 @@ dependencies:
 # satisfaction results to be sufficiently evidenced,
 # all applicability decisions resolved, and all
 # material evidence conflicts resolved.
+#
+# Every valid observed score remains available. An incomplete, unqualified
+# result is provisional even with sparse coverage or incomplete applicability
+# scenarios. See standard-assessment.yaml for hierarchy and bounds inputs.
 #
 # All threshold comparisons use unrounded values.
 #
@@ -215,7 +219,7 @@ vectors:
       publication_status: unavailable
 
   - id: TV-SCR-418
-    title: Limited verified satisfaction permits provisional publication
+    title: Limited verified satisfaction permits a provisional observed score
     kind: publication-availability
     input:
       observed_score: 100
@@ -423,10 +427,11 @@ vectors:
         - STM
 
   - id: TV-SCR-435
-    title: Unresolved material area scope prevents qualification
+    title: Unresolved material area scope with incomplete scenarios prevents qualification
     fixture: FIX-PUB-QUALIFIED
     overrides:
       material_area_scope_resolved: false
+      scenario_inventory_complete: false
     expected:
       publication_status: provisional
       unmet_requirements:

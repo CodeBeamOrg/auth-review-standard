@@ -342,7 +342,7 @@ subdomains:
             configuring, and maintaining authentication extensions.
 
         limitations:
-          - Does not prescribe dependency injection or a plugin architecture.
+          - Supports evaluation across alternative component composition mechanisms.
           - Arbitrary source modification does not independently establish supported extensibility.
           - Extension readiness does not establish implementation of every possible method.
 

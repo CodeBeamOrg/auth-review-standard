@@ -1,0 +1,793 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARS Evaluation Taxonomy",
+  "description": "Defines the versioned primary evaluation hierarchy of the Auth Review Standard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "taxonomy_version",
+    "standard_version",
+    "taxonomy_id",
+    "assessment_type",
+    "title",
+    "description",
+    "status"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/version"
+    },
+    "taxonomy_version": {
+      "$ref": "#/$defs/version"
+    },
+    "standard_version": {
+      "$ref": "#/$defs/version"
+    },
+    "taxonomy_id": {
+      "$ref": "#/$defs/taxonomyId"
+    },
+    "assessment_type": {
+      "enum": [
+        "technical",
+        "product"
+      ]
+    },
+    "domain": {
+      "$ref": "#/$defs/domain"
+    },
+    "domain_group": {
+      "enum": [
+        "core",
+        "extended"
+      ]
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "status": {
+      "$ref": "#/$defs/lifecycleStatus"
+    },
+    "subdomains": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/subdomain"
+      }
+    },
+    "areas": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assessmentArea"
+      }
+    },
+    "scope_boundaries": {
+      "$ref": "#/$defs/stringList"
+    },
+    "limitations": {
+      "$ref": "#/$defs/stringList"
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/taxonomyLifecycle"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assessment_type": {
+            "const": "technical"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "domain",
+          "domain_group",
+          "subdomains"
+        ],
+        "properties": {
+          "taxonomy_id": {
+            "$ref": "#/$defs/technicalTaxonomyId"
+          }
+        },
+        "not": {
+          "required": [
+            "areas"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assessment_type": {
+            "const": "product"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "areas"
+        ],
+        "properties": {
+          "taxonomy_id": {
+            "const": "TAX-PRA"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "domain"
+              ]
+            },
+            {
+              "required": [
+                "domain_group"
+              ]
+            },
+            {
+              "required": [
+                "subdomains"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "enum": [
+              "IDN",
+              "ATH",
+              "STM",
+              "AZN"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_group": {
+            "const": "core"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "enum": [
+              "PFD",
+              "INF"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "domain_group": {
+            "const": "extended"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "subdomains": {
+            "items": {
+              "$ref": "#/$defs/candidateChild"
+            }
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/$defs/candidateChild"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "lifecycle": {
+            "required": [
+              "introduced_in"
+            ]
+          },
+          "subdomains": {
+            "items": {
+              "$ref": "#/$defs/activeChild"
+            }
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/$defs/activeChild"
+            }
+          }
+        }
+      }
+    },
+    {
+      "$ref": "#/$defs/lifecycleConstraints"
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "canonicalKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "domain": {
+      "enum": [
+        "IDN",
+        "ATH",
+        "STM",
+        "AZN",
+        "PFD",
+        "INF"
+      ]
+    },
+    "dimension": {
+      "enum": [
+        "capability",
+        "quality",
+        "experience"
+      ]
+    },
+    "lifecycleStatus": {
+      "enum": [
+        "draft",
+        "candidate",
+        "active",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "technicalTaxonomyId": {
+      "type": "string",
+      "pattern": "^TAX-(IDN|ATH|STM|AZN|PFD|INF)$"
+    },
+    "taxonomyId": {
+      "type": "string",
+      "pattern": "^TAX-(IDN|ATH|STM|AZN|PFD|INF|PRA)$"
+    },
+    "subdomainId": {
+      "type": "string",
+      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])$"
+    },
+    "assessmentAreaId": {
+      "type": "string",
+      "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])$"
+    },
+    "classificationNodeId": {
+      "type": "string",
+      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF|PRA)\\.(0[1-9]|[1-9][0-9])$"
+    },
+    "qualifiedTopicId": {
+      "type": "string",
+      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF|PRA)\\.(0[1-9]|[1-9][0-9]):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "dimensionGuidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capability": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "quality": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "experience": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "minProperties": 1
+    },
+    "technicalTopic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "revision",
+        "title",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "$ref": "#/$defs/lifecycleStatus"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dimension_guidance": {
+          "$ref": "#/$defs/dimensionGuidance"
+        },
+        "scope_boundaries": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "related_topics": {
+          "$ref": "#/$defs/topicIdList"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/topicLifecycle"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/lifecycleConstraints"
+        },
+        {
+          "$ref": "#/$defs/activeLifecycleConstraints"
+        }
+      ]
+    },
+    "productTopic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "revision",
+        "title",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "$ref": "#/$defs/lifecycleStatus"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assessment_guidance": {
+          "$ref": "#/$defs/stringList"
+        },
+        "scope_boundaries": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "related_topics": {
+          "$ref": "#/$defs/topicIdList"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/topicLifecycle"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/lifecycleConstraints"
+        },
+        {
+          "$ref": "#/$defs/activeLifecycleConstraints"
+        }
+      ]
+    },
+    "subdomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "title",
+        "status",
+        "description",
+        "topics"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/subdomainId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "$ref": "#/$defs/lifecycleStatus"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/technicalTopic"
+          }
+        },
+        "scope_boundaries": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/nodeLifecycle"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/lifecycleConstraints"
+        },
+        {
+          "$ref": "#/$defs/activeLifecycleConstraints"
+        },
+        {
+          "$ref": "#/$defs/childLifecycleConstraints"
+        }
+      ]
+    },
+    "assessmentArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "title",
+        "status",
+        "description",
+        "topics"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/assessmentAreaId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "$ref": "#/$defs/lifecycleStatus"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/productTopic"
+          }
+        },
+        "scope_boundaries": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/nodeLifecycle"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/lifecycleConstraints"
+        },
+        {
+          "$ref": "#/$defs/activeLifecycleConstraints"
+        },
+        {
+          "$ref": "#/$defs/childLifecycleConstraints"
+        }
+      ]
+    },
+    "topicIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/qualifiedTopicId"
+      }
+    },
+    "nodeIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/classificationNodeId"
+      }
+    },
+    "taxonomyIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/taxonomyId"
+      }
+    },
+    "taxonomyLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "introduced_in": {
+          "$ref": "#/$defs/version"
+        },
+        "deprecated_in": {
+          "$ref": "#/$defs/version"
+        },
+        "retired_in": {
+          "$ref": "#/$defs/version"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "replaces": {
+          "$ref": "#/$defs/taxonomyIdList"
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/taxonomyIdList"
+        }
+      }
+    },
+    "nodeLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "introduced_in": {
+          "$ref": "#/$defs/version"
+        },
+        "deprecated_in": {
+          "$ref": "#/$defs/version"
+        },
+        "retired_in": {
+          "$ref": "#/$defs/version"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "replaces": {
+          "$ref": "#/$defs/nodeIdList"
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/nodeIdList"
+        }
+      }
+    },
+    "topicLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "introduced_in": {
+          "$ref": "#/$defs/version"
+        },
+        "deprecated_in": {
+          "$ref": "#/$defs/version"
+        },
+        "retired_in": {
+          "$ref": "#/$defs/version"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "replaces": {
+          "$ref": "#/$defs/topicIdList"
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/topicIdList"
+        }
+      }
+    },
+    "candidateChild": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "active",
+            "deprecated",
+            "retired"
+          ]
+        }
+      }
+    },
+    "activeChild": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "active",
+            "deprecated",
+            "retired"
+          ]
+        }
+      }
+    },
+    "childLifecycleConstraints": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "candidate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "topics": {
+                "items": {
+                  "$ref": "#/$defs/candidateChild"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "active"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "topics": {
+                "items": {
+                  "$ref": "#/$defs/activeChild"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "activeLifecycleConstraints": {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "lifecycle": {
+            "required": [
+              "introduced_in"
+            ]
+          }
+        }
+      }
+    },
+    "lifecycleConstraints": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "deprecated"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "lifecycle"
+            ],
+            "properties": {
+              "lifecycle": {
+                "required": [
+                  "reason",
+                  "deprecated_in"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "retired"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "lifecycle"
+            ],
+            "properties": {
+              "lifecycle": {
+                "required": [
+                  "reason",
+                  "retired_in"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2159 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-STM
+
+assessment_type: technical
+domain: STM
+domain_group: core
+
+title: Session & Token Management
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with establishing,
+  representing, maintaining, validating, protecting,
+  and terminating authenticated or delegated access.
+
+status: draft
+
+scope_boundaries:
+  - Access establishment and representation.
+  - Access material issuance.
+  - Access validation and validity enforcement.
+  - Access continuity, expiration, and renewal.
+  - Access termination and invalidation.
+  - Session context, visibility, and control.
+  - Protection of session and token material.
+
+limitations:
+  - Does not prescribe a particular session architecture.
+  - Does not prescribe a particular token representation.
+  - Does not prescribe stateful or stateless access management.
+  - Does not prescribe local or remote validation.
+  - Does not prescribe a particular persistence model.
+  - Does not prescribe a particular transport mechanism.
+  - Does not universally require refresh tokens.
+  - Does not universally require persistent session inventories.
+  - Does not universally require device association.
+  - Does not universally require sender-constrained access.
+  - Architectural neutrality does not exempt applicable security requirements.
+  - Equivalent outcomes must be demonstrated through evidence.
+  - Applicability is established independently through atomic criteria.
+
+subdomains:
+
+  # ============================================================
+  # STM.01 - Access Establishment & Representation
+  # ============================================================
+
+  - id: STM.01
+    revision: 1
+    title: Access Establishment & Representation
+    status: draft
+
+    description: >
+      Evaluates how authenticated or delegated access
+      is established and represented within the
+      applicable security context.
+
+    limitations:
+      - Does not prescribe a particular access representation.
+      - Multiple representations of the same outcome do not independently establish additional capability.
+      - Standardized interoperability may constitute a distinct capability.
+
+    topics:
+
+      - key: access-establishment
+        revision: 1
+        title: Access Establishment
+        status: draft
+
+        description: >
+          Establishment of authenticated or delegated
+          access following applicable prerequisites
+          and authorized security outcomes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access establishment
+            scenarios and establishment capabilities.
+
+          quality: >
+            Evaluate establishment correctness,
+            prerequisite enforcement, context integrity,
+            and prevention of unauthorized access creation.
+
+          experience: >
+            Evaluate the usability of establishing,
+            integrating, and consuming authenticated
+            or delegated access.
+
+        limitations:
+          - Does not require creation of a persistent session.
+          - Does not universally require issuance of a token.
+          - Primary authentication verification belongs to Authentication.
+
+      - key: access-material-issuance
+        revision: 1
+        title: Access Material Issuance
+        status: draft
+
+        description: >
+          Authorized creation and delivery of material
+          used to represent or exercise established access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material issuance
+            capabilities and issuance scenarios.
+
+          quality: >
+            Evaluate issuance authorization,
+            material correctness, subject association,
+            constraint preservation, and issuance integrity.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and consuming issued access material.
+
+        limitations:
+          - Does not prescribe a particular token format.
+          - Does not require separate access and refresh tokens.
+
+      - key: access-representation-models
+        revision: 1
+        title: Access Representation Models
+        status: draft
+
+        description: >
+          Models through which established access
+          is represented, referenced, or communicated
+          within applicable security boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access representation
+            models and distinct access outcomes.
+
+          quality: >
+            Evaluate representation correctness,
+            semantic integrity, security properties,
+            and preservation of applicable restrictions.
+
+          experience: >
+            Evaluate the usability of selecting,
+            configuring, and consuming access representations.
+
+        limitations:
+          - Does not prefer reference-based or self-contained representations.
+          - Does not prefer stateful or stateless architectures.
+          - Representation count does not independently establish capability breadth.
+
+      - key: subject-and-principal-association
+        revision: 1
+        title: Subject and Principal Association
+        status: draft
+
+        description: >
+          Association of established access with
+          the intended subject, principal, or
+          represented identity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subject and principal
+            association capabilities.
+
+          quality: >
+            Evaluate association correctness,
+            identity binding, ambiguity handling,
+            and prevention of unintended identity substitution.
+
+          experience: >
+            Evaluate the usability of resolving,
+            interpreting, and consuming access identities.
+
+        limitations:
+          - Does not prescribe a particular principal representation.
+          - Does not require a particular claim name or identifier format.
+          - Identity representation belongs to Identity.
+
+      - key: access-purpose-and-context
+        revision: 1
+        title: Access Purpose and Context
+        status: draft
+
+        description: >
+          Representation of the intended purpose,
+          security context, and applicable usage
+          boundaries of established access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access purpose
+            and context representation capabilities.
+
+          quality: >
+            Evaluate purpose integrity,
+            context association, usage restrictions,
+            and prevention of unintended context substitution.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and interpreting access purposes.
+
+        limitations:
+          - Does not prescribe audience claims or a particular context format.
+          - Resource permission decisions belong to Authorization.
+
+      - key: identity-and-assurance-information
+        revision: 1
+        title: Identity and Assurance Information
+        status: draft
+
+        description: >
+          Preservation and communication of identity
+          and authentication assurance information
+          associated with established access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity and assurance
+            information representation capabilities.
+
+          quality: >
+            Evaluate information integrity,
+            semantic accuracy, assurance preservation,
+            and prevention of unsupported assurance elevation.
+
+          experience: >
+            Evaluate the usability of accessing,
+            interpreting, and consuming identity
+            and assurance information.
+
+        limitations:
+          - Does not prescribe JWT claims.
+          - Does not require identity information to be embedded in access material.
+          - Access validity does not independently establish current user presence.
+          - Establishment of authentication assurance belongs to Authentication.
+
+      - key: access-material-uniqueness
+        revision: 1
+        title: Access Material Uniqueness
+        status: draft
+
+        description: >
+          Distinction of issued access material
+          and associated access contexts where
+          uniqueness is required.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            identification and distinction capabilities.
+
+          quality: >
+            Evaluate applicable uniqueness guarantees,
+            collision resistance, reference integrity,
+            and prevention of unintended access association.
+
+          experience: >
+            Evaluate the usability of identifying,
+            correlating, and managing access material.
+
+        limitations:
+          - Does not universally require a unique token identifier claim.
+          - Uniqueness does not independently establish unpredictability.
+          - Uniqueness requirements depend on access material semantics.
+
+      - key: issuance-policies-and-constraints
+        revision: 1
+        title: Issuance Policies and Constraints
+        status: draft
+
+        description: >
+          Policies and restrictions governing
+          establishment and issuance of access material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported issuance policies,
+            configurable restrictions, and issuance conditions.
+
+          quality: >
+            Evaluate policy enforcement,
+            constraint correctness, configuration safety,
+            and prevention of unauthorized issuance.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and managing issuance policies.
+
+        limitations:
+          - Does not prescribe a particular policy engine.
+          - Does not universally require configurable issuance for every access model.
+
+      - key: access-representation-extensibility
+        revision: 1
+        title: Access Representation Extensibility
+        status: draft
+
+        description: >
+          Supported extension or customization
+          of access representation and issuance behavior.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access representation
+            extension and customization capabilities.
+
+          quality: >
+            Evaluate extension contract integrity,
+            preservation of access security properties,
+            and handling of invalid extension behavior.
+
+          experience: >
+            Evaluate the usability of implementing,
+            configuring, and maintaining representation extensions.
+
+        limitations:
+          - Does not prescribe a plugin architecture.
+          - Arbitrary source modification does not independently establish extensibility.
+          - Extension readiness does not establish implementation of every possible representation.
+
+  # ============================================================
+  # STM.02 - Access Validation & Enforcement
+  # ============================================================
+
+  - id: STM.02
+    revision: 1
+    title: Access Validation & Enforcement
+    status: draft
+
+    description: >
+      Evaluates how a product determines whether
+      presented access material remains valid and
+      suitable for its intended security context.
+
+    scope_boundaries:
+      - Evaluates access validity and validity enforcement.
+      - Primary authentication verification belongs to Authentication.
+      - Resource permission decisions belong to Authorization.
+      - General validation infrastructure belongs to Infrastructure.
+
+    limitations:
+      - Does not prefer local or remote validation.
+      - Does not universally require persistent access state.
+      - Successful cryptographic verification does not establish every applicable validity property.
+      - Absence of a remote request does not independently establish insufficient validation.
+
+    topics:
+
+      - key: access-material-resolution
+        revision: 1
+        title: Access Material Resolution
+        status: draft
+
+        description: >
+          Identification and resolution of presented
+          access material and its associated security context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            resolution and interpretation capabilities.
+
+          quality: >
+            Evaluate resolution correctness,
+            ambiguity handling, material association,
+            and resistance to malformed or conflicting inputs.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and troubleshooting access resolution.
+
+        limitations:
+          - Does not prescribe a particular resolution order.
+          - Does not universally require a database lookup.
+          - Does not universally require multiple transport mechanisms.
+
+      - key: authenticity-and-integrity-validation
+        revision: 1
+        title: Authenticity and Integrity Validation
+        status: draft
+
+        description: >
+          Verification that presented access material
+          originates from an authorized source and
+          retains its applicable integrity properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticity and
+            integrity validation capabilities.
+
+          quality: >
+            Evaluate verification correctness,
+            applicable trust enforcement, resistance
+            to forgery, and rejection of invalid material.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and diagnosing authenticity validation.
+
+        limitations:
+          - Does not universally require digital signatures.
+          - Trusted state resolution may establish applicable authenticity properties.
+          - Integrity protection does not independently establish confidentiality.
+
+      - key: issuer-and-trust-validation
+        revision: 1
+        title: Issuer and Trust Validation
+        status: draft
+
+        description: >
+          Verification of the authority and trust
+          relationship associated with issued access material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported issuer validation
+            and access trust capabilities.
+
+          quality: >
+            Evaluate trust establishment,
+            issuer association, trust boundary enforcement,
+            and resistance to unauthorized issuer substitution.
+
+          experience: >
+            Evaluate the usability of configuring,
+            managing, and troubleshooting trusted issuers.
+
+        limitations:
+          - Does not universally require an explicit issuer claim.
+          - Does not prescribe a particular trust distribution mechanism.
+          - Cross-system federation trust belongs to Protocols and Federation.
+
+      - key: intended-recipient-and-purpose-validation
+        revision: 1
+        title: Intended Recipient and Purpose Validation
+        status: draft
+
+        description: >
+          Verification that access material is suitable
+          for its intended recipient, purpose, and
+          applicable usage context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported recipient and
+            purpose validation capabilities.
+
+          quality: >
+            Evaluate usage boundary enforcement,
+            recipient association, purpose correctness,
+            and resistance to cross-context material substitution.
+
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing recipient and purpose restrictions.
+
+        limitations:
+          - Does not prescribe a particular audience representation.
+          - Different material types must not be treated as interchangeable.
+          - Recipient validation does not independently establish resource authorization.
+
+      - key: temporal-validity-enforcement
+        revision: 1
+        title: Temporal Validity Enforcement
+        status: draft
+
+        description: >
+          Enforcement of time-dependent validity
+          restrictions associated with access material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported temporal validity
+            constraints and enforcement capabilities.
+
+          quality: >
+            Evaluate expiration enforcement,
+            applicable activation times, clock tolerance,
+            boundary correctness, and resistance
+            to unauthorized validity extension.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and troubleshooting temporal restrictions.
+
+        limitations:
+          - Does not prescribe a particular timestamp representation.
+          - Does not universally require a specific lifetime.
+          - Clock tolerance must be considered within effective validity guarantees.
+
+      - key: subject-and-context-validation
+        revision: 1
+        title: Subject and Context Validation
+        status: draft
+
+        description: >
+          Verification of applicable subject associations
+          and security context restrictions during
+          access validation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subject and
+            context validation capabilities.
+
+          quality: >
+            Evaluate association correctness,
+            context integrity, boundary enforcement,
+            and resistance to subject or context substitution.
+
+          experience: >
+            Evaluate the usability of integrating
+            and configuring subject and context validation.
+
+        limitations:
+          - Does not universally require device validation.
+          - Does not prescribe a particular identity lookup strategy.
+          - Applicable context restrictions must be enforced regardless of representation.
+
+      - key: access-state-validation
+        revision: 1
+        title: Access State Validation
+        status: draft
+
+        description: >
+          Verification of applicable access state
+          and lifecycle conditions affecting continued validity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access state
+            verification and lifecycle validation capabilities.
+
+          quality: >
+            Evaluate enforcement of applicable state
+            restrictions, state consistency, and prevention
+            of acceptance of prohibited access contexts.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and interpreting access state validation.
+
+        limitations:
+          - Does not universally require a server-side session lookup.
+          - Does not prescribe token introspection.
+          - State validation requirements depend on applicable access guarantees.
+
+      - key: validation-freshness-and-consistency
+        revision: 1
+        title: Validation Freshness and Consistency
+        status: draft
+
+        description: >
+          Freshness and consistency of information
+          used to determine access validity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported validation freshness
+            and consistency guarantees.
+
+          quality: >
+            Evaluate effective staleness bounds,
+            consistency under state changes,
+            cache behavior, and preservation
+            of applicable security invariants.
+
+          experience: >
+            Evaluate the usability of configuring,
+            understanding, and monitoring validation guarantees.
+
+        limitations:
+          - Does not universally require immediate consistency.
+          - Does not universally prohibit cached validation.
+          - Locally and remotely validated access must be assessed against actual guarantees.
+
+      - key: validation-policy-configuration
+        revision: 1
+        title: Validation Policy Configuration
+        status: draft
+
+        description: >
+          Configuration of applicable access
+          validation requirements and strategies.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported validation policy
+            configuration and customization capabilities.
+
+          quality: >
+            Evaluate configuration correctness,
+            secure defaults, policy enforcement,
+            and handling of incompatible or unsafe settings.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and maintaining validation policies.
+
+        limitations:
+          - Does not prescribe a particular configuration system.
+          - Does not require multiple validation strategies.
+          - Configurability does not compensate for unsafe effective behavior.
+
+      - key: validation-failure-and-dependency-handling
+        revision: 1
+        title: Validation Failure and Dependency Handling
+        status: draft
+
+        description: >
+          Handling of validation failures, unavailable
+          dependencies, and uncertain access validity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported validation failure
+            handling and dependency recovery capabilities.
+
+          quality: >
+            Evaluate secure failure behavior,
+            error classification, dependency handling,
+            and prevention of unauthorized access
+            during incomplete validation.
+
+          experience: >
+            Evaluate the usability of diagnosing,
+            managing, and recovering from validation failures.
+
+        limitations:
+          - Does not universally require remote dependencies.
+          - Alternative validation paths must preserve applicable security requirements.
+          - Availability improvements must not silently weaken validity enforcement.
+
+      - key: validation-performance-and-efficiency
+        revision: 1
+        title: Validation Performance and Efficiency
+        status: draft
+
+        description: >
+          Performance and resource efficiency of
+          access validation under applicable workloads
+          and operating conditions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported validation workloads,
+            execution environments, and performance controls.
+
+          quality: >
+            Evaluate measured validation latency,
+            throughput, resource consumption, and
+            preservation of security properties under load.
+
+          experience: >
+            Evaluate the usability of measuring,
+            configuring, and optimizing validation performance.
+
+        limitations:
+          - Does not universally require a particular latency or throughput.
+          - Performance comparisons require comparable security guarantees.
+          - Avoiding network requests does not independently establish superior performance.
+          - General infrastructure scalability belongs to Infrastructure.
+
+  # ============================================================
+  # STM.03 - Access Continuity & Renewal
+  # ============================================================
+
+  - id: STM.03
+    revision: 1
+    title: Access Continuity & Renewal
+    status: draft
+
+    description: >
+      Evaluates how valid access is maintained over
+      time without exceeding applicable lifetime,
+      authentication freshness, or assurance requirements.
+
+    limitations:
+      - Does not universally require refresh tokens.
+      - Does not prescribe sliding or fixed access lifetimes.
+      - Does not prescribe a particular rotation mechanism.
+      - Access renewal does not inherently constitute reauthentication.
+      - Renewal must preserve applicable lifetime and assurance restrictions.
+
+    topics:
+
+      - key: access-continuity
+        revision: 1
+        title: Access Continuity
+        status: draft
+
+        description: >
+          Maintenance of valid access across
+          applicable interactions and periods of activity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access continuity
+            models and continuation capabilities.
+
+          quality: >
+            Evaluate continuity correctness,
+            preservation of security constraints,
+            and prevention of unauthorized access continuation.
+
+          experience: >
+            Evaluate the usability of maintaining
+            valid access across supported interactions.
+
+        limitations:
+          - Does not require persistent server-side sessions.
+          - Does not require uninterrupted access in every scenario.
+
+      - key: absolute-lifetime-management
+        revision: 1
+        title: Absolute Lifetime Management
+        status: draft
+
+        description: >
+          Management of maximum access duration
+          according to applicable lifetime requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported absolute lifetime
+            controls and lifetime policies.
+
+          quality: >
+            Evaluate maximum duration enforcement,
+            lifetime calculation correctness,
+            boundary handling, and resistance
+            to unauthorized lifetime extension.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and managing absolute lifetimes.
+
+        limitations:
+          - Does not universally require a particular maximum duration.
+          - Material lifetime and overall access lifetime may differ.
+          - Renewal must not bypass applicable absolute lifetime restrictions.
+
+      - key: inactivity-lifetime-management
+        revision: 1
+        title: Inactivity Lifetime Management
+        status: draft
+
+        description: >
+          Management of access validity according
+          to applicable inactivity conditions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported inactivity lifetime
+            controls and activity tracking capabilities.
+
+          quality: >
+            Evaluate inactivity enforcement,
+            activity interpretation, temporal correctness,
+            and resistance to unauthorized lifetime extension.
+
+          experience: >
+            Evaluate the usability of configuring,
+            understanding, and managing inactivity restrictions.
+
+        limitations:
+          - Does not universally require inactivity expiration.
+          - Does not prescribe a session touch mechanism.
+          - Activity must be interpreted according to the applicable access model.
+
+      - key: access-renewal
+        revision: 1
+        title: Access Renewal
+        status: draft
+
+        description: >
+          Authorized continuation or renewal of
+          access beyond the validity period of
+          existing access material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access renewal
+            mechanisms and renewal scenarios.
+
+          quality: >
+            Evaluate renewal authorization,
+            validity enforcement, context preservation,
+            and prevention of prohibited access extension.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and completing access renewal.
+
+        limitations:
+          - Does not universally require a refresh token.
+          - Does not prescribe a particular renewal protocol.
+          - Renewal must not independently increase authentication assurance.
+
+      - key: access-material-replacement
+        revision: 1
+        title: Access Material Replacement
+        status: draft
+
+        description: >
+          Replacement or rotation of access material
+          during applicable access lifecycle operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            replacement and rotation capabilities.
+
+          quality: >
+            Evaluate replacement integrity,
+            predecessor validity enforcement,
+            context preservation, and consistency
+            under applicable failure conditions.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and handling material replacement.
+
+        limitations:
+          - Does not universally require rotation.
+          - Replacement does not inherently invalidate previous material.
+          - Permitted predecessor reuse must be explicitly defined.
+
+      - key: authentication-freshness-preservation
+        revision: 1
+        title: Authentication Freshness Preservation
+        status: draft
+
+        description: >
+          Preservation and enforcement of applicable
+          authentication age and freshness information
+          throughout access continuation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            freshness representation and preservation capabilities.
+
+          quality: >
+            Evaluate freshness accuracy,
+            preservation across renewal,
+            enforcement of applicable age restrictions,
+            and prevention of unsupported freshness resets.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and consuming authentication freshness.
+
+        limitations:
+          - Access material issuance time is not necessarily authentication time.
+          - Renewal does not inherently reset authentication freshness.
+          - Execution of reauthentication belongs to Authentication.
+
+      - key: persistent-access
+        revision: 1
+        title: Persistent Access
+        status: draft
+
+        description: >
+          Maintenance of access across extended
+          periods or applicable client and application
+          lifecycle boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported persistent access
+            models and persistence options.
+
+          quality: >
+            Evaluate persistence integrity,
+            lifetime enforcement, restoration correctness,
+            and prevention of unauthorized access persistence.
+
+          experience: >
+            Evaluate the usability of configuring,
+            maintaining, and terminating persistent access.
+
+        limitations:
+          - Does not universally require remember-me functionality.
+          - Does not prescribe persistent cookies or local storage.
+          - Persistent access does not imply indefinite validity.
+
+      - key: concurrent-renewal-and-state-transitions
+        revision: 1
+        title: Concurrent Renewal and State Transitions
+        status: draft
+
+        description: >
+          Coordination of renewal and related
+          access state transitions occurring concurrently.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported concurrent renewal
+            and state coordination capabilities.
+
+          quality: >
+            Evaluate concurrency correctness,
+            applicable atomicity, conflict handling,
+            predecessor and successor consistency,
+            and preservation of security invariants.
+
+          experience: >
+            Evaluate the usability of integrating
+            concurrent renewal and diagnosing state conflicts.
+
+        limitations:
+          - Does not prescribe locking or database transactions.
+          - Does not universally require serialization of every operation.
+          - Concurrency guarantees depend on the applicable access model.
+
+      - key: renewal-failure-and-recovery
+        revision: 1
+        title: Renewal Failure and Recovery
+        status: draft
+
+        description: >
+          Handling of unsuccessful, interrupted,
+          or uncertain access renewal operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported renewal failure
+            handling and recovery capabilities.
+
+          quality: >
+            Evaluate failure consistency,
+            applicable retry safety, state recovery,
+            and prevention of unauthorized or
+            duplicated access continuation.
+
+          experience: >
+            Evaluate the usability of interpreting,
+            recovering from, and troubleshooting renewal failures.
+
+        limitations:
+          - Does not universally require automatic retry.
+          - Recovery must not restore access contrary to applicable validity restrictions.
+
+      - key: access-lifetime-and-renewal-policies
+        revision: 1
+        title: Access Lifetime and Renewal Policies
+        status: draft
+
+        description: >
+          Policies governing access duration,
+          expiration, renewal, and continuation restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access lifetime
+            and renewal policy capabilities.
+
+          quality: >
+            Evaluate policy correctness,
+            effective constraint enforcement,
+            configuration consistency, and prevention
+            of conflicting lifetime guarantees.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and maintaining access lifetime policies.
+
+        limitations:
+          - Does not prescribe a particular policy configuration model.
+          - Does not require independently configurable lifetimes for every material type.
+
+      - key: automated-access-continuation
+        revision: 1
+        title: Automated Access Continuation
+        status: draft
+
+        description: >
+          Automated maintenance or renewal of access
+          without unnecessary manual intervention.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported automated access
+            continuation and renewal coordination capabilities.
+
+          quality: >
+            Evaluate automation correctness,
+            applicable retry and concurrency handling,
+            lifetime enforcement, and prevention
+            of uncontrolled renewal activity.
+
+          experience: >
+            Evaluate the usability of enabling,
+            configuring, and troubleshooting automated continuation.
+
+        limitations:
+          - Does not universally require background renewal.
+          - Does not prefer proactive or reactive renewal.
+          - Automated continuation does not inherently establish user presence.
+          - Automation must preserve applicable authentication freshness requirements.
+
+  # ============================================================
+  # STM.04 - Access Termination & Invalidation
+  # ============================================================
+
+  - id: STM.04
+    revision: 1
+    title: Access Termination & Invalidation
+    status: draft
+
+    description: >
+      Evaluates the ability of a product to
+      terminate access and prevent its subsequent
+      unauthorized use.
+
+    limitations:
+      - Does not prescribe a particular revocation mechanism.
+      - Client-side removal does not independently establish server-side invalidation.
+      - Local termination does not independently establish cross-system logout.
+      - Expiration-based invalidation must not be represented as immediate invalidation without evidence.
+      - Invalidation must be evaluated against its applicable scope and time guarantees.
+
+    topics:
+
+      - key: explicit-access-termination
+        revision: 1
+        title: Explicit Access Termination
+        status: draft
+
+        description: >
+          Intentional termination of established
+          access through an applicable explicit operation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported explicit access
+            termination and logout capabilities.
+
+          quality: >
+            Evaluate termination correctness,
+            scope enforcement, effective invalidation
+            guarantees, and prevention of prohibited continuation.
+
+          experience: >
+            Evaluate the usability of initiating
+            termination and understanding its actual effects.
+
+        limitations:
+          - Does not prescribe a particular logout endpoint.
+          - Client-side material removal and access invalidation are distinct outcomes.
+
+      - key: automatic-access-termination
+        revision: 1
+        title: Automatic Access Termination
+        status: draft
+
+        description: >
+          Termination of access following applicable
+          automatic conditions or lifecycle restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported automatic termination
+            conditions and enforcement capabilities.
+
+          quality: >
+            Evaluate condition enforcement,
+            termination correctness, timing guarantees,
+            and prevention of unauthorized continuation.
+
+          experience: >
+            Evaluate the usability of configuring
+            and understanding automatic termination behavior.
+
+        limitations:
+          - Does not require a background termination process.
+          - Automatic termination may be enforced during subsequent validation.
+
+      - key: administrative-access-invalidation
+        revision: 1
+        title: Administrative Access Invalidation
+        status: draft
+
+        description: >
+          Invalidation of established access by
+          appropriately authorized administrative actors.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported administrative
+            access invalidation capabilities.
+
+          quality: >
+            Evaluate administrative authorization,
+            target association, invalidation effectiveness,
+            and prevention of unintended access disruption.
+
+          experience: >
+            Evaluate the usability of identifying,
+            invalidating, and reviewing administrative targets.
+
+        limitations:
+          - Does not universally require a graphical administration interface.
+          - Does not prescribe a particular invalidation mechanism.
+
+      - key: security-event-driven-invalidation
+        revision: 1
+        title: Security Event-Driven Invalidation
+        status: draft
+
+        description: >
+          Invalidation of access in response to
+          applicable security or lifecycle events.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security event
+            invalidation triggers and response capabilities.
+
+          quality: >
+            Evaluate event association,
+            response correctness, enforcement coverage,
+            timing guarantees, and handling of event failures.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and troubleshooting event-driven invalidation.
+
+        limitations:
+          - Does not prescribe an event bus or messaging system.
+          - Does not universally require invalidation for every security event.
+          - Cross-system signal exchange belongs to Protocols and Federation.
+
+      - key: targeted-and-aggregate-invalidation
+        revision: 1
+        title: Targeted and Aggregate Invalidation
+        status: draft
+
+        description: >
+          Invalidation of individual or grouped
+          access contexts according to applicable targets.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported targeted and
+            aggregate access invalidation capabilities.
+
+          quality: >
+            Evaluate target selection correctness,
+            scope completeness, isolation,
+            concurrency behavior, and failure consistency.
+
+          experience: >
+            Evaluate the usability of selecting,
+            invalidating, and reviewing affected access contexts.
+
+        limitations:
+          - Does not prescribe a session hierarchy.
+          - Does not universally require individual session revocation.
+          - Does not universally require aggregate invalidation.
+
+      - key: invalidation-scope
+        revision: 1
+        title: Invalidation Scope
+        status: draft
+
+        description: >
+          Definition and enforcement of the access
+          boundaries affected by an invalidation operation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported invalidation scopes
+            and scope selection capabilities.
+
+          quality: >
+            Evaluate scope correctness,
+            boundary enforcement, completeness,
+            and prevention of unintended cross-context effects.
+
+          experience: >
+            Evaluate the usability of understanding,
+            selecting, and managing invalidation scopes.
+
+        limitations:
+          - Does not require a particular scope representation.
+          - Local session termination does not inherently terminate related delegated access.
+          - Scope guarantees must be evaluated independently of operation names.
+
+      - key: invalidation-effectiveness-and-latency
+        revision: 1
+        title: Invalidation Effectiveness and Latency
+        status: draft
+
+        description: >
+          Effectiveness and timing of enforcement
+          following an access invalidation operation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported invalidation guarantees
+            and applicable time-bounded outcomes.
+
+          quality: >
+            Evaluate actual invalidation effectiveness,
+            enforcement latency, maximum permitted delay,
+            and resistance to prohibited continued access.
+
+          experience: >
+            Evaluate the usability of configuring,
+            understanding, and observing invalidation guarantees.
+
+        limitations:
+          - Does not universally require immediate invalidation.
+          - Immediate and eventual invalidation are distinct guarantees.
+          - Expiration-based enforcement must be assessed against actual remaining validity.
+          - Architectural limitations do not exempt applicable invalidation requirements.
+
+      - key: related-access-material-invalidation
+        revision: 1
+        title: Related Access Material Invalidation
+        status: draft
+
+        description: >
+          Invalidation of access material related
+          through issuance, renewal, delegation,
+          or other applicable lifecycle relationships.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported related material
+            invalidation capabilities.
+
+          quality: >
+            Evaluate relationship correctness,
+            invalidation completeness, applicable
+            predecessor and successor restrictions,
+            and prevention of unauthorized access continuation.
+
+          experience: >
+            Evaluate the usability of understanding
+            and managing related material invalidation.
+
+        limitations:
+          - Does not prescribe token families or session lineage.
+          - Does not universally require cascading invalidation.
+          - Related material requirements depend on actual lifecycle semantics.
+
+      - key: invalidation-propagation-and-consistency
+        revision: 1
+        title: Invalidation Propagation and Consistency
+        status: draft
+
+        description: >
+          Propagation and consistent enforcement
+          of invalidation across applicable
+          validation and access management boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported invalidation propagation
+            and consistency guarantees.
+
+          quality: >
+            Evaluate propagation correctness,
+            bounded delays, stale state handling,
+            cache behavior, and consistency
+            under applicable failure conditions.
+
+          experience: >
+            Evaluate the usability of configuring,
+            observing, and diagnosing invalidation propagation.
+
+        limitations:
+          - Does not prescribe distributed messaging.
+          - Does not universally require synchronous propagation.
+          - General distributed infrastructure belongs to Infrastructure.
+
+      - key: termination-and-renewal-interaction
+        revision: 1
+        title: Termination and Renewal Interaction
+        status: draft
+
+        description: >
+          Interaction between access termination,
+          renewal, replacement, and related
+          access lifecycle operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported coordination of
+            termination and access continuation operations.
+
+          quality: >
+            Evaluate lifecycle consistency,
+            concurrent operation safety,
+            invalidation enforcement, and prevention
+            of unauthorized access resurrection.
+
+          experience: >
+            Evaluate the usability of integrating
+            and troubleshooting termination and renewal interactions.
+
+        limitations:
+          - Does not prescribe a particular transaction mechanism.
+          - Does not require a particular session state machine.
+          - Previously invalidated access must not be restored contrary to applicable guarantees.
+
+      - key: termination-failure-and-recovery
+        revision: 1
+        title: Termination Failure and Recovery
+        status: draft
+
+        description: >
+          Handling of incomplete, unsuccessful,
+          or uncertain access termination operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported termination failure
+            handling and recovery capabilities.
+
+          quality: >
+            Evaluate failure consistency,
+            accurate outcome representation,
+            applicable retry safety, and preservation
+            of invalidation guarantees.
+
+          experience: >
+            Evaluate the usability of identifying,
+            diagnosing, and resolving termination failures.
+
+        limitations:
+          - Does not universally require automatic retry.
+          - An unsuccessful termination must not be represented as successful.
+          - Recovery must not silently reactivate invalidated access.
+
+  # ============================================================
+  # STM.05 - Session Context & Control
+  # ============================================================
+
+  - id: STM.05
+    revision: 1
+    title: Session Context & Control
+    status: draft
+
+    description: >
+      Evaluates the ability of a product to
+      associate access with relevant security
+      contexts and provide visibility and control
+      over established access.
+
+    limitations:
+      - Does not prescribe a particular session hierarchy.
+      - Does not prescribe a particular device model.
+      - Does not universally require persistent session inventories.
+      - Context association does not independently establish cryptographic binding.
+      - Visibility must not imply observation of activity unavailable to the product.
+
+    topics:
+
+      - key: access-context-representation
+        revision: 1
+        title: Access Context Representation
+        status: draft
+
+        description: >
+          Representation of contextual information
+          associated with established access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access context
+            representations and context management capabilities.
+
+          quality: >
+            Evaluate context integrity,
+            semantic accuracy, association correctness,
+            and applicable privacy safeguards.
+
+          experience: >
+            Evaluate the usability of defining,
+            inspecting, and consuming access context.
+
+        limitations:
+          - Does not prescribe a particular context data model.
+          - Context may be represented explicitly or established through other verifiable mechanisms.
+
+      - key: client-and-application-association
+        revision: 1
+        title: Client and Application Association
+        status: draft
+
+        description: >
+          Association of established access with
+          applicable clients and applications.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported client and
+            application association capabilities.
+
+          quality: >
+            Evaluate association correctness,
+            client boundary enforcement,
+            context integrity, and resistance
+            to unauthorized client substitution.
+
+          experience: >
+            Evaluate the usability of configuring,
+            identifying, and managing client associations.
+
+        limitations:
+          - Does not prescribe a particular client registration model.
+          - Client identification does not independently establish client authentication.
+
+      - key: device-association
+        revision: 1
+        title: Device Association
+        status: draft
+
+        description: >
+          Association of established access with
+          applicable device information or device contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported device association,
+            recognition, and management capabilities.
+
+          quality: >
+            Evaluate association correctness,
+            device context integrity, privacy safeguards,
+            and accuracy of applicable device trust claims.
+
+          experience: >
+            Evaluate the usability of establishing,
+            inspecting, and managing device associations.
+
+        limitations:
+          - Does not universally require device identification.
+          - Does not prescribe device fingerprinting.
+          - A device identifier does not establish device authenticity.
+          - Device association does not independently establish proof of possession.
+
+      - key: context-binding-and-verification
+        revision: 1
+        title: Context Binding and Verification
+        status: draft
+
+        description: >
+          Binding of established access to applicable
+          security contexts and verification of
+          required context restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access context
+            binding and verification capabilities.
+
+          quality: >
+            Evaluate binding integrity,
+            verification correctness,
+            resistance to context substitution,
+            and enforcement of applicable restrictions.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and troubleshooting context binding.
+
+        limitations:
+          - Does not universally require cryptographic context binding.
+          - Binding strength must be assessed against its claimed security properties.
+          - Sender-constrained access is evaluated within STM.06.
+
+      - key: concurrent-access-management
+        revision: 1
+        title: Concurrent Access Management
+        status: draft
+
+        description: >
+          Management of multiple simultaneously
+          established access contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported concurrent access
+            management and coordination capabilities.
+
+          quality: >
+            Evaluate concurrent state correctness,
+            applicable isolation, policy consistency,
+            and handling of conflicting access operations.
+
+          experience: >
+            Evaluate the usability of inspecting,
+            configuring, and managing concurrent access.
+
+        limitations:
+          - Does not universally require multiple concurrent sessions.
+          - Does not universally require persistent session state.
+
+      - key: access-limits-and-admission-policies
+        revision: 1
+        title: Access Limits and Admission Policies
+        status: draft
+
+        description: >
+          Policies governing admission and limits
+          on applicable established access contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access limits,
+            admission policies, and restriction scopes.
+
+          quality: >
+            Evaluate limit enforcement,
+            admission correctness, concurrent establishment,
+            replacement consistency, and prevention
+            of unauthorized policy bypass.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and managing access limits.
+
+        limitations:
+          - Does not universally require session or device limits.
+          - Does not prescribe a particular admission strategy.
+          - Limit guarantees must be evaluated under concurrent establishment.
+
+      - key: access-visibility-and-inventory
+        revision: 1
+        title: Access Visibility and Inventory
+        status: draft
+
+        description: >
+          Discovery and inspection of established
+          access contexts observable by the product.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access visibility
+            and inventory capabilities.
+
+          quality: >
+            Evaluate inventory accuracy,
+            applicable completeness, freshness,
+            access restrictions, and privacy protection.
+
+          experience: >
+            Evaluate the usability of discovering,
+            inspecting, and understanding established access.
+
+        limitations:
+          - Does not universally require a persistent access inventory.
+          - Does not require a graphical interface.
+          - Inventory must not imply knowledge of unobservable access activity.
+
+      - key: subject-initiated-access-management
+        revision: 1
+        title: Subject-Initiated Access Management
+        status: draft
+
+        description: >
+          Management of established access by
+          its associated subject or appropriately
+          authorized representative.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subject-initiated
+            access management operations.
+
+          quality: >
+            Evaluate management authorization,
+            ownership enforcement, target correctness,
+            and consistency of resulting access state.
+
+          experience: >
+            Evaluate the usability of inspecting,
+            managing, and terminating associated access.
+
+        limitations:
+          - Does not universally require a self-service portal.
+          - Does not prescribe a particular management interface.
+          - Invalidation effectiveness is evaluated within STM.04.
+
+      - key: administrative-access-management
+        revision: 1
+        title: Administrative Access Management
+        status: draft
+
+        description: >
+          Inspection and management of established
+          access by authorized administrative actors.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported administrative
+            access management capabilities.
+
+          quality: >
+            Evaluate management authorization,
+            administrative scope enforcement,
+            information protection, and state consistency.
+
+          experience: >
+            Evaluate the usability of discovering,
+            inspecting, and managing administrative access targets.
+
+        limitations:
+          - Does not universally require an administration dashboard.
+          - Administrative access management does not independently establish privileged access management.
+          - Administrative invalidation effectiveness is evaluated within STM.04.
+
+      - key: session-activity-and-monitoring
+        revision: 1
+        title: Session Activity and Monitoring
+        status: draft
+
+        description: >
+          Observation and representation of
+          activity associated with established access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported session activity
+            observation and monitoring capabilities.
+
+          quality: >
+            Evaluate activity accuracy,
+            applicable freshness, event association,
+            privacy safeguards, and representation
+            of observation limitations.
+
+          experience: >
+            Evaluate the usability of inspecting,
+            interpreting, and troubleshooting access activity.
+
+        limitations:
+          - Does not universally require continuous monitoring.
+          - Observed activity does not independently establish current user presence.
+          - General operational and security monitoring belongs to Product Assessment.
+
+      - key: context-change-handling
+        revision: 1
+        title: Context Change Handling
+        status: draft
+
+        description: >
+          Handling of changes to contextual
+          information and restrictions associated
+          with established access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported context change
+            detection and access response capabilities.
+
+          quality: >
+            Evaluate change association,
+            applicable restriction enforcement,
+            state consistency, and prevention
+            of unauthorized access continuation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and managing context changes.
+
+        limitations:
+          - Does not universally require continuous context evaluation.
+          - Does not universally require termination after every context change.
+          - Contextual authorization decisions belong to Authorization.
+
+  # ============================================================
+  # STM.06 - Session & Token Protection
+  # ============================================================
+
+  - id: STM.06
+    revision: 1
+    title: Session & Token Protection
+    status: draft
+
+    description: >
+      Evaluates mechanisms protecting access material
+      and associated security information against
+      unauthorized disclosure, modification,
+      acquisition, and use.
+
+    limitations:
+      - Does not prescribe a particular transport mechanism.
+      - Does not prescribe a particular storage mechanism.
+      - Bearer-based access and sender-constrained access have distinct security properties.
+      - Legitimate reuse of reusable access material is not inherently replay.
+      - Cryptographic algorithm count does not independently establish protection quality.
+      - Mechanism-specific requirements apply according to actual implementation responsibilities.
+
+    topics:
+
+      - key: access-material-generation
+        revision: 1
+        title: Access Material Generation
+        status: draft
+
+        description: >
+          Generation of access material according
+          to its intended security properties
+          and applicable threat model.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported secure access
+            material generation capabilities.
+
+          quality: >
+            Evaluate generation correctness,
+            applicable unpredictability, entropy,
+            cryptographic suitability, and resistance
+            to unauthorized material prediction or creation.
+
+          experience: >
+            Evaluate the usability of configuring
+            and integrating secure material generation.
+
+        limitations:
+          - Does not prescribe a particular token format.
+          - Not every access material field requires unpredictability.
+          - General randomness infrastructure belongs to Infrastructure.
+
+      - key: access-material-confidentiality
+        revision: 1
+        title: Access Material Confidentiality
+        status: draft
+
+        description: >
+          Protection of access material and
+          associated information against
+          unauthorized disclosure.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            confidentiality protections.
+
+          quality: >
+            Evaluate confidentiality enforcement,
+            applicable information exposure,
+            cryptographic suitability, and
+            preservation of confidentiality boundaries.
+
+          experience: >
+            Evaluate the usability of configuring
+            and maintaining confidentiality protections.
+
+        limitations:
+          - Does not universally require encrypted tokens.
+          - Integrity-protected material is not necessarily confidential.
+          - Confidentiality requirements depend on material contents and exposure characteristics.
+
+      - key: access-material-integrity-protection
+        revision: 1
+        title: Access Material Integrity Protection
+        status: draft
+
+        description: >
+          Protection of access material against
+          unauthorized modification or creation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            integrity protection capabilities.
+
+          quality: >
+            Evaluate integrity protection correctness,
+            cryptographic suitability,
+            resistance to forgery, and preservation
+            of applicable material semantics.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and maintaining integrity protections.
+
+        limitations:
+          - Does not universally require digital signatures.
+          - Trusted state may provide applicable integrity guarantees.
+          - Validation-side enforcement is evaluated within STM.02.
+
+      - key: secure-access-material-transport
+        revision: 1
+        title: Secure Access Material Transport
+        status: draft
+
+        description: >
+          Secure transmission of access material
+          across applicable communication boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported secure access
+            material transport capabilities.
+
+          quality: >
+            Evaluate applicable transport confidentiality,
+            integrity, destination restrictions,
+            exposure characteristics, and resistance
+            to unauthorized interception.
+
+          experience: >
+            Evaluate the usability of configuring
+            and integrating secure material transport.
+
+        limitations:
+          - Does not prefer cookies or authorization headers.
+          - Does not prescribe a particular communication protocol.
+          - Transport security depends on the applicable environment and threat model.
+
+      - key: client-side-access-material-storage
+        revision: 1
+        title: Client-Side Access Material Storage
+        status: draft
+
+        description: >
+          Storage and protection of access material
+          within applicable client environments.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported client-side
+            access material storage capabilities.
+
+          quality: >
+            Evaluate storage confidentiality,
+            applicable access restrictions,
+            exposure characteristics, lifecycle handling,
+            and resistance to unauthorized extraction.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and managing secure client storage.
+
+        limitations:
+          - Does not universally require persistent client storage.
+          - Does not prescribe browser or operating system storage APIs.
+          - Storage protections must be evaluated against the applicable client threat model.
+
+      - key: server-side-access-material-storage
+        revision: 1
+        title: Server-Side Access Material Storage
+        status: draft
+
+        description: >
+          Storage and protection of access material
+          and associated sensitive access state
+          within server-side environments.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported server-side access
+            material storage and protection capabilities.
+
+          quality: >
+            Evaluate stored material protection,
+            applicable confidentiality, integrity,
+            access restrictions, and compromise resistance.
+
+          experience: >
+            Evaluate the usability of configuring,
+            operating, and maintaining server-side material storage.
+
+        limitations:
+          - Does not universally require server-side access material storage.
+          - Does not prescribe a particular database.
+          - Storage protection requirements depend on material type and intended use.
+
+      - key: access-material-exposure-prevention
+        revision: 1
+        title: Access Material Exposure Prevention
+        status: draft
+
+        description: >
+          Prevention of unintended access material
+          disclosure through processing, interfaces,
+          diagnostics, or associated interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            exposure prevention capabilities.
+
+          quality: >
+            Evaluate material handling across
+            applicable interfaces, error responses,
+            logs, redirects, diagnostics, and
+            communication boundaries.
+
+          experience: >
+            Evaluate the usability of integrating
+            access management without unnecessary material exposure.
+
+        limitations:
+          - Does not prescribe a particular programming language.
+          - Exposure must be evaluated against actual trust boundaries.
+          - Primary authentication secret exposure belongs to Authentication.
+
+      - key: session-fixation-protection
+        revision: 1
+        title: Session Fixation Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized control
+          or preselection of access references
+          that subsequently acquire authenticated
+          or elevated access properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported session fixation
+            prevention capabilities.
+
+          quality: >
+            Evaluate access establishment integrity,
+            applicable context transitions,
+            reference association, and resistance
+            to attacker-controlled access establishment.
+
+          experience: >
+            Evaluate the usability of integrating
+            and maintaining session fixation protections.
+
+        limitations:
+          - Does not universally require session identifier rotation.
+          - Alternative mechanisms may satisfy applicable fixation resistance requirements.
+          - Applicability depends on actual access establishment semantics.
+
+      - key: session-hijacking-protection
+        revision: 1
+        title: Session Hijacking Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized acquisition
+          or use of established access contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported session hijacking
+            prevention, detection, and mitigation capabilities.
+
+          quality: >
+            Evaluate protection effectiveness,
+            applicable theft resistance,
+            context enforcement, and compromise containment.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and responding to session hijacking risks.
+
+        limitations:
+          - Does not prescribe a particular hijacking protection mechanism.
+          - Bearer access has distinct theft-related security characteristics.
+          - Protection claims must reflect the applicable threat model.
+
+      - key: replay-and-unauthorized-reuse-protection
+        revision: 1
+        title: Replay and Unauthorized Reuse Protection
+        status: draft
+
+        description: >
+          Protection against prohibited reuse
+          of access material or associated
+          access verification evidence.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported replay prevention,
+            reuse restrictions, and detection capabilities.
+
+          quality: >
+            Evaluate applicable freshness,
+            consumption guarantees, reuse enforcement,
+            and resistance to unauthorized replay.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and troubleshooting reuse protections.
+
+        limitations:
+          - Does not universally require single-use access material.
+          - Legitimate bearer token reuse is not inherently a replay vulnerability.
+          - Does not prescribe a particular replay cache.
+          - Primary authentication replay protection belongs to Authentication.
+
+      - key: sender-constrained-access
+        revision: 1
+        title: Sender-Constrained Access
+        status: draft
+
+        description: >
+          Access requiring applicable proof of
+          possession or other demonstrated sender
+          constraint properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported sender-constrained
+            access and proof-of-possession capabilities.
+
+          quality: >
+            Evaluate binding integrity,
+            proof verification correctness,
+            applicable replay resistance,
+            and prevention of unauthorized material transfer.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and maintaining sender-constrained access.
+
+        limitations:
+          - Does not universally require sender-constrained access.
+          - Does not prescribe DPoP or mutual TLS.
+          - A device identifier alone does not establish proof of possession.
+          - Alternative mechanisms must demonstrate equivalent applicable security properties.
+
+      - key: cross-site-request-protection
+        revision: 1
+        title: Cross-Site Request Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized requests
+          originating from external security contexts
+          and exercising automatically available
+          access authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-site
+            request protection capabilities.
+
+          quality: >
+            Evaluate applicable request integrity,
+            origin and context restrictions,
+            enforcement coverage, and resistance
+            to cross-site request forgery.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and troubleshooting cross-site protections.
+
+        limitations:
+          - Does not universally require anti-forgery tokens.
+          - Applicability depends on actual client request behavior.
+          - Cookie usage alone does not determine the complete threat model.
+          - CORS configuration alone does not independently establish CSRF protection.
+
+      - key: access-material-substitution-protection
+        revision: 1
+        title: Access Material Substitution Protection
+        status: draft
+
+        description: >
+          Protection against acceptance of access
+          material in place of another material type,
+          subject association, or security context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access material
+            distinction and substitution protections.
+
+          quality: >
+            Evaluate type and context separation,
+            applicable usage restrictions,
+            resistance to substitution, and prevention
+            of unauthorized cross-context access.
+
+          experience: >
+            Evaluate the usability of integrating
+            and configuring material separation requirements.
+
+        limitations:
+          - Does not prescribe a particular token type claim.
+          - Different material types must be distinguished by their actual security semantics.
+          - A valid signature does not establish suitability for every material purpose.
+
+      - key: cryptographic-protection-and-key-transition
+        revision: 1
+        title: Cryptographic Protection and Key Transition
+        status: draft
+
+        description: >
+          Application of cryptographic protection
+          and handling of key transitions throughout
+          the access material lifecycle.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cryptographic
+            protection and key transition capabilities.
+
+          quality: >
+            Evaluate cryptographic suitability,
+            key selection correctness,
+            transition consistency, compromise handling,
+            and preservation of applicable validity guarantees.
+
+          experience: >
+            Evaluate the usability of configuring,
+            maintaining, and transitioning access protection keys.
+
+        limitations:
+          - Does not prescribe a particular cryptographic algorithm.
+          - Does not universally require asymmetric cryptography.
+          - Algorithm count does not establish cryptographic quality.
+          - Routine key transitions and compromise-driven transitions have distinct requirements.
+          - General cryptographic key infrastructure belongs to Infrastructure.
+
+      - key: compromise-containment-and-recovery
+        revision: 1
+        title: Compromise Containment and Recovery
+        status: draft
+
+        description: >
+          Restriction of the effects of compromised
+          access material and recovery of applicable
+          access security properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access compromise
+            containment and recovery capabilities.
+
+          quality: >
+            Evaluate containment effectiveness,
+            applicable invalidation scope and latency,
+            recovery integrity, and prevention
+            of unauthorized access resurrection.
+
+          experience: >
+            Evaluate the usability of identifying,
+            containing, and recovering from access compromise.
+
+        limitations:
+          - Does not prescribe a particular compromise response mechanism.
+          - Does not universally require automatic compromise detection.
+          - Recovery must not restore compromised access contrary to applicable guarantees.
+          - Product-wide incident response belongs to Product Assessment.

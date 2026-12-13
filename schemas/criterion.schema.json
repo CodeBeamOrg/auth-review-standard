@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ARS Atomic Evaluation Criterion",
-  "description": "Structural schema for Auth Review Standard atomic evaluation criteria.",
+  "title": "ARS Atomic Criterion",
+  "description": "Defines an atomic evaluation criterion governed by the Auth Review Standard.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,6 +11,7 @@
     "status",
     "classification",
     "maturity",
+    "basis",
     "requirement",
     "rationale",
     "applicability",
@@ -29,13 +30,23 @@
       "$ref": "#/$defs/nonEmptyString"
     },
     "status": {
-      "$ref": "#/$defs/criterionStatus"
+      "$ref": "#/$defs/lifecycleStatus"
     },
     "classification": {
-      "$ref": "#/$defs/classification"
+      "oneOf": [
+        {
+          "$ref": "#/$defs/technicalClassification"
+        },
+        {
+          "$ref": "#/$defs/productClassification"
+        }
+      ]
     },
     "maturity": {
       "$ref": "#/$defs/maturity"
+    },
+    "basis": {
+      "$ref": "#/$defs/requirementBasis"
     },
     "requirement": {
       "$ref": "#/$defs/nonEmptyString"
@@ -44,7 +55,10 @@
       "$ref": "#/$defs/nonEmptyString"
     },
     "expected_outcomes": {
-      "$ref": "#/$defs/stringList"
+      "$ref": "#/$defs/nonEmptyStringList"
+    },
+    "responsibility": {
+      "$ref": "#/$defs/responsibility"
     },
     "applicability": {
       "$ref": "#/$defs/applicability"
@@ -57,6 +71,9 @@
     },
     "equivalence": {
       "$ref": "#/$defs/equivalence"
+    },
+    "configuration": {
+      "$ref": "#/$defs/configuration"
     },
     "relationships": {
       "$ref": "#/$defs/relationships"
@@ -72,11 +89,7 @@
       }
     },
     "tags": {
-      "type": "array",
-      "uniqueItems": true,
-      "items": {
-        "$ref": "#/$defs/slug"
-      }
+      "$ref": "#/$defs/vocabularyKeyList"
     },
     "lifecycle": {
       "$ref": "#/$defs/lifecycle"
@@ -128,6 +141,59 @@
         "properties": {
           "status": {
             "enum": [
+              "candidate",
+              "active"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expected_outcomes",
+          "responsibility",
+          "equivalence",
+          "configuration",
+          "security",
+          "references",
+          "tags"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "references": {
+            "items": {
+              "properties": {
+                "verification_status": {
+                  "const": "verified"
+                }
+              }
+            }
+          },
+          "lifecycle": {
+            "required": [
+              "introduced_in"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
               "deprecated",
               "retired"
             ]
@@ -151,22 +217,16 @@
       "if": {
         "properties": {
           "status": {
-            "enum": [
-              "candidate",
-              "active"
-            ]
+            "const": "deprecated"
           }
         }
       },
       "then": {
-        "required": [
-          "expected_outcomes",
-          "equivalence",
-          "references"
-        ],
         "properties": {
-          "expected_outcomes": {
-            "minItems": 1
+          "lifecycle": {
+            "required": [
+              "deprecated_in"
+            ]
           }
         }
       }
@@ -175,19 +235,49 @@
       "if": {
         "properties": {
           "status": {
-            "const": "active"
+            "const": "retired"
           }
         }
       },
       "then": {
         "properties": {
-          "references": {
-            "items": {
-              "properties": {
-                "verification_status": {
-                  "const": "verified"
+          "lifecycle": {
+            "required": [
+              "retired_in"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "basis": {
+            "properties": {
+              "types": {
+                "contains": {
+                  "const": "normative-requirement"
                 }
               }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "references"
+        ],
+        "properties": {
+          "references": {
+            "contains": {
+              "properties": {
+                "role": {
+                  "const": "NR"
+                }
+              },
+              "required": [
+                "role"
+              ]
             }
           }
         }
@@ -200,10 +290,6 @@
       "minLength": 1,
       "pattern": "\\S"
     },
-    "slug": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-    },
     "stringList": {
       "type": "array",
       "uniqueItems": true,
@@ -211,13 +297,38 @@
         "$ref": "#/$defs/nonEmptyString"
       }
     },
+    "nonEmptyStringList": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/stringList"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "vocabularyKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "vocabularyKeyList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/vocabularyKey"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
     "technicalCriterionId": {
       "type": "string",
-      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])-(C|Q|E)-(?!000)[0-9]{3,}$"
+      "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)-(0[1-9]|[1-9][0-9])-(C|Q|E)-(?!000)[0-9]{3}$"
     },
     "productCriterionId": {
       "type": "string",
-      "pattern": "^PRA-(0[1-9]|[1-9][0-9])-(?!000)[0-9]{3,}$"
+      "pattern": "^PRA-(0[1-9]|[1-9][0-9])-(?!000)[0-9]{3}$"
     },
     "criterionId": {
       "oneOf": [
@@ -235,15 +346,6 @@
       "items": {
         "$ref": "#/$defs/criterionId"
       }
-    },
-    "criterionStatus": {
-      "enum": [
-        "draft",
-        "candidate",
-        "active",
-        "deprecated",
-        "retired"
-      ]
     },
     "domain": {
       "enum": [
@@ -270,14 +372,13 @@
         "emerging"
       ]
     },
-    "classification": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/technicalClassification"
-        },
-        {
-          "$ref": "#/$defs/productClassification"
-        }
+    "lifecycleStatus": {
+      "enum": [
+        "draft",
+        "candidate",
+        "active",
+        "deprecated",
+        "retired"
       ]
     },
     "technicalClassification": {
@@ -302,7 +403,7 @@
           "pattern": "^(IDN|ATH|STM|AZN|PFD|INF)\\.(0[1-9]|[1-9][0-9])$"
         },
         "topic": {
-          "$ref": "#/$defs/slug"
+          "$ref": "#/$defs/vocabularyKey"
         },
         "dimension": {
           "$ref": "#/$defs/dimension"
@@ -326,7 +427,58 @@
           "pattern": "^PRA\\.(0[1-9]|[1-9][0-9])$"
         },
         "topic": {
-          "$ref": "#/$defs/slug"
+          "$ref": "#/$defs/vocabularyKey"
+        }
+      }
+    },
+    "requirementBasis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "types",
+        "description"
+      ],
+      "properties": {
+        "types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "normative-requirement",
+              "best-practice",
+              "industry-need",
+              "emerging-practice",
+              "ars-methodology"
+            ]
+          }
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "responsibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description"
+      ],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "primary": {
+          "$ref": "#/$defs/vocabularyKeyList"
+        },
+        "related": {
+          "$ref": "#/$defs/vocabularyKeyList"
+        },
+        "delegation_considerations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "boundary_considerations": {
+          "$ref": "#/$defs/stringList"
         }
       }
     },
@@ -346,38 +498,7 @@
         }
       }
     },
-    "applicabilityExpression": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/universalCondition"
-        },
-        {
-          "$ref": "#/$defs/condition"
-        },
-        {
-          "$ref": "#/$defs/allCondition"
-        },
-        {
-          "$ref": "#/$defs/anyCondition"
-        },
-        {
-          "$ref": "#/$defs/notCondition"
-        }
-      ]
-    },
-    "universalCondition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "universal"
-      ],
-      "properties": {
-        "universal": {
-          "const": true
-        }
-      }
-    },
-    "condition": {
+    "applicabilityCondition": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -403,63 +524,241 @@
         "value": {
           "$ref": "#/$defs/nonEmptyString"
         }
-      }
-    },
-    "allCondition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "all"
-      ],
-      "properties": {
-        "all": {
-          "type": "array",
-          "minItems": 2,
-          "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/applicabilityExpression"
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "profile"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^PRF\\.(0[1-9]|[1-9][0-9])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "role"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^PRF\\.(0[1-9]|[1-9][0-9]):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "delivery-model"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^DLV\\.(0[1-9]|[1-9][0-9])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "context"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^CTX\\.(EXE|IDN|CON|ISO|INT|STA)\\.(0[1-9]|[1-9][0-9])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "responsibility",
+                  "required-capability",
+                  "implemented-capability",
+                  "mechanism",
+                  "configuration"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/vocabularyKey"
+              }
+            }
           }
         }
-      }
+      ]
     },
-    "anyCondition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "any"
-      ],
-      "properties": {
-        "any": {
-          "type": "array",
-          "minItems": 2,
-          "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/applicabilityExpression"
+    "applicabilityExpression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "universal"
+          ],
+          "properties": {
+            "universal": {
+              "const": true
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/applicabilityCondition"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/applicabilityExpression"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/applicabilityExpression"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "not"
+          ],
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/applicabilityExpression"
+            }
           }
         }
-      }
-    },
-    "notCondition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "not"
-      ],
-      "properties": {
-        "not": {
-          "$ref": "#/$defs/applicabilityExpression"
-        }
-      }
+      ]
     },
     "assessment": {
       "oneOf": [
         {
-          "$ref": "#/$defs/ordinalAssessment"
+          "$ref": "#/$defs/binaryAssessment"
         },
         {
-          "$ref": "#/$defs/binaryAssessment"
+          "$ref": "#/$defs/ternaryAssessment"
+        },
+        {
+          "$ref": "#/$defs/ordinalAssessment"
         }
       ]
+    },
+    "binaryAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "anchors"
+      ],
+      "properties": {
+        "model": {
+          "const": "binary"
+        },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "4"
+          ],
+          "properties": {
+            "0": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "4": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        "guidance": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "ternaryAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "anchors"
+      ],
+      "properties": {
+        "model": {
+          "const": "ternary"
+        },
+        "anchors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0",
+            "2",
+            "4"
+          ],
+          "properties": {
+            "0": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "2": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "4": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        },
+        "guidance": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
     },
     "ordinalAssessment": {
       "type": "object",
@@ -499,58 +798,14 @@
               "$ref": "#/$defs/nonEmptyString"
             }
           }
-        }
-      }
-    },
-    "binaryAssessment": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "model",
-        "anchors"
-      ],
-      "properties": {
-        "model": {
-          "const": "binary"
         },
-        "anchors": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "0",
-            "4"
-          ],
-          "properties": {
-            "0": {
-              "$ref": "#/$defs/nonEmptyString"
-            },
-            "4": {
-              "$ref": "#/$defs/nonEmptyString"
-            }
-          }
+        "guidance": {
+          "$ref": "#/$defs/stringList"
         }
       }
     },
     "verificationMethod": {
-      "enum": [
-        "documentation-inspection",
-        "interface-inspection",
-        "implementation-analysis",
-        "configuration-analysis",
-        "behavioral-verification",
-        "positive-functional-testing",
-        "negative-functional-testing",
-        "security-testing",
-        "lifecycle-analysis",
-        "concurrency-testing",
-        "failure-condition-testing",
-        "interoperability-testing",
-        "performance-measurement",
-        "accessibility-assessment",
-        "workflow-assessment",
-        "independent-assurance-review",
-        "formal-analysis"
-      ]
+      "$ref": "#/$defs/vocabularyKey"
     },
     "verificationMethodList": {
       "type": "array",
@@ -558,49 +813,6 @@
       "uniqueItems": true,
       "items": {
         "$ref": "#/$defs/verificationMethod"
-      }
-    },
-    "evidence": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "expected_properties",
-        "minimum_evidence",
-        "verification_methods"
-      ],
-      "properties": {
-        "expected_properties": {
-          "$ref": "#/$defs/stringList",
-          "minItems": 1
-        },
-        "minimum_evidence": {
-          "$ref": "#/$defs/nonEmptyString"
-        },
-        "verification_methods": {
-          "$ref": "#/$defs/verificationMethodList"
-        },
-        "verification_paths": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/verificationPath"
-          }
-        },
-        "positive_conditions": {
-          "$ref": "#/$defs/stringList"
-        },
-        "negative_conditions": {
-          "$ref": "#/$defs/stringList"
-        },
-        "lifecycle_conditions": {
-          "$ref": "#/$defs/stringList"
-        },
-        "configuration_conditions": {
-          "$ref": "#/$defs/stringList"
-        },
-        "limitations": {
-          "$ref": "#/$defs/stringList"
-        }
       }
     },
     "verificationPath": {
@@ -616,6 +828,67 @@
         },
         "methods": {
           "$ref": "#/$defs/verificationMethodList"
+        },
+        "required_observations": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_properties",
+        "minimum_evidence",
+        "verification_methods"
+      ],
+      "properties": {
+        "expected_properties": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "minimum_evidence": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "verification_methods": {
+          "$ref": "#/$defs/verificationMethodList"
+        },
+        "verification_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/verificationPath"
+          }
+        },
+        "positive_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "negative_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "boundary_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lifecycle_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "concurrency_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "failure_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "configuration_conditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
         }
       }
     },
@@ -634,12 +907,111 @@
           "$ref": "#/$defs/nonEmptyString"
         },
         "required_properties": {
-          "$ref": "#/$defs/stringList"
+          "$ref": "#/$defs/nonEmptyStringList"
         },
         "illustrative_mechanisms": {
+          "$ref": "#/$defs/vocabularyKeyList"
+        },
+        "limitations": {
           "$ref": "#/$defs/stringList"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "allowed": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "required_properties"
+            ]
+          }
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "aggregation",
+        "rationale"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "assessment-scope",
+            "selected-configurations",
+            "all-applicable-configurations"
+          ]
+        },
+        "conditions": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/vocabularyKeyList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "aggregation": {
+          "enum": [
+            "single-instance",
+            "minimum-satisfaction",
+            "separate-results"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "selected-configurations"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "conditions"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "conditions"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "aggregation": {
+                "const": "single-instance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "const": "assessment-scope"
+              }
+            }
+          }
+        }
+      ]
     },
     "relationships": {
       "type": "object",
@@ -663,34 +1035,54 @@
         }
       }
     },
+    "securityGateId": {
+      "type": "string",
+      "pattern": "^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+    },
+    "securityGateCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_id",
+        "condition"
+      ],
+      "properties": {
+        "gate_id": {
+          "$ref": "#/$defs/securityGateId"
+        },
+        "condition": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
     "security": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "relevant"
+        "relevant",
+        "critical_verification"
       ],
       "properties": {
         "relevant": {
           "type": "boolean"
         },
+        "critical_verification": {
+          "type": "boolean"
+        },
+        "criticality_rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
         "properties": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/slug"
-          }
+          "$ref": "#/$defs/vocabularyKeyList"
         },
         "threats": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/slug"
-          }
+          "$ref": "#/$defs/vocabularyKeyList"
         },
         "gate_conditions": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/gateCondition"
+            "$ref": "#/$defs/securityGateCondition"
           }
         }
       },
@@ -705,6 +1097,9 @@
           },
           "then": {
             "properties": {
+              "critical_verification": {
+                "const": false
+              },
               "properties": {
                 "maxItems": 0
               },
@@ -714,27 +1109,79 @@
               "gate_conditions": {
                 "maxItems": 0
               }
+            },
+            "not": {
+              "required": [
+                "criticality_rationale"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relevant": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "properties"
+            ],
+            "properties": {
+              "properties": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "critical_verification": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "criticality_rationale"
+            ],
+            "properties": {
+              "relevant": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "gate_conditions"
+            ],
+            "properties": {
+              "gate_conditions": {
+                "minItems": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relevant": {
+                "const": true
+              },
+              "critical_verification": {
+                "const": true
+              }
             }
           }
         }
       ]
     },
-    "gateCondition": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "gate_id",
-        "condition"
-      ],
-      "properties": {
-        "gate_id": {
-          "type": "string",
-          "pattern": "^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
-        },
-        "condition": {
-          "$ref": "#/$defs/nonEmptyString"
-        }
-      }
+    "referenceId": {
+      "type": "string",
+      "pattern": "^REF-[A-Z0-9]+(?:-[A-Z0-9]+)+$"
     },
     "referenceMapping": {
       "type": "object",
@@ -750,8 +1197,7 @@
       ],
       "properties": {
         "reference_id": {
-          "type": "string",
-          "pattern": "^REF-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          "$ref": "#/$defs/referenceId"
         },
         "version": {
           "$ref": "#/$defs/nonEmptyString"
@@ -782,14 +1228,17 @@
         "applicability": {
           "$ref": "#/$defs/nonEmptyString"
         },
-        "interpretation": {
-          "$ref": "#/$defs/nonEmptyString"
-        },
         "verification_status": {
           "enum": [
             "unverified",
             "verified"
           ]
+        },
+        "interpretation": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
         }
       }
     },
@@ -798,13 +1247,13 @@
       "additionalProperties": false,
       "properties": {
         "introduced_in": {
-          "$ref": "#/$defs/nonEmptyString"
+          "$ref": "#/$defs/version"
         },
         "deprecated_in": {
-          "$ref": "#/$defs/nonEmptyString"
+          "$ref": "#/$defs/version"
         },
         "retired_in": {
-          "$ref": "#/$defs/nonEmptyString"
+          "$ref": "#/$defs/version"
         },
         "reason": {
           "$ref": "#/$defs/nonEmptyString"

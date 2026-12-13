@@ -1,0 +1,1583 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-PRA
+
+assessment_type: product
+
+title: Product Assessment
+
+description: >
+  Evaluates product-wide characteristics affecting
+  trustworthiness, adoptability, maintainability,
+  usability, sustainability, security governance,
+  verification, and operational confidence.
+
+status: draft
+
+scope_boundaries:
+  - Product architecture and design.
+  - Adoption and integration.
+  - Product-wide experience.
+  - Documentation and learning.
+  - Maintenance and evolution.
+  - Security governance.
+  - Verification and assurance.
+  - Software supply chain security.
+
+limitations:
+  - Product Assessment is independent of the technical domain evaluation matrix.
+  - Does not prescribe a programming language or development framework.
+  - Does not prescribe a particular architectural pattern.
+  - Does not prefer open-source or proprietary products.
+  - Does not prefer commercial or non-commercial products.
+  - Organization size does not independently establish product quality.
+  - Product age does not independently establish maturity.
+  - Popularity and market adoption do not independently establish quality.
+  - Source availability affects evidence accessibility rather than inherent product quality.
+  - Historical remediated vulnerabilities must not automatically establish current deficiencies.
+  - Absence of disclosed vulnerabilities does not establish security.
+  - Planned characteristics must not receive implemented capability credit.
+  - Certification claims must be evaluated within their actual scope.
+  - Product-level strengths must not conceal technical security deficiencies.
+  - Technical domain characteristics must not receive duplicate scoring credit.
+  - Applicability is established independently through atomic criteria.
+
+areas:
+
+  # ============================================================
+  # PRA.01 - Product Architecture & Design
+  # ============================================================
+
+  - id: PRA.01
+    revision: 1
+    title: Product Architecture & Design
+    status: draft
+
+    description: >
+      Evaluates the overall structural integrity,
+      design coherence, maintainability, security
+      integration, and adaptability of the product.
+
+    limitations:
+      - Does not prescribe Clean Architecture.
+      - Does not prescribe Domain-Driven Design.
+      - Does not prescribe dependency injection.
+      - Does not prescribe object-oriented or functional programming.
+      - Does not prescribe monolithic or distributed architecture.
+      - Abstraction count does not independently establish architectural quality.
+      - Domain-specific architectural correctness belongs to the relevant technical domain.
+
+    topics:
+
+      - key: architectural-coherence
+        revision: 1
+        title: Architectural Coherence
+        status: draft
+        description: >
+          Consistency and structural coherence of
+          the overall product architecture.
+        assessment_guidance:
+          - Evaluate alignment between architecture and product responsibilities.
+          - Evaluate consistency of architectural decisions.
+          - Evaluate unnecessary structural complexity.
+          - Evaluate the consequences of architectural trade-offs.
+        limitations:
+          - Does not prescribe a particular architectural pattern.
+          - Architectural terminology does not independently establish coherence.
+
+      - key: responsibility-and-component-boundaries
+        revision: 1
+        title: Responsibility and Component Boundaries
+        status: draft
+        description: >
+          Definition and separation of applicable
+          product responsibilities and component boundaries.
+        assessment_guidance:
+          - Evaluate clarity of responsibility ownership.
+          - Evaluate separation of unrelated responsibilities.
+          - Evaluate predictability of component interactions.
+          - Evaluate containment of unintended cross-component effects.
+        limitations:
+          - Does not universally require separate modules or assemblies.
+          - Component count does not independently establish separation quality.
+
+      - key: dependency-management-and-coupling
+        revision: 1
+        title: Dependency Management and Coupling
+        status: draft
+        description: >
+          Structural management of dependencies
+          and coupling between product components.
+        assessment_guidance:
+          - Evaluate dependency relationships and their consequences.
+          - Evaluate unnecessary coupling.
+          - Evaluate propagation of changes across components.
+          - Evaluate dependency boundary clarity.
+        limitations:
+          - Does not prescribe dependency inversion.
+          - Dependency count alone does not establish architectural quality.
+          - Dependency vulnerability management belongs to PRA.08.
+
+      - key: public-contract-design
+        revision: 1
+        title: Public Contract Design
+        status: draft
+        description: >
+          Structural design of interfaces and
+          contracts exposed to product consumers.
+        assessment_guidance:
+          - Evaluate clarity of public responsibilities.
+          - Evaluate consistency of contract boundaries.
+          - Evaluate exposure of unnecessary implementation details.
+          - Evaluate suitability for supported integration scenarios.
+        limitations:
+          - Does not prescribe REST, RPC, or object-oriented APIs.
+          - Public API usability belongs primarily to PRA.03.
+
+      - key: product-extensibility
+        revision: 1
+        title: Product Extensibility
+        status: draft
+        description: >
+          Ability to extend or customize product
+          behavior through supported mechanisms.
+        assessment_guidance:
+          - Evaluate supported extension outcomes.
+          - Evaluate extension contract clarity.
+          - Evaluate preservation of security properties during customization.
+          - Evaluate isolation of custom behavior from unrelated responsibilities.
+        limitations:
+          - Does not universally require a plugin architecture.
+          - Theoretical source modification does not establish supported extensibility.
+          - Extension points do not establish implemented integrations.
+
+      - key: configuration-architecture
+        revision: 1
+        title: Configuration Architecture
+        status: draft
+        description: >
+          Structural organization and resolution
+          of product-wide configuration.
+        assessment_guidance:
+          - Evaluate configuration responsibility boundaries.
+          - Evaluate consistency of configuration resolution.
+          - Evaluate precedence and override semantics.
+          - Evaluate separation of security-sensitive configuration.
+        limitations:
+          - Does not prescribe configuration files or options classes.
+          - Configuration usability belongs primarily to PRA.03.
+          - Domain-specific configuration correctness belongs to the relevant domain.
+
+      - key: cross-component-behavioral-consistency
+        revision: 1
+        title: Cross-Component Behavioral Consistency
+        status: draft
+        description: >
+          Consistency of shared behavioral
+          conventions across product components.
+        assessment_guidance:
+          - Evaluate consistency of shared behavioral contracts.
+          - Evaluate cross-component lifecycle semantics.
+          - Evaluate consistency of error and failure conventions.
+          - Evaluate unexplained differences in equivalent operations.
+        limitations:
+          - Different responsibilities may legitimately require different behavior.
+          - Does not require identical implementation mechanisms.
+
+      - key: security-architecture-integration
+        revision: 1
+        title: Security Architecture Integration
+        status: draft
+        description: >
+          Integration of security responsibilities
+          into the overall product architecture.
+        assessment_guidance:
+          - Evaluate architectural treatment of security boundaries.
+          - Evaluate clarity of security responsibility ownership.
+          - Evaluate containment of security-sensitive operations.
+          - Evaluate architectural support for secure composition.
+        limitations:
+          - Architectural security claims do not establish implementation security.
+          - Domain-specific security correctness must be assessed separately.
+
+      - key: architectural-maintainability
+        revision: 1
+        title: Architectural Maintainability
+        status: draft
+        description: >
+          Ability to understand, modify, and maintain
+          the product architecture over time.
+        assessment_guidance:
+          - Evaluate understandability of structural relationships.
+          - Evaluate localization of applicable changes.
+          - Evaluate modification risks and unintended effects.
+          - Evaluate unnecessary architectural complexity.
+        limitations:
+          - Source code size does not independently establish maintainability.
+          - Reviewer familiarity does not establish architectural quality.
+
+      - key: architectural-transparency
+        revision: 1
+        title: Architectural Transparency
+        status: draft
+        description: >
+          Visibility and understandability of
+          material architectural characteristics.
+        assessment_guidance:
+          - Evaluate availability of relevant architectural information.
+          - Evaluate disclosure of material design assumptions.
+          - Evaluate visibility of component and trust boundaries.
+          - Evaluate correspondence between architectural descriptions and actual behavior.
+        limitations:
+          - Does not universally require public source code.
+          - Does not universally require architectural diagrams.
+          - Evidence access limitations must remain distinguishable from deficiencies.
+
+  # ============================================================
+  # PRA.02 - Adoption & Integration
+  # ============================================================
+
+  - id: PRA.02
+    revision: 1
+    title: Adoption & Integration
+    status: draft
+
+    description: >
+      Evaluates the ability of applicable consumers
+      to adopt, integrate, configure, migrate to,
+      and transition away from the product.
+
+    limitations:
+      - Does not universally require migration tooling.
+      - Does not universally require compatibility with every application platform.
+      - Does not universally require support for existing identity systems.
+      - Commercial pricing does not independently establish product quality.
+      - Theoretical integration possibilities do not establish supported integrations.
+      - Protocol interoperability belongs to Protocols and Federation.
+      - Infrastructure deployment belongs to Infrastructure.
+
+    topics:
+
+      - key: product-acquisition-and-installation
+        revision: 1
+        title: Product Acquisition and Installation
+        status: draft
+        description: >
+          Acquisition and installation of the product
+          through applicable distribution mechanisms.
+        assessment_guidance:
+          - Evaluate accessibility of supported acquisition mechanisms.
+          - Evaluate installation clarity and reliability.
+          - Evaluate identification of installation prerequisites.
+          - Evaluate reproducibility of supported installation procedures.
+        limitations:
+          - Does not prescribe a package manager.
+          - Does not universally require local installation.
+
+      - key: initial-product-setup
+        revision: 1
+        title: Initial Product Setup
+        status: draft
+        description: >
+          Establishment of an initial functional
+          and appropriately secured product configuration.
+        assessment_guidance:
+          - Evaluate clarity of initial setup requirements.
+          - Evaluate ability to reach a functional configuration.
+          - Evaluate visibility of initial security decisions.
+          - Evaluate prevention of unsafe initial configurations.
+        limitations:
+          - Setup step count alone does not establish adoption quality.
+          - Necessary security configuration must not automatically be penalized.
+
+      - key: application-integration
+        revision: 1
+        title: Application Integration
+        status: draft
+        description: >
+          Integration of the product into
+          applicable consuming applications.
+        assessment_guidance:
+          - Evaluate supported application integration workflows.
+          - Evaluate integration contract clarity.
+          - Evaluate identification of consumer responsibilities.
+          - Evaluate ability to establish secure functional integration.
+        limitations:
+          - Does not universally require a client SDK.
+          - Does not universally require framework-specific integration.
+
+      - key: existing-system-adoption
+        revision: 1
+        title: Existing System Adoption
+        status: draft
+        description: >
+          Adoption of the product within
+          existing applications and identity environments.
+        assessment_guidance:
+          - Evaluate supported existing-system adoption scenarios.
+          - Evaluate integration disruption and applicable constraints.
+          - Evaluate preservation of existing security responsibilities.
+          - Evaluate clarity of incremental adoption boundaries.
+        limitations:
+          - Does not universally require incremental adoption.
+          - Unsupported adoption scenarios must not be represented as supported.
+
+      - key: migration-and-transition-support
+        revision: 1
+        title: Migration and Transition Support
+        status: draft
+        description: >
+          Support for applicable transitions between
+          existing systems and product configurations.
+        assessment_guidance:
+          - Evaluate supported migration outcomes.
+          - Evaluate migration prerequisites and limitations.
+          - Evaluate preservation of applicable identity and security semantics.
+          - Evaluate usability and predictability of transition procedures.
+        limitations:
+          - Does not universally require automated migration.
+          - Does not universally require credential migration.
+          - Migration must not silently weaken applicable security guarantees.
+
+      - key: integration-compatibility
+        revision: 1
+        title: Integration Compatibility
+        status: draft
+        description: >
+          Compatibility of supported product
+          integrations with applicable consuming systems.
+        assessment_guidance:
+          - Evaluate documented integration compatibility.
+          - Evaluate demonstrated compatibility within supported environments.
+          - Evaluate identification of incompatible configurations.
+          - Evaluate clarity of integration version requirements.
+        limitations:
+          - Integration count alone does not establish quality.
+          - Extension readiness does not establish implemented compatibility.
+
+      - key: configuration-portability
+        revision: 1
+        title: Configuration Portability
+        status: draft
+        description: >
+          Transfer and adaptation of applicable
+          product configuration between supported contexts.
+        assessment_guidance:
+          - Evaluate supported configuration transfer scenarios.
+          - Evaluate preservation of configuration semantics.
+          - Evaluate visibility of environment-specific differences.
+          - Evaluate safe handling of secrets during configuration transfer.
+        limitations:
+          - Does not universally require configuration export tools.
+          - Does not universally require portable configuration formats.
+
+      - key: product-dependency-requirements
+        revision: 1
+        title: Product Dependency Requirements
+        status: draft
+        description: >
+          Dependencies and prerequisites materially
+          affecting adoption and continued product use.
+        assessment_guidance:
+          - Evaluate clarity of required dependencies.
+          - Evaluate identification of external service responsibilities.
+          - Evaluate compatibility and operational constraints.
+          - Evaluate disclosure of material dependency commitments.
+        limitations:
+          - Dependency count alone does not establish adoption quality.
+          - Runtime dependency correctness belongs to Infrastructure.
+
+      - key: product-exit-and-data-portability
+        revision: 1
+        title: Product Exit and Data Portability
+        status: draft
+        description: >
+          Ability to transition away from the product
+          and recover applicable consumer-controlled data.
+        assessment_guidance:
+          - Evaluate supported exit and data transfer scenarios.
+          - Evaluate visibility of portability restrictions.
+          - Evaluate preservation of applicable data semantics.
+          - Evaluate secure handling of exported information.
+        limitations:
+          - Does not universally require complete product interchangeability.
+          - Security-sensitive material may require non-exportability.
+          - Does not prescribe a universal export format.
+
+      - key: adoption-constraints-and-transparency
+        revision: 1
+        title: Adoption Constraints and Transparency
+        status: draft
+        description: >
+          Disclosure of material technical,
+          operational, licensing, and commercial
+          constraints affecting product adoption.
+        assessment_guidance:
+          - Evaluate visibility of material adoption restrictions.
+          - Evaluate accuracy of product requirements.
+          - Evaluate disclosure of capability access limitations.
+          - Evaluate clarity of continued operation dependencies.
+        limitations:
+          - Does not prefer a particular licensing model.
+          - Product price does not independently establish quality.
+          - Commercial restrictions must be distinguished from technical deficiencies.
+
+  # ============================================================
+  # PRA.03 - Product Experience
+  # ============================================================
+
+  - id: PRA.03
+    revision: 1
+    title: Product Experience
+    status: draft
+
+    description: >
+      Evaluates product-wide usability,
+      interaction consistency, accessibility,
+      discoverability, predictability, and
+      effectiveness for applicable consumers.
+
+    limitations:
+      - Does not universally require a graphical interface.
+      - Does not universally require a command-line interface.
+      - Does not universally require a client SDK.
+      - Does not prescribe a particular API style.
+      - Interaction step count alone does not establish usability.
+      - Necessary security complexity must not automatically be penalized.
+      - Domain-specific experience belongs to the relevant technical domain.
+
+    topics:
+
+      - key: public-api-consistency
+        revision: 1
+        title: Public API Consistency
+        status: draft
+        description: >
+          Consistency of product-wide public
+          interfaces and interaction conventions.
+        assessment_guidance:
+          - Evaluate naming and behavioral consistency.
+          - Evaluate consistency of equivalent operations.
+          - Evaluate predictability of parameters and results.
+          - Evaluate unnecessary differences between public interfaces.
+        limitations:
+          - Does not prescribe a naming convention.
+          - Does not require identical interfaces for distinct responsibilities.
+
+      - key: configuration-experience
+        revision: 1
+        title: Configuration Experience
+        status: draft
+        description: >
+          Usability of understanding, establishing,
+          inspecting, and maintaining product configuration.
+        assessment_guidance:
+          - Evaluate discoverability of configuration options.
+          - Evaluate clarity of defaults and effective values.
+          - Evaluate usability of supported configuration workflows.
+          - Evaluate visibility of security-sensitive configuration decisions.
+        limitations:
+          - Configuration option count does not establish quality.
+          - Does not prescribe a configuration interface or format.
+
+      - key: error-reporting-and-diagnostics
+        revision: 1
+        title: Error Reporting and Diagnostics
+        status: draft
+        description: >
+          Product-wide communication and
+          diagnosis of failures and unexpected behavior.
+        assessment_guidance:
+          - Evaluate clarity and consistency of error reporting.
+          - Evaluate availability of actionable diagnostic information.
+          - Evaluate distinction between consumer-facing and privileged diagnostics.
+          - Evaluate protection of sensitive information in diagnostic output.
+        limitations:
+          - Detailed errors must not automatically be preferred over secure error handling.
+          - Does not prescribe an error representation format.
+
+      - key: discoverability-and-predictability
+        revision: 1
+        title: Discoverability and Predictability
+        status: draft
+        description: >
+          Ability of consumers to discover
+          functionality and anticipate product behavior.
+        assessment_guidance:
+          - Evaluate discoverability of supported operations.
+          - Evaluate clarity of interaction conventions.
+          - Evaluate predictability of documented behavior.
+          - Evaluate visibility of operation prerequisites and consequences.
+        limitations:
+          - Does not universally require graphical discovery mechanisms.
+          - Reviewer familiarity does not establish discoverability.
+
+      - key: developer-workflow-efficiency
+        revision: 1
+        title: Developer Workflow Efficiency
+        status: draft
+        description: >
+          Effectiveness and efficiency of applicable
+          product development and integration workflows.
+        assessment_guidance:
+          - Evaluate effort required for representative developer tasks.
+          - Evaluate unnecessary repetitive integration work.
+          - Evaluate usability of debugging and verification workflows.
+          - Evaluate ability to complete tasks while preserving security requirements.
+        limitations:
+          - Lines of code alone do not establish developer experience.
+          - Security-sensitive decisions must not be hidden solely to reduce integration effort.
+
+      - key: administrative-experience
+        revision: 1
+        title: Administrative Experience
+        status: draft
+        description: >
+          Usability of applicable product
+          administration and management workflows.
+        assessment_guidance:
+          - Evaluate clarity of administrative operations.
+          - Evaluate visibility of administrative consequences.
+          - Evaluate usability of completing supported management tasks.
+          - Evaluate prevention of unintended administrative changes.
+        limitations:
+          - Does not universally require an administration dashboard.
+          - Administrative authorization correctness belongs to Authorization.
+
+      - key: operational-management-experience
+        revision: 1
+        title: Operational Management Experience
+        status: draft
+        description: >
+          Usability of product-wide operational
+          management and maintenance workflows.
+        assessment_guidance:
+          - Evaluate usability of routine operational tasks.
+          - Evaluate visibility of operational state.
+          - Evaluate effectiveness of product-wide troubleshooting workflows.
+          - Evaluate clarity of operational responsibilities.
+        limitations:
+          - Does not universally require a dedicated operations interface.
+          - Infrastructure-specific operational experience belongs to Infrastructure.
+
+      - key: product-wide-accessibility
+        revision: 1
+        title: Product-Wide Accessibility
+        status: draft
+        description: >
+          Accessibility of applicable product-wide
+          interfaces and consumer interactions.
+        assessment_guidance:
+          - Evaluate accessibility of applicable interaction mechanisms.
+          - Evaluate consistency of accessibility practices.
+          - Evaluate support for applicable assistive technologies.
+          - Evaluate ability to complete representative tasks without unnecessary barriers.
+        limitations:
+          - Does not universally require user-facing interfaces.
+          - Accessibility requirements depend on the provided interface.
+          - ARS results do not independently establish WCAG conformance.
+
+      - key: localization-and-internationalization
+        revision: 1
+        title: Localization and Internationalization
+        status: draft
+        description: >
+          Adaptation of applicable product
+          interactions to language and regional requirements.
+        assessment_guidance:
+          - Evaluate supported localization outcomes.
+          - Evaluate correctness of applicable regional representations.
+          - Evaluate usability of maintaining localized interactions.
+          - Evaluate consistency of security-sensitive information across supported languages.
+        limitations:
+          - Does not universally require multiple languages.
+          - Language count alone does not establish localization quality.
+
+      - key: misconfiguration-prevention
+        revision: 1
+        title: Misconfiguration Prevention
+        status: draft
+        description: >
+          Product-wide prevention and detection
+          of unintended or unsafe configuration.
+        assessment_guidance:
+          - Evaluate visibility of unsafe configuration choices.
+          - Evaluate consistency of configuration validation practices.
+          - Evaluate actionable guidance for correcting configuration errors.
+          - Evaluate prevention of common cross-component configuration mistakes.
+        limitations:
+          - Does not universally require automatic configuration.
+          - Warnings do not independently establish security enforcement.
+          - Domain-specific configuration security belongs to the relevant domain.
+
+  # ============================================================
+  # PRA.04 - Documentation & Learning
+  # ============================================================
+
+  - id: PRA.04
+    revision: 1
+    title: Documentation & Learning
+    status: draft
+
+    description: >
+      Evaluates availability, correctness,
+      organization, discoverability, and practical
+      usefulness of product documentation and
+      applicable learning resources.
+
+    limitations:
+      - Does not universally require a documentation website.
+      - Does not prescribe a documentation generator.
+      - Does not universally require video tutorials.
+      - Does not universally require interactive examples.
+      - Documentation volume does not independently establish quality.
+      - Documentation claims do not independently establish implemented functionality.
+      - Domain-specific guidance belongs to the relevant technical Experience criteria.
+
+    topics:
+
+      - key: documentation-availability
+        revision: 1
+        title: Documentation Availability
+        status: draft
+        description: >
+          Availability of documentation required
+          by applicable product consumers.
+        assessment_guidance:
+          - Evaluate accessibility of relevant documentation.
+          - Evaluate availability for supported product versions.
+          - Evaluate coverage of applicable consumer responsibilities.
+          - Evaluate material documentation access restrictions.
+        limitations:
+          - Does not universally require publicly accessible documentation.
+          - Documentation format does not independently establish quality.
+
+      - key: getting-started-guidance
+        revision: 1
+        title: Getting Started Guidance
+        status: draft
+        description: >
+          Guidance supporting initial understanding,
+          adoption, and secure product setup.
+        assessment_guidance:
+          - Evaluate clarity of initial prerequisites.
+          - Evaluate completeness of representative setup instructions.
+          - Evaluate ability to reach a functional integration.
+          - Evaluate visibility of initial security requirements.
+        limitations:
+          - Does not prescribe a tutorial format.
+          - Successful execution alone does not establish secure setup guidance.
+
+      - key: conceptual-and-architectural-documentation
+        revision: 1
+        title: Conceptual and Architectural Documentation
+        status: draft
+        description: >
+          Documentation explaining product concepts,
+          responsibilities, architecture, and behavioral models.
+        assessment_guidance:
+          - Evaluate clarity of product concepts.
+          - Evaluate explanation of material architectural decisions.
+          - Evaluate visibility of responsibility and trust boundaries.
+          - Evaluate correspondence with actual product behavior.
+        limitations:
+          - Does not universally require architectural diagrams.
+          - Does not prescribe a documentation methodology.
+
+      - key: public-api-and-configuration-reference
+        revision: 1
+        title: Public API and Configuration Reference
+        status: draft
+        description: >
+          Reference information describing applicable
+          public interfaces and configuration contracts.
+        assessment_guidance:
+          - Evaluate coverage of supported public contracts.
+          - Evaluate accuracy of parameters and configuration values.
+          - Evaluate visibility of defaults and constraints.
+          - Evaluate documentation of operation outcomes and failure conditions.
+        limitations:
+          - Does not universally require generated API documentation.
+          - Does not prescribe an interface description format.
+
+      - key: integration-examples-and-samples
+        revision: 1
+        title: Integration Examples and Samples
+        status: draft
+        description: >
+          Examples demonstrating supported product
+          integration and usage scenarios.
+        assessment_guidance:
+          - Evaluate relevance of representative examples.
+          - Evaluate compatibility with the evaluated product version.
+          - Evaluate functional correctness.
+          - Evaluate security appropriateness of demonstrated practices.
+        limitations:
+          - Example count does not establish documentation quality.
+          - Compilation success does not establish secure integration.
+          - Development-only examples must disclose material production limitations.
+
+      - key: security-configuration-guidance
+        revision: 1
+        title: Security Configuration Guidance
+        status: draft
+        description: >
+          Documentation supporting appropriately
+          secured product configuration and integration.
+        assessment_guidance:
+          - Evaluate visibility of applicable security requirements.
+          - Evaluate clarity of secure configuration recommendations.
+          - Evaluate distinction between development and production configurations.
+          - Evaluate disclosure of consumer security responsibilities.
+        limitations:
+          - Documentation of insecure behavior does not establish its acceptability.
+          - Secure guidance does not independently establish secure defaults.
+
+      - key: operational-and-troubleshooting-guidance
+        revision: 1
+        title: Operational and Troubleshooting Guidance
+        status: draft
+        description: >
+          Documentation supporting applicable
+          product operation, maintenance, and problem resolution.
+        assessment_guidance:
+          - Evaluate relevance of operational guidance.
+          - Evaluate clarity of troubleshooting procedures.
+          - Evaluate visibility of operational failure conditions.
+          - Evaluate preservation of security requirements during troubleshooting.
+        limitations:
+          - Does not universally require a dedicated operations manual.
+          - Infrastructure-specific operational correctness belongs to Infrastructure.
+
+      - key: documentation-accuracy-and-version-alignment
+        revision: 1
+        title: Documentation Accuracy and Version Alignment
+        status: draft
+        description: >
+          Correspondence between documentation
+          and applicable product versions and behavior.
+        assessment_guidance:
+          - Evaluate factual accuracy of technical descriptions.
+          - Evaluate alignment with supported product versions.
+          - Evaluate identification of obsolete guidance.
+          - Evaluate distinction between implemented and planned functionality.
+        limitations:
+          - Documentation freshness alone does not establish accuracy.
+          - Does not prescribe a versioned documentation platform.
+
+      - key: documentation-organization-and-discoverability
+        revision: 1
+        title: Documentation Organization and Discoverability
+        status: draft
+        description: >
+          Organization of documentation and
+          ability to locate relevant information.
+        assessment_guidance:
+          - Evaluate logical organization of documentation.
+          - Evaluate discoverability of relevant guidance.
+          - Evaluate navigation between related concepts.
+          - Evaluate unnecessary duplication and contradictory instructions.
+        limitations:
+          - Does not prescribe a documentation navigation structure.
+          - Does not universally require a search engine.
+
+      - key: limitations-and-responsibility-documentation
+        revision: 1
+        title: Limitations and Responsibility Documentation
+        status: draft
+        description: >
+          Documentation of material product limitations,
+          assumptions, and external responsibilities.
+        assessment_guidance:
+          - Evaluate disclosure of unsupported scenarios.
+          - Evaluate visibility of material security assumptions.
+          - Evaluate identification of consumer and provider responsibilities.
+          - Evaluate clarity of configuration-dependent guarantees.
+        limitations:
+          - Disclosing a limitation does not independently resolve the limitation.
+          - Transparent scope restrictions must not automatically be treated as deficiencies.
+
+  # ============================================================
+  # PRA.05 - Maintenance & Evolution
+  # ============================================================
+
+  - id: PRA.05
+    revision: 1
+    title: Maintenance & Evolution
+    status: draft
+
+    description: >
+      Evaluates the product's ability to remain
+      usable, maintainable, compatible, appropriately
+      supported, and sustainable throughout its lifecycle.
+
+    limitations:
+      - Does not prescribe a release frequency.
+      - Does not universally require Semantic Versioning.
+      - Does not universally require long-term support releases.
+      - Does not universally require commercial support.
+      - Does not universally require public issue tracking.
+      - Does not prescribe a minimum number of maintainers.
+      - Pre-release status does not excuse applicable security deficiencies.
+      - Planned functionality does not receive implemented capability credit.
+
+    topics:
+
+      - key: maintenance-status
+        revision: 1
+        title: Maintenance Status
+        status: draft
+        description: >
+          Current maintenance condition and
+          applicable support commitments of the product.
+        assessment_guidance:
+          - Evaluate actual maintenance activity and commitments.
+          - Evaluate visibility of supported and unsupported versions.
+          - Evaluate handling of applicable maintenance responsibilities.
+          - Evaluate material maintenance limitations.
+        limitations:
+          - Infrequent releases do not independently establish abandonment.
+          - Product age does not independently establish maintenance quality.
+
+      - key: release-management
+        revision: 1
+        title: Release Management
+        status: draft
+        description: >
+          Management and communication of
+          applicable product releases.
+        assessment_guidance:
+          - Evaluate release identification and traceability.
+          - Evaluate clarity of release contents.
+          - Evaluate consistency of release practices.
+          - Evaluate handling of defective or withdrawn releases.
+        limitations:
+          - Release count does not establish release quality.
+          - Artifact supply chain integrity belongs to PRA.08.
+
+      - key: versioning-and-stability-policies
+        revision: 1
+        title: Versioning and Stability Policies
+        status: draft
+        description: >
+          Definition and communication of applicable
+          versioning conventions and stability commitments.
+        assessment_guidance:
+          - Evaluate clarity of versioning semantics.
+          - Evaluate disclosure of stability guarantees.
+          - Evaluate distinction between stable and experimental functionality.
+          - Evaluate consistency between declared policies and actual behavior.
+        limitations:
+          - Does not require Semantic Versioning.
+          - Version numbers do not independently establish maturity.
+
+      - key: backward-compatibility-management
+        revision: 1
+        title: Backward Compatibility Management
+        status: draft
+        description: >
+          Management of compatibility across
+          applicable product versions.
+        assessment_guidance:
+          - Evaluate declared compatibility commitments.
+          - Evaluate preservation of applicable public contracts.
+          - Evaluate verification of supported compatibility scenarios.
+          - Evaluate disclosure of compatibility limitations.
+        limitations:
+          - Does not universally require indefinite backward compatibility.
+          - Compatibility must not require preservation of insecure behavior.
+
+      - key: breaking-change-management
+        revision: 1
+        title: Breaking Change Management
+        status: draft
+        description: >
+          Identification, justification, communication,
+          and management of incompatible product changes.
+        assessment_guidance:
+          - Evaluate visibility of breaking changes.
+          - Evaluate consistency with stability commitments.
+          - Evaluate availability of applicable transition guidance.
+          - Evaluate handling of security-driven incompatible changes.
+        limitations:
+          - Breaking changes are not inherently unacceptable.
+          - Pre-release status does not excuse misleading compatibility claims.
+
+      - key: deprecation-and-end-of-life-management
+        revision: 1
+        title: Deprecation and End-of-Life Management
+        status: draft
+        description: >
+          Management of deprecated functionality,
+          unsupported versions, and product discontinuation.
+        assessment_guidance:
+          - Evaluate communication of deprecation decisions.
+          - Evaluate clarity of applicable support periods.
+          - Evaluate identification of replacement or transition options.
+          - Evaluate handling of security risks associated with unsupported functionality.
+        limitations:
+          - Does not prescribe a universal deprecation period.
+          - Does not universally require indefinite support.
+
+      - key: upgrade-and-migration-guidance
+        revision: 1
+        title: Upgrade and Migration Guidance
+        status: draft
+        description: >
+          Guidance supporting transitions between
+          applicable product versions and lifecycle states.
+        assessment_guidance:
+          - Evaluate clarity of upgrade prerequisites.
+          - Evaluate visibility of material behavioral changes.
+          - Evaluate availability of applicable migration instructions.
+          - Evaluate guidance for preserving security during upgrades.
+        limitations:
+          - Does not universally require automated upgrades.
+          - Runtime upgrade correctness belongs to Infrastructure.
+
+      - key: issue-handling-and-support-mechanisms
+        revision: 1
+        title: Issue Handling and Support Mechanisms
+        status: draft
+        description: >
+          Mechanisms for receiving, evaluating,
+          and addressing applicable consumer issues.
+        assessment_guidance:
+          - Evaluate availability of appropriate support channels.
+          - Evaluate clarity of support responsibilities.
+          - Evaluate demonstrated handling of relevant issues.
+          - Evaluate fulfillment of applicable support commitments.
+        limitations:
+          - Does not universally require a public issue tracker.
+          - Does not universally require commercial support.
+          - Issue count alone does not establish support quality.
+
+      - key: development-continuity-and-sustainability
+        revision: 1
+        title: Development Continuity and Sustainability
+        status: draft
+        description: >
+          Ability to maintain applicable product
+          development and support responsibilities over time.
+        assessment_guidance:
+          - Evaluate material continuity risks.
+          - Evaluate preservation of essential development knowledge.
+          - Evaluate applicable continuity and recovery arrangements.
+          - Evaluate sustainability of declared maintenance commitments.
+        limitations:
+          - Maintainer count does not independently establish sustainability.
+          - Does not universally require a commercial organization.
+          - Funding model does not independently establish continuity.
+
+      - key: roadmap-and-lifecycle-transparency
+        revision: 1
+        title: Roadmap and Lifecycle Transparency
+        status: draft
+        description: >
+          Transparency of material product
+          evolution plans and lifecycle expectations.
+        assessment_guidance:
+          - Evaluate clarity of communicated development direction.
+          - Evaluate distinction between planned and implemented functionality.
+          - Evaluate disclosure of material lifecycle transitions.
+          - Evaluate consistency of communicated commitments.
+        limitations:
+          - Does not universally require a public roadmap.
+          - Roadmap promises do not receive implemented functionality credit.
+
+  # ============================================================
+  # PRA.06 - Security Governance
+  # ============================================================
+
+  - id: PRA.06
+    revision: 1
+    title: Security Governance
+    status: draft
+
+    description: >
+      Evaluates product-wide security responsibility,
+      vulnerability handling, remediation, disclosure,
+      incident response, monitoring, and security
+      risk management practices.
+
+    limitations:
+      - Does not universally require a dedicated security department.
+      - Does not universally require a bug bounty program.
+      - Does not universally require a particular vulnerability disclosure platform.
+      - Public vulnerability disclosure does not independently establish poor security.
+      - Absence of disclosed vulnerabilities does not establish security.
+      - Historical remediated vulnerabilities must not automatically establish current deficiencies.
+      - Governance practices do not replace technical security verification.
+
+    topics:
+
+      - key: security-responsibility-definition
+        revision: 1
+        title: Security Responsibility Definition
+        status: draft
+        description: >
+          Identification and allocation of applicable
+          product-wide security responsibilities.
+        assessment_guidance:
+          - Evaluate clarity of security responsibility ownership.
+          - Evaluate identification of external security responsibilities.
+          - Evaluate handling of shared responsibility boundaries.
+          - Evaluate visibility of material responsibility limitations.
+        limitations:
+          - Does not prescribe an organizational structure.
+          - Dedicated security personnel are not a universal requirement.
+
+      - key: security-policy-and-reporting-channels
+        revision: 1
+        title: Security Policy and Reporting Channels
+        status: draft
+        description: >
+          Communication of applicable security
+          policies and vulnerability reporting mechanisms.
+        assessment_guidance:
+          - Evaluate accessibility of appropriate reporting channels.
+          - Evaluate clarity of reporting expectations.
+          - Evaluate identification of supported product versions.
+          - Evaluate protection of sensitive vulnerability reports.
+        limitations:
+          - Does not universally require a SECURITY.md file.
+          - Does not universally require a bug bounty platform.
+          - Policy existence does not establish effective handling.
+
+      - key: vulnerability-intake-and-triage
+        revision: 1
+        title: Vulnerability Intake and Triage
+        status: draft
+        description: >
+          Receipt, initial evaluation, and
+          classification of applicable vulnerability reports.
+        assessment_guidance:
+          - Evaluate demonstrated vulnerability intake practices.
+          - Evaluate identification of affected responsibilities.
+          - Evaluate handling of incomplete and duplicate reports.
+          - Evaluate appropriate protection of reported information.
+        limitations:
+          - Does not prescribe a vulnerability tracking system.
+          - Does not prescribe a universal initial response period.
+
+      - key: vulnerability-assessment-and-prioritization
+        revision: 1
+        title: Vulnerability Assessment and Prioritization
+        status: draft
+        description: >
+          Evaluation of vulnerability impact,
+          applicability, severity, and remediation priority.
+        assessment_guidance:
+          - Evaluate identification of affected product versions.
+          - Evaluate assessment of exploitability and security impact.
+          - Evaluate consistency of prioritization decisions.
+          - Evaluate consideration of applicable operating conditions.
+        limitations:
+          - Does not universally require a particular severity framework.
+          - CVSS scores must not be directly converted into ARS scores.
+
+      - key: security-remediation-management
+        revision: 1
+        title: Security Remediation Management
+        status: draft
+        description: >
+          Management and verification of
+          applicable security vulnerability remediation.
+        assessment_guidance:
+          - Evaluate timeliness relative to applicable security risk.
+          - Evaluate completeness of remediation.
+          - Evaluate verification of corrected behavior.
+          - Evaluate handling of affected supported versions.
+        limitations:
+          - A remediation claim does not establish successful remediation.
+          - Does not prescribe a universal remediation deadline.
+          - Historical remediation must be distinguished from current exposure.
+
+      - key: coordinated-vulnerability-disclosure
+        revision: 1
+        title: Coordinated Vulnerability Disclosure
+        status: draft
+        description: >
+          Coordination of applicable vulnerability
+          disclosure between relevant parties.
+        assessment_guidance:
+          - Evaluate handling of disclosure coordination.
+          - Evaluate protection of sensitive information before disclosure.
+          - Evaluate consideration of affected consumers.
+          - Evaluate appropriate communication with relevant reporters and stakeholders.
+        limitations:
+          - Does not prescribe a universal disclosure timeline.
+          - Does not universally require public disclosure of every reported issue.
+
+      - key: security-advisory-and-consumer-communication
+        revision: 1
+        title: Security Advisory and Consumer Communication
+        status: draft
+        description: >
+          Communication of applicable security
+          vulnerabilities, impacts, and remediation guidance.
+        assessment_guidance:
+          - Evaluate clarity of affected product versions.
+          - Evaluate accuracy of communicated security impact.
+          - Evaluate availability of actionable remediation guidance.
+          - Evaluate timely communication to applicable affected consumers.
+        limitations:
+          - Does not universally require CVE assignment.
+          - Does not prescribe a security advisory format.
+          - Advisory count does not independently establish security quality.
+
+      - key: security-incident-response
+        revision: 1
+        title: Security Incident Response
+        status: draft
+        description: >
+          Management of applicable product-related
+          security incidents and response responsibilities.
+        assessment_guidance:
+          - Evaluate identification of incident response responsibilities.
+          - Evaluate applicable containment and recovery practices.
+          - Evaluate coordination with affected parties.
+          - Evaluate preservation of relevant evidence and security requirements.
+        limitations:
+          - Does not universally require a dedicated incident response team.
+          - Runtime compromise containment belongs to Infrastructure.
+
+      - key: product-wide-security-monitoring
+        revision: 1
+        title: Product-Wide Security Monitoring
+        status: draft
+        description: >
+          Product-wide practices for identifying
+          applicable security issues and changing risks.
+        assessment_guidance:
+          - Evaluate monitoring of relevant security information.
+          - Evaluate handling of newly identified security risks.
+          - Evaluate integration of monitoring outcomes into security decisions.
+          - Evaluate applicable monitoring responsibility boundaries.
+        limitations:
+          - Does not universally require continuous runtime monitoring.
+          - Does not universally require a SIEM platform.
+          - Infrastructure telemetry belongs to Infrastructure.
+
+      - key: security-risk-and-root-cause-management
+        revision: 1
+        title: Security Risk and Root Cause Management
+        status: draft
+        description: >
+          Identification and treatment of underlying
+          causes and recurring product security risks.
+        assessment_guidance:
+          - Evaluate identification of material security risks.
+          - Evaluate analysis of underlying vulnerability causes.
+          - Evaluate measures addressing recurring deficiencies.
+          - Evaluate verification of applicable preventive improvements.
+        limitations:
+          - Does not prescribe a formal risk management framework.
+          - Historical vulnerabilities must be evaluated in their actual lifecycle context.
+
+  # ============================================================
+  # PRA.07 - Verification & Assurance
+  # ============================================================
+
+  - id: PRA.07
+    revision: 1
+    title: Verification & Assurance
+    status: draft
+
+    description: >
+      Evaluates the product-wide verification
+      strategy, assurance practices, reproducibility,
+      independence, regression protection, and
+      traceability of verification evidence.
+
+    limitations:
+      - Does not prescribe a testing framework.
+      - Does not prescribe a universal test count.
+      - Does not prescribe a universal code coverage percentage.
+      - Does not universally require public security audit reports.
+      - Does not universally require formal verification.
+      - Test existence does not establish successful execution.
+      - Test execution does not independently establish verification completeness.
+      - AI-generated verification artifacts do not independently establish assurance.
+      - Domain-specific verification outcomes must not receive duplicate scoring credit.
+
+    topics:
+
+      - key: verification-strategy
+        revision: 1
+        title: Verification Strategy
+        status: draft
+        description: >
+          Product-wide approach to verifying
+          applicable functional, quality, and security requirements.
+        assessment_guidance:
+          - Evaluate alignment between verification and product responsibilities.
+          - Evaluate consideration of material security risks.
+          - Evaluate selection of appropriate verification methods.
+          - Evaluate handling of verification limitations.
+        limitations:
+          - Does not prescribe a particular testing methodology.
+          - A documented strategy does not establish effective execution.
+
+      - key: functional-verification
+        revision: 1
+        title: Functional Verification
+        status: draft
+        description: >
+          Product-wide practices for verifying
+          applicable functional requirements and outcomes.
+        assessment_guidance:
+          - Evaluate relevance of functional verification.
+          - Evaluate representative positive and negative scenarios.
+          - Evaluate correctness of verification expectations.
+          - Evaluate handling of functional verification failures.
+        limitations:
+          - Does not universally require unit tests.
+          - Test count does not independently establish functional assurance.
+          - Individual functional outcomes belong to the relevant technical domain.
+
+      - key: integration-and-end-to-end-verification
+        revision: 1
+        title: Integration and End-to-End Verification
+        status: draft
+        description: >
+          Verification of applicable interactions
+          across components, integrations, and complete workflows.
+        assessment_guidance:
+          - Evaluate coverage of material integration boundaries.
+          - Evaluate representative end-to-end workflows.
+          - Evaluate verification under supported configurations.
+          - Evaluate limitations of simulated and external dependencies.
+        limitations:
+          - Does not universally require browser automation.
+          - Mocked dependencies do not independently establish real integration correctness.
+          - Does not prescribe a universal integration testing environment.
+
+      - key: security-verification
+        revision: 1
+        title: Security Verification
+        status: draft
+        description: >
+          Product-wide practices for verifying
+          applicable security requirements and threat resistance.
+        assessment_guidance:
+          - Evaluate alignment with applicable security properties.
+          - Evaluate coverage of material negative and adversarial scenarios.
+          - Evaluate verification of security-sensitive boundaries.
+          - Evaluate handling of discovered security deficiencies.
+        limitations:
+          - Does not prescribe a security testing tool.
+          - Automated vulnerability scanning does not establish complete security verification.
+          - Product-wide security verification does not replace domain-specific findings.
+
+      - key: regression-verification
+        revision: 1
+        title: Regression Verification
+        status: draft
+        description: >
+          Verification practices intended to
+          prevent recurrence of corrected deficiencies
+          and unintended behavioral changes.
+        assessment_guidance:
+          - Evaluate verification of previously corrected deficiencies.
+          - Evaluate protection of applicable established behavior.
+          - Evaluate relevance of security regression verification.
+          - Evaluate handling of regressions discovered during development.
+        limitations:
+          - Does not universally require a separate regression test suite.
+          - Regression test existence does not establish effective protection.
+
+      - key: adverse-condition-verification
+        revision: 1
+        title: Adverse Condition Verification
+        status: draft
+        description: >
+          Verification of product behavior under
+          applicable adverse, exceptional, and failure conditions.
+        assessment_guidance:
+          - Evaluate relevant failure and boundary scenarios.
+          - Evaluate applicable concurrency and lifecycle conflicts.
+          - Evaluate verification of partial operation failures.
+          - Evaluate preservation of security invariants under adverse conditions.
+        limitations:
+          - Does not universally require chaos engineering.
+          - Distributed failure verification applies only to relevant responsibilities.
+
+      - key: verification-automation
+        revision: 1
+        title: Verification Automation
+        status: draft
+        description: >
+          Automation of applicable verification
+          activities and verification-related development workflows.
+        assessment_guidance:
+          - Evaluate repeatability of automated verification.
+          - Evaluate integration into applicable change and release processes.
+          - Evaluate visibility and handling of verification failures.
+          - Evaluate suitability of automated verification coverage.
+        limitations:
+          - Does not prescribe a continuous integration platform.
+          - Automation does not independently establish verification quality.
+          - Appropriate manual verification may satisfy applicable outcomes.
+
+      - key: verification-reproducibility
+        revision: 1
+        title: Verification Reproducibility
+        status: draft
+        description: >
+          Ability to repeat and independently
+          interpret applicable verification procedures.
+        assessment_guidance:
+          - Evaluate identification of verified product versions.
+          - Evaluate availability of relevant verification prerequisites.
+          - Evaluate clarity of verification environments and configurations.
+          - Evaluate reproducibility of material verification observations.
+        limitations:
+          - Does not universally require public test implementations.
+          - Evidence access limitations must be recorded separately.
+          - Reproducibility does not independently establish correctness.
+
+      - key: independent-review-and-assurance
+        revision: 1
+        title: Independent Review and Assurance
+        status: draft
+        description: >
+          Independent evaluation of applicable
+          product characteristics and security requirements.
+        assessment_guidance:
+          - Evaluate scope and relevance of independent assessments.
+          - Evaluate reviewer independence and material conflicts of interest.
+          - Evaluate assessment methodology and evidence quality.
+          - Evaluate handling of applicable independent findings.
+        limitations:
+          - Does not universally require a commercial security audit.
+          - Does not universally require formal certification.
+          - Repeated passes by the same reviewer do not establish independent review.
+          - AI assistance does not independently establish assurance.
+
+      - key: verification-coverage-and-traceability
+        revision: 1
+        title: Verification Coverage and Traceability
+        status: draft
+        description: >
+          Visibility of relationships between
+          product requirements, verification activities,
+          evidence, and known verification limitations.
+        assessment_guidance:
+          - Evaluate traceability of material requirements to verification.
+          - Evaluate visibility of unverified responsibilities.
+          - Evaluate relevance of reported coverage measurements.
+          - Evaluate distinction between verification execution and verified outcomes.
+        limitations:
+          - Code coverage percentage does not independently establish security coverage.
+          - Product verification coverage is distinct from ARS assessment coverage.
+          - Does not prescribe a requirements management tool.
+
+  # ============================================================
+  # PRA.08 - Software Supply Chain
+  # ============================================================
+
+  - id: PRA.08
+    revision: 1
+    title: Software Supply Chain
+    status: draft
+
+    description: >
+      Evaluates security and integrity of applicable
+      product source, development environments,
+      dependencies, build processes, release artifacts,
+      distribution mechanisms, and supply chain
+      compromise response.
+
+    limitations:
+      - Does not prescribe a source control platform.
+      - Does not prescribe a build system.
+      - Does not prescribe a package distribution platform.
+      - Does not universally require reproducible builds.
+      - Does not prescribe an SBOM format.
+      - Does not universally require a particular signing mechanism.
+      - Artifact signatures do not independently establish secure source or build provenance.
+      - Build provenance does not independently establish vulnerability-free software.
+      - Dependency inventories do not independently establish effective dependency management.
+      - External platform guarantees must not automatically be attributed to the product.
+      - Runtime dependency integration belongs to Infrastructure.
+
+    topics:
+
+      - key: source-and-change-integrity
+        revision: 1
+        title: Source and Change Integrity
+        status: draft
+        description: >
+          Protection of applicable product source
+          and changes against unauthorized modification.
+        assessment_guidance:
+          - Evaluate source access restrictions.
+          - Evaluate authorization of material source changes.
+          - Evaluate applicable change review and traceability practices.
+          - Evaluate protection against unauthorized release-related modifications.
+        limitations:
+          - Does not prescribe Git.
+          - Does not universally require public source repositories.
+          - Does not universally require signed commits.
+          - Does not universally require a particular branch protection mechanism.
+
+      - key: development-environment-protection
+        revision: 1
+        title: Development Environment Protection
+        status: draft
+        description: >
+          Protection of applicable development
+          systems, credentials, and sensitive resources.
+        assessment_guidance:
+          - Evaluate applicable development access boundaries.
+          - Evaluate protection of development credentials and secrets.
+          - Evaluate separation of development and release privileges.
+          - Evaluate handling of material development environment risks.
+        limitations:
+          - Does not prescribe a development operating system.
+          - Does not universally require centrally managed developer devices.
+          - Does not prescribe a development environment architecture.
+
+      - key: dependency-inventory-and-transparency
+        revision: 1
+        title: Dependency Inventory and Transparency
+        status: draft
+        description: >
+          Identification and disclosure of applicable
+          software components and dependency relationships.
+        assessment_guidance:
+          - Evaluate accuracy of dependency identification.
+          - Evaluate applicable direct and transitive dependency coverage.
+          - Evaluate association with released product versions.
+          - Evaluate visibility of material dependency limitations.
+        limitations:
+          - Does not prescribe SPDX or CycloneDX.
+          - Does not universally require a publicly available SBOM.
+          - Inventory existence does not independently establish dependency security.
+
+      - key: dependency-security-management
+        revision: 1
+        title: Dependency Security Management
+        status: draft
+        description: >
+          Identification and treatment of applicable
+          security risks associated with software dependencies.
+        assessment_guidance:
+          - Evaluate identification of relevant dependency vulnerabilities.
+          - Evaluate applicability and impact assessment.
+          - Evaluate handling of insecure or unsupported dependencies.
+          - Evaluate verification of applicable dependency remediation.
+        limitations:
+          - Does not universally require automatic dependency updates.
+          - Does not prescribe a dependency scanning service.
+          - Absence of reported vulnerabilities does not establish dependency security.
+
+      - key: build-environment-integrity
+        revision: 1
+        title: Build Environment Integrity
+        status: draft
+        description: >
+          Protection of applicable build environments,
+          build inputs, and build execution processes.
+        assessment_guidance:
+          - Evaluate authorization of build execution.
+          - Evaluate integrity of applicable build inputs.
+          - Evaluate isolation of security-sensitive build operations.
+          - Evaluate protection of build credentials and release privileges.
+        limitations:
+          - Does not prescribe a hosted build platform.
+          - Does not universally require containerized builds.
+          - Build platform security does not independently establish secure product configuration.
+
+      - key: build-and-release-traceability
+        revision: 1
+        title: Build and Release Traceability
+        status: draft
+        description: >
+          Traceability between applicable source,
+          build execution, product versions, and releases.
+        assessment_guidance:
+          - Evaluate association between released artifacts and source versions.
+          - Evaluate identification of applicable build inputs.
+          - Evaluate visibility of material build and release transformations.
+          - Evaluate reliability of release traceability information.
+        limitations:
+          - Does not prescribe a build metadata format.
+          - Release tags do not independently establish artifact origin.
+
+      - key: artifact-integrity-and-authenticity
+        revision: 1
+        title: Artifact Integrity and Authenticity
+        status: draft
+        description: >
+          Verification and protection of applicable
+          distributed product artifacts and their origin.
+        assessment_guidance:
+          - Evaluate protection against unauthorized artifact modification.
+          - Evaluate available artifact authenticity verification.
+          - Evaluate association with intended product versions.
+          - Evaluate handling of compromised or invalid artifacts.
+        limitations:
+          - Does not prescribe a particular signature format.
+          - Artifact integrity does not independently establish authenticity.
+          - Artifact authenticity does not independently establish secure implementation.
+
+      - key: distribution-channel-security
+        revision: 1
+        title: Distribution Channel Security
+        status: draft
+        description: >
+          Protection of applicable product
+          distribution and update mechanisms.
+        assessment_guidance:
+          - Evaluate authorization of artifact publication.
+          - Evaluate protection of distribution credentials.
+          - Evaluate resistance to unauthorized replacement and publication.
+          - Evaluate security of applicable update distribution workflows.
+        limitations:
+          - Does not prescribe a package registry.
+          - Registry security does not independently establish secure publishing practices.
+          - Does not universally require an automatic update mechanism.
+
+      - key: build-reproducibility-and-provenance
+        revision: 1
+        title: Build Reproducibility and Provenance
+        status: draft
+        description: >
+          Ability to establish and verify applicable
+          build origin, process information, and
+          reproducibility guarantees.
+        assessment_guidance:
+          - Evaluate availability and reliability of build provenance.
+          - Evaluate association between provenance and distributed artifacts.
+          - Evaluate applicable build reproducibility claims.
+          - Evaluate integrity and scope of supporting attestations.
+        limitations:
+          - Does not universally require bit-for-bit reproducible builds.
+          - Does not prescribe a provenance format.
+          - Reproducibility and provenance are distinct properties.
+          - Neither property independently establishes vulnerability-free software.
+          - Claimed supply chain assurance levels require specification-specific verification.
+
+      - key: supply-chain-compromise-response
+        revision: 1
+        title: Supply Chain Compromise Response
+        status: draft
+        description: >
+          Identification, containment, remediation,
+          and communication of applicable software
+          supply chain compromise.
+        assessment_guidance:
+          - Evaluate identification of affected artifacts and dependencies.
+          - Evaluate containment of compromised distribution mechanisms.
+          - Evaluate applicable credential and signing material recovery.
+          - Evaluate communication and remediation for affected consumers.
+        limitations:
+          - Does not universally require a dedicated supply chain response team.
+          - Artifact withdrawal does not independently establish complete remediation.
+          - General vulnerability response belongs to PRA.06.

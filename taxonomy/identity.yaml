@@ -1,0 +1,1246 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-IDN
+
+assessment_type: technical
+domain: IDN
+domain_group: core
+
+title: Identity
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with the representation,
+  establishment, organization, and management of
+  human and non-human digital identities.
+
+status: draft
+
+scope_boundaries:
+  - Identity representation and lifecycle management.
+  - Identity proofing and enrollment.
+  - Identifier and attribute management.
+  - Organizational structures and identity relationships.
+  - Identity provisioning and synchronization.
+
+limitations:
+  - Does not prescribe a particular identity model.
+  - Does not prescribe a particular persistence technology.
+  - Does not require support for every identity type.
+  - Does not universally require real-world identity proofing.
+  - Does not universally require multi-tenancy or organizational hierarchies.
+  - Does not universally require external directory integration.
+  - Applicability is established independently through atomic criteria.
+
+subdomains:
+
+  # ============================================================
+  # IDN.01 - Identity Model
+  # ============================================================
+
+  - id: IDN.01
+    revision: 1
+    title: Identity Model
+    status: draft
+
+    description: >
+      Evaluates how a product represents, distinguishes,
+      and manages digital identities.
+
+    topics:
+
+      - key: human-identities
+        revision: 1
+        title: Human Identities
+        status: draft
+
+        description: >
+          Representation and management of digital
+          identities associated with human subjects.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported human identity
+            representations and management capabilities.
+
+          quality: >
+            Evaluate the integrity and consistency
+            of human identity representations.
+
+          experience: >
+            Evaluate the usability of defining and
+            working with human identities.
+
+        limitations:
+          - Does not independently establish real-world identity proofing.
+          - Does not require a particular user account model.
+
+      - key: non-human-identities
+        revision: 1
+        title: Non-Human Identities
+        status: draft
+
+        description: >
+          Representation and management of identities
+          associated with services, applications,
+          workloads, machines, devices, and software agents.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported non-human identity
+            types and associated management capabilities.
+
+          quality: >
+            Evaluate identity integrity, attribution,
+            consistency, and applicable identity boundaries.
+
+          experience: >
+            Evaluate the usability of establishing
+            and managing non-human identities.
+
+        limitations:
+          - Does not require support for every non-human identity type.
+          - Does not require human identity assurance models.
+
+      - key: identity-representation
+        revision: 1
+        title: Identity Representation
+        status: draft
+
+        description: >
+          The models and abstractions through which
+          digital identities are represented within
+          the evaluated product.
+
+        dimension_guidance:
+          capability: >
+            Evaluate available identity representations
+            and supported identity extension mechanisms.
+
+          quality: >
+            Evaluate the correctness, integrity, and
+            consistency of identity representations.
+
+          experience: >
+            Evaluate the usability of defining,
+            extending, and consuming identity representations.
+
+        limitations:
+          - Does not prescribe a particular data model.
+          - Does not require object-oriented representation.
+          - Does not require persistent identity records.
+
+      - key: identity-uniqueness-and-stability
+        revision: 1
+        title: Identity Uniqueness and Stability
+        status: draft
+
+        description: >
+          The ability to distinguish identities and
+          maintain consistent identity references
+          within applicable identity boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate the ability to uniquely and
+            consistently reference relevant identities.
+
+          quality: >
+            Evaluate identity uniqueness, reference
+            stability, collision handling, and
+            prevention of unintended identity confusion.
+
+          experience: >
+            Evaluate the usability of establishing,
+            resolving, and maintaining identity references.
+
+        limitations:
+          - Does not prescribe a particular identifier format.
+          - Does not universally require global uniqueness.
+          - Stability is evaluated within the applicable identity boundary.
+
+      - key: external-identity-references
+        revision: 1
+        title: External Identity References
+        status: draft
+
+        description: >
+          Representation and management of references
+          associating local identities with identities
+          or identity records maintained by external systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported external identity
+            reference and association capabilities.
+
+          quality: >
+            Evaluate reference integrity, consistency,
+            ambiguity handling, and applicable trust boundaries.
+
+          experience: >
+            Evaluate the usability of establishing,
+            resolving, and managing external identity references.
+
+        scope_boundaries:
+          - Evaluates identity reference representation and management.
+          - Federation protocol processing belongs to Protocols and Federation.
+
+  # ============================================================
+  # IDN.02 - Identity Lifecycle
+  # ============================================================
+
+  - id: IDN.02
+    revision: 1
+    title: Identity Lifecycle
+    status: draft
+
+    description: >
+      Evaluates the management of identities throughout
+      their existence within a system.
+
+    topics:
+
+      - key: identity-creation-and-registration
+        revision: 1
+        title: Identity Creation and Registration
+        status: draft
+
+        description: >
+          Establishment of digital identities through
+          supported creation and registration processes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity creation
+            and registration capabilities.
+
+          quality: >
+            Evaluate creation integrity, validation,
+            consistency, and prevention of unauthorized
+            or invalid identity establishment.
+
+          experience: >
+            Evaluate the usability of creating and
+            registering identities.
+
+        limitations:
+          - Does not require public self-registration.
+          - Does not independently establish identity proofing.
+
+      - key: identity-activation
+        revision: 1
+        title: Identity Activation
+        status: draft
+
+        description: >
+          Transition of identities into states that
+          permit their intended participation within
+          the applicable system.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity activation
+            operations and activation conditions.
+
+          quality: >
+            Evaluate activation correctness, prerequisite
+            enforcement, and lifecycle consistency.
+
+          experience: >
+            Evaluate the usability of activating
+            identities and understanding activation outcomes.
+
+        limitations:
+          - Does not require a separately named activation state.
+          - Does not prescribe a particular activation workflow.
+
+      - key: identity-modification
+        revision: 1
+        title: Identity Modification
+        status: draft
+
+        description: >
+          Modification of identity records and
+          identity-level properties during their lifecycle.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity modification
+            operations and configurable restrictions.
+
+          quality: >
+            Evaluate modification integrity, validation,
+            concurrency behavior, and prevention of
+            unauthorized changes.
+
+          experience: >
+            Evaluate the usability of modifying
+            identities and interpreting modification outcomes.
+
+      - key: identity-suspension-and-deactivation
+        revision: 1
+        title: Identity Suspension and Deactivation
+        status: draft
+
+        description: >
+          Restriction or cessation of identity participation
+          through applicable identity lifecycle operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported suspension,
+            deactivation, and related lifecycle capabilities.
+
+          quality: >
+            Evaluate state transition correctness,
+            enforcement of lifecycle restrictions,
+            and consistency with dependent security state.
+
+          experience: >
+            Evaluate the usability of restricting
+            identities and understanding resulting effects.
+
+        limitations:
+          - Does not require distinct suspension and deactivation states.
+          - Evaluates actual lifecycle effects rather than operation names.
+
+      - key: identity-deletion-and-retention
+        revision: 1
+        title: Identity Deletion and Retention
+        status: draft
+
+        description: >
+          Removal, retention, and applicable disposition
+          of identities and associated identity information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity deletion,
+            retention, and disposition capabilities.
+
+          quality: >
+            Evaluate deletion correctness, retention
+            enforcement, data integrity, and consistency
+            with applicable dependent lifecycle operations.
+
+          experience: >
+            Evaluate the usability of managing deletion,
+            retention, and their resulting consequences.
+
+        limitations:
+          - Does not universally require soft deletion.
+          - Does not universally require immediate physical deletion.
+          - Physical deletion does not independently establish complete erasure.
+
+      - key: identity-restoration
+        revision: 1
+        title: Identity Restoration
+        status: draft
+
+        description: >
+          Reestablishment of previously restricted,
+          removed, or otherwise recoverable identity
+          records where restoration is supported.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity restoration
+            operations and restoration conditions.
+
+          quality: >
+            Evaluate restoration correctness, constraint
+            enforcement, lifecycle consistency, and
+            prevention of unintended security state restoration.
+
+          experience: >
+            Evaluate the usability of restoring
+            identities and understanding restoration limitations.
+
+        limitations:
+          - Does not universally require identity restoration.
+          - Does not imply restoration of previously revoked authority.
+          - Does not require a particular deletion or recovery model.
+
+      - key: lifecycle-policies-and-automation
+        revision: 1
+        title: Lifecycle Policies and Automation
+        status: draft
+
+        description: >
+          Policies and automated processes governing
+          applicable identity lifecycle operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported lifecycle policies,
+            conditions, triggers, and automation capabilities.
+
+          quality: >
+            Evaluate policy enforcement, automated
+            transition correctness, consistency, and
+            handling of exceptional lifecycle conditions.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, monitoring, and managing
+            identity lifecycle automation.
+
+        limitations:
+          - Does not prescribe a workflow engine.
+          - Does not universally require automated lifecycle management.
+
+  # ============================================================
+  # IDN.03 - Identity Proofing
+  # ============================================================
+
+  - id: IDN.03
+    revision: 1
+    title: Identity Proofing
+    status: draft
+
+    description: >
+      Evaluates mechanisms used to establish confidence
+      in the association between a digital identity
+      and its claimed real-world subject.
+
+    limitations:
+      - Applicability depends on proofing responsibilities and assurance requirements.
+      - Email or telephone number verification alone does not establish real-world identity.
+      - Does not universally require identity proofing.
+
+    topics:
+
+      - key: identity-resolution
+        revision: 1
+        title: Identity Resolution
+        status: draft
+
+        description: >
+          Resolution of a claimed identity to a
+          sufficiently distinguishable subject within
+          the applicable identity proofing context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity resolution
+            capabilities within proofing processes.
+
+          quality: >
+            Evaluate resolution reliability, ambiguity
+            handling, and resistance to incorrect
+            identity associations.
+
+          experience: >
+            Evaluate the usability of identity resolution
+            processes and resolution exception handling.
+
+        scope_boundaries:
+          - Evaluates resolution within identity proofing.
+          - General identifier lookup belongs to IDN.04.
+
+      - key: identity-evidence-validation
+        revision: 1
+        title: Identity Evidence Validation
+        status: draft
+
+        description: >
+          Validation of evidence presented in support
+          of a claimed real-world identity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported evidence types and
+            evidence validation capabilities.
+
+          quality: >
+            Evaluate evidence authenticity, integrity,
+            validity, and resistance to applicable
+            evidence manipulation.
+
+          experience: >
+            Evaluate the usability of submitting,
+            validating, and managing identity evidence.
+
+        limitations:
+          - Does not universally require government-issued documents.
+          - Evidence requirements depend on applicable proofing requirements.
+
+      - key: identity-verification
+        revision: 1
+        title: Identity Verification
+        status: draft
+
+        description: >
+          Establishment of an appropriate association
+          between a claimed identity, validated evidence,
+          and the subject participating in proofing.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity verification
+            methods and subject association capabilities.
+
+          quality: >
+            Evaluate verification reliability,
+            association correctness, and resistance
+            to applicable impersonation attempts.
+
+          experience: >
+            Evaluate the usability and accessibility
+            of identity verification processes.
+
+        limitations:
+          - Does not prescribe biometric verification.
+          - Does not independently evaluate subsequent authentication.
+
+      - key: identity-assurance
+        revision: 1
+        title: Identity Assurance
+        status: draft
+
+        description: >
+          Representation and establishment of confidence
+          in identity proofing outcomes under applicable
+          assurance requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity assurance
+            models, requirements, and outcome representation.
+
+          quality: >
+            Evaluate assurance correctness,
+            supporting evidence, and consistency
+            between claimed and demonstrated assurance.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and consuming identity
+            assurance information.
+
+        limitations:
+          - Does not infer standardized assurance levels from ARS scores.
+          - Does not equate identity assurance with authentication assurance.
+
+      - key: identity-enrollment
+        revision: 1
+        title: Identity Enrollment
+        status: draft
+
+        description: >
+          Establishment of an enrolled identity
+          following applicable identity proofing
+          and enrollment requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity enrollment
+            processes and enrollment conditions.
+
+          quality: >
+            Evaluate enrollment integrity,
+            prerequisite enforcement, and consistency
+            with verified identity information.
+
+          experience: >
+            Evaluate the usability and accessibility
+            of identity enrollment processes.
+
+        scope_boundaries:
+          - Evaluates enrollment within identity proofing.
+          - Authenticator enrollment belongs to Authentication.
+
+      - key: proofing-fraud-prevention
+        revision: 1
+        title: Proofing Fraud Prevention
+        status: draft
+
+        description: >
+          Prevention, detection, and appropriate handling
+          of fraudulent activity within identity
+          proofing processes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported proofing fraud
+            prevention and detection capabilities.
+
+          quality: >
+            Evaluate the effectiveness of applicable
+            fraud protections, bypass resistance,
+            and handling of suspicious proofing activity.
+
+          experience: >
+            Evaluate the usability of managing
+            fraud protections and resolving flagged
+            proofing outcomes.
+
+        limitations:
+          - Does not prescribe a particular fraud detection technology.
+          - Does not require artificial intelligence or biometric processing.
+
+      - key: proofing-exceptions-and-redress
+        revision: 1
+        title: Proofing Exceptions and Redress
+        status: draft
+
+        description: >
+          Handling of unsuccessful, exceptional,
+          disputed, or otherwise unresolved identity
+          proofing outcomes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported exception handling,
+            review, correction, and redress capabilities.
+
+          quality: >
+            Evaluate exception handling integrity,
+            appropriate safeguards, consistency,
+            and prevention of proofing bypass.
+
+          experience: >
+            Evaluate the accessibility, clarity,
+            and usability of exception resolution
+            and redress processes.
+
+  # ============================================================
+  # IDN.04 - Identifiers and Attributes
+  # ============================================================
+
+  - id: IDN.04
+    revision: 1
+    title: Identifiers & Attributes
+    status: draft
+
+    description: >
+      Evaluates the management of identifiers and
+      descriptive information associated with identities.
+
+    topics:
+
+      - key: identifier-types
+        revision: 1
+        title: Identifier Types
+        status: draft
+
+        description: >
+          Types and forms of identifiers associated
+          with digital identities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identifier types
+            and identifier representation capabilities.
+
+          quality: >
+            Evaluate identifier semantics,
+            representation integrity, and consistency
+            within applicable identifier boundaries.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and working with identifiers.
+
+        limitations:
+          - Does not universally require multiple identifier types.
+          - Does not prescribe email addresses or usernames as identifiers.
+
+      - key: identifier-resolution
+        revision: 1
+        title: Identifier Resolution
+        status: draft
+
+        description: >
+          Resolution of identifiers to their associated
+          identities within applicable identity boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identifier lookup
+            and resolution capabilities.
+
+          quality: >
+            Evaluate resolution correctness,
+            ambiguity handling, boundary enforcement,
+            and applicable information disclosure protections.
+
+          experience: >
+            Evaluate the usability of resolving
+            identifiers and interpreting resolution outcomes.
+
+      - key: identifier-lifecycle
+        revision: 1
+        title: Identifier Lifecycle
+        status: draft
+
+        description: >
+          Management of identifier assignment,
+          modification, removal, reassignment,
+          and other applicable lifecycle operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identifier lifecycle
+            operations and lifecycle restrictions.
+
+          quality: >
+            Evaluate assignment integrity, valid
+            transitions, consistency, and prevention
+            of unintended identifier reassociation.
+
+          experience: >
+            Evaluate the usability of managing
+            identifiers throughout their lifecycle.
+
+        limitations:
+          - Does not universally require identifier reassignment.
+          - Does not require mutable identifiers.
+
+      - key: identifier-uniqueness-and-normalization
+        revision: 1
+        title: Identifier Uniqueness and Normalization
+        status: draft
+
+        description: >
+          Enforcement of applicable identifier
+          uniqueness, equivalence, comparison,
+          and normalization semantics.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identifier comparison,
+            normalization, and uniqueness policies.
+
+          quality: >
+            Evaluate consistency of identifier semantics,
+            collision handling, uniqueness enforcement,
+            and resistance to normalization-related confusion.
+
+          experience: >
+            Evaluate the usability and clarity of
+            identifier comparison and uniqueness policies.
+
+        limitations:
+          - Does not universally require global identifier uniqueness.
+          - Does not prescribe a particular normalization algorithm.
+          - Identifier semantics depend on the applicable identifier type.
+
+      - key: attribute-and-profile-management
+        revision: 1
+        title: Attribute and Profile Management
+        status: draft
+
+        description: >
+          Representation and management of descriptive
+          attributes and profile information associated
+          with digital identities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported attribute and profile
+            representation and management capabilities.
+
+          quality: >
+            Evaluate attribute integrity, consistency,
+            modification controls, and applicable
+            identity data boundaries.
+
+          experience: >
+            Evaluate the usability of defining,
+            retrieving, and managing identity attributes
+            and profiles.
+
+        limitations:
+          - Does not require a separate profile entity.
+          - Does not prescribe a fixed attribute schema.
+
+      - key: attribute-validation-and-verification
+        revision: 1
+        title: Attribute Validation and Verification
+        status: draft
+
+        description: >
+          Validation of attribute values and verification
+          of applicable claims associated with identity
+          attributes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported attribute validation
+            and verification capabilities.
+
+          quality: >
+            Evaluate validation correctness,
+            verification integrity, and accurate
+            representation of verification status.
+
+          experience: >
+            Evaluate the usability of configuring
+            attribute validation and interpreting
+            verification outcomes.
+
+        limitations:
+          - Attribute validation does not independently establish claim truth.
+          - Attribute verification does not independently establish identity proofing.
+
+      - key: attribute-schema-and-extensibility
+        revision: 1
+        title: Attribute Schema and Extensibility
+        status: draft
+
+        description: >
+          Definition, extension, and evolution of
+          supported identity attribute structures.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported attribute schema
+            definition and extension capabilities.
+
+          quality: >
+            Evaluate schema integrity, validation,
+            compatibility, and preservation of
+            applicable attribute constraints.
+
+          experience: >
+            Evaluate the usability of defining,
+            extending, and evolving identity
+            attribute structures.
+
+        limitations:
+          - Does not require a dynamic schema.
+          - Does not prescribe a particular extension mechanism.
+
+      - key: identity-data-privacy
+        revision: 1
+        title: Identity Data Privacy
+        status: draft
+
+        description: >
+          Protection and appropriate handling of
+          identity-related information according to
+          applicable privacy requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity data privacy
+            and information management capabilities.
+
+          quality: >
+            Evaluate applicable data minimization,
+            confidentiality, disclosure restrictions,
+            retention enforcement, and privacy safeguards.
+
+          experience: >
+            Evaluate the usability of managing
+            identity data and applicable privacy controls.
+
+        limitations:
+          - Does not independently establish regulatory compliance.
+          - Privacy requirements depend on the applicable assessment scope.
+
+  # ============================================================
+  # IDN.05 - Identity Organization
+  # ============================================================
+
+  - id: IDN.05
+    revision: 1
+    title: Identity Organization
+    status: draft
+
+    description: >
+      Evaluates the organization of identities into
+      logical, administrative, and organizational
+      structures.
+
+    scope_boundaries:
+      - Evaluates organizational identity structures and memberships.
+      - Permissions and access decisions belong to Authorization.
+      - Runtime infrastructure isolation belongs to Infrastructure.
+
+    topics:
+
+      - key: identity-groups
+        revision: 1
+        title: Identity Groups
+        status: draft
+
+        description: >
+          Representation and management of logical
+          groupings of digital identities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity grouping
+            and group management capabilities.
+
+          quality: >
+            Evaluate group integrity, consistency,
+            lifecycle correctness, and applicable
+            organizational boundaries.
+
+          experience: >
+            Evaluate the usability of defining,
+            managing, and navigating identity groups.
+
+        limitations:
+          - Does not require a particular group model.
+          - Group existence does not independently establish authorization.
+
+      - key: organizations-and-hierarchies
+        revision: 1
+        title: Organizations and Hierarchies
+        status: draft
+
+        description: >
+          Representation and management of organizational
+          structures and applicable hierarchical
+          identity relationships.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported organizational
+            structures and hierarchy capabilities.
+
+          quality: >
+            Evaluate structural integrity,
+            hierarchy consistency, valid relationships,
+            and applicable organizational boundaries.
+
+          experience: >
+            Evaluate the usability of defining,
+            managing, and navigating organizational
+            structures.
+
+        limitations:
+          - Does not universally require hierarchical organizations.
+          - Does not prescribe a tree or graph representation.
+
+      - key: membership-management
+        revision: 1
+        title: Membership Management
+        status: draft
+
+        description: >
+          Establishment, modification, and removal
+          of identity memberships within applicable
+          organizational structures.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported membership models
+            and membership lifecycle capabilities.
+
+          quality: >
+            Evaluate membership integrity,
+            consistency, valid transitions, and
+            applicable membership constraints.
+
+          experience: >
+            Evaluate the usability of assigning,
+            modifying, and managing memberships.
+
+        scope_boundaries:
+          - Evaluates identity membership relationships.
+          - Authority derived from memberships belongs to Authorization.
+
+      - key: tenancy-and-identity-partitioning
+        revision: 1
+        title: Tenancy and Identity Partitioning
+        status: draft
+
+        description: >
+          Organization and separation of identities
+          across applicable tenant, administrative,
+          or identity partition boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported tenancy and
+            identity partitioning capabilities.
+
+          quality: >
+            Evaluate identity partition integrity,
+            boundary consistency, and prevention of
+            unintended cross-boundary identity associations.
+
+          experience: >
+            Evaluate the usability of configuring
+            and managing identity partitions.
+
+        limitations:
+          - Does not universally require multi-tenancy.
+          - Does not prescribe a particular storage isolation model.
+
+        scope_boundaries:
+          - Evaluates identity-level partitioning.
+          - Resource authorization isolation belongs to Authorization.
+          - Runtime infrastructure isolation belongs to Infrastructure.
+
+      - key: identity-relationships
+        revision: 1
+        title: Identity Relationships
+        status: draft
+
+        description: >
+          Representation and management of applicable
+          relationships between digital identities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity relationship
+            models and relationship management capabilities.
+
+          quality: >
+            Evaluate relationship integrity,
+            consistency, valid transitions, and
+            applicable relationship boundaries.
+
+          experience: >
+            Evaluate the usability of establishing,
+            managing, and interpreting identity relationships.
+
+        limitations:
+          - Does not prescribe a graph-based identity model.
+          - Identity relationships do not independently establish delegated authority.
+
+  # ============================================================
+  # IDN.06 - Identity Provisioning
+  # ============================================================
+
+  - id: IDN.06
+    revision: 1
+    title: Identity Provisioning
+    status: draft
+
+    description: >
+      Evaluates mechanisms for establishing,
+      updating, and removing identity records
+      across connected systems.
+
+    scope_boundaries:
+      - Evaluates identity provisioning and synchronization.
+      - Cross-system authentication trust belongs to Protocols and Federation.
+
+    topics:
+
+      - key: external-directory-integration
+        revision: 1
+        title: External Directory Integration
+        status: draft
+
+        description: >
+          Integration with external systems that
+          maintain identity records or directory information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported external directory
+            integration and identity exchange capabilities.
+
+          quality: >
+            Evaluate integration correctness,
+            identity association integrity, consistency,
+            and handling of integration failures.
+
+          experience: >
+            Evaluate the usability of connecting,
+            configuring, and managing external
+            directory integrations.
+
+        limitations:
+          - Does not require a particular directory product.
+          - Does not prescribe a particular integration protocol.
+
+      - key: automated-provisioning
+        revision: 1
+        title: Automated Provisioning
+        status: draft
+
+        description: >
+          Automated establishment and applicable
+          configuration of identity records across
+          connected systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported automated identity
+            provisioning capabilities.
+
+          quality: >
+            Evaluate provisioning correctness,
+            consistency, duplicate handling, and
+            applicable failure recovery behavior.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and managing automated provisioning.
+
+      - key: automated-deprovisioning
+        revision: 1
+        title: Automated Deprovisioning
+        status: draft
+
+        description: >
+          Automated removal or restriction of
+          provisioned identity participation across
+          connected systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported automated identity
+            deprovisioning capabilities.
+
+          quality: >
+            Evaluate deprovisioning correctness,
+            propagation reliability, failure handling,
+            and applicable lifecycle guarantees.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and resolving deprovisioning outcomes.
+
+        limitations:
+          - Does not universally require physical deletion.
+          - Deprovisioning guarantees depend on applicable responsibilities.
+
+      - key: identity-synchronization
+        revision: 1
+        title: Identity Synchronization
+        status: draft
+
+        description: >
+          Maintenance of applicable identity information
+          consistency across connected systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity synchronization
+            models and synchronization capabilities.
+
+          quality: >
+            Evaluate synchronization correctness,
+            consistency guarantees, conflict handling,
+            and behavior under applicable failure conditions.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and managing identity synchronization.
+
+        limitations:
+          - Does not universally require immediate consistency.
+          - Does not prescribe a synchronization architecture.
+
+      - key: attribute-mapping-and-transformation
+        revision: 1
+        title: Attribute Mapping and Transformation
+        status: draft
+
+        description: >
+          Mapping and transformation of identity
+          attributes between connected systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported attribute mapping
+            and transformation capabilities.
+
+          quality: >
+            Evaluate mapping correctness,
+            transformation integrity, validation,
+            and preservation of applicable data semantics.
+
+          experience: >
+            Evaluate the usability of defining,
+            testing, and managing attribute mappings.
+
+      - key: identity-reconciliation
+        revision: 1
+        title: Identity Reconciliation
+        status: draft
+
+        description: >
+          Identification and resolution of discrepancies
+          between identity records maintained by
+          connected systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity reconciliation
+            and discrepancy resolution capabilities.
+
+          quality: >
+            Evaluate reconciliation correctness,
+            conflict handling, identity association
+            integrity, and prevention of unintended
+            identity duplication or replacement.
+
+          experience: >
+            Evaluate the usability of identifying,
+            reviewing, and resolving identity discrepancies.
+
+      - key: bulk-identity-operations
+        revision: 1
+        title: Bulk Identity Operations
+        status: draft
+
+        description: >
+          Execution of applicable identity provisioning
+          and management operations across multiple
+          identity records.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported bulk identity
+            operation capabilities.
+
+          quality: >
+            Evaluate operation correctness,
+            applicable authorization enforcement,
+            partial failure handling, and consistency
+            across affected identity records.
+
+          experience: >
+            Evaluate the usability of preparing,
+            executing, monitoring, and interpreting
+            bulk identity operations.
+
+        limitations:
+          - Does not universally require atomic execution of entire batches.
+          - Does not prescribe a particular batch processing mechanism.
+
+      - key: standardized-provisioning-protocols
+        revision: 1
+        title: Standardized Provisioning Protocols
+        status: draft
+
+        description: >
+          Identity provisioning and interoperability
+          capabilities based on applicable standardized
+          provisioning protocols.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported standardized provisioning
+            protocols, roles, and interoperability capabilities.
+
+          quality: >
+            Evaluate applicable protocol correctness,
+            conformance, interoperability, and security
+            properties within the declared protocol scope.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and operating supported
+            standardized provisioning protocols.
+
+        limitations:
+          - Does not universally require SCIM or another named protocol.
+          - Functional equivalence does not independently establish standards conformance.
+          - Protocol conformance is evaluated against applicable versioned requirements.

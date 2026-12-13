@@ -1,0 +1,2677 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-PFD
+
+assessment_type: technical
+domain: PFD
+domain_group: extended
+
+title: Protocols & Federation
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with cross-system
+  authorization, identity federation, trust establishment,
+  security material exchange, security signal exchange,
+  protocol interoperability, and standards conformance.
+
+status: draft
+
+scope_boundaries:
+  - Delegated authorization protocols.
+  - Identity federation.
+  - Cross-system single sign-on and logout.
+  - Identity brokering and federated account linking.
+  - Cross-system trust and security material exchange.
+  - Security signal exchange.
+  - Protocol interoperability and conformance.
+
+limitations:
+  - Does not universally require OAuth, OpenID Connect, SAML, or other named protocols.
+  - Does not prescribe a particular protocol architecture.
+  - Standardized protocols do not independently establish implementation security.
+  - Non-standard protocols are not inherently insecure.
+  - Functional equivalence and security equivalence are distinct properties.
+  - Security equivalence does not independently establish interoperability.
+  - Interoperability does not independently establish standards conformance.
+  - Standards conformance does not independently establish complete product security.
+  - Alternative mechanisms must demonstrate applicable security properties.
+  - Applicable normative requirements remain mandatory where conformance is evaluated.
+  - Protocol popularity does not independently establish quality.
+  - Protocol novelty does not independently establish capability or quality.
+  - Protocol documentation does not independently establish implementation correctness.
+  - Independent protocol analysis does not replace implementation verification.
+  - Custom protocol design and custom cryptographic design are distinct concerns.
+  - Applicability is established independently through atomic criteria.
+
+subdomains:
+
+  # ============================================================
+  # PFD.01 - Delegated Authorization Protocols
+  # ============================================================
+
+  - id: PFD.01
+    revision: 1
+    title: Delegated Authorization Protocols
+    status: draft
+
+    description: >
+      Evaluates cross-system mechanisms through
+      which participants request, establish,
+      communicate, and exercise delegated authority.
+
+    limitations:
+      - Does not universally require OAuth.
+      - Does not prescribe an authorization grant model.
+      - Delegated authorization does not independently establish authentication.
+      - Protocol processing and effective authorization are distinct responsibilities.
+      - Effective authority enforcement belongs to Authorization.
+
+    topics:
+
+      - key: cross-system-authorization-initiation
+        revision: 1
+        title: Cross-System Authorization Initiation
+        status: draft
+
+        description: >
+          Initiation of authorization interactions
+          between applicable system participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-system
+            authorization initiation scenarios.
+
+          quality: >
+            Evaluate initiation integrity,
+            participant association, request validity,
+            and resistance to unauthorized initiation.
+
+          experience: >
+            Evaluate the usability of initiating,
+            integrating, and troubleshooting authorization interactions.
+
+        limitations:
+          - Does not prescribe browser-based initiation.
+          - Does not universally require authorization endpoints.
+
+      - key: participant-identification-and-authentication
+        revision: 1
+        title: Participant Identification and Authentication
+        status: draft
+
+        description: >
+          Identification and applicable authentication
+          of participants in delegated authorization interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported participant identification
+            and authentication capabilities.
+
+          quality: >
+            Evaluate participant authenticity,
+            identity association, credential protection,
+            and resistance to participant impersonation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            authenticating, and managing protocol participants.
+
+        limitations:
+          - Does not universally require participant secrets.
+          - Participant identification does not independently establish authentication.
+          - General authenticator management belongs to Authentication.
+
+      - key: authorization-request-representation
+        revision: 1
+        title: Authorization Request Representation
+        status: draft
+
+        description: >
+          Representation and communication of
+          requested authority and associated
+          authorization transaction information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization request
+            parameters, restrictions, and representations.
+
+          quality: >
+            Evaluate request integrity,
+            semantic correctness, parameter validation,
+            and resistance to request manipulation.
+
+          experience: >
+            Evaluate the usability of constructing,
+            inspecting, and processing authorization requests.
+
+        limitations:
+          - Does not prescribe a request serialization format.
+          - Does not universally require signed request objects.
+
+      - key: authorization-approval-and-consent
+        revision: 1
+        title: Authorization Approval and Consent
+        status: draft
+
+        description: >
+          Communication and processing of applicable
+          approval, consent, or authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported approval,
+            consent, and authorization decision workflows.
+
+          quality: >
+            Evaluate approval authenticity,
+            request association, scope accuracy,
+            and prevention of unauthorized authority grants.
+
+          experience: >
+            Evaluate the usability of presenting,
+            granting, declining, and managing authorization approval.
+
+        limitations:
+          - Does not universally require interactive consent.
+          - Consent and authentication are distinct outcomes.
+          - Consent does not independently establish legal compliance.
+
+      - key: authorization-response-processing
+        revision: 1
+        title: Authorization Response Processing
+        status: draft
+
+        description: >
+          Generation, communication, validation,
+          and processing of authorization responses.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization response
+            types and processing capabilities.
+
+          quality: >
+            Evaluate response authenticity,
+            transaction association, semantic correctness,
+            and resistance to response substitution or injection.
+
+          experience: >
+            Evaluate the usability of consuming,
+            validating, and diagnosing authorization responses.
+
+        limitations:
+          - Does not universally require authorization codes.
+          - Does not prescribe a response transport.
+
+      - key: delegated-access-establishment
+        revision: 1
+        title: Delegated Access Establishment
+        status: draft
+
+        description: >
+          Establishment of usable delegated
+          authority following an applicable
+          authorization interaction.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported delegated access
+            establishment scenarios and participant roles.
+
+          quality: >
+            Evaluate authority association,
+            establishment integrity, prerequisite enforcement,
+            and prevention of unauthorized access establishment.
+
+          experience: >
+            Evaluate the usability of completing,
+            integrating, and verifying delegated access establishment.
+
+        limitations:
+          - Does not universally require access tokens.
+          - Security material lifecycle belongs to Session and Token Management.
+          - Effective permission enforcement belongs to Authorization.
+
+      - key: authority-scope-and-resource-restriction
+        revision: 1
+        title: Authority Scope and Resource Restriction
+        status: draft
+
+        description: >
+          Representation and preservation of
+          applicable authority, audience,
+          resource, and usage restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authority scope
+            and resource restriction representations.
+
+          quality: >
+            Evaluate restriction integrity,
+            audience association, scope preservation,
+            and prevention of unauthorized authority expansion.
+
+          experience: >
+            Evaluate the usability of requesting,
+            communicating, and interpreting authority restrictions.
+
+        limitations:
+          - Does not prescribe OAuth scopes.
+          - Protocol-level scope does not replace resource authorization.
+
+      - key: authorization-transaction-binding
+        revision: 1
+        title: Authorization Transaction Binding
+        status: draft
+
+        description: >
+          Association of authorization requests,
+          responses, participants, and completion
+          operations with their intended transaction.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization
+            transaction binding capabilities.
+
+          quality: >
+            Evaluate transaction integrity,
+            participant association, substitution resistance,
+            and protection against applicable interception or injection.
+
+          experience: >
+            Evaluate the usability of integrating
+            and verifying transaction binding protections.
+
+        limitations:
+          - Does not universally require PKCE.
+          - Alternative binding mechanisms must demonstrate applicable security properties.
+          - Applicable protocol-specific binding requirements remain mandatory.
+
+      - key: redirect-and-callback-security
+        revision: 1
+        title: Redirect and Callback Security
+        status: draft
+
+        description: >
+          Protection of applicable redirection,
+          callback, and authorization response
+          delivery boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported redirect,
+            callback, and response delivery controls.
+
+          quality: >
+            Evaluate destination validation,
+            transaction association, delivery integrity,
+            and resistance to unauthorized redirection or interception.
+
+          experience: >
+            Evaluate the usability of registering,
+            configuring, and troubleshooting secure callbacks.
+
+        limitations:
+          - Applies where redirects or callbacks are used.
+          - Does not prescribe a particular redirect mechanism.
+          - Applicable destination validation requirements must be preserved.
+
+      - key: public-and-confidential-participant-models
+        revision: 1
+        title: Public and Confidential Participant Models
+        status: draft
+
+        description: >
+          Support for participants with differing
+          abilities to protect credentials,
+          keys, or other confidential material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported participant trust
+            and credential protection models.
+
+          quality: >
+            Evaluate trust assumption correctness,
+            participant classification, credential handling,
+            and enforcement of model-specific protections.
+
+          experience: >
+            Evaluate the usability of selecting
+            and integrating appropriate participant models.
+
+        limitations:
+          - Does not universally require both participant models.
+          - A distributed client secret does not independently establish confidentiality.
+          - Participant security must reflect actual execution conditions.
+
+      - key: cross-device-and-decoupled-authorization
+        revision: 1
+        title: Cross-Device and Decoupled Authorization
+        status: draft
+
+        description: >
+          Authorization interactions in which
+          initiation, approval, or completion
+          occur across separate devices or channels.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-device
+            and decoupled authorization scenarios.
+
+          quality: >
+            Evaluate transaction association,
+            approval integrity, channel binding,
+            and resistance to applicable session confusion or substitution.
+
+          experience: >
+            Evaluate the usability of completing
+            and troubleshooting decoupled authorization interactions.
+
+        limitations:
+          - Does not universally require device authorization grants.
+          - Does not prescribe a user interaction channel.
+
+      - key: non-human-delegated-authorization
+        revision: 1
+        title: Non-Human Delegated Authorization
+        status: draft
+
+        description: >
+          Delegated authorization interactions
+          involving services, workloads, applications,
+          devices, or autonomous agents.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported non-human
+            delegation and authorization scenarios.
+
+          quality: >
+            Evaluate participant authenticity,
+            authority preservation, scope restrictions,
+            and resistance to unauthorized delegation.
+
+          experience: >
+            Evaluate the usability of integrating,
+            automating, and managing non-human delegation.
+
+        limitations:
+          - Does not universally require client credentials grants.
+          - Does not assume that non-human authorization requires human consent.
+          - Non-human authentication belongs to Authentication.
+
+      - key: protocol-error-and-failure-handling
+        revision: 1
+        title: Protocol Error and Failure Handling
+        status: draft
+
+        description: >
+          Handling of invalid, incomplete,
+          unsuccessful, or interrupted delegated
+          authorization interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol error,
+            cancellation, and recovery capabilities.
+
+          quality: >
+            Evaluate secure failure behavior,
+            transaction cleanup, error semantics,
+            and prevention of unauthorized authority establishment.
+
+          experience: >
+            Evaluate the usability of interpreting,
+            diagnosing, and recovering from protocol failures.
+
+        limitations:
+          - Does not prescribe a particular error format.
+          - Error responses must not expose protected information.
+          - Recovery must preserve applicable authorization guarantees.
+
+  # ============================================================
+  # PFD.02 - Identity Federation
+  # ============================================================
+
+  - id: PFD.02
+    revision: 1
+    title: Identity Federation
+    status: draft
+
+    description: >
+      Evaluates cross-system establishment
+      and consumption of identity information
+      and authentication context under
+      applicable trust relationships.
+
+    limitations:
+      - Does not universally require OpenID Connect or SAML.
+      - Attribute transmission alone does not establish identity federation.
+      - A token format does not independently establish a federation protocol.
+      - Federated identity does not independently establish local authorization.
+      - Federation assurance must reflect demonstrated trust and verification properties.
+
+    topics:
+
+      - key: federated-identity-establishment
+        revision: 1
+        title: Federated Identity Establishment
+        status: draft
+
+        description: >
+          Establishment of identity context
+          through information obtained from
+          an applicable external identity authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported federated identity
+            establishment scenarios and trust relationships.
+
+          quality: >
+            Evaluate identity association,
+            trust validation, transaction integrity,
+            and resistance to unauthorized identity establishment.
+
+          experience: >
+            Evaluate the usability of integrating
+            and completing federated identity interactions.
+
+        limitations:
+          - Does not prescribe an assertion format.
+          - Does not universally require a persistent local account.
+
+      - key: identity-provider-responsibilities
+        revision: 1
+        title: Identity Provider Responsibilities
+        status: draft
+
+        description: >
+          Federation responsibilities associated
+          with providing identity information
+          and applicable authentication context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity provider
+            roles and federation services.
+
+          quality: >
+            Evaluate identity information accuracy,
+            issuance authorization, trust boundary enforcement,
+            and preservation of applicable assurance properties.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and operating identity provider capabilities.
+
+        limitations:
+          - Does not universally require an identity provider role.
+          - Does not prescribe a standalone identity provider service.
+          - Authentication execution belongs to Authentication.
+
+      - key: relying-party-responsibilities
+        revision: 1
+        title: Relying Party Responsibilities
+        status: draft
+
+        description: >
+          Federation responsibilities associated
+          with consuming and relying upon
+          externally established identity information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported relying party
+            roles and federation consumption capabilities.
+
+          quality: >
+            Evaluate trust enforcement,
+            identity validation, participant association,
+            and resistance to unauthorized federation acceptance.
+
+          experience: >
+            Evaluate the usability of integrating
+            and managing relying party capabilities.
+
+        limitations:
+          - Does not universally require a relying party role.
+          - External identity information must be evaluated within its trust context.
+
+      - key: identity-assertion-issuance
+        revision: 1
+        title: Identity Assertion Issuance
+        status: draft
+
+        description: >
+          Generation and delivery of identity
+          assertions or equivalent federated
+          identity representations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity assertion
+            issuance and representation capabilities.
+
+          quality: >
+            Evaluate assertion accuracy,
+            issuer authority, recipient association,
+            integrity protection, and issuance restrictions.
+
+          experience: >
+            Evaluate the usability of configuring
+            and integrating identity assertion issuance.
+
+        limitations:
+          - Does not prescribe JWT or XML assertions.
+          - Assertion issuance must reflect actual identity and assurance information.
+
+      - key: identity-assertion-validation
+        revision: 1
+        title: Identity Assertion Validation
+        status: draft
+
+        description: >
+          Validation and interpretation of
+          identity assertions or equivalent
+          federated identity information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported assertion validation
+            and interpretation capabilities.
+
+          quality: >
+            Evaluate authenticity, integrity,
+            issuer trust, recipient association,
+            temporal validity, and applicable semantic checks.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and diagnosing assertion validation.
+
+        limitations:
+          - Cryptographic validity alone does not establish assertion acceptability.
+          - Does not prescribe local or remote validation.
+          - General access material validation belongs to Session and Token Management.
+
+      - key: federated-subject-identification
+        revision: 1
+        title: Federated Subject Identification
+        status: draft
+
+        description: >
+          Identification and association of
+          subjects across applicable federation
+          participants and identity namespaces.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported federated subject
+            identification and association capabilities.
+
+          quality: >
+            Evaluate subject uniqueness,
+            namespace integrity, identifier stability,
+            and resistance to subject confusion or substitution.
+
+          experience: >
+            Evaluate the usability of resolving
+            and managing federated subject identifiers.
+
+        limitations:
+          - Does not prescribe globally unique identifiers.
+          - Identifier equality across different authorities does not establish identity equivalence.
+          - Local identity representation belongs to Identity.
+
+      - key: identity-attribute-exchange
+        revision: 1
+        title: Identity Attribute Exchange
+        status: draft
+
+        description: >
+          Communication and consumption of
+          identity attributes across federation boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported attribute exchange,
+            representation, and consumption capabilities.
+
+          quality: >
+            Evaluate attribute integrity,
+            source association, semantic correctness,
+            applicable freshness, and disclosure restrictions.
+
+          experience: >
+            Evaluate the usability of configuring,
+            mapping, and consuming federated attributes.
+
+        limitations:
+          - Does not prescribe a particular claims format.
+          - Exchanged attributes must not automatically be treated as verified facts.
+          - Local attribute management belongs to Identity.
+
+      - key: authentication-context-and-assurance-exchange
+        revision: 1
+        title: Authentication Context and Assurance Exchange
+        status: draft
+
+        description: >
+          Communication and interpretation
+          of authentication methods, assurance,
+          freshness, and related security context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication context
+            and assurance exchange capabilities.
+
+          quality: >
+            Evaluate assurance accuracy,
+            source trust, semantic preservation,
+            and prevention of unsupported assurance elevation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            consuming, and interpreting authentication context.
+
+        limitations:
+          - Does not prescribe a particular assurance framework.
+          - Authentication method labels do not independently establish assurance.
+          - ARS scores must not be interpreted as NIST assurance levels.
+
+      - key: federation-transaction-binding
+        revision: 1
+        title: Federation Transaction Binding
+        status: draft
+
+        description: >
+          Association of federation interactions,
+          identity responses, participants,
+          and applicable completion operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported federation
+            transaction binding capabilities.
+
+          quality: >
+            Evaluate transaction association,
+            participant binding, response integrity,
+            and resistance to federation transaction confusion.
+
+          experience: >
+            Evaluate the usability of integrating
+            and verifying federation transaction protections.
+
+        limitations:
+          - Does not prescribe state or nonce parameters universally.
+          - Applicable protocol-specific transaction binding requirements remain mandatory.
+
+      - key: assertion-replay-and-injection-protection
+        revision: 1
+        title: Assertion Replay and Injection Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized reuse,
+          substitution, or injection of federated
+          identity information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported assertion replay,
+            substitution, and injection protection capabilities.
+
+          quality: >
+            Evaluate resistance to applicable replay,
+            recipient confusion, transaction substitution,
+            and unauthorized assertion acceptance.
+
+          experience: >
+            Evaluate the usability of configuring
+            and verifying assertion protections.
+
+        limitations:
+          - Does not universally require single-use assertions.
+          - Replay requirements depend on assertion semantics.
+          - Does not prescribe a replay detection storage mechanism.
+
+      - key: federation-privacy-and-selective-disclosure
+        revision: 1
+        title: Federation Privacy and Selective Disclosure
+        status: draft
+
+        description: >
+          Control of identity information
+          disclosure and correlation across
+          federation participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported disclosure restriction,
+            attribute minimization, and privacy-preserving
+            federation capabilities.
+
+          quality: >
+            Evaluate disclosure enforcement,
+            recipient restrictions, applicable correlation
+            protection, and preservation of privacy guarantees.
+
+          experience: >
+            Evaluate the usability of configuring,
+            understanding, and managing federation disclosures.
+
+        limitations:
+          - Does not universally require cryptographic selective disclosure.
+          - Does not prescribe pairwise identifiers.
+          - Privacy capabilities do not independently establish regulatory compliance.
+
+      - key: federated-identity-lifecycle-coordination
+        revision: 1
+        title: Federated Identity Lifecycle Coordination
+        status: draft
+
+        description: >
+          Coordination of applicable identity
+          lifecycle changes across federation participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported federated identity
+            update, restriction, and lifecycle coordination capabilities.
+
+          quality: >
+            Evaluate lifecycle association,
+            change propagation, consistency,
+            and prevention of unauthorized identity persistence.
+
+          experience: >
+            Evaluate the usability of configuring,
+            observing, and managing federated lifecycle changes.
+
+        limitations:
+          - Does not universally require automatic provisioning.
+          - Identity provisioning belongs to Identity.
+          - Access invalidation belongs to Session and Token Management.
+
+      - key: subscriber-controlled-identity-presentation
+        revision: 1
+        title: Subscriber-Controlled Identity Presentation
+        status: draft
+
+        description: >
+          Presentation of identity information
+          or verifiable identity material under
+          applicable subscriber or holder control.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subscriber-controlled
+            identity presentation and verification scenarios.
+
+          quality: >
+            Evaluate presentation authenticity,
+            holder association, issuer trust,
+            applicable disclosure restrictions,
+            and resistance to presentation substitution.
+
+          experience: >
+            Evaluate the usability of presenting,
+            requesting, verifying, and managing identity information.
+
+        limitations:
+          - Does not universally require decentralized identity.
+          - Does not prescribe a digital wallet.
+          - Verifiable presentation does not independently establish identity proofing.
+
+  # ============================================================
+  # PFD.03 - Single Sign-On & Logout
+  # ============================================================
+
+  - id: PFD.03
+    revision: 1
+    title: Single Sign-On & Logout
+    status: draft
+
+    description: >
+      Evaluates coordination of authentication
+      context, sign-on, session association,
+      and logout across participating systems.
+
+    limitations:
+      - Does not universally require single sign-on.
+      - Does not universally require single logout.
+      - Shared credentials do not independently establish single sign-on.
+      - Logout notification does not independently establish access invalidation.
+      - Local session termination belongs to Session and Token Management.
+
+    topics:
+
+      - key: cross-system-single-sign-on
+        revision: 1
+        title: Cross-System Single Sign-On
+        status: draft
+
+        description: >
+          Establishment of access across
+          participating systems through applicable
+          reuse of established authentication context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-system
+            single sign-on scenarios.
+
+          quality: >
+            Evaluate identity association,
+            trust enforcement, context validity,
+            and resistance to unauthorized sign-on.
+
+          experience: >
+            Evaluate the usability of integrating
+            and completing cross-system sign-on.
+
+        limitations:
+          - Does not prescribe a centralized session architecture.
+          - Shared credentials alone do not satisfy single sign-on outcomes.
+
+      - key: authentication-context-reuse
+        revision: 1
+        title: Authentication Context Reuse
+        status: draft
+
+        description: >
+          Reuse of previously established
+          authentication context across
+          applicable system interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            context reuse capabilities.
+
+          quality: >
+            Evaluate context authenticity,
+            applicable validity, assurance preservation,
+            and prevention of unauthorized context reuse.
+
+          experience: >
+            Evaluate the usability of configuring
+            and consuming reusable authentication context.
+
+        limitations:
+          - Does not universally require silent authentication.
+          - Context reuse does not independently establish fresh authentication.
+
+      - key: participant-initiated-sign-on
+        revision: 1
+        title: Participant-Initiated Sign-On
+        status: draft
+
+        description: >
+          Initiation of cross-system sign-on
+          by applicable federation or application participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported participant-initiated
+            sign-on scenarios and interaction paths.
+
+          quality: >
+            Evaluate initiation integrity,
+            participant association, destination restrictions,
+            and resistance to unsolicited response misuse.
+
+          experience: >
+            Evaluate the usability of initiating
+            and integrating supported sign-on paths.
+
+        limitations:
+          - Does not universally require provider-initiated sign-on.
+          - Different initiation models may have different security requirements.
+
+      - key: authentication-freshness-coordination
+        revision: 1
+        title: Authentication Freshness Coordination
+        status: draft
+
+        description: >
+          Communication and enforcement of
+          applicable authentication freshness
+          requirements across sign-on participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported freshness requests,
+            context renewal, and coordination capabilities.
+
+          quality: >
+            Evaluate freshness interpretation,
+            request association, assurance preservation,
+            and prevention of stale authentication acceptance.
+
+          experience: >
+            Evaluate the usability of configuring
+            and requesting appropriate authentication freshness.
+
+        limitations:
+          - Does not prescribe a particular freshness parameter.
+          - Context reuse must not be represented as fresh authentication.
+          - Authentication execution belongs to Authentication.
+
+      - key: cross-system-logout-initiation
+        revision: 1
+        title: Cross-System Logout Initiation
+        status: draft
+
+        description: >
+          Initiation of logout interactions
+          affecting applicable participating systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-system
+            logout initiation scenarios.
+
+          quality: >
+            Evaluate initiation authorization,
+            participant association, scope correctness,
+            and resistance to unauthorized logout initiation.
+
+          experience: >
+            Evaluate the usability of initiating
+            and integrating cross-system logout.
+
+        limitations:
+          - Does not universally require global logout.
+          - Local logout and cross-system logout are distinct outcomes.
+
+      - key: logout-request-authentication
+        revision: 1
+        title: Logout Request Authentication
+        status: draft
+
+        description: >
+          Verification of applicable logout
+          request origin, authority, and integrity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported logout request
+            authentication and verification capabilities.
+
+          quality: >
+            Evaluate request authenticity,
+            participant authority, transaction association,
+            and resistance to forged logout requests.
+
+          experience: >
+            Evaluate the usability of integrating
+            and configuring trusted logout interactions.
+
+        limitations:
+          - Does not prescribe signed logout messages universally.
+          - Verification requirements depend on the applicable logout mechanism.
+
+      - key: logout-scope-and-participant-coordination
+        revision: 1
+        title: Logout Scope and Participant Coordination
+        status: draft
+
+        description: >
+          Identification and coordination
+          of participants and access contexts
+          affected by applicable logout operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported logout scopes
+            and participant coordination capabilities.
+
+          quality: >
+            Evaluate target correctness,
+            scope integrity, session association,
+            and prevention of unintended logout effects.
+
+          experience: >
+            Evaluate the usability of selecting,
+            configuring, and understanding logout scope.
+
+        limitations:
+          - Does not universally require logout from every participant.
+          - Logout scope must reflect actual supported guarantees.
+
+      - key: logout-propagation-and-confirmation
+        revision: 1
+        title: Logout Propagation and Confirmation
+        status: draft
+
+        description: >
+          Communication and applicable confirmation
+          of logout operations across participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported logout propagation
+            and confirmation capabilities.
+
+          quality: >
+            Evaluate delivery correctness,
+            participant coverage, confirmation integrity,
+            and applicable propagation guarantees.
+
+          experience: >
+            Evaluate the usability of observing,
+            verifying, and troubleshooting logout propagation.
+
+        limitations:
+          - Does not prescribe front-channel or back-channel logout.
+          - Delivery confirmation does not independently establish session invalidation.
+
+      - key: partial-logout-and-failure-handling
+        revision: 1
+        title: Partial Logout and Failure Handling
+        status: draft
+
+        description: >
+          Handling of incomplete or unsuccessful
+          logout coordination across participating systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported partial logout,
+            failure reporting, and recovery capabilities.
+
+          quality: >
+            Evaluate failure semantics,
+            state consistency, applicable retry safety,
+            and accuracy of reported logout outcomes.
+
+          experience: >
+            Evaluate the usability of identifying
+            and resolving incomplete logout operations.
+
+        limitations:
+          - Does not universally require automatic retry.
+          - Partial logout must not be represented as confirmed complete logout.
+          - Recovery must not restore terminated authority.
+
+      - key: cross-system-session-association
+        revision: 1
+        title: Cross-System Session Association
+        status: draft
+
+        description: >
+          Association of related authentication
+          or access contexts across participating systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-system
+            session association and correlation capabilities.
+
+          quality: >
+            Evaluate association integrity,
+            participant isolation, lifecycle correctness,
+            and resistance to session confusion.
+
+          experience: >
+            Evaluate the usability of integrating,
+            inspecting, and troubleshooting session associations.
+
+        limitations:
+          - Does not universally require persistent session identifiers.
+          - Does not prescribe shared session storage.
+          - Local session management belongs to Session and Token Management.
+
+      - key: sign-on-and-logout-experience
+        revision: 1
+        title: Sign-On and Logout Experience
+        status: draft
+
+        description: >
+          User-facing and integration-facing
+          coordination of cross-system sign-on
+          and logout interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported interaction,
+            navigation, feedback, and completion capabilities.
+
+          quality: >
+            Evaluate interaction correctness,
+            outcome reporting accuracy, applicable
+            navigation security, and context preservation.
+
+          experience: >
+            Evaluate the clarity, predictability,
+            accessibility, and usability of cross-system
+            sign-on and logout workflows.
+
+        limitations:
+          - Does not universally require a graphical interface.
+          - Reduced interaction steps do not independently establish better experience.
+          - General product experience belongs to Product Assessment.
+
+  # ============================================================
+  # PFD.04 - Identity Brokering & Account Linking
+  # ============================================================
+
+  - id: PFD.04
+    revision: 1
+    title: Identity Brokering & Account Linking
+    status: draft
+
+    description: >
+      Evaluates intermediary identity services,
+      external identity resolution, federated
+      account association, and transformation
+      of identity and authentication context.
+
+    limitations:
+      - Does not universally require identity brokering.
+      - Does not universally require multiple identity providers.
+      - Matching identity attributes do not independently establish identity equivalence.
+      - Account linking must preserve applicable identity ownership and trust guarantees.
+      - Local account lifecycle belongs to Identity.
+
+    topics:
+
+      - key: identity-brokering
+        revision: 1
+        title: Identity Brokering
+        status: draft
+
+        description: >
+          Intermediation of identity federation
+          interactions between applicable participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity brokering
+            roles and interaction scenarios.
+
+          quality: >
+            Evaluate intermediary trust enforcement,
+            identity association, transaction integrity,
+            and preservation of applicable security properties.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and operating identity brokers.
+
+        limitations:
+          - Does not prescribe a standalone broker service.
+          - Brokering must not independently increase identity assurance.
+
+      - key: multiple-identity-provider-integration
+        revision: 1
+        title: Multiple Identity Provider Integration
+        status: draft
+
+        description: >
+          Integration of multiple external
+          identity authorities within an applicable
+          federation or brokering environment.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity provider
+            integrations and distinct federation scenarios.
+
+          quality: >
+            Evaluate provider isolation,
+            trust configuration integrity,
+            namespace handling, and resistance to provider confusion.
+
+          experience: >
+            Evaluate the usability of adding,
+            configuring, and maintaining identity provider integrations.
+
+        limitations:
+          - Does not universally require multiple providers.
+          - Provider count alone does not establish broader capability.
+          - Equivalent integrations must not receive duplicate outcome credit.
+
+      - key: identity-provider-selection-and-routing
+        revision: 1
+        title: Identity Provider Selection and Routing
+        status: draft
+
+        description: >
+          Selection of applicable identity
+          authorities and routing of federation interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported provider selection,
+            discovery, and routing capabilities.
+
+          quality: >
+            Evaluate routing correctness,
+            destination integrity, trust boundary enforcement,
+            and resistance to unauthorized provider substitution.
+
+          experience: >
+            Evaluate the usability of selecting,
+            configuring, and troubleshooting provider routing.
+
+        limitations:
+          - Does not universally require automatic provider discovery.
+          - Routing information does not independently establish provider trust.
+
+      - key: external-identity-resolution
+        revision: 1
+        title: External Identity Resolution
+        status: draft
+
+        description: >
+          Resolution of external identity
+          information to applicable local
+          or intermediary identity contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported external identity
+            resolution and association capabilities.
+
+          quality: >
+            Evaluate identifier interpretation,
+            issuer association, namespace integrity,
+            and prevention of incorrect identity resolution.
+
+          experience: >
+            Evaluate the usability of integrating
+            and troubleshooting external identity resolution.
+
+        limitations:
+          - Does not universally require persistent local identities.
+          - Matching identifiers from unrelated authorities do not establish equivalence.
+
+      - key: federated-account-linking
+        revision: 1
+        title: Federated Account Linking
+        status: draft
+
+        description: >
+          Establishment of authorized associations
+          between federated identities and
+          applicable accounts or identity contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported federated account
+            linking scenarios and association capabilities.
+
+          quality: >
+            Evaluate linking authorization,
+            identity ownership verification,
+            association integrity, and resistance to account takeover.
+
+          experience: >
+            Evaluate the usability of establishing,
+            inspecting, and managing federated account links.
+
+        limitations:
+          - Matching email addresses alone do not establish secure account linking.
+          - Does not prescribe a particular linking workflow.
+          - Linking must preserve applicable identity ownership guarantees.
+
+      - key: federated-account-unlinking
+        revision: 1
+        title: Federated Account Unlinking
+        status: draft
+
+        description: >
+          Authorized removal or termination
+          of established federated identity associations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported federated account
+            unlinking and association termination capabilities.
+
+          quality: >
+            Evaluate unlinking authorization,
+            target correctness, lifecycle consistency,
+            and prevention of unauthorized retained associations.
+
+          experience: >
+            Evaluate the usability of inspecting,
+            removing, and managing federated account links.
+
+        limitations:
+          - Does not prescribe physical deletion.
+          - Unlinking does not inherently terminate every active session.
+          - Applicable access termination belongs to Session and Token Management.
+
+      - key: identity-and-attribute-transformation
+        revision: 1
+        title: Identity and Attribute Transformation
+        status: draft
+
+        description: >
+          Transformation of identity representations
+          and attributes between applicable systems.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity mapping,
+            attribute transformation, and representation adaptation.
+
+          quality: >
+            Evaluate transformation correctness,
+            source preservation, semantic integrity,
+            and prevention of unauthorized attribute elevation.
+
+          experience: >
+            Evaluate the usability of defining,
+            testing, and maintaining identity transformations.
+
+        limitations:
+          - Does not prescribe a transformation language.
+          - Transformation must not create unsupported identity verification claims.
+
+      - key: authentication-context-transformation
+        revision: 1
+        title: Authentication Context Transformation
+        status: draft
+
+        description: >
+          Translation of authentication context
+          and assurance information between
+          applicable federation representations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            context and assurance transformation capabilities.
+
+          quality: >
+            Evaluate semantic preservation,
+            assurance mapping correctness,
+            source association, and prevention
+            of unsupported assurance elevation.
+
+          experience: >
+            Evaluate the usability of configuring
+            and verifying authentication context transformations.
+
+        limitations:
+          - Does not prescribe a universal assurance mapping.
+          - Similar assurance labels do not establish equivalence.
+
+      - key: identity-collision-and-conflict-handling
+        revision: 1
+        title: Identity Collision and Conflict Handling
+        status: draft
+
+        description: >
+          Handling of conflicting identifiers,
+          overlapping attributes, or incompatible
+          identity associations across participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity conflict
+            detection and resolution capabilities.
+
+          quality: >
+            Evaluate namespace isolation,
+            conflict handling correctness,
+            association integrity, and prevention of identity substitution.
+
+          experience: >
+            Evaluate the usability of identifying,
+            investigating, and resolving identity conflicts.
+
+        limitations:
+          - Does not universally require automatic conflict resolution.
+          - Attribute similarity does not establish identity equivalence.
+
+      - key: broker-trust-and-authority-preservation
+        revision: 1
+        title: Broker Trust and Authority Preservation
+        status: draft
+
+        description: >
+          Preservation of applicable trust,
+          authority, and security restrictions
+          across identity brokering interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported broker trust
+            management and authority preservation capabilities.
+
+          quality: >
+            Evaluate trust boundary enforcement,
+            restriction preservation, participant association,
+            and resistance to intermediary authority amplification.
+
+          experience: >
+            Evaluate the usability of configuring
+            and verifying broker trust relationships.
+
+        limitations:
+          - Broker participation does not independently establish trust.
+          - Broker transformations must preserve applicable security properties.
+
+      - key: account-linking-recovery-and-management
+        revision: 1
+        title: Account Linking Recovery and Management
+        status: draft
+
+        description: >
+          Inspection, maintenance, and recovery
+          of federated identity associations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported association inspection,
+            management, and recovery capabilities.
+
+          quality: >
+            Evaluate recovery authorization,
+            ownership preservation, association consistency,
+            and prevention of unauthorized relinking.
+
+          experience: >
+            Evaluate the usability of reviewing,
+            repairing, and managing federated account associations.
+
+        limitations:
+          - Does not universally require self-service recovery.
+          - Recovery must not bypass applicable linking security requirements.
+          - General account recovery belongs to Authentication.
+
+  # ============================================================
+  # PFD.05 - Cross-System Trust & Token Exchange
+  # ============================================================
+
+  - id: PFD.05
+    revision: 1
+    title: Cross-System Trust & Token Exchange
+    status: draft
+
+    description: >
+      Evaluates establishment, maintenance,
+      validation, transformation, and termination
+      of trust and security material relationships
+      across participating systems.
+
+    limitations:
+      - Does not prescribe a particular trust architecture.
+      - Discovery does not independently establish trust.
+      - Does not universally require token exchange.
+      - Does not universally require asymmetric cryptography.
+      - Cryptographic key infrastructure belongs to Infrastructure.
+      - Effective delegated authority belongs to Authorization.
+
+    topics:
+
+      - key: trust-relationship-establishment
+        revision: 1
+        title: Trust Relationship Establishment
+        status: draft
+
+        description: >
+          Establishment of applicable trust
+          relationships between system participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trust establishment
+            models and participant relationships.
+
+          quality: >
+            Evaluate trust authorization,
+            participant authenticity, boundary correctness,
+            and prevention of unauthorized trust establishment.
+
+          experience: >
+            Evaluate the usability of configuring,
+            inspecting, and establishing trust relationships.
+
+        limitations:
+          - Does not prescribe bilateral or hierarchical trust.
+          - Trust must not be inferred solely from network connectivity.
+
+      - key: participant-registration-and-onboarding
+        revision: 1
+        title: Participant Registration and Onboarding
+        status: draft
+
+        description: >
+          Registration and onboarding of
+          participants into applicable
+          cross-system trust relationships.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported participant registration,
+            onboarding, and configuration capabilities.
+
+          quality: >
+            Evaluate registration authorization,
+            participant identity integrity,
+            configuration validation, and prevention
+            of unauthorized participant registration.
+
+          experience: >
+            Evaluate the usability of registering,
+            configuring, and maintaining participants.
+
+        limitations:
+          - Does not universally require dynamic registration.
+          - Registration does not independently establish unrestricted trust.
+
+      - key: participant-discovery-and-metadata
+        revision: 1
+        title: Participant Discovery and Metadata
+        status: draft
+
+        description: >
+          Discovery and interpretation of
+          participant capabilities, endpoints,
+          identifiers, and applicable metadata.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported participant discovery
+            and metadata exchange capabilities.
+
+          quality: >
+            Evaluate metadata authenticity,
+            participant association, validation,
+            applicable freshness, and resistance
+            to metadata substitution.
+
+          experience: >
+            Evaluate the usability of discovering,
+            configuring, and troubleshooting participants.
+
+        limitations:
+          - Does not universally require automatic discovery.
+          - Metadata availability does not establish participant trust.
+
+      - key: trust-anchor-and-verification-material-exchange
+        revision: 1
+        title: Trust Anchor and Verification Material Exchange
+        status: draft
+
+        description: >
+          Distribution and consumption of
+          applicable trust anchors, verification
+          material, and associated trust information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trust anchor
+            and verification material exchange capabilities.
+
+          quality: >
+            Evaluate material authenticity,
+            participant association, integrity,
+            applicable update handling, and resistance
+            to unauthorized material substitution.
+
+          experience: >
+            Evaluate the usability of distributing,
+            configuring, and updating verification material.
+
+        limitations:
+          - Does not universally require JWKS.
+          - Does not universally require certificate-based trust.
+          - General key storage and lifecycle belong to Infrastructure.
+
+      - key: trust-relationship-lifecycle
+        revision: 1
+        title: Trust Relationship Lifecycle
+        status: draft
+
+        description: >
+          Management of trust relationship
+          creation, modification, suspension,
+          renewal, and termination.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trust relationship
+            lifecycle operations.
+
+          quality: >
+            Evaluate lifecycle authorization,
+            state transition correctness,
+            consistency, and prevention of unauthorized retained trust.
+
+          experience: >
+            Evaluate the usability of inspecting,
+            modifying, and terminating trust relationships.
+
+        limitations:
+          - Does not prescribe a particular trust state machine.
+          - Trust relationship termination and material invalidation are distinct operations.
+
+      - key: dynamic-and-federated-trust
+        revision: 1
+        title: Dynamic and Federated Trust
+        status: draft
+
+        description: >
+          Establishment and evaluation of
+          trust relationships through applicable
+          dynamic or federated trust mechanisms.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported dynamic trust,
+            trust federation, and indirect trust capabilities.
+
+          quality: >
+            Evaluate trust derivation correctness,
+            applicable policy restrictions,
+            authority preservation, and resistance
+            to unauthorized trust expansion.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and troubleshooting dynamic trust.
+
+        limitations:
+          - Does not universally require dynamic trust.
+          - Does not prescribe OpenID Federation.
+          - Transitive trust must follow explicitly defined restrictions.
+
+      - key: security-material-exchange
+        revision: 1
+        title: Security Material Exchange
+        status: draft
+
+        description: >
+          Exchange or replacement of security
+          material across applicable participants
+          and security contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security material
+            exchange and transformation scenarios.
+
+          quality: >
+            Evaluate exchange authorization,
+            material validation, recipient association,
+            restriction preservation, and resistance
+            to unauthorized material issuance.
+
+          experience: >
+            Evaluate the usability of integrating,
+            requesting, and consuming exchanged security material.
+
+        limitations:
+          - Does not universally require OAuth token exchange.
+          - Does not prescribe a particular security material format.
+          - General material issuance belongs to Session and Token Management.
+
+      - key: security-context-transformation
+        revision: 1
+        title: Security Context Transformation
+        status: draft
+
+        description: >
+          Transformation of security context
+          between applicable system participants,
+          trust domains, or representations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security context
+            transformation and adaptation capabilities.
+
+          quality: >
+            Evaluate semantic correctness,
+            trust association, restriction preservation,
+            and prevention of unauthorized context elevation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and verifying context transformations.
+
+        limitations:
+          - Does not prescribe a particular transformation mechanism.
+          - Transformation must not imply unsupported trust or assurance.
+
+      - key: cross-system-delegation-and-actor-context
+        revision: 1
+        title: Cross-System Delegation and Actor Context
+        status: draft
+
+        description: >
+          Communication and preservation of
+          delegated authority and actor context
+          across system boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-system delegation,
+            actor representation, and authority communication.
+
+          quality: >
+            Evaluate actor association,
+            delegation integrity, restriction preservation,
+            and resistance to unauthorized authority substitution.
+
+          experience: >
+            Evaluate the usability of integrating
+            and interpreting cross-system actor context.
+
+        limitations:
+          - Does not prescribe actor claims.
+          - Does not universally require delegation chains.
+          - Effective delegation enforcement belongs to Authorization.
+
+      - key: authority-and-assurance-preservation
+        revision: 1
+        title: Authority and Assurance Preservation
+        status: draft
+
+        description: >
+          Preservation of applicable authority,
+          restrictions, and assurance properties
+          during cross-system trust interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authority and
+            assurance preservation capabilities.
+
+          quality: >
+            Evaluate restriction continuity,
+            assurance interpretation,
+            authority boundaries, and prevention
+            of unauthorized privilege or assurance amplification.
+
+          experience: >
+            Evaluate the usability of defining,
+            inspecting, and verifying preservation requirements.
+
+        limitations:
+          - Does not prescribe identical representations across systems.
+          - Transformation must not silently increase effective authority.
+          - Assurance equivalence requires demonstrated properties.
+
+      - key: trust-chain-validation
+        revision: 1
+        title: Trust Chain Validation
+        status: draft
+
+        description: >
+          Validation of applicable trust
+          relationships involving multiple
+          authorities or intermediary participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trust chain
+            validation and trust path evaluation capabilities.
+
+          quality: >
+            Evaluate trust path correctness,
+            anchor validation, applicable restrictions,
+            chain integrity, and resistance to unauthorized trust derivation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            inspecting, and diagnosing trust paths.
+
+        limitations:
+          - Does not universally require hierarchical trust.
+          - Does not prescribe certificate chains.
+          - Cryptographic validity alone does not establish authorized trust.
+
+      - key: trust-revocation-and-compromise-handling
+        revision: 1
+        title: Trust Revocation and Compromise Handling
+        status: draft
+
+        description: >
+          Restriction or termination of trust
+          following applicable revocation,
+          compromise, or security events.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trust revocation,
+            compromise response, and recovery capabilities.
+
+          quality: >
+            Evaluate revocation correctness,
+            applicable propagation guarantees,
+            compromised participant isolation,
+            and prevention of unauthorized trust restoration.
+
+          experience: >
+            Evaluate the usability of identifying,
+            restricting, and recovering compromised trust relationships.
+
+        limitations:
+          - Does not prescribe a revocation distribution mechanism.
+          - Routine trust updates and compromise response are distinct operations.
+          - General cryptographic compromise recovery belongs to Infrastructure.
+
+      - key: cross-system-trust-isolation
+        revision: 1
+        title: Cross-System Trust Isolation
+        status: draft
+
+        description: >
+          Separation of applicable trust
+          relationships, participants, security
+          contexts, and authority boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trust domain
+            separation and participant isolation capabilities.
+
+          quality: >
+            Evaluate trust boundary enforcement,
+            participant association, namespace isolation,
+            and prevention of unauthorized cross-context trust.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and verifying trust isolation.
+
+        limitations:
+          - Does not prescribe separate infrastructure for each participant.
+          - Trust in one context does not inherently establish trust in another.
+          - General infrastructure isolation belongs to Infrastructure.
+
+  # ============================================================
+  # PFD.06 - Security Signal Exchange
+  # ============================================================
+
+  - id: PFD.06
+    revision: 1
+    title: Security Signal Exchange
+    status: draft
+
+    description: >
+      Evaluates communication, validation,
+      distribution, and operational management
+      of security events and signals
+      across applicable system participants.
+
+    limitations:
+      - Does not universally require security signal exchange.
+      - Does not universally require SSF, CAEP, or RISC.
+      - Does not prescribe push-based or pull-based delivery.
+      - Signal receipt does not independently establish effective security response.
+      - Authorization reevaluation belongs to Authorization.
+      - Access invalidation belongs to Session and Token Management.
+
+    topics:
+
+      - key: security-event-representation
+        revision: 1
+        title: Security Event Representation
+        status: draft
+
+        description: >
+          Representation of security events,
+          affected entities, event context,
+          and applicable security information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security event
+            types and representation capabilities.
+
+          quality: >
+            Evaluate event semantics,
+            entity association, representation integrity,
+            and prevention of ambiguous event interpretation.
+
+          experience: >
+            Evaluate the usability of constructing,
+            consuming, and interpreting security events.
+
+        limitations:
+          - Does not prescribe Security Event Tokens.
+          - Event type count alone does not establish broader capability.
+
+      - key: security-signal-publication
+        revision: 1
+        title: Security Signal Publication
+        status: draft
+
+        description: >
+          Generation and publication of
+          applicable security signals to
+          authorized receiving participants.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security signal
+            generation and publication capabilities.
+
+          quality: >
+            Evaluate publication authorization,
+            event accuracy, recipient restrictions,
+            and preservation of applicable security information.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and operating signal publication.
+
+        limitations:
+          - Does not prescribe a publication transport.
+          - Signal publication does not independently establish delivery.
+
+      - key: security-signal-reception
+        revision: 1
+        title: Security Signal Reception
+        status: draft
+
+        description: >
+          Reception, validation, and interpretation
+          of applicable security signals.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security signal
+            reception and processing capabilities.
+
+          quality: >
+            Evaluate signal validation,
+            recipient association, semantic correctness,
+            and resistance to unauthorized signal acceptance.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and troubleshooting signal reception.
+
+        limitations:
+          - Does not prescribe a reception transport.
+          - Signal acceptance does not independently establish security response.
+
+      - key: signal-source-authentication
+        revision: 1
+        title: Signal Source Authentication
+        status: draft
+
+        description: >
+          Verification of applicable security
+          signal origin and publishing authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal source
+            authentication and trust verification capabilities.
+
+          quality: >
+            Evaluate source authenticity,
+            publisher authorization, trust association,
+            and resistance to signal source impersonation.
+
+          experience: >
+            Evaluate the usability of configuring
+            and verifying trusted signal sources.
+
+        limitations:
+          - Does not universally require digitally signed signals.
+          - Source identification alone does not establish authenticity.
+
+      - key: signal-integrity-and-confidentiality
+        revision: 1
+        title: Signal Integrity and Confidentiality
+        status: draft
+
+        description: >
+          Protection of security signals
+          against unauthorized modification
+          and applicable unauthorized disclosure.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal integrity
+            and confidentiality protection capabilities.
+
+          quality: >
+            Evaluate modification resistance,
+            disclosure protection, recipient association,
+            and preservation of applicable protection guarantees.
+
+          experience: >
+            Evaluate the usability of configuring
+            and verifying signal protection mechanisms.
+
+        limitations:
+          - Does not prescribe message-level encryption universally.
+          - Transport and message-level protections must be evaluated against applicable threats.
+
+      - key: subject-and-resource-correlation
+        revision: 1
+        title: Subject and Resource Correlation
+        status: draft
+
+        description: >
+          Association of security signals
+          with their intended subjects,
+          resources, or security contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal correlation
+            and entity association capabilities.
+
+          quality: >
+            Evaluate correlation correctness,
+            namespace integrity, context association,
+            and resistance to unintended cross-subject effects.
+
+          experience: >
+            Evaluate the usability of configuring
+            and troubleshooting signal correlation.
+
+        limitations:
+          - Does not prescribe globally unique subject identifiers.
+          - Identifier similarity does not establish correct correlation.
+
+      - key: signal-subscription-and-distribution
+        revision: 1
+        title: Signal Subscription and Distribution
+        status: draft
+
+        description: >
+          Configuration and management of
+          applicable security signal subscriptions,
+          recipients, and distribution restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal subscription,
+            filtering, and distribution capabilities.
+
+          quality: >
+            Evaluate subscription authorization,
+            recipient isolation, filtering correctness,
+            and prevention of unauthorized signal distribution.
+
+          experience: >
+            Evaluate the usability of configuring,
+            inspecting, and managing signal distribution.
+
+        limitations:
+          - Does not universally require dynamic subscriptions.
+          - Does not prescribe a message broker.
+          - Distribution must preserve applicable disclosure restrictions.
+
+      - key: delivery-reliability-and-retry-handling
+        revision: 1
+        title: Delivery Reliability and Retry Handling
+        status: draft
+
+        description: >
+          Reliability of security signal delivery
+          and handling of applicable delivery failures.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported delivery confirmation,
+            retry, and reliability capabilities.
+
+          quality: >
+            Evaluate actual delivery guarantees,
+            applicable retry safety, failure handling,
+            and prevention of unintended signal loss or effects.
+
+          experience: >
+            Evaluate the usability of configuring,
+            observing, and troubleshooting signal delivery.
+
+        limitations:
+          - Does not universally require guaranteed delivery.
+          - Does not prescribe exactly-once delivery.
+          - Claimed delivery guarantees must be demonstrated.
+
+      - key: signal-ordering-and-duplicate-handling
+        revision: 1
+        title: Signal Ordering and Duplicate Handling
+        status: draft
+
+        description: >
+          Processing of applicable reordered,
+          repeated, or concurrently delivered
+          security signals.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported ordering,
+            duplicate handling, and processing coordination.
+
+          quality: >
+            Evaluate applicable ordering semantics,
+            duplicate processing safety,
+            state consistency, and prevention
+            of unintended security state changes.
+
+          experience: >
+            Evaluate the usability of integrating
+            and diagnosing repeated or reordered signals.
+
+        limitations:
+          - Does not universally require globally ordered delivery.
+          - Does not prescribe deduplication storage.
+          - Applicable security outcomes must remain correct under supported delivery semantics.
+
+      - key: signal-freshness-and-replay-protection
+        revision: 1
+        title: Signal Freshness and Replay Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized
+          reuse or acceptance of security
+          signals outside applicable validity conditions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal freshness
+            and replay protection capabilities.
+
+          quality: >
+            Evaluate temporal validity,
+            replay resistance, event association,
+            and prevention of unauthorized stale signal effects.
+
+          experience: >
+            Evaluate the usability of configuring
+            and verifying signal freshness protections.
+
+        limitations:
+          - Does not prescribe a particular timestamp format.
+          - Legitimate delivery retries are not inherently malicious replay.
+          - Replay requirements depend on applicable signal semantics.
+
+      - key: signal-privacy-and-disclosure-control
+        revision: 1
+        title: Signal Privacy and Disclosure Control
+        status: draft
+
+        description: >
+          Restriction of sensitive information
+          disclosed through security signal exchange.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal minimization,
+            disclosure restriction, and privacy capabilities.
+
+          quality: >
+            Evaluate disclosure correctness,
+            recipient restrictions, information protection,
+            and prevention of unauthorized subject correlation.
+
+          experience: >
+            Evaluate the usability of configuring
+            and reviewing security signal disclosure policies.
+
+        limitations:
+          - Does not universally require anonymous signals.
+          - Privacy requirements depend on applicable security and disclosure contexts.
+          - Signal privacy does not independently establish regulatory compliance.
+
+      - key: signal-exchange-monitoring-and-recovery
+        revision: 1
+        title: Signal Exchange Monitoring and Recovery
+        status: draft
+
+        description: >
+          Observation, diagnosis, and recovery
+          of applicable security signal exchange operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported signal exchange
+            monitoring, diagnostics, and recovery capabilities.
+
+          quality: >
+            Evaluate monitoring accuracy,
+            failure visibility, recovery correctness,
+            and preservation of applicable security guarantees.
+
+          experience: >
+            Evaluate the usability of observing,
+            diagnosing, and recovering signal exchange.
+
+        limitations:
+          - Does not prescribe a monitoring platform.
+          - Does not universally require automatic recovery.
+          - General operational monitoring belongs to Infrastructure.
+
+  # ============================================================
+  # PFD.07 - Protocol Interoperability & Conformance
+  # ============================================================
+
+  - id: PFD.07
+    revision: 1
+    title: Protocol Interoperability & Conformance
+    status: draft
+
+    description: >
+      Evaluates protocol specification availability,
+      independently implementable interfaces,
+      compatibility, interoperability, conformance,
+      adaptation, and protocol evolution.
+
+    limitations:
+      - Does not universally require standardized protocols.
+      - Does not universally require formal certification.
+      - Functional equivalence does not establish interoperability.
+      - Security equivalence does not establish standards conformance.
+      - Protocol documentation does not independently establish interoperability.
+      - Compatibility with a product-specific SDK does not independently establish independent interoperability.
+      - Applicable normative requirements must be satisfied where conformance is evaluated.
+      - Conformance claims must identify their applicable specification, version, role, and profile.
+      - Independent protocol analysis does not replace implementation verification.
+
+    topics:
+
+      - key: protocol-specification-availability
+        revision: 1
+        title: Protocol Specification Availability
+        status: draft
+
+        description: >
+          Availability and accessibility of
+          information defining protocol behavior,
+          interfaces, and applicable security semantics.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access to protocol
+            specifications and implementation contracts.
+
+          quality: >
+            Evaluate specification accuracy,
+            completeness, semantic consistency,
+            and correspondence with implemented behavior.
+
+          experience: >
+            Evaluate the usability of discovering,
+            understanding, and implementing protocol contracts.
+
+        limitations:
+          - Does not universally require a publicly standardized protocol.
+          - Specification availability does not independently establish protocol security.
+          - Restricted specification access may limit verification coverage.
+
+      - key: protocol-role-and-profile-support
+        revision: 1
+        title: Protocol Role and Profile Support
+        status: draft
+
+        description: >
+          Support for defined protocol participant
+          roles, operational profiles, and
+          applicable interaction responsibilities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol roles,
+            profiles, and distinct interaction scenarios.
+
+          quality: >
+            Evaluate role-specific behavior,
+            responsibility fulfillment, profile restrictions,
+            and correctness of supported role interactions.
+
+          experience: >
+            Evaluate the usability of selecting,
+            configuring, and integrating supported roles and profiles.
+
+        limitations:
+          - Does not universally require every protocol role.
+          - Unsupported optional profiles do not independently reduce unrelated quality.
+          - Role support must reflect implemented behavior.
+
+      - key: standardized-protocol-interoperability
+        revision: 1
+        title: Standardized Protocol Interoperability
+        status: draft
+
+        description: >
+          Ability to interact with independent
+          implementations through applicable
+          standardized protocol contracts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported standardized
+            interoperability scenarios and participant roles.
+
+          quality: >
+            Evaluate actual cross-implementation
+            compatibility, semantic correctness,
+            and preservation of applicable security guarantees.
+
+          experience: >
+            Evaluate the usability of integrating
+            and troubleshooting independent standardized implementations.
+
+        limitations:
+          - Does not universally require standardized protocols.
+          - Claimed protocol support does not establish interoperability.
+          - Security equivalence alone does not satisfy a named interoperability requirement.
+
+      - key: independently-implementable-interfaces
+        revision: 1
+        title: Independently Implementable Interfaces
+        status: draft
+
+        description: >
+          Availability of protocol interfaces
+          that can be implemented independently
+          of product-specific implementation components.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported independently
+            implementable protocol interfaces.
+
+          quality: >
+            Evaluate contract completeness,
+            behavioral consistency, implementation independence,
+            and preservation of applicable security properties.
+
+          experience: >
+            Evaluate the usability of implementing
+            independent participants and verifying compatibility.
+
+        limitations:
+          - Does not universally require public source code.
+          - Does not universally require a recognized industry standard.
+          - A product-specific SDK does not independently establish independent implementability.
+
+      - key: message-and-data-format-compatibility
+        revision: 1
+        title: Message and Data Format Compatibility
+        status: draft
+
+        description: >
+          Compatibility of protocol messages,
+          representations, encodings, and
+          applicable data exchange semantics.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported message formats,
+            representations, and compatibility scenarios.
+
+          quality: >
+            Evaluate encoding correctness,
+            semantic compatibility, validation behavior,
+            and resistance to ambiguous message interpretation.
+
+          experience: >
+            Evaluate the usability of constructing,
+            consuming, and troubleshooting compatible messages.
+
+        limitations:
+          - Does not prescribe JSON, XML, or binary encoding.
+          - Shared serialization formats do not independently establish protocol interoperability.
+
+      - key: protocol-discovery-and-negotiation
+        revision: 1
+        title: Protocol Discovery and Negotiation
+        status: draft
+
+        description: >
+          Discovery and selection of applicable
+          protocol capabilities, versions,
+          profiles, or interaction parameters.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol discovery
+            and negotiation capabilities.
+
+          quality: >
+            Evaluate negotiation integrity,
+            capability interpretation, selection correctness,
+            and resistance to unauthorized downgrade.
+
+          experience: >
+            Evaluate the usability of discovering,
+            configuring, and diagnosing negotiated capabilities.
+
+        limitations:
+          - Does not universally require dynamic negotiation.
+          - Discovery does not independently establish trust.
+          - Negotiation must preserve applicable security requirements.
+
+      - key: protocol-version-compatibility
+        revision: 1
+        title: Protocol Version Compatibility
+        status: draft
+
+        description: >
+          Compatibility and controlled interaction
+          between applicable protocol versions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol versions
+            and version compatibility scenarios.
+
+          quality: >
+            Evaluate version interpretation,
+            compatibility correctness,
+            applicable downgrade resistance,
+            and preservation of security guarantees.
+
+          experience: >
+            Evaluate the usability of configuring,
+            identifying, and troubleshooting protocol versions.
+
+        limitations:
+          - Does not universally require backward compatibility.
+          - Supporting insecure legacy versions does not independently establish quality.
+          - Version compatibility and security equivalence are distinct properties.
+
+      - key: protocol-extension-compatibility
+        revision: 1
+        title: Protocol Extension Compatibility
+        status: draft
+
+        description: >
+          Support and processing of applicable
+          protocol extensions and additional
+          interaction capabilities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol extensions
+            and extension integration capabilities.
+
+          quality: >
+            Evaluate extension semantics,
+            compatibility behavior, restriction preservation,
+            and handling of unsupported or conflicting extensions.
+
+          experience: >
+            Evaluate the usability of discovering,
+            implementing, and configuring protocol extensions.
+
+        limitations:
+          - Does not universally require extensible protocols.
+          - Extension count alone does not establish broader capability.
+          - Extensions must not silently weaken applicable security requirements.
+
+      - key: specification-requirement-conformance
+        revision: 1
+        title: Specification Requirement Conformance
+        status: draft
+
+        description: >
+          Satisfaction of applicable normative
+          requirements defined by an identified
+          protocol specification, version, role, or profile.
+
+        dimension_guidance:
+          capability: >
+            Evaluate implemented specification
+            requirements and supported conformance scopes.
+
+          quality: >
+            Evaluate actual satisfaction of
+            applicable normative requirements,
+            semantic correctness, and identified deviations.
+
+          experience: >
+            Evaluate the usability of identifying,
+            configuring, and verifying conformant behavior.
+
+        limitations:
+          - Does not universally require conformance to a named specification.
+          - Functional similarity does not establish conformance.
+          - Alternative mechanisms cannot satisfy mandatory named requirements unless permitted by the specification.
+          - Conformance must be evaluated against an identified specification version and scope.
+
+      - key: security-profile-conformance
+        revision: 1
+        title: Security Profile Conformance
+        status: draft
+
+        description: >
+          Satisfaction of applicable security
+          requirements defined by identified
+          protocol security profiles or specifications.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol security
+            profiles and associated security capabilities.
+
+          quality: >
+            Evaluate actual satisfaction of
+            applicable security profile requirements,
+            configuration restrictions, and required protections.
+
+          experience: >
+            Evaluate the usability of selecting,
+            configuring, and verifying supported security profiles.
+
+        limitations:
+          - Does not universally require FAPI or another named security profile.
+          - Security profile conformance does not establish complete product security.
+          - Equivalent security outcomes do not independently establish named profile conformance.
+
+      - key: interoperability-and-conformance-testing
+        revision: 1
+        title: Interoperability and Conformance Testing
+        status: draft
+
+        description: >
+          Verification of applicable protocol
+          interoperability and conformance through
+          suitable independent or reproducible methods.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol verification,
+            interoperability testing, and conformance
+            assessment capabilities.
+
+          quality: >
+            Evaluate verification relevance,
+            applicable coverage, correctness,
+            reproducibility, and demonstrated protocol behavior.
+
+          experience: >
+            Evaluate the usability of executing,
+            interpreting, and reproducing protocol verification.
+
+        limitations:
+          - Does not universally require formal certification.
+          - Test existence does not establish successful execution.
+          - Certification evidence applies only to its identified scope.
+          - Repeated evaluation by the same agent does not establish independent verification.
+
+      - key: protocol-adaptation-and-translation
+        revision: 1
+        title: Protocol Adaptation and Translation
+        status: draft
+
+        description: >
+          Adaptation or translation of interactions
+          between differing protocol contracts,
+          representations, or participant environments.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol adaptation
+            and translation scenarios.
+
+          quality: >
+            Evaluate semantic preservation,
+            trust boundary enforcement,
+            restriction preservation, and prevention
+            of unauthorized authority or assurance changes.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and verifying protocol adaptations.
+
+        limitations:
+          - Does not universally require protocol translation.
+          - Translation does not independently establish complete equivalence.
+          - Translation must preserve applicable security properties.
+
+      - key: protocol-evolution-and-migration
+        revision: 1
+        title: Protocol Evolution and Migration
+        status: draft
+
+        description: >
+          Management of applicable protocol
+          changes, version transitions,
+          deprecations, and participant migrations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported protocol migration,
+            compatibility transition, and evolution capabilities.
+
+          quality: >
+            Evaluate transition correctness,
+            applicable compatibility guarantees,
+            security property preservation,
+            and prevention of unsafe fallback behavior.
+
+          experience: >
+            Evaluate the usability of planning,
+            configuring, executing, and verifying protocol migrations.
+
+        limitations:
+          - Does not universally require indefinite legacy support.
+          - Does not universally require automatic migration.
+          - Protocol evolution must not silently weaken security requirements.
+          - Product-wide maintenance belongs to Product Assessment.

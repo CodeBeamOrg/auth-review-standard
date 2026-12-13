@@ -1,0 +1,2279 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-AZN
+
+assessment_type: technical
+domain: AZN
+domain_group: core
+
+title: Authorization
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with determining,
+  managing, enforcing, and continuously evaluating
+  access rights.
+
+status: draft
+
+scope_boundaries:
+  - Access control models and expressiveness.
+  - Policy and entitlement management.
+  - Authorization decision evaluation.
+  - Authorization enforcement.
+  - Delegation and privileged access.
+  - Contextual authorization.
+  - Continuous access evaluation.
+
+limitations:
+  - Does not prescribe a particular access control model.
+  - Does not prescribe a particular policy language.
+  - Does not prescribe a centralized or decentralized architecture.
+  - Does not require separate decision and enforcement components.
+  - Does not universally require persistent roles or permissions.
+  - Does not universally require contextual or continuous authorization.
+  - Authentication does not independently establish authorization.
+  - Access control expressiveness and enforcement effectiveness are distinct properties.
+  - Multiple access control models do not independently establish broader capability.
+  - Decision capabilities do not independently establish enforcement capabilities.
+  - Equivalent access control outcomes must be demonstrated through evidence.
+  - Architectural neutrality does not exempt applicable security requirements.
+  - Applicability is established independently through atomic criteria.
+
+subdomains:
+
+  # ============================================================
+  # AZN.01 - Access Control Models
+  # ============================================================
+
+  - id: AZN.01
+    revision: 1
+    title: Access Control Models
+    status: draft
+
+    description: >
+      Evaluates the ability to represent access
+      requirements and express relationships between
+      subjects, resources, actions, and applicable
+      conditions.
+
+    limitations:
+      - Does not prefer RBAC, ABAC, ReBAC, DAC, MAC, or other access control models.
+      - Access control capabilities are evaluated according to expressible requirements.
+      - Multiple mechanisms satisfying the same outcome do not independently establish additional capability.
+      - Identity organization belongs to Identity.
+
+    topics:
+
+      - key: subject-and-principal-representation
+        revision: 1
+        title: Subject and Principal Representation
+        status: draft
+
+        description: >
+          Representation of subjects and principals
+          participating in authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subject types,
+            principal representations, and
+            authorization subject associations.
+
+          quality: >
+            Evaluate representation correctness,
+            identity association, semantic clarity,
+            and resistance to subject substitution.
+
+          experience: >
+            Evaluate the usability of representing,
+            resolving, and consuming authorization subjects.
+
+        limitations:
+          - Does not prescribe a particular principal model.
+          - Does not universally require authenticated subjects.
+          - Identity representation belongs to Identity.
+
+      - key: resource-and-action-representation
+        revision: 1
+        title: Resource and Action Representation
+        status: draft
+
+        description: >
+          Representation of protected resources
+          and operations subject to authorization.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported resource types,
+            action representations, and access scopes.
+
+          quality: >
+            Evaluate resource and action identification,
+            semantic consistency, boundary correctness,
+            and resistance to ambiguous interpretation.
+
+          experience: >
+            Evaluate the usability of defining
+            and consuming resources and actions.
+
+        limitations:
+          - Does not prescribe a resource naming convention.
+          - Does not universally require persistent resource records.
+
+      - key: permission-and-entitlement-representation
+        revision: 1
+        title: Permission and Entitlement Representation
+        status: draft
+
+        description: >
+          Representation of access rights,
+          permissions, and effective entitlements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported permission and
+            entitlement representation capabilities.
+
+          quality: >
+            Evaluate semantic correctness,
+            scope integrity, consistency,
+            and prevention of unintended authority.
+
+          experience: >
+            Evaluate the usability of defining,
+            interpreting, and maintaining entitlements.
+
+        limitations:
+          - Does not prescribe permission strings or stored permission entities.
+          - Entitlement representation does not independently establish enforcement.
+
+      - key: reusable-permission-grouping
+        revision: 1
+        title: Reusable Permission Grouping
+        status: draft
+
+        description: >
+          Grouping and reuse of related access
+          rights across applicable subjects
+          and authorization contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported reusable permission
+            grouping and assignment capabilities.
+
+          quality: >
+            Evaluate grouping semantics,
+            effective permission correctness,
+            isolation, and prevention of unintended
+            privilege expansion.
+
+          experience: >
+            Evaluate the usability of defining,
+            assigning, and understanding permission groups.
+
+        limitations:
+          - Does not universally require RBAC.
+          - Does not prescribe roles as persistent entities.
+          - Identity group membership belongs to Identity.
+
+      - key: attribute-based-access-requirements
+        revision: 1
+        title: Attribute-Based Access Requirements
+        status: draft
+
+        description: >
+          Expression of access requirements
+          based on applicable subject, resource,
+          action, or environmental attributes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported attribute-dependent
+            access requirements and combinations.
+
+          quality: >
+            Evaluate attribute interpretation,
+            rule semantics, missing attribute handling,
+            and resistance to unintended access expansion.
+
+          experience: >
+            Evaluate the usability of expressing
+            and maintaining attribute-dependent rules.
+
+        limitations:
+          - Does not require a mechanism explicitly named ABAC.
+          - Does not prescribe an attribute storage model.
+          - Runtime context integrity is evaluated within AZN.05.
+
+      - key: relationship-based-access-requirements
+        revision: 1
+        title: Relationship-Based Access Requirements
+        status: draft
+
+        description: >
+          Expression of access requirements
+          based on relationships between subjects,
+          resources, and other applicable entities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported relationship-dependent
+            access requirements and relationship scopes.
+
+          quality: >
+            Evaluate relationship interpretation,
+            applicable traversal semantics,
+            boundary correctness, and prevention
+            of unintended inherited authority.
+
+          experience: >
+            Evaluate the usability of expressing,
+            inspecting, and maintaining relationship rules.
+
+        limitations:
+          - Does not require a mechanism explicitly named ReBAC.
+          - Does not prescribe a graph database.
+          - Does not universally require transitive relationships.
+
+      - key: ownership-and-discretionary-access
+        revision: 1
+        title: Ownership and Discretionary Access
+        status: draft
+
+        description: >
+          Expression of access requirements
+          based on resource ownership or permitted
+          discretionary control.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported ownership-based
+            and discretionary access capabilities.
+
+          quality: >
+            Evaluate ownership semantics,
+            authority boundaries, transfer correctness,
+            and prevention of unauthorized access grants.
+
+          experience: >
+            Evaluate the usability of defining,
+            assigning, and managing ownership-based access.
+
+        limitations:
+          - Does not universally require resource ownership.
+          - Does not require a mechanism explicitly named DAC.
+          - Ownership does not inherently grant unrestricted authority.
+
+      - key: classification-and-mandatory-access
+        revision: 1
+        title: Classification and Mandatory Access
+        status: draft
+
+        description: >
+          Expression of access restrictions
+          based on mandatory policies,
+          classifications, or security labels.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported classification-based
+            and mandatory access requirements.
+
+          quality: >
+            Evaluate classification semantics,
+            restriction precedence, label integrity,
+            and prevention of unauthorized overrides.
+
+          experience: >
+            Evaluate the usability of defining,
+            applying, and interpreting mandatory restrictions.
+
+        limitations:
+          - Does not universally require security classifications.
+          - Does not require a mechanism explicitly named MAC.
+          - Mandatory restrictions must preserve their defined authority boundaries.
+
+      - key: hierarchical-and-inherited-access
+        revision: 1
+        title: Hierarchical and Inherited Access
+        status: draft
+
+        description: >
+          Representation of access rights
+          inherited through applicable hierarchical
+          or compositional relationships.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported hierarchical
+            and inherited access requirements.
+
+          quality: >
+            Evaluate inheritance correctness,
+            restriction preservation, applicable
+            cycle handling, and prevention of
+            unintended privilege propagation.
+
+          experience: >
+            Evaluate the usability of defining,
+            inspecting, and troubleshooting inherited access.
+
+        limitations:
+          - Does not universally require hierarchical authorization.
+          - Does not prescribe role inheritance.
+          - Inheritance must follow explicitly defined semantics.
+
+      - key: resource-and-operation-granularity
+        revision: 1
+        title: Resource and Operation Granularity
+        status: draft
+
+        description: >
+          Granularity at which access requirements
+          can distinguish resources, operations,
+          and applicable resource components.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported levels of
+            resource and operation granularity.
+
+          quality: >
+            Evaluate scope precision,
+            boundary semantics, and prevention
+            of unintended authority expansion.
+
+          experience: >
+            Evaluate the usability of expressing
+            access requirements at supported levels.
+
+        limitations:
+          - Does not universally require field-level authorization.
+          - Granularity must correspond to applicable resource types.
+          - Expressible granularity does not independently establish enforcement coverage.
+
+      - key: access-rule-composition
+        revision: 1
+        title: Access Rule Composition
+        status: draft
+
+        description: >
+          Expression of combined access requirements
+          through applicable rule composition semantics.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported rule combinations,
+            conditional expressions, and restrictions.
+
+          quality: >
+            Evaluate composition semantics,
+            logical consistency, restriction preservation,
+            and prevention of ambiguous access outcomes.
+
+          experience: >
+            Evaluate the usability of composing,
+            interpreting, and maintaining access rules.
+
+        limitations:
+          - Does not prescribe a particular policy language.
+          - Does not universally require arbitrary Boolean expressions.
+          - Runtime decision correctness is evaluated within AZN.03.
+
+      - key: access-model-extensibility
+        revision: 1
+        title: Access Model Extensibility
+        status: draft
+
+        description: >
+          Supported extension or customization
+          of access control representations
+          and applicable authorization semantics.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access model
+            extension and customization capabilities.
+
+          quality: >
+            Evaluate extension contract integrity,
+            semantic consistency, boundary preservation,
+            and handling of invalid extensions.
+
+          experience: >
+            Evaluate the usability of implementing,
+            integrating, and maintaining access model extensions.
+
+        limitations:
+          - Does not prescribe a plugin architecture.
+          - Arbitrary application code does not independently establish product capability.
+          - Extension readiness does not establish every possible extended outcome.
+
+  # ============================================================
+  # AZN.02 - Policy & Entitlement Management
+  # ============================================================
+
+  - id: AZN.02
+    revision: 1
+    title: Policy & Entitlement Management
+    status: draft
+
+    description: >
+      Evaluates the creation, modification,
+      assignment, removal, governance, and
+      maintenance of access rules and entitlements.
+
+    limitations:
+      - Does not prescribe a particular policy representation.
+      - Does not universally require persistent policy records.
+      - Does not universally require a graphical administration interface.
+      - Policy definition does not independently establish decision or enforcement correctness.
+
+    topics:
+
+      - key: policy-definition-and-management
+        revision: 1
+        title: Policy Definition and Management
+        status: draft
+
+        description: >
+          Definition and lifecycle management
+          of applicable authorization policies.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported policy definition,
+            modification, and management operations.
+
+          quality: >
+            Evaluate policy integrity,
+            administrative authorization,
+            lifecycle correctness, and prevention
+            of unauthorized policy changes.
+
+          experience: >
+            Evaluate the usability of creating,
+            inspecting, and maintaining policies.
+
+        limitations:
+          - Does not prescribe code-based or declarative policies.
+          - Does not universally require runtime policy modification.
+
+      - key: permission-and-entitlement-assignment
+        revision: 1
+        title: Permission and Entitlement Assignment
+        status: draft
+
+        description: >
+          Assignment of access rights to
+          applicable subjects or authorization contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported permission and
+            entitlement assignment capabilities.
+
+          quality: >
+            Evaluate assignment authorization,
+            target correctness, scope enforcement,
+            and prevention of unauthorized privilege grants.
+
+          experience: >
+            Evaluate the usability of granting,
+            inspecting, and managing assigned rights.
+
+        limitations:
+          - Does not prescribe direct or indirect assignment.
+          - Assignment does not independently establish effective access.
+
+      - key: permission-and-entitlement-removal
+        revision: 1
+        title: Permission and Entitlement Removal
+        status: draft
+
+        description: >
+          Removal or withdrawal of previously
+          assigned access rights.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported entitlement
+            removal and withdrawal operations.
+
+          quality: >
+            Evaluate removal authorization,
+            target correctness, lifecycle integrity,
+            and consistency of resulting entitlement state.
+
+          experience: >
+            Evaluate the usability of removing
+            and reviewing assigned access rights.
+
+        limitations:
+          - Does not prescribe physical deletion.
+          - Entitlement removal and access reevaluation are distinct outcomes.
+          - Enforcement of changed rights is evaluated within AZN.06.
+
+      - key: role-and-permission-group-management
+        revision: 1
+        title: Role and Permission Group Management
+        status: draft
+
+        description: >
+          Lifecycle management of reusable
+          access rights and permission groupings.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported grouping creation,
+            modification, assignment, and removal operations.
+
+          quality: >
+            Evaluate grouping integrity,
+            administrative restrictions,
+            lifecycle consistency, and prevention
+            of unintended privilege changes.
+
+          experience: >
+            Evaluate the usability of maintaining
+            and inspecting reusable permission groupings.
+
+        limitations:
+          - Does not universally require roles.
+          - Equivalent permission grouping mechanisms may satisfy applicable outcomes.
+          - Identity group lifecycle belongs to Identity.
+
+      - key: policy-composition-and-reuse
+        revision: 1
+        title: Policy Composition and Reuse
+        status: draft
+
+        description: >
+          Management and reuse of policies
+          or policy components across applicable
+          authorization contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported policy reuse,
+            composition, and shared policy capabilities.
+
+          quality: >
+            Evaluate reference integrity,
+            composition consistency, restriction preservation,
+            and handling of dependent policy changes.
+
+          experience: >
+            Evaluate the usability of reusing,
+            updating, and maintaining policy components.
+
+        limitations:
+          - Does not prescribe policy inheritance.
+          - Does not universally require shared policy repositories.
+
+      - key: policy-conflict-and-precedence-management
+        revision: 1
+        title: Policy Conflict and Precedence Management
+        status: draft
+
+        description: >
+          Management of overlapping,
+          conflicting, or competing authorization rules.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported conflict resolution
+            and policy precedence capabilities.
+
+          quality: >
+            Evaluate precedence correctness,
+            semantic determinacy, restriction preservation,
+            and prevention of unintended access grants.
+
+          experience: >
+            Evaluate the usability of identifying,
+            understanding, and resolving policy conflicts.
+
+        limitations:
+          - Does not prescribe a universal rule combination algorithm.
+          - Applicable security restrictions must remain enforceable.
+          - Conflict handling must follow defined semantics.
+
+      - key: policy-validation-and-consistency
+        revision: 1
+        title: Policy Validation and Consistency
+        status: draft
+
+        description: >
+          Verification of policy validity,
+          internal consistency, and applicable
+          authorization constraints.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported policy validation,
+            consistency checking, and error detection capabilities.
+
+          quality: >
+            Evaluate validation correctness,
+            invalid policy handling, reference integrity,
+            and prevention of unsafe effective policies.
+
+          experience: >
+            Evaluate the usability of validating
+            policies and resolving detected problems.
+
+        limitations:
+          - Does not universally require formal verification.
+          - Syntactic validity does not establish semantic correctness.
+
+      - key: policy-change-and-version-management
+        revision: 1
+        title: Policy Change and Version Management
+        status: draft
+
+        description: >
+          Management of policy changes
+          and identifiable policy states over time.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported policy change,
+            version identification, and transition capabilities.
+
+          quality: >
+            Evaluate change integrity,
+            transition consistency, applicable
+            version association, and prevention
+            of unauthorized policy replacement.
+
+          experience: >
+            Evaluate the usability of reviewing,
+            deploying, and managing policy changes.
+
+        limitations:
+          - Does not universally require a dedicated versioning system.
+          - Does not universally require rollback.
+          - Policy rollback must preserve applicable security requirements.
+
+      - key: effective-permission-inspection
+        revision: 1
+        title: Effective Permission Inspection
+        status: draft
+
+        description: >
+          Inspection of access rights resulting
+          from applicable assignments, policies,
+          relationships, and restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported effective permission
+            inspection and analysis capabilities.
+
+          quality: >
+            Evaluate inspection accuracy,
+            applicable completeness, context awareness,
+            freshness, and information protection.
+
+          experience: >
+            Evaluate the usability of discovering,
+            understanding, and troubleshooting effective rights.
+
+        limitations:
+          - Does not universally require enumeration of every possible access decision.
+          - Assigned permissions and effective permissions may differ.
+          - Context-dependent rights must not be represented as unconditional.
+
+      - key: access-review-and-certification
+        revision: 1
+        title: Access Review and Certification
+        status: draft
+
+        description: >
+          Review and confirmation of the
+          continuing appropriateness of access rights.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access review,
+            attestation, and remediation capabilities.
+
+          quality: >
+            Evaluate review authorization,
+            evidence integrity, target completeness,
+            and correctness of resulting changes.
+
+          experience: >
+            Evaluate the usability of reviewing,
+            confirming, and correcting access assignments.
+
+        limitations:
+          - Does not universally require periodic certification workflows.
+          - Access certification does not establish regulatory certification.
+          - Review completion does not independently establish appropriate access.
+
+      - key: separation-of-duties
+        revision: 1
+        title: Separation of Duties
+        status: draft
+
+        description: >
+          Restrictions preventing incompatible
+          combinations or exercises of authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported separation of duties
+            requirements and restriction capabilities.
+
+          quality: >
+            Evaluate conflict detection,
+            applicable assignment and execution restrictions,
+            consistency, and resistance to bypass.
+
+          experience: >
+            Evaluate the usability of defining,
+            reviewing, and resolving incompatible authority.
+
+        limitations:
+          - Does not universally require a particular organizational workflow.
+          - Static and dynamic separation of duties are distinct outcomes.
+
+      - key: policy-administration-and-governance
+        revision: 1
+        title: Policy Administration and Governance
+        status: draft
+
+        description: >
+          Control and governance of authorization
+          policy administration responsibilities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported administrative scopes,
+            policy governance, and approval capabilities.
+
+          quality: >
+            Evaluate administrative authorization,
+            scope isolation, policy integrity,
+            and prevention of unauthorized policy control.
+
+          experience: >
+            Evaluate the usability of administering,
+            delegating, and reviewing policy responsibilities.
+
+        limitations:
+          - Does not universally require approval workflows.
+          - Does not prescribe an administrative interface.
+          - Product-wide security governance belongs to Product Assessment.
+
+      - key: policy-and-entitlement-change-history
+        revision: 1
+        title: Policy and Entitlement Change History
+        status: draft
+
+        description: >
+          Recording and inspection of relevant
+          policy and entitlement lifecycle changes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported change history,
+            attribution, and inspection capabilities.
+
+          quality: >
+            Evaluate record accuracy,
+            applicable completeness, integrity,
+            temporal association, and information protection.
+
+          experience: >
+            Evaluate the usability of reviewing,
+            correlating, and investigating changes.
+
+        limitations:
+          - Does not universally require event sourcing.
+          - Does not prescribe an audit storage mechanism.
+          - General audit infrastructure belongs to Infrastructure.
+
+  # ============================================================
+  # AZN.03 - Access Decision & Enforcement
+  # ============================================================
+
+  - id: AZN.03
+    revision: 1
+    title: Access Decision & Enforcement
+    status: draft
+
+    description: >
+      Evaluates how authorization decisions
+      are produced, communicated, and enforced
+      at applicable security boundaries.
+
+    limitations:
+      - Does not require separate policy decision and enforcement components.
+      - Decision correctness and enforcement effectiveness are distinct properties.
+      - Client-side visibility restrictions do not independently establish trusted enforcement.
+      - Authentication does not independently establish permission.
+      - Errors must not silently grant otherwise unauthorized access.
+      - Enforcement responsibilities must be attributed to the responsible component.
+
+    topics:
+
+      - key: authorization-decision-evaluation
+        revision: 1
+        title: Authorization Decision Evaluation
+        status: draft
+
+        description: >
+          Evaluation of applicable policies
+          and security context to determine
+          permitted or prohibited access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization
+            decision scenarios and evaluation capabilities.
+
+          quality: >
+            Evaluate decision correctness,
+            applicable policy completeness,
+            input interpretation, and resistance
+            to unauthorized access decisions.
+
+          experience: >
+            Evaluate the usability of requesting,
+            integrating, and verifying authorization decisions.
+
+        limitations:
+          - Does not prescribe a particular policy engine.
+          - Does not prefer centralized or embedded evaluation.
+
+      - key: authorization-decision-semantics
+        revision: 1
+        title: Authorization Decision Semantics
+        status: draft
+
+        description: >
+          Meaning and interpretation of
+          authorization decisions and associated outcomes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported decision outcomes,
+            restrictions, obligations, and result semantics.
+
+          quality: >
+            Evaluate semantic correctness,
+            unambiguous interpretation,
+            indeterminate outcome handling,
+            and prevention of unsafe decision conversion.
+
+          experience: >
+            Evaluate the usability of interpreting
+            and consuming authorization outcomes.
+
+        limitations:
+          - Does not prescribe Boolean or multi-valued decisions.
+          - Indeterminate outcomes must not silently become permission.
+
+      - key: trusted-enforcement
+        revision: 1
+        title: Trusted Enforcement
+        status: draft
+
+        description: >
+          Enforcement of authorization decisions
+          at security boundaries appropriate
+          to the applicable threat model.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported trusted
+            enforcement and integration capabilities.
+
+          quality: >
+            Evaluate enforcement correctness,
+            trust boundary integrity,
+            resistance to manipulation,
+            and prevention of unauthorized execution.
+
+          experience: >
+            Evaluate the usability of integrating
+            and maintaining trusted authorization controls.
+
+        limitations:
+          - Does not prescribe middleware or a particular enforcement architecture.
+          - Client-side visibility alone is not trusted enforcement.
+          - Decision-only products must not receive unverified enforcement credit.
+
+      - key: enforcement-coverage
+        revision: 1
+        title: Enforcement Coverage
+        status: draft
+
+        description: >
+          Coverage of applicable protected
+          operations and execution paths
+          by authorization enforcement.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported enforcement scopes
+            and execution path integration capabilities.
+
+          quality: >
+            Evaluate enforcement completeness,
+            alternate path coverage, consistency,
+            and prevention of unprotected operations.
+
+          experience: >
+            Evaluate the usability of identifying,
+            applying, and verifying required enforcement.
+
+        limitations:
+          - Does not prescribe a particular endpoint architecture.
+          - A shared authorization mechanism does not establish complete coverage.
+          - Delegated enforcement responsibilities must remain explicit.
+
+      - key: function-and-operation-level-authorization
+        revision: 1
+        title: Function and Operation-Level Authorization
+        status: draft
+
+        description: >
+          Authorization of applicable functions,
+          operations, and executable actions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported function-level
+            and operation-level authorization capabilities.
+
+          quality: >
+            Evaluate operation restriction correctness,
+            enforcement completeness, and prevention
+            of unauthorized function execution.
+
+          experience: >
+            Evaluate the usability of protecting
+            functions and managing operation requirements.
+
+        limitations:
+          - Does not prescribe endpoint attributes or annotations.
+          - Operation authorization does not independently establish resource authorization.
+
+      - key: object-and-resource-level-authorization
+        revision: 1
+        title: Object and Resource-Level Authorization
+        status: draft
+
+        description: >
+          Authorization of access to specific
+          objects or protected resources.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported object-level
+            and resource-level authorization capabilities.
+
+          quality: >
+            Evaluate resource association,
+            ownership and scope enforcement,
+            resistance to identifier substitution,
+            and prevention of unauthorized resource access.
+
+          experience: >
+            Evaluate the usability of integrating
+            and verifying resource-specific restrictions.
+
+        limitations:
+          - Does not prescribe a particular resource identifier format.
+          - Unpredictable identifiers do not replace authorization.
+
+      - key: field-and-property-level-authorization
+        revision: 1
+        title: Field and Property-Level Authorization
+        status: draft
+
+        description: >
+          Authorization of applicable access
+          to individual resource fields,
+          properties, or components.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported property-level
+            read and modification restrictions.
+
+          quality: >
+            Evaluate field restriction enforcement,
+            applicable disclosure protection,
+            mutation restrictions, and resistance
+            to unauthorized property access.
+
+          experience: >
+            Evaluate the usability of defining
+            and maintaining property-level restrictions.
+
+        limitations:
+          - Applies only where relevant resource components exist.
+          - Does not prescribe serialization or data filtering mechanisms.
+
+      - key: collection-and-query-level-authorization
+        revision: 1
+        title: Collection and Query-Level Authorization
+        status: draft
+
+        description: >
+          Enforcement of access restrictions
+          across applicable collections, searches,
+          queries, and aggregate operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported collection filtering,
+            query restrictions, and aggregate access controls.
+
+          quality: >
+            Evaluate result isolation,
+            filtering completeness, applicable metadata protection,
+            and prevention of unauthorized indirect disclosure.
+
+          experience: >
+            Evaluate the usability of integrating
+            and maintaining authorized collection operations.
+
+        limitations:
+          - Does not prescribe database-level filtering.
+          - Does not universally require a query language.
+          - Aggregate results may expose protected information.
+
+      - key: subject-and-resource-isolation
+        revision: 1
+        title: Subject and Resource Isolation
+        status: draft
+
+        description: >
+          Enforcement of applicable access
+          boundaries between subjects and resources.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subject and
+            resource isolation capabilities.
+
+          quality: >
+            Evaluate isolation correctness,
+            boundary enforcement, context association,
+            and prevention of unauthorized cross-subject access.
+
+          experience: >
+            Evaluate the usability of defining
+            and verifying isolation requirements.
+
+        limitations:
+          - Does not prescribe a particular ownership model.
+          - General infrastructure isolation belongs to Infrastructure.
+
+      - key: tenant-boundary-enforcement
+        revision: 1
+        title: Tenant Boundary Enforcement
+        status: draft
+
+        description: >
+          Enforcement of applicable authorization
+          boundaries between tenants or equivalent
+          organizational security contexts.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported tenant-aware
+            authorization and cross-tenant access restrictions.
+
+          quality: >
+            Evaluate tenant context integrity,
+            boundary enforcement, administrative scope,
+            and prevention of unauthorized cross-tenant access.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and verifying tenant restrictions.
+
+        limitations:
+          - Does not universally require multi-tenancy.
+          - Does not prescribe tenant-specific databases.
+          - Identity partitioning belongs to Identity.
+          - Infrastructure isolation belongs to Infrastructure.
+
+      - key: privilege-escalation-prevention
+        revision: 1
+        title: Privilege Escalation Prevention
+        status: draft
+
+        description: >
+          Prevention of unauthorized expansion
+          or acquisition of effective authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported privilege restriction
+            and escalation prevention controls.
+
+          quality: >
+            Evaluate resistance to horizontal
+            and vertical privilege escalation,
+            unauthorized authority changes,
+            and privilege amplification.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and verifying escalation protections.
+
+        limitations:
+          - Authorized privilege elevation is a distinct outcome.
+          - Access control model selection does not independently establish protection.
+
+      - key: authorization-bypass-prevention
+        revision: 1
+        title: Authorization Bypass Prevention
+        status: draft
+
+        description: >
+          Prevention of unauthorized access
+          through circumvention of applicable
+          authorization requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported bypass prevention
+            and enforcement protection capabilities.
+
+          quality: >
+            Evaluate resistance to alternate path,
+            input manipulation, context substitution,
+            and other applicable enforcement bypasses.
+
+          experience: >
+            Evaluate the usability of identifying
+            and preventing authorization bypass conditions.
+
+        limitations:
+          - Does not prescribe a particular enforcement mechanism.
+          - Bypass resistance must be evaluated across applicable trust boundaries.
+
+      - key: decision-consistency-and-concurrency
+        revision: 1
+        title: Decision Consistency and Concurrency
+        status: draft
+
+        description: >
+          Preservation of authorization correctness
+          when relevant operations and state
+          changes occur concurrently.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported decision consistency
+            and concurrent operation coordination capabilities.
+
+          quality: >
+            Evaluate state consistency,
+            applicable decision-to-execution guarantees,
+            conflict handling, and prevention
+            of unauthorized execution using stale decisions.
+
+          experience: >
+            Evaluate the usability of integrating
+            concurrent authorization and diagnosing conflicts.
+
+        limitations:
+          - Does not prescribe locking or database transactions.
+          - Does not universally require strong consistency.
+          - Applicable authorization invariants must remain preserved.
+
+      - key: authorization-failure-and-dependency-handling
+        revision: 1
+        title: Authorization Failure and Dependency Handling
+        status: draft
+
+        description: >
+          Handling of authorization errors,
+          unavailable information, and dependency failures.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization failure
+            handling and recovery capabilities.
+
+          quality: >
+            Evaluate secure failure semantics,
+            dependency handling, fallback correctness,
+            and prevention of unauthorized access
+            during incomplete evaluation.
+
+          experience: >
+            Evaluate the usability of diagnosing,
+            managing, and recovering from authorization failures.
+
+        limitations:
+          - Does not universally require external dependencies.
+          - Alternative evaluation paths must preserve applicable security guarantees.
+          - Failure must not silently authorize otherwise prohibited access.
+
+      - key: decision-traceability-and-explainability
+        revision: 1
+        title: Decision Traceability and Explainability
+        status: draft
+
+        description: >
+          Ability to associate authorization
+          decisions with their applicable
+          policies, inputs, and evaluation outcomes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported decision tracing,
+            explanation, and diagnostic capabilities.
+
+          quality: >
+            Evaluate explanation accuracy,
+            decision association, information integrity,
+            and protection of sensitive policy
+            or entitlement information.
+
+          experience: >
+            Evaluate the usability of understanding,
+            investigating, and troubleshooting decisions.
+
+        limitations:
+          - Does not universally require detailed explanations for end users.
+          - Diagnostic transparency must not expose protected information.
+          - Does not prescribe a particular tracing format.
+
+      - key: decision-performance-and-efficiency
+        revision: 1
+        title: Decision Performance and Efficiency
+        status: draft
+
+        description: >
+          Performance and resource efficiency
+          of authorization evaluation and enforcement.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization workloads
+            and performance management capabilities.
+
+          quality: >
+            Evaluate measured decision latency,
+            throughput, resource consumption,
+            and preservation of security guarantees under load.
+
+          experience: >
+            Evaluate the usability of measuring,
+            configuring, and optimizing authorization performance.
+
+        limitations:
+          - Does not universally require a particular latency or throughput.
+          - Performance comparisons require comparable authorization guarantees.
+          - General infrastructure scalability belongs to Infrastructure.
+
+  # ============================================================
+  # AZN.04 - Delegation & Privileged Access
+  # ============================================================
+
+  - id: AZN.04
+    revision: 1
+    title: Delegation & Privileged Access
+    status: draft
+
+    description: >
+      Evaluates mechanisms through which
+      access rights are delegated, elevated,
+      restricted, or exercised on behalf
+      of another subject.
+
+    limitations:
+      - Does not universally require delegated access.
+      - Does not universally require privileged access management.
+      - Delegation and impersonation have distinct authority semantics.
+      - Delegated authority must remain within applicable permitted boundaries.
+      - Standardized delegation protocol processing belongs to Protocols and Federation.
+
+    topics:
+
+      - key: delegated-access
+        revision: 1
+        title: Delegated Access
+        status: draft
+
+        description: >
+          Authorized exercise or transfer
+          of access rights through applicable
+          delegation relationships.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported delegation
+            models and delegated access scenarios.
+
+          quality: >
+            Evaluate delegation authorization,
+            authority integrity, scope preservation,
+            and prevention of unauthorized delegation.
+
+          experience: >
+            Evaluate the usability of granting,
+            consuming, and managing delegated access.
+
+        limitations:
+          - Does not universally require OAuth.
+          - Does not prescribe a delegation token format.
+          - Delegation does not inherently transfer unrestricted authority.
+
+      - key: delegation-scope-and-constraints
+        revision: 1
+        title: Delegation Scope and Constraints
+        status: draft
+
+        description: >
+          Definition and enforcement of restrictions
+          governing delegated authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported delegation scopes,
+            restrictions, and constraint capabilities.
+
+          quality: >
+            Evaluate scope correctness,
+            constraint enforcement,
+            authority preservation, and prevention
+            of privilege amplification.
+
+          experience: >
+            Evaluate the usability of defining,
+            inspecting, and managing delegation restrictions.
+
+        limitations:
+          - Does not prescribe a scope representation.
+          - Delegation constraints must reflect effective authority.
+
+      - key: delegation-lifetime-and-termination
+        revision: 1
+        title: Delegation Lifetime and Termination
+        status: draft
+
+        description: >
+          Management of the applicable duration,
+          expiration, and withdrawal of delegated authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported delegation lifetime
+            and termination capabilities.
+
+          quality: >
+            Evaluate temporal enforcement,
+            termination correctness,
+            applicable withdrawal guarantees,
+            and prevention of unauthorized continuation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            inspecting, and terminating delegation.
+
+        limitations:
+          - Does not universally require a particular delegation lifetime.
+          - Does not prescribe a revocation mechanism.
+          - Access material invalidation belongs to Session and Token Management.
+
+      - key: acting-on-behalf-of-another-subject
+        revision: 1
+        title: Acting on Behalf of Another Subject
+        status: draft
+
+        description: >
+          Exercise of permitted authority
+          by an acting subject on behalf
+          of a represented subject.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported on-behalf-of
+            access and actor representation capabilities.
+
+          quality: >
+            Evaluate actor and subject association,
+            authority restriction, attribution,
+            and resistance to confused deputy behavior.
+
+          experience: >
+            Evaluate the usability of integrating,
+            inspecting, and managing represented access.
+
+        limitations:
+          - Does not prescribe token exchange.
+          - Acting on behalf of a subject does not inherently grant all of its privileges.
+
+      - key: impersonation-and-subject-substitution
+        revision: 1
+        title: Impersonation and Subject Substitution
+        status: draft
+
+        description: >
+          Authorized assumption or substitution
+          of another subject's applicable access context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported impersonation
+            and subject substitution capabilities.
+
+          quality: >
+            Evaluate impersonation authorization,
+            target integrity, applicable restrictions,
+            attribution preservation, and resistance
+            to unauthorized identity assumption.
+
+          experience: >
+            Evaluate the usability of initiating,
+            identifying, and terminating impersonation.
+
+        limitations:
+          - Does not universally require impersonation.
+          - Impersonation must not be treated as equivalent to every form of delegation.
+          - Applicable actor accountability must remain preserved.
+
+      - key: privileged-access-management
+        revision: 1
+        title: Privileged Access Management
+        status: draft
+
+        description: >
+          Management and restriction of
+          elevated or security-sensitive authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported privileged access
+            management and restriction capabilities.
+
+          quality: >
+            Evaluate privilege authorization,
+            least privilege enforcement,
+            administrative isolation,
+            and prevention of unauthorized elevation.
+
+          experience: >
+            Evaluate the usability of requesting,
+            granting, reviewing, and managing privileged access.
+
+        limitations:
+          - Does not universally require a standalone privileged access management system.
+          - Administrative access alone does not establish complete privileged access management.
+
+      - key: temporary-and-just-in-time-privileges
+        revision: 1
+        title: Temporary and Just-in-Time Privileges
+        status: draft
+
+        description: >
+          Granting of elevated or restricted
+          authority for applicable bounded periods
+          or operational requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported temporary
+            and just-in-time privilege capabilities.
+
+          quality: >
+            Evaluate activation correctness,
+            expiration enforcement, scope restriction,
+            and prevention of unauthorized privilege persistence.
+
+          experience: >
+            Evaluate the usability of requesting,
+            activating, inspecting, and terminating temporary rights.
+
+        limitations:
+          - Does not universally require just-in-time access.
+          - Does not prescribe a particular activation workflow.
+          - Temporary authority must respect its effective lifetime.
+
+      - key: privilege-elevation-and-approval
+        revision: 1
+        title: Privilege Elevation and Approval
+        status: draft
+
+        description: >
+          Controlled elevation of authority
+          through applicable authorization
+          and approval requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported privilege elevation,
+            approval, and activation capabilities.
+
+          quality: >
+            Evaluate approval integrity,
+            elevation authorization,
+            applicable prerequisite enforcement,
+            and resistance to unauthorized activation.
+
+          experience: >
+            Evaluate the usability of requesting,
+            approving, and managing privilege elevation.
+
+        limitations:
+          - Does not universally require human approval.
+          - Does not universally require additional authentication.
+          - Required authentication execution belongs to Authentication.
+
+      - key: emergency-access
+        revision: 1
+        title: Emergency Access
+        status: draft
+
+        description: >
+          Controlled access under applicable
+          exceptional or emergency conditions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported emergency access
+            and exceptional authorization capabilities.
+
+          quality: >
+            Evaluate emergency access authorization,
+            applicable scope restrictions,
+            accountability, misuse resistance,
+            and recovery of normal access controls.
+
+          experience: >
+            Evaluate the usability of activating,
+            monitoring, and terminating emergency access.
+
+        limitations:
+          - Does not universally require emergency access accounts.
+          - Emergency access must not imply unrestricted or unaccountable authority.
+
+      - key: delegation-chain-and-authority-preservation
+        revision: 1
+        title: Delegation Chain and Authority Preservation
+        status: draft
+
+        description: >
+          Preservation of applicable authority
+          and restrictions across multiple
+          delegation or intermediary stages.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported multi-stage delegation
+            and authority preservation capabilities.
+
+          quality: >
+            Evaluate delegation relationship integrity,
+            restriction propagation, actor association,
+            and prevention of unauthorized authority amplification.
+
+          experience: >
+            Evaluate the usability of integrating,
+            inspecting, and troubleshooting delegation chains.
+
+        limitations:
+          - Does not universally require multi-stage delegation.
+          - Does not prescribe a persistent delegation hierarchy.
+          - Intermediary privileges must not unintentionally replace originating authority.
+
+      - key: delegated-and-privileged-action-accountability
+        revision: 1
+        title: Delegated and Privileged Action Accountability
+        status: draft
+
+        description: >
+          Attribution and inspection of actions
+          performed through delegated or
+          privileged authority.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported actor attribution,
+            authority tracing, and accountability capabilities.
+
+          quality: >
+            Evaluate attribution accuracy,
+            authority association, record integrity,
+            and protection against misleading action attribution.
+
+          experience: >
+            Evaluate the usability of reviewing,
+            correlating, and investigating privileged actions.
+
+        limitations:
+          - Does not prescribe a particular audit format.
+          - Accountability does not independently establish non-repudiation.
+          - General audit infrastructure belongs to Infrastructure.
+
+  # ============================================================
+  # AZN.05 - Contextual Authorization
+  # ============================================================
+
+  - id: AZN.05
+    revision: 1
+    title: Contextual Authorization
+    status: draft
+
+    description: >
+      Evaluates the ability to incorporate
+      contextual information and changing
+      conditions into authorization decisions.
+
+    limitations:
+      - Does not prescribe a particular context provider.
+      - Does not universally require risk scoring.
+      - Client-supplied information is not inherently trusted.
+      - Network location or device association does not independently establish authorization.
+      - Contextual authorization and authentication factors are distinct concepts.
+
+    topics:
+
+      - key: subject-context
+        revision: 1
+        title: Subject Context
+        status: draft
+
+        description: >
+          Use of applicable subject information
+          and subject state in authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported subject context
+            and subject-dependent access conditions.
+
+          quality: >
+            Evaluate context integrity,
+            subject association, freshness,
+            and resistance to unauthorized context manipulation.
+
+          experience: >
+            Evaluate the usability of integrating
+            and consuming subject context.
+
+        limitations:
+          - Does not prescribe particular subject attributes.
+          - Identity attribute management belongs to Identity.
+
+      - key: resource-context
+        revision: 1
+        title: Resource Context
+        status: draft
+
+        description: >
+          Use of applicable resource properties
+          and resource state in authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported resource context
+            and resource-dependent access conditions.
+
+          quality: >
+            Evaluate resource association,
+            context integrity, state correctness,
+            and resistance to resource context substitution.
+
+          experience: >
+            Evaluate the usability of supplying
+            and maintaining resource context.
+
+        limitations:
+          - Does not prescribe a particular resource metadata model.
+          - Context-dependent authorization must use applicable trustworthy information.
+
+      - key: action-and-transaction-context
+        revision: 1
+        title: Action and Transaction Context
+        status: draft
+
+        description: >
+          Use of operation-specific or
+          transaction-specific information
+          in authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported action context,
+            transaction restrictions, and contextual policies.
+
+          quality: >
+            Evaluate action association,
+            transaction integrity,
+            applicable decision-to-execution binding,
+            and resistance to context substitution.
+
+          experience: >
+            Evaluate the usability of integrating
+            and managing transaction-dependent authorization.
+
+        limitations:
+          - Does not universally require transaction signing.
+          - Does not prescribe a particular transaction model.
+          - Authorization must apply to the actual protected operation.
+
+      - key: environmental-and-temporal-conditions
+        revision: 1
+        title: Environmental and Temporal Conditions
+        status: draft
+
+        description: >
+          Use of applicable environmental,
+          temporal, or operating conditions
+          in authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported environmental
+            and time-dependent access conditions.
+
+          quality: >
+            Evaluate condition accuracy,
+            temporal correctness, source integrity,
+            and handling of unavailable information.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and interpreting environmental restrictions.
+
+        limitations:
+          - Does not universally require location-based authorization.
+          - Network location does not inherently establish trust.
+          - Temporal restrictions must account for applicable time semantics.
+
+      - key: device-and-client-security-context
+        revision: 1
+        title: Device and Client Security Context
+        status: draft
+
+        description: >
+          Use of applicable device and client
+          security information in authorization decisions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported device-dependent
+            and client-dependent access conditions.
+
+          quality: >
+            Evaluate context authenticity,
+            association correctness, applicable freshness,
+            and resistance to fabricated security information.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and interpreting device-related restrictions.
+
+        limitations:
+          - Does not prescribe a device management platform.
+          - Device identifiers do not independently establish device trust.
+          - Access context binding belongs to Session and Token Management.
+
+      - key: authentication-assurance-requirements
+        revision: 1
+        title: Authentication Assurance Requirements
+        status: draft
+
+        description: >
+          Authorization requirements based
+          on applicable authentication assurance
+          or authentication freshness.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported assurance-dependent
+            authorization and additional authentication requirements.
+
+          quality: >
+            Evaluate assurance interpretation,
+            freshness enforcement,
+            requirement correctness, and prevention
+            of unauthorized assurance elevation.
+
+          experience: >
+            Evaluate the usability of defining
+            and resolving assurance-dependent restrictions.
+
+        limitations:
+          - Does not universally require step-up authentication.
+          - Does not prescribe a particular assurance representation.
+          - Authentication execution belongs to Authentication.
+          - Access freshness preservation belongs to Session and Token Management.
+
+      - key: risk-based-authorization
+        revision: 1
+        title: Risk-Based Authorization
+        status: draft
+
+        description: >
+          Use of applicable risk information
+          to determine or restrict effective access.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported risk-dependent
+            authorization and response capabilities.
+
+          quality: >
+            Evaluate risk signal interpretation,
+            policy correctness, source integrity,
+            and handling of uncertain or unavailable risk information.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and managing risk-dependent access.
+
+        limitations:
+          - Does not prescribe numerical risk scoring.
+          - Does not universally require machine learning.
+          - Risk-based authentication belongs to Authentication.
+
+      - key: conditional-access-policies
+        revision: 1
+        title: Conditional Access Policies
+        status: draft
+
+        description: >
+          Definition and evaluation of access
+          policies dependent on applicable
+          contextual conditions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported conditional
+            access policies and condition combinations.
+
+          quality: >
+            Evaluate condition evaluation,
+            restriction enforcement, conflict handling,
+            and resistance to unauthorized conditional access.
+
+          experience: >
+            Evaluate the usability of defining,
+            testing, and maintaining conditional policies.
+
+        limitations:
+          - Does not prescribe a particular policy language.
+          - Does not universally require external context providers.
+
+      - key: conditional-and-restricted-access-outcomes
+        revision: 1
+        title: Conditional and Restricted Access Outcomes
+        status: draft
+
+        description: >
+          Authorization outcomes that permit
+          access subject to applicable restrictions,
+          obligations, or additional requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported restricted access,
+            conditional permission, and obligation capabilities.
+
+          quality: >
+            Evaluate restriction correctness,
+            obligation enforcement, context preservation,
+            and prevention of unrestricted access
+            when conditions remain unsatisfied.
+
+          experience: >
+            Evaluate the usability of interpreting,
+            enforcing, and resolving conditional outcomes.
+
+        limitations:
+          - Does not universally require multi-valued authorization decisions.
+          - Conditional permission must not be interpreted as unconditional access.
+
+      - key: context-signal-integrity-and-extensibility
+        revision: 1
+        title: Context Signal Integrity and Extensibility
+        status: draft
+
+        description: >
+          Trustworthy acquisition, interpretation,
+          and supported extension of contextual
+          authorization information.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported context sources,
+            integration contracts, and extension capabilities.
+
+          quality: >
+            Evaluate signal integrity,
+            source trust, freshness, association,
+            and handling of invalid or conflicting information.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and troubleshooting context sources.
+
+        limitations:
+          - Does not prescribe a particular context provider architecture.
+          - Context availability does not establish context trustworthiness.
+          - Standardized security signal exchange belongs to Protocols and Federation.
+
+  # ============================================================
+  # AZN.06 - Continuous Access Evaluation
+  # ============================================================
+
+  - id: AZN.06
+    revision: 1
+    title: Continuous Access Evaluation
+    status: draft
+
+    description: >
+      Evaluates the ability to maintain
+      appropriate authorization outcomes
+      when relevant conditions change after
+      access has initially been established.
+
+    limitations:
+      - Does not prescribe an event-driven architecture.
+      - Does not universally require standardized security signal exchange.
+      - Per-request, periodic, event-driven, and other approaches may satisfy applicable outcomes.
+      - Receiving a security event does not independently establish enforcement.
+      - Reevaluation does not universally require complete session termination.
+      - Timing guarantees must be evaluated against applicable requirements.
+
+    topics:
+
+      - key: authorization-reevaluation
+        revision: 1
+        title: Authorization Reevaluation
+        status: draft
+
+        description: >
+          Reassessment of authorization
+          following applicable changes or
+          reevaluation requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authorization
+            reevaluation mechanisms and scenarios.
+
+          quality: >
+            Evaluate reevaluation correctness,
+            applicable coverage, restriction enforcement,
+            and resistance to stale authorization.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and understanding reevaluation.
+
+        limitations:
+          - Does not prescribe periodic or event-driven evaluation.
+          - Does not universally require continuous background processing.
+
+      - key: policy-and-entitlement-change-detection
+        revision: 1
+        title: Policy and Entitlement Change Detection
+        status: draft
+
+        description: >
+          Recognition of relevant changes
+          to authorization policies and entitlements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported policy and
+            entitlement change detection capabilities.
+
+          quality: >
+            Evaluate change recognition,
+            association correctness, applicable freshness,
+            and handling of missed or conflicting changes.
+
+          experience: >
+            Evaluate the usability of configuring,
+            observing, and troubleshooting change detection.
+
+        limitations:
+          - Does not prescribe change notifications.
+          - Change detection may occur during subsequent evaluation.
+          - Detection alone does not establish effective enforcement.
+
+      - key: subject-and-resource-state-change-handling
+        revision: 1
+        title: Subject and Resource State Change Handling
+        status: draft
+
+        description: >
+          Reevaluation of access following
+          relevant changes to subject or resource state.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported state-dependent
+            authorization reevaluation capabilities.
+
+          quality: >
+            Evaluate state association,
+            change interpretation, restriction enforcement,
+            and prevention of unauthorized continued access.
+
+          experience: >
+            Evaluate the usability of integrating
+            and managing state-dependent access changes.
+
+        limitations:
+          - Does not universally require termination after every state change.
+          - Identity state management belongs to Identity.
+          - Applicable access material invalidation belongs to Session and Token Management.
+
+      - key: security-context-change-handling
+        revision: 1
+        title: Security Context Change Handling
+        status: draft
+
+        description: >
+          Reevaluation of access following
+          applicable changes to security context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security context
+            change handling and access response capabilities.
+
+          quality: >
+            Evaluate context integrity,
+            change recognition, policy correctness,
+            and enforcement of changed restrictions.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and managing context changes.
+
+        limitations:
+          - Does not universally require continuous device monitoring.
+          - Does not prescribe a particular context source.
+          - Not every context change requires access restriction.
+
+      - key: security-event-driven-reevaluation
+        revision: 1
+        title: Security Event-Driven Reevaluation
+        status: draft
+
+        description: >
+          Authorization reevaluation in response
+          to applicable security events or signals.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported security event
+            triggers and reevaluation responses.
+
+          quality: >
+            Evaluate event association,
+            applicable event integrity,
+            response correctness, enforcement coverage,
+            and handling of delayed or duplicate events.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and troubleshooting event-driven reevaluation.
+
+        limitations:
+          - Does not prescribe CAEP, RISC, or SSF.
+          - Event receipt does not independently establish effective access restriction.
+          - Standardized event exchange belongs to Protocols and Federation.
+
+      - key: authorization-decision-freshness
+        revision: 1
+        title: Authorization Decision Freshness
+        status: draft
+
+        description: >
+          Freshness of authorization decisions
+          relative to applicable policies,
+          entitlements, and security context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported decision freshness
+            controls and guarantees.
+
+          quality: >
+            Evaluate effective decision age,
+            applicable staleness bounds,
+            temporal correctness, and prevention
+            of unauthorized reliance on outdated decisions.
+
+          experience: >
+            Evaluate the usability of configuring,
+            understanding, and monitoring decision freshness.
+
+        limitations:
+          - Does not universally require reevaluation on every request.
+          - Does not universally require immediate consistency.
+          - Decision freshness and authentication freshness are distinct properties.
+
+      - key: cached-decision-invalidation
+        revision: 1
+        title: Cached Decision Invalidation
+        status: draft
+
+        description: >
+          Invalidation or replacement of
+          cached authorization information
+          following applicable changes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cached decision
+            invalidation and freshness management capabilities.
+
+          quality: >
+            Evaluate cache association,
+            invalidation correctness,
+            applicable staleness guarantees,
+            and prevention of unauthorized cached access.
+
+          experience: >
+            Evaluate the usability of configuring,
+            observing, and troubleshooting decision caching.
+
+        limitations:
+          - Does not universally require authorization caching.
+          - Does not prescribe a cache technology.
+          - Cache expiration may satisfy applicable invalidation guarantees.
+
+      - key: access-restriction-and-attenuation
+        revision: 1
+        title: Access Restriction and Attenuation
+        status: draft
+
+        description: >
+          Reduction or restriction of effective
+          authority following applicable changes
+          in authorization requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported access attenuation,
+            targeted restriction, and authority reduction capabilities.
+
+          quality: >
+            Evaluate restriction correctness,
+            scope enforcement, applicable timing,
+            and prevention of unauthorized retained authority.
+
+          experience: >
+            Evaluate the usability of configuring,
+            applying, and understanding access restrictions.
+
+        limitations:
+          - Does not universally require complete access termination.
+          - Scoped restriction may satisfy the applicable outcome.
+          - Access material invalidation belongs to Session and Token Management.
+
+      - key: ongoing-operation-and-connection-control
+        revision: 1
+        title: Ongoing Operation and Connection Control
+        status: draft
+
+        description: >
+          Enforcement of applicable authorization
+          changes during ongoing operations,
+          persistent connections, or extended interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported ongoing operation
+            and connection authorization controls.
+
+          quality: >
+            Evaluate restriction enforcement,
+            applicable interruption semantics,
+            decision freshness, and prevention
+            of prohibited continued execution.
+
+          experience: >
+            Evaluate the usability of integrating,
+            monitoring, and managing ongoing access controls.
+
+        limitations:
+          - Does not universally require persistent connection support.
+          - Does not universally require cancellation of in-progress operations.
+          - Enforcement requirements depend on applicable operation semantics.
+
+      - key: reevaluation-latency-and-propagation
+        revision: 1
+        title: Reevaluation Latency and Propagation
+        status: draft
+
+        description: >
+          Timing and propagation of changed
+          authorization requirements across
+          applicable decision and enforcement boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported reevaluation
+            timing and propagation guarantees.
+
+          quality: >
+            Evaluate actual enforcement delay,
+            applicable consistency bounds,
+            propagation completeness,
+            and resistance to prohibited continued access.
+
+          experience: >
+            Evaluate the usability of configuring,
+            measuring, and diagnosing reevaluation guarantees.
+
+        limitations:
+          - Does not universally require immediate propagation.
+          - Immediate, periodic, and eventual enforcement are distinct guarantees.
+          - Signal delivery latency does not independently establish enforcement latency.
+
+      - key: reevaluation-failure-and-recovery
+        revision: 1
+        title: Reevaluation Failure and Recovery
+        status: draft
+
+        description: >
+          Handling of unsuccessful, interrupted,
+          or uncertain authorization reevaluation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported reevaluation failure
+            handling and recovery capabilities.
+
+          quality: >
+            Evaluate secure failure behavior,
+            applicable retry safety,
+            state reconciliation, and prevention
+            of unauthorized authority restoration.
+
+          experience: >
+            Evaluate the usability of detecting,
+            diagnosing, and recovering from reevaluation failures.
+
+        limitations:
+          - Does not universally require automatic retry.
+          - Recovery must not silently restore prohibited authority.
+          - Availability improvements must preserve applicable authorization guarantees.

@@ -1,0 +1,2069 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-ATH
+
+assessment_type: technical
+domain: ATH
+domain_group: core
+
+title: Authentication
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with establishing confidence
+  in the claimed identity of human and non-human subjects.
+
+status: draft
+
+scope_boundaries:
+  - Authentication methods and mechanisms.
+  - Authenticator and credential lifecycle management.
+  - Authentication flows and factor orchestration.
+  - Authentication assurance and reauthentication.
+  - Account and authenticator recovery.
+  - Authentication-specific attack prevention.
+  - Adaptive and risk-based authentication.
+
+limitations:
+  - Does not prescribe a particular authentication method.
+  - Does not prescribe a particular credential representation.
+  - Does not prescribe a particular interaction model.
+  - Does not universally require password-based authentication.
+  - Does not universally require every authentication factor.
+  - Does not universally require human and non-human authentication.
+  - Does not universally require adaptive authentication.
+  - Authentication success alone does not establish security equivalence.
+  - Applicability is established independently through atomic criteria.
+
+subdomains:
+
+  # ============================================================
+  # ATH.01 - Authentication Methods
+  # ============================================================
+
+  - id: ATH.01
+    revision: 1
+    title: Authentication Methods
+    status: draft
+
+    description: >
+      Evaluates mechanisms through which a subject
+      demonstrates control of authentication material
+      or satisfies an authentication requirement.
+
+    limitations:
+      - Authentication methods are evaluated according to their intended security properties.
+      - Passwordless authentication does not inherently establish multi-factor authentication.
+      - Passwordless authentication does not inherently establish phishing resistance.
+      - Method availability does not independently establish authentication assurance.
+
+    topics:
+
+      - key: password-based-authentication
+        revision: 1
+        title: Password-Based Authentication
+        status: draft
+
+        description: >
+          Authentication based on knowledge of a password
+          or an equivalent password-based secret.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported password-based
+            authentication capabilities and policies.
+
+          quality: >
+            Evaluate verification correctness,
+            secret protection, cryptographic suitability,
+            and resistance to applicable password-based attacks.
+
+          experience: >
+            Evaluate the usability of implementing,
+            configuring, and completing password-based authentication.
+
+        limitations:
+          - Does not universally require password authentication.
+          - Does not prescribe a particular password verification protocol.
+          - Authentication material storage is evaluated within ATH.02.
+
+      - key: one-time-password-authentication
+        revision: 1
+        title: One-Time Password Authentication
+        status: draft
+
+        description: >
+          Authentication using values intended for
+          limited or single-use verification.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported one-time password
+            generation and verification capabilities.
+
+          quality: >
+            Evaluate verification correctness,
+            unpredictability where required, validity
+            restrictions, and resistance to unauthorized reuse.
+
+          experience: >
+            Evaluate the usability of configuring,
+            obtaining, and verifying one-time passwords.
+
+        limitations:
+          - Does not prescribe HOTP or TOTP.
+          - One-time password authentication does not inherently establish phishing resistance.
+
+      - key: out-of-band-authentication
+        revision: 1
+        title: Out-of-Band Authentication
+        status: draft
+
+        description: >
+          Authentication involving communication or
+          verification through a channel distinct from
+          the primary authentication interaction.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported out-of-band
+            authentication channels and interactions.
+
+          quality: >
+            Evaluate channel integrity, transaction
+            association, verification correctness,
+            and resistance to applicable interception
+            and channel manipulation.
+
+          experience: >
+            Evaluate the usability and accessibility
+            of completing out-of-band authentication.
+
+        limitations:
+          - Does not prescribe SMS, email, or push notifications.
+          - A separate channel does not inherently establish factor independence.
+
+      - key: link-based-authentication
+        revision: 1
+        title: Link-Based Authentication
+        status: draft
+
+        description: >
+          Authentication initiated or completed through
+          presentation or activation of a link containing
+          or referencing authentication material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported link-based authentication
+            issuance and completion capabilities.
+
+          quality: >
+            Evaluate link integrity, intended recipient
+            association, validity restrictions, exposure
+            protection, and applicable replay resistance.
+
+          experience: >
+            Evaluate the usability of requesting,
+            receiving, and completing link-based authentication.
+
+        limitations:
+          - Does not prescribe a particular link transport channel.
+          - Link-based authentication does not inherently establish multi-factor authentication.
+
+      - key: public-key-authentication
+        revision: 1
+        title: Public-Key Authentication
+        status: draft
+
+        description: >
+          Authentication based on demonstrating control
+          of private-key material associated with an
+          applicable public-key identity or credential.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported public-key authentication
+            and proof-of-possession capabilities.
+
+          quality: >
+            Evaluate cryptographic verification,
+            key association integrity, challenge binding,
+            and resistance to applicable replay and substitution attacks.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and using public-key authentication.
+
+        limitations:
+          - Does not prescribe a particular asymmetric algorithm.
+          - Does not universally require certificates.
+          - Public-key authentication does not inherently establish phishing resistance.
+
+      - key: passkeys-and-webauthn
+        revision: 1
+        title: Passkeys and WebAuthn
+        status: draft
+
+        description: >
+          Authentication capabilities involving passkeys
+          and applicable Web Authentication mechanisms.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported passkey and WebAuthn
+            capabilities, roles, and interoperability.
+
+          quality: >
+            Evaluate applicable protocol correctness,
+            credential association, origin and relying
+            party validation, and demonstrated security properties.
+
+          experience: >
+            Evaluate the usability of integrating,
+            registering, and using passkeys and WebAuthn.
+
+        limitations:
+          - Does not universally require WebAuthn.
+          - Does not universally require hardware-bound credentials.
+          - Passkey support does not independently establish FIDO certification.
+          - Equivalent authentication mechanisms may satisfy general outcome-based criteria.
+          - WebAuthn conformance requires applicable WebAuthn requirements to be satisfied.
+
+      - key: certificate-based-authentication
+        revision: 1
+        title: Certificate-Based Authentication
+        status: draft
+
+        description: >
+          Authentication using certificates and associated
+          cryptographic proof under an applicable trust model.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported certificate-based
+            authentication and certificate association capabilities.
+
+          quality: >
+            Evaluate proof verification, certificate
+            validity, applicable trust validation,
+            identity association, and revocation handling.
+
+          experience: >
+            Evaluate the usability of configuring,
+            integrating, and operating certificate-based authentication.
+
+        limitations:
+          - Does not prescribe a particular certificate authority.
+          - Certificate presentation alone does not establish private-key possession.
+          - General certificate infrastructure belongs to Infrastructure.
+
+      - key: biometric-authentication-integration
+        revision: 1
+        title: Biometric Authentication Integration
+        status: draft
+
+        description: >
+          Integration of biometric verification into
+          authentication interactions or authenticator activation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported biometric authentication
+            integration and verification capabilities.
+
+          quality: >
+            Evaluate applicable biometric verification
+            integrity, trust boundaries, privacy safeguards,
+            and resistance to authentication bypass.
+
+          experience: >
+            Evaluate the usability, accessibility,
+            and supported alternatives of biometric interactions.
+
+        limitations:
+          - Does not universally require biometric authentication.
+          - Local authenticator verification differs from direct biometric data processing.
+          - Biometric integration does not inherently establish factor independence.
+
+      - key: non-human-authentication
+        revision: 1
+        title: Non-Human Authentication
+        status: draft
+
+        description: >
+          Authentication of applications, services,
+          workloads, machines, devices, and software agents.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported non-human authentication
+            methods and applicable trust models.
+
+          quality: >
+            Evaluate authentication correctness,
+            identity binding, credential protection,
+            and resistance to applicable impersonation.
+
+          experience: >
+            Evaluate the usability of integrating,
+            automating, and managing non-human authentication.
+
+        limitations:
+          - Does not universally require every non-human subject type.
+          - Human authentication assurance levels are not automatically applicable.
+          - Delegated authority is evaluated within Authorization.
+
+      - key: authentication-method-extensibility
+        revision: 1
+        title: Authentication Method Extensibility
+        status: draft
+
+        description: >
+          Supported mechanisms for integrating or extending
+          authentication methods beyond predefined implementations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication method
+            extension and integration capabilities.
+
+          quality: >
+            Evaluate extension contract integrity,
+            preservation of authentication guarantees,
+            and handling of extension failures.
+
+          experience: >
+            Evaluate the usability of implementing,
+            configuring, and maintaining authentication extensions.
+
+        limitations:
+          - Does not prescribe dependency injection or a plugin architecture.
+          - Arbitrary source modification does not independently establish supported extensibility.
+          - Extension readiness does not establish implementation of every possible method.
+
+  # ============================================================
+  # ATH.02 - Authenticator Lifecycle
+  # ============================================================
+
+  - id: ATH.02
+    revision: 1
+    title: Authenticator Lifecycle
+    status: draft
+
+    description: >
+      Evaluates the management of authenticators and
+      associated authentication material throughout
+      their operational lifetime.
+
+    scope_boundaries:
+      - Evaluates authenticator and authentication material lifecycle.
+      - Identity lifecycle belongs to Identity.
+      - Session and access token lifecycle belongs to Session and Token Management.
+      - General cryptographic key infrastructure belongs to Infrastructure.
+
+    topics:
+
+      - key: authenticator-enrollment
+        revision: 1
+        title: Authenticator Enrollment
+        status: draft
+
+        description: >
+          Establishment or registration of authenticators
+          for subsequent authentication use.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator enrollment
+            operations and enrollment conditions.
+
+          quality: >
+            Evaluate enrollment authorization,
+            prerequisite enforcement, material integrity,
+            and prevention of unauthorized enrollment.
+
+          experience: >
+            Evaluate the usability of enrolling
+            authenticators and interpreting enrollment outcomes.
+
+        limitations:
+          - Does not prescribe a particular enrollment workflow.
+          - Authenticator enrollment differs from identity proofing enrollment.
+
+      - key: authenticator-binding
+        revision: 1
+        title: Authenticator Binding
+        status: draft
+
+        description: >
+          Establishment and maintenance of an association
+          between an authenticator and its intended identity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator binding
+            and association capabilities.
+
+          quality: >
+            Evaluate binding integrity, identity association
+            correctness, and prevention of unauthorized
+            or unintended authenticator reassociation.
+
+          experience: >
+            Evaluate the usability of establishing,
+            inspecting, and managing authenticator bindings.
+
+        limitations:
+          - Does not prescribe a particular binding representation.
+          - Authenticator binding differs from persistent session device binding.
+
+      - key: authenticator-inventory-and-management
+        revision: 1
+        title: Authenticator Inventory and Management
+        status: draft
+
+        description: >
+          Discovery, inspection, and management of
+          authenticators associated with applicable identities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator inventory
+            and management operations.
+
+          quality: >
+            Evaluate inventory accuracy, information
+            disclosure restrictions, management authorization,
+            and consistency with effective authenticator state.
+
+          experience: >
+            Evaluate the usability of discovering,
+            inspecting, and managing authenticators.
+
+        limitations:
+          - Does not universally require a graphical inventory.
+          - Does not require disclosure of authentication secrets.
+
+      - key: authentication-material-storage-and-protection
+        revision: 1
+        title: Authentication Material Storage and Protection
+        status: draft
+
+        description: >
+          Storage and protection of authentication material
+          according to its type, purpose, and applicable threat model.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication material
+            storage and protection capabilities.
+
+          quality: >
+            Evaluate protection of passwords, password
+            verifiers, shared secrets, private keys,
+            and credential records according to their
+            applicable security requirements.
+
+          experience: >
+            Evaluate the usability of configuring,
+            maintaining, and upgrading authentication
+            material protection.
+
+        limitations:
+          - Does not prescribe a universal storage mechanism.
+          - Different authentication material types have different protection requirements.
+          - Public credential records must not be treated as equivalent to private secrets.
+          - General key management infrastructure belongs to Infrastructure.
+
+      - key: authenticator-update-and-replacement
+        revision: 1
+        title: Authenticator Update and Replacement
+        status: draft
+
+        description: >
+          Modification or replacement of authenticators
+          and their associated authentication material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator update,
+            replacement, and migration operations.
+
+          quality: >
+            Evaluate replacement authorization,
+            transition integrity, predecessor validity,
+            and consistency under applicable failure conditions.
+
+          experience: >
+            Evaluate the usability of updating,
+            replacing, and migrating authenticators.
+
+        limitations:
+          - Does not universally require mutable authenticators.
+          - Replacement does not inherently establish predecessor invalidation.
+
+      - key: authenticator-expiration-and-renewal
+        revision: 1
+        title: Authenticator Expiration and Renewal
+        status: draft
+
+        description: >
+          Management of authenticator validity periods
+          and applicable renewal operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator expiration,
+            validity policies, and renewal capabilities.
+
+          quality: >
+            Evaluate validity enforcement, renewal
+            authorization, transition correctness,
+            and prevention of unauthorized validity extension.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and renewing authenticators.
+
+        limitations:
+          - Does not universally require periodic password changes.
+          - Expiration requirements depend on authenticator type and applicable policy.
+
+      - key: authenticator-suspension-and-revocation
+        revision: 1
+        title: Authenticator Suspension and Revocation
+        status: draft
+
+        description: >
+          Restriction or invalidation of authenticators
+          and associated authentication material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator suspension,
+            revocation, and invalidation capabilities.
+
+          quality: >
+            Evaluate invalidation effectiveness,
+            lifecycle consistency, propagation guarantees,
+            and prevention of prohibited authenticator use.
+
+          experience: >
+            Evaluate the usability of restricting
+            authenticators and understanding resulting effects.
+
+        limitations:
+          - Does not require distinct suspension and revocation states.
+          - Authenticator revocation does not inherently invalidate existing sessions.
+          - Actual invalidation guarantees must be evaluated independently.
+
+      - key: authenticator-attestation-and-trust
+        revision: 1
+        title: Authenticator Attestation and Trust
+        status: draft
+
+        description: >
+          Establishment and evaluation of applicable
+          trust information concerning authenticators
+          and their security characteristics.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator attestation,
+            trust evaluation, and trust policy capabilities.
+
+          quality: >
+            Evaluate attestation verification,
+            trust anchor integrity, claim accuracy,
+            and resistance to untrusted authenticator substitution.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and managing authenticator trust.
+
+        limitations:
+          - Does not universally require authenticator attestation.
+          - Attestation presence does not independently establish authenticator trustworthiness.
+          - Trust claims must be evaluated within their applicable scope.
+
+      - key: authenticator-lifecycle-policies
+        revision: 1
+        title: Authenticator Lifecycle Policies
+        status: draft
+
+        description: >
+          Policies governing authenticator enrollment,
+          binding, validity, replacement, and invalidation.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authenticator lifecycle
+            policies and configurable restrictions.
+
+          quality: >
+            Evaluate policy enforcement, lifecycle
+            consistency, valid transitions, and prevention
+            of unauthorized policy bypass.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and managing authenticator policies.
+
+  # ============================================================
+  # ATH.03 - Authentication Flows
+  # ============================================================
+
+  - id: ATH.03
+    revision: 1
+    title: Authentication Flows
+    status: draft
+
+    description: >
+      Evaluates how authentication operations, factors,
+      challenges, and intermediate states are coordinated
+      to establish an authentication outcome.
+
+    limitations:
+      - Does not prescribe a flow engine.
+      - Does not prescribe a state machine.
+      - Does not prescribe a transaction representation.
+      - Multiple authentication steps do not inherently establish multi-factor authentication.
+      - Supported alternative and failure paths remain within the applicable evaluation scope.
+
+    topics:
+
+      - key: authentication-initiation-and-completion
+        revision: 1
+        title: Authentication Initiation and Completion
+        status: draft
+
+        description: >
+          Establishment and completion of authentication
+          interactions under applicable authentication requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication initiation
+            and completion capabilities.
+
+          quality: >
+            Evaluate authentication outcome correctness,
+            prerequisite enforcement, transaction association,
+            and prevention of premature authentication completion.
+
+          experience: >
+            Evaluate the usability of initiating,
+            completing, and integrating authentication interactions.
+
+      - key: single-factor-authentication
+        revision: 1
+        title: Single-Factor Authentication
+        status: draft
+
+        description: >
+          Authentication based on satisfaction of an
+          applicable single authentication factor requirement.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported single-factor
+            authentication capabilities.
+
+          quality: >
+            Evaluate factor verification correctness,
+            applicable security properties, and accurate
+            representation of achieved authentication assurance.
+
+          experience: >
+            Evaluate the usability of configuring
+            and completing single-factor authentication.
+
+        limitations:
+          - Does not imply suitability for every assurance requirement.
+          - Does not universally require a separately configurable single-factor flow.
+
+      - key: multi-factor-authentication
+        revision: 1
+        title: Multi-Factor Authentication
+        status: draft
+
+        description: >
+          Authentication requiring satisfaction of multiple
+          distinct authentication factor requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported multi-factor authentication
+            capabilities and applicable factor combinations.
+
+          quality: >
+            Evaluate factor independence, verification
+            correctness, requirement enforcement, and
+            prevention of factor or flow bypass.
+
+          experience: >
+            Evaluate the usability of configuring,
+            enrolling for, and completing multi-factor authentication.
+
+        limitations:
+          - Multiple steps do not independently establish multiple factors.
+          - Multiple credentials of the same factor type do not inherently establish MFA.
+          - Does not prescribe a particular factor combination.
+          - MFA support does not independently establish a particular assurance level.
+
+      - key: factor-selection-and-composition
+        revision: 1
+        title: Factor Selection and Composition
+        status: draft
+
+        description: >
+          Selection and combination of authentication
+          factors according to applicable requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported factor selection,
+            composition, and factor policy capabilities.
+
+          quality: >
+            Evaluate factor requirement enforcement,
+            independence where required, composition
+            correctness, and resistance to assurance downgrade.
+
+          experience: >
+            Evaluate the usability of defining,
+            selecting, and satisfying factor combinations.
+
+        limitations:
+          - Does not universally require configurable factor composition.
+          - Contextual signals are not automatically authentication factors.
+
+      - key: challenge-response-coordination
+        revision: 1
+        title: Challenge-Response Coordination
+        status: draft
+
+        description: >
+          Coordination of authentication challenges
+          and their associated responses within
+          applicable authentication interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported challenge issuance,
+            response processing, and coordination capabilities.
+
+          quality: >
+            Evaluate challenge integrity, transaction
+            binding, response association, validity,
+            and resistance to applicable replay or substitution.
+
+          experience: >
+            Evaluate the usability of integrating
+            and completing challenge-response interactions.
+
+        limitations:
+          - Does not prescribe a particular challenge representation.
+          - Does not universally require a challenge-response protocol.
+
+      - key: authentication-state-and-transaction-management
+        revision: 1
+        title: Authentication State and Transaction Management
+        status: draft
+
+        description: >
+          Management of authentication interaction state,
+          intermediate outcomes, and transaction boundaries.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication state
+            and transaction management capabilities.
+
+          quality: >
+            Evaluate state integrity, transition correctness,
+            interaction isolation, concurrency behavior,
+            and prevention of incomplete authentication outcomes.
+
+          experience: >
+            Evaluate the usability of integrating,
+            inspecting, and troubleshooting authentication state.
+
+        limitations:
+          - Does not prescribe server-maintained authentication state.
+          - Does not prescribe a particular persistence mechanism.
+          - Authentication transaction state differs from established session state.
+
+      - key: alternative-and-fallback-authentication-paths
+        revision: 1
+        title: Alternative and Fallback Authentication Paths
+        status: draft
+
+        description: >
+          Alternative authentication interactions available
+          when a primary authentication path is unavailable
+          or unsuitable.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported alternative and
+            fallback authentication paths.
+
+          quality: >
+            Evaluate applicable assurance preservation,
+            fallback authorization, consistent requirement
+            enforcement, and prevention of downgrade or bypass.
+
+          experience: >
+            Evaluate the usability and accessibility
+            of selecting and completing alternative paths.
+
+        limitations:
+          - Does not universally require fallback authentication.
+          - Alternative paths need not use identical mechanisms.
+          - Alternative paths must be evaluated against their applicable security requirements.
+
+      - key: authentication-cancellation-and-expiration
+        revision: 1
+        title: Authentication Cancellation and Expiration
+        status: draft
+
+        description: >
+          Termination of incomplete authentication
+          interactions through cancellation, expiration,
+          or applicable abandonment conditions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication cancellation
+            and expiration capabilities.
+
+          quality: >
+            Evaluate termination enforcement,
+            intermediate state invalidation, late response
+            handling, and prevention of prohibited completion.
+
+          experience: >
+            Evaluate the usability of cancelling,
+            restarting, and recovering from expired interactions.
+
+        limitations:
+          - Does not require a separately named cancellation operation.
+          - Cancellation does not inherently imply transactional rollback.
+
+      - key: cross-device-authentication
+        revision: 1
+        title: Cross-Device Authentication
+        status: draft
+
+        description: >
+          Authentication interactions involving coordination
+          between multiple devices or client environments.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported cross-device
+            authentication capabilities.
+
+          quality: >
+            Evaluate interaction association, device
+            and transaction binding, authorization,
+            and resistance to applicable session substitution.
+
+          experience: >
+            Evaluate the usability of initiating
+            and completing cross-device authentication.
+
+        limitations:
+          - Does not universally require cross-device authentication.
+          - Does not prescribe QR codes or a particular device communication mechanism.
+          - Device participation alone does not establish factor independence.
+
+      - key: authentication-flow-customization
+        revision: 1
+        title: Authentication Flow Customization
+        status: draft
+
+        description: >
+          Supported customization of authentication
+          interaction behavior and orchestration.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication flow
+            customization and extension capabilities.
+
+          quality: >
+            Evaluate customization contract integrity,
+            preservation of authentication requirements,
+            and handling of invalid or failed customizations.
+
+          experience: >
+            Evaluate the usability of defining,
+            integrating, testing, and maintaining
+            customized authentication flows.
+
+        limitations:
+          - Does not prescribe a visual workflow designer.
+          - Does not prescribe a particular orchestration framework.
+          - Customization does not inherently establish secure authentication behavior.
+
+  # ============================================================
+  # ATH.04 - Authentication Assurance
+  # ============================================================
+
+  - id: ATH.04
+    revision: 1
+    title: Authentication Assurance
+    status: draft
+
+    description: >
+      Evaluates the ability of a product to establish,
+      communicate, and enforce authentication strength
+      and assurance requirements.
+
+    scope_boundaries:
+      - Evaluates authentication assurance and authentication execution.
+      - Identity proofing assurance belongs to Identity.
+      - Federation assurance belongs to Protocols and Federation.
+      - Decisions requiring additional authentication belong to Authorization.
+      - Session freshness and continued access validity belong to Session and Token Management.
+
+    limitations:
+      - ARS scores do not establish standardized authentication assurance levels.
+      - Authentication method support alone does not establish assurance framework conformance.
+
+    topics:
+
+      - key: authentication-assurance-models
+        revision: 1
+        title: Authentication Assurance Models
+        status: draft
+
+        description: >
+          Representation and establishment of confidence
+          in authentication outcomes under applicable
+          authentication assurance requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication assurance
+            models and assurance representation capabilities.
+
+          quality: >
+            Evaluate assurance correctness, supporting
+            evidence, requirement enforcement, and
+            consistency between claimed and achieved assurance.
+
+          experience: >
+            Evaluate the usability of defining,
+            interpreting, and consuming authentication assurance.
+
+        limitations:
+          - Does not prescribe a particular assurance framework.
+          - Standardized assurance claims require applicable framework-specific evidence.
+
+      - key: authentication-strength-policies
+        revision: 1
+        title: Authentication Strength Policies
+        status: draft
+
+        description: >
+          Policies defining required authentication
+          strength or applicable authentication properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication strength
+            requirements and policy capabilities.
+
+          quality: >
+            Evaluate policy correctness, enforcement,
+            applicable factor requirements, and resistance
+            to authentication strength downgrade.
+
+          experience: >
+            Evaluate the usability of defining,
+            configuring, and satisfying strength policies.
+
+        limitations:
+          - Does not prescribe a particular strength classification.
+          - Does not require numerical authentication strength scores.
+
+      - key: authentication-method-and-assurance-context
+        revision: 1
+        title: Authentication Method and Assurance Context
+        status: draft
+
+        description: >
+          Representation and communication of authentication
+          methods, achieved assurance, and applicable
+          authentication context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication context
+            representation and communication capabilities.
+
+          quality: >
+            Evaluate context integrity, semantic accuracy,
+            trust boundaries, and prevention of overstated
+            authentication assurance.
+
+          experience: >
+            Evaluate the usability of interpreting
+            and consuming authentication context.
+
+        limitations:
+          - Does not prescribe JWT claims or a particular context format.
+          - Context declarations do not independently establish achieved assurance.
+
+      - key: phishing-resistant-authentication
+        revision: 1
+        title: Phishing-Resistant Authentication
+        status: draft
+
+        description: >
+          Authentication mechanisms designed to resist
+          applicable phishing and verifier impersonation
+          threats through demonstrated security properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication mechanisms
+            providing applicable phishing-resistant properties.
+
+          quality: >
+            Evaluate demonstrated phishing resistance,
+            verifier or channel binding where applicable,
+            and resistance to relevant downgrade paths.
+
+          experience: >
+            Evaluate the usability of implementing,
+            configuring, and completing phishing-resistant authentication.
+
+        limitations:
+          - Does not prescribe a particular authentication protocol.
+          - Passwordless authentication alone does not establish phishing resistance.
+          - Multi-factor authentication alone does not establish phishing resistance.
+          - Phishing resistance is evaluated against the applicable threat model.
+
+      - key: authentication-intent
+        revision: 1
+        title: Authentication Intent
+        status: draft
+
+        description: >
+          Establishment of deliberate participation in
+          an authentication interaction where required
+          by the applicable authentication model.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported mechanisms for establishing
+            applicable authentication intent.
+
+          quality: >
+            Evaluate intent association, verification
+            correctness, and resistance to unintended
+            or unauthorized authentication initiation.
+
+          experience: >
+            Evaluate the clarity and usability
+            of expressing authentication intent.
+
+        limitations:
+          - Does not universally require a particular user gesture.
+          - Authentication intent differs from authorization of a specific transaction.
+          - Human interaction requirements are not automatically applicable to non-human subjects.
+
+      - key: hardware-backed-authentication
+        revision: 1
+        title: Hardware-Backed Authentication
+        status: draft
+
+        description: >
+          Authentication involving hardware-supported
+          protection or operation of authentication material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported hardware-backed
+            authentication capabilities.
+
+          quality: >
+            Evaluate applicable hardware trust,
+            key protection, verification integrity,
+            and accuracy of hardware-backed security claims.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and managing hardware-backed authentication.
+
+        limitations:
+          - Does not universally require dedicated authentication hardware.
+          - Hardware use alone does not establish non-exportability.
+          - Hardware-backed authentication does not independently establish a particular assurance level.
+
+      - key: reauthentication
+        revision: 1
+        title: Reauthentication
+        status: draft
+
+        description: >
+          Reestablishment of authentication confidence
+          through a subsequent authentication interaction.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported reauthentication
+            mechanisms and applicable requirements.
+
+          quality: >
+            Evaluate fresh authentication verification,
+            requirement enforcement, identity association,
+            and prevention of prohibited reuse of prior authentication.
+
+          experience: >
+            Evaluate the usability of requesting,
+            completing, and integrating reauthentication.
+
+        limitations:
+          - Access token renewal does not inherently establish reauthentication.
+          - Does not universally require repetition of every original authentication factor.
+
+      - key: step-up-authentication
+        revision: 1
+        title: Step-Up Authentication
+        status: draft
+
+        description: >
+          Establishment of additional or stronger
+          authentication assurance when required.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported step-up authentication
+            interactions and assurance transitions.
+
+          quality: >
+            Evaluate additional requirement enforcement,
+            identity and interaction binding, assurance
+            correctness, and prevention of step-up bypass.
+
+          experience: >
+            Evaluate the usability of requesting,
+            integrating, and completing step-up authentication.
+
+        scope_boundaries:
+          - Evaluates execution and verification of step-up authentication.
+          - Decisions requiring step-up authentication belong to Authorization.
+
+      - key: sensitive-operation-authentication
+        revision: 1
+        title: Sensitive Operation Authentication
+        status: draft
+
+        description: >
+          Authentication interactions associated with
+          operations requiring additional authentication
+          confidence or applicable authentication properties.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication mechanisms
+            for security-sensitive operations.
+
+          quality: >
+            Evaluate authentication freshness,
+            applicable operation association,
+            requirement enforcement, and resistance
+            to unauthorized reuse or substitution.
+
+          experience: >
+            Evaluate the usability and clarity of
+            authentication interactions for sensitive operations.
+
+        limitations:
+          - Does not prescribe a particular sensitive operation list.
+          - Authentication of a subject does not independently authorize an operation.
+          - Transaction-specific binding is evaluated where required.
+
+  # ============================================================
+  # ATH.05 - Account Recovery
+  # ============================================================
+
+  - id: ATH.05
+    revision: 1
+    title: Account Recovery
+    status: draft
+
+    description: >
+      Evaluates mechanisms through which legitimate
+      subjects regain access after losing authentication
+      material or becoming unable to satisfy existing
+      authentication requirements.
+
+    scope_boundaries:
+      - Evaluates authentication and authenticator recovery.
+      - Restoration of deleted identities belongs to Identity.
+      - Recovery-related session invalidation belongs to Session and Token Management.
+
+    limitations:
+      - Recovery mechanisms constitute authentication security boundaries.
+      - Strong primary authentication does not compensate for insecure recovery.
+      - Does not universally require recovery for externally managed identities.
+
+    topics:
+
+      - key: password-recovery-and-reset
+        revision: 1
+        title: Password Recovery and Reset
+        status: draft
+
+        description: >
+          Recovery of password-based authentication
+          through authorized password reset or replacement.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported password recovery
+            and reset capabilities.
+
+          quality: >
+            Evaluate reset authorization, verification
+            integrity, recovery material protection,
+            validity enforcement, and prevention of account takeover.
+
+          experience: >
+            Evaluate the accessibility and usability
+            of requesting and completing password recovery.
+
+        limitations:
+          - Does not require retrieval of existing passwords.
+          - Password recovery does not prescribe a particular recovery channel.
+
+      - key: recovery-codes-and-recovery-credentials
+        revision: 1
+        title: Recovery Codes and Recovery Credentials
+        status: draft
+
+        description: >
+          Authentication recovery using material
+          established or issued for recovery purposes.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery credential
+            issuance, management, and verification capabilities.
+
+          quality: >
+            Evaluate recovery material protection,
+            verification correctness, validity restrictions,
+            and enforcement of applicable single-use guarantees.
+
+          experience: >
+            Evaluate the usability of obtaining,
+            retaining, managing, and using recovery credentials.
+
+        limitations:
+          - Does not universally require recovery codes.
+          - Recovery credentials must be evaluated according to their applicable security properties.
+
+      - key: lost-authenticator-recovery
+        revision: 1
+        title: Lost Authenticator Recovery
+        status: draft
+
+        description: >
+          Recovery of authentication capabilities
+          following loss or unavailability of an authenticator.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported lost authenticator
+            recovery and replacement capabilities.
+
+          quality: >
+            Evaluate recovery authorization, identity
+            association, applicable predecessor restrictions,
+            and prevention of unauthorized authenticator replacement.
+
+          experience: >
+            Evaluate the usability of recovering
+            authentication after authenticator loss.
+
+      - key: multi-factor-authentication-recovery
+        revision: 1
+        title: Multi-Factor Authentication Recovery
+        status: draft
+
+        description: >
+          Recovery of access when a subject cannot
+          satisfy an existing multi-factor authentication requirement.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported multi-factor
+            authentication recovery capabilities.
+
+          quality: >
+            Evaluate recovery verification,
+            applicable assurance requirements,
+            factor replacement integrity, and
+            prevention of unauthorized MFA bypass.
+
+          experience: >
+            Evaluate the usability and accessibility
+            of recovering from unavailable authentication factors.
+
+        limitations:
+          - Does not universally require the original factor combination during recovery.
+          - Alternative recovery mechanisms must satisfy applicable recovery security requirements.
+
+      - key: recovery-contact-and-channel-management
+        revision: 1
+        title: Recovery Contact and Channel Management
+        status: draft
+
+        description: >
+          Establishment, verification, modification,
+          and management of recovery contacts and channels.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery contact
+            and channel management capabilities.
+
+          quality: >
+            Evaluate channel association integrity,
+            modification authorization, verification,
+            and resistance to unauthorized recovery channel replacement.
+
+          experience: >
+            Evaluate the usability of configuring,
+            verifying, and maintaining recovery channels.
+
+        limitations:
+          - Does not prescribe email addresses or telephone numbers.
+          - Channel ownership verification does not independently establish identity proofing.
+
+      - key: assisted-and-administrative-recovery
+        revision: 1
+        title: Assisted and Administrative Recovery
+        status: draft
+
+        description: >
+          Authentication recovery involving assistance
+          or intervention by authorized operators or administrators.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported assisted and
+            administrative recovery capabilities.
+
+          quality: >
+            Evaluate recovery authorization,
+            verification safeguards, accountability,
+            and resistance to unauthorized administrative recovery.
+
+          experience: >
+            Evaluate the usability of requesting,
+            performing, and reviewing assisted recovery.
+
+        limitations:
+          - Does not universally require human-assisted recovery.
+          - Does not prescribe a particular approval workflow.
+          - Administrative authority does not inherently establish claimant identity.
+
+      - key: recovery-verification-and-assurance
+        revision: 1
+        title: Recovery Verification and Assurance
+        status: draft
+
+        description: >
+          Establishment of sufficient confidence in
+          recovery requests and recovery participants
+          under applicable recovery requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery verification
+            methods and assurance policies.
+
+          quality: >
+            Evaluate verification reliability,
+            recovery requirement enforcement,
+            identity association, and prevention
+            of unauthorized recovery outcomes.
+
+          experience: >
+            Evaluate the usability of configuring,
+            completing, and interpreting recovery verification.
+
+        limitations:
+          - Does not prescribe a particular recovery verification mechanism.
+          - Recovery assurance must not be inferred solely from primary authentication strength.
+
+      - key: recovery-notifications-and-post-recovery-controls
+        revision: 1
+        title: Recovery Notifications and Post-Recovery Controls
+        status: draft
+
+        description: >
+          Notifications and authentication-related
+          safeguards associated with completed or
+          attempted recovery operations.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery notifications
+            and post-recovery authentication controls.
+
+          quality: >
+            Evaluate notification integrity,
+            applicable control enforcement,
+            recovery state consistency, and
+            handling of suspicious recovery outcomes.
+
+          experience: >
+            Evaluate the clarity and usability
+            of recovery notifications and subsequent actions.
+
+        scope_boundaries:
+          - Evaluates recovery-specific notifications and authentication controls.
+          - Session and token invalidation belongs to Session and Token Management.
+          - General security monitoring belongs to Product Assessment.
+
+  # ============================================================
+  # ATH.06 - Authentication Protection
+  # ============================================================
+
+  - id: ATH.06
+    revision: 1
+    title: Authentication Protection
+    status: draft
+
+    description: >
+      Evaluates safeguards against attacks targeting
+      authentication methods, authentication flows,
+      authenticators, and recovery mechanisms.
+
+    limitations:
+      - Protective control presence does not independently establish effectiveness.
+      - Applicable protections must be evaluated across supported authentication entry points.
+      - Legitimate authentication activity and unintended access restrictions must be considered.
+      - Method-specific and general protection criteria must have distinct ownership.
+
+    topics:
+
+      - key: brute-force-protection
+        revision: 1
+        title: Brute-Force Protection
+        status: draft
+
+        description: >
+          Protection against repeated attempts to
+          discover valid authentication material
+          through guessing or exhaustive search.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            guessing resistance and mitigation capabilities.
+
+          quality: >
+            Evaluate mitigation effectiveness,
+            applicable enforcement coverage,
+            resistance to bypass, and handling
+            of legitimate authentication attempts.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and managing brute-force protections.
+
+        limitations:
+          - Does not prescribe rate limiting or account lockout as the sole solution.
+          - Online guessing resistance differs from offline secret recovery resistance.
+
+      - key: credential-stuffing-protection
+        revision: 1
+        title: Credential Stuffing Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized authentication
+          using credentials obtained from other systems
+          or previous credential compromises.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported credential stuffing
+            prevention, detection, and mitigation capabilities.
+
+          quality: >
+            Evaluate protection effectiveness,
+            applicable attack coverage, bypass resistance,
+            and handling of legitimate authentication activity.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and investigating credential stuffing protections.
+
+        limitations:
+          - Does not prescribe a particular detection service.
+          - General request throttling alone does not establish effective credential stuffing protection.
+
+      - key: password-spraying-protection
+        revision: 1
+        title: Password Spraying Protection
+        status: draft
+
+        description: >
+          Protection against authentication attempts
+          using a limited set of candidate passwords
+          across multiple identities.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported password spraying
+            detection and mitigation capabilities.
+
+          quality: >
+            Evaluate protection effectiveness across
+            applicable identity boundaries, enforcement
+            consistency, and resistance to distributed guessing.
+
+          experience: >
+            Evaluate the usability of configuring,
+            monitoring, and investigating password spraying protections.
+
+        limitations:
+          - Does not prescribe a particular aggregation or detection mechanism.
+          - Per-account restrictions alone do not independently establish spraying resistance.
+
+      - key: authentication-rate-limiting
+        revision: 1
+        title: Authentication Rate Limiting
+        status: draft
+
+        description: >
+          Restriction of authentication attempt frequency
+          or volume according to applicable policies.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            throttling and rate limitation capabilities.
+
+          quality: >
+            Evaluate limit enforcement, applicable
+            partitioning, concurrency behavior,
+            bypass resistance, and failure handling.
+
+          experience: >
+            Evaluate the usability of configuring
+            limits, interpreting restrictions, and
+            managing legitimate authentication activity.
+
+        limitations:
+          - Does not prescribe a particular rate limiting algorithm.
+          - Does not universally require a specific request limit.
+          - Does not prescribe local or distributed rate limiting architecture.
+
+      - key: authentication-lockout-and-unlock
+        revision: 1
+        title: Authentication Lockout and Unlock
+        status: draft
+
+        description: >
+          Temporary or conditional restriction of
+          authentication attempts and subsequent
+          release of applicable restrictions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            lockout and unlock capabilities.
+
+          quality: >
+            Evaluate restriction enforcement,
+            unlock authorization, transition consistency,
+            and mitigation of unintended denial of access.
+
+          experience: >
+            Evaluate the usability of configuring
+            lockout policies, interpreting restrictions,
+            and recovering legitimate access.
+
+        limitations:
+          - Does not universally require account lockout.
+          - Does not prescribe a particular attempt threshold.
+          - Authentication lockout differs from general identity suspension.
+
+      - key: account-enumeration-protection
+        revision: 1
+        title: Account Enumeration Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized discovery
+          of identity or account existence through
+          authentication-related interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication-related
+            account enumeration protections.
+
+          quality: >
+            Evaluate applicable information disclosure,
+            observable response differences, timing
+            behavior, and consistency across authentication paths.
+
+          experience: >
+            Evaluate the clarity and usability of
+            authentication feedback without unnecessary
+            disclosure of protected account information.
+
+        limitations:
+          - Does not prescribe identical responses in every context.
+          - Disclosure requirements depend on the applicable actor and trust boundary.
+
+      - key: compromised-credential-detection
+        revision: 1
+        title: Compromised Credential Detection
+        status: draft
+
+        description: >
+          Identification and appropriate handling of
+          authentication material known or suspected
+          to be compromised.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported compromised credential
+            detection and response capabilities.
+
+          quality: >
+            Evaluate detection correctness,
+            information source suitability, secret
+            exposure protection, and handling of
+            unavailable or uncertain compromise information.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and responding to compromised credential findings.
+
+        limitations:
+          - Does not prescribe a particular breach database or provider.
+          - Absence of a known compromise does not establish credential safety.
+
+      - key: automated-abuse-and-bot-protection
+        revision: 1
+        title: Automated Abuse and Bot Protection
+        status: draft
+
+        description: >
+          Protection against abusive automated activity
+          targeting authentication-related interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported automated abuse
+            detection and mitigation capabilities.
+
+          quality: >
+            Evaluate protection effectiveness,
+            bypass resistance, applicable accessibility,
+            and handling of legitimate automated activity.
+
+          experience: >
+            Evaluate the usability of configuring
+            abuse protections and resolving legitimate restrictions.
+
+        limitations:
+          - Does not universally require CAPTCHA.
+          - Automated authentication is not inherently abusive.
+          - Artificial intelligence use does not independently establish protection effectiveness.
+
+      - key: authentication-replay-protection
+        revision: 1
+        title: Authentication Replay Protection
+        status: draft
+
+        description: >
+          Protection against unauthorized reuse of
+          authentication evidence, challenges, responses,
+          or intermediate authentication material.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication replay
+            prevention and detection capabilities.
+
+          quality: >
+            Evaluate freshness, interaction binding,
+            applicable consumption guarantees,
+            and resistance to unauthorized reuse.
+
+          experience: >
+            Evaluate the usability of integrating
+            replay protections and handling rejected interactions.
+
+        limitations:
+          - Does not prescribe a particular nonce or replay cache mechanism.
+          - Legitimate reuse of reusable authentication material is not inherently replay.
+          - Established session and access token replay protection belongs to Session and Token Management.
+
+      - key: authentication-request-and-channel-integrity
+        revision: 1
+        title: Authentication Request and Channel Integrity
+        status: draft
+
+        description: >
+          Protection of authentication requests,
+          responses, and communication channels
+          against unauthorized modification or association.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication request
+            and communication integrity protections.
+
+          quality: >
+            Evaluate applicable channel protection,
+            request authenticity, transaction association,
+            and resistance to request forgery or substitution.
+
+          experience: >
+            Evaluate the usability of configuring
+            and integrating authentication communication protections.
+
+        limitations:
+          - Does not prescribe a particular request integrity mechanism.
+          - General transport security infrastructure belongs to Infrastructure.
+          - Authentication-specific integration responsibilities remain applicable.
+
+      - key: authentication-secret-exposure-prevention
+        revision: 1
+        title: Authentication Secret Exposure Prevention
+        status: draft
+
+        description: >
+          Prevention of unintended disclosure of
+          authentication secrets during authentication
+          processing and associated interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication secret
+            exposure prevention capabilities.
+
+          quality: >
+            Evaluate secret handling across applicable
+            interfaces, processing paths, diagnostics,
+            error responses, and communication boundaries.
+
+          experience: >
+            Evaluate the usability of integrating
+            authentication without unnecessary secret exposure.
+
+        scope_boundaries:
+          - Evaluates authentication secret handling during interactions.
+          - Persistent authentication material protection belongs to ATH.02.
+          - General secret management infrastructure belongs to Infrastructure.
+
+        limitations:
+          - Does not prescribe a particular programming language or memory management model.
+          - Exposure prevention is evaluated against applicable trust boundaries.
+
+      - key: authentication-security-notifications
+        revision: 1
+        title: Authentication Security Notifications
+        status: draft
+
+        description: >
+          Communication of relevant authentication
+          security events and suspicious authentication activity.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication security
+            notification capabilities.
+
+          quality: >
+            Evaluate notification correctness,
+            applicable delivery guarantees, recipient
+            association, and protection of sensitive information.
+
+          experience: >
+            Evaluate the clarity, usability, and
+            configurability of authentication security notifications.
+
+        limitations:
+          - Does not prescribe a particular notification channel.
+          - Notification delivery does not independently establish attack prevention.
+          - General security event monitoring belongs to Product Assessment.
+
+  # ============================================================
+  # ATH.07 - Adaptive Authentication
+  # ============================================================
+
+  - id: ATH.07
+    revision: 1
+    title: Adaptive Authentication
+    status: draft
+
+    description: >
+      Evaluates the ability of a product to adapt
+      authentication requirements and outcomes according
+      to contextual information, risk signals,
+      and changing conditions.
+
+    scope_boundaries:
+      - Evaluates risk processing for authentication decisions and interactions.
+      - Contextual authorization belongs to Authorization.
+      - Continuous access evaluation belongs to Authorization.
+      - Persistent session context belongs to Session and Token Management.
+      - Cross-system security signal exchange belongs to Protocols and Federation.
+
+    limitations:
+      - Does not universally require adaptive authentication.
+      - Contextual signals do not automatically establish independent authentication factors.
+      - Artificial intelligence and proprietary risk scoring do not independently establish effectiveness.
+
+    topics:
+
+      - key: authentication-context-signals
+        revision: 1
+        title: Authentication Context Signals
+        status: draft
+
+        description: >
+          Collection and use of contextual information
+          relevant to authentication interactions.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication context
+            signal types and processing capabilities.
+
+          quality: >
+            Evaluate signal integrity, provenance,
+            freshness, privacy safeguards, and handling
+            of unavailable or unreliable context.
+
+          experience: >
+            Evaluate the usability of configuring,
+            inspecting, and interpreting authentication context.
+
+        limitations:
+          - Does not prescribe a universal set of context signals.
+          - Context availability does not independently establish context trustworthiness.
+
+      - key: device-and-client-trust-signals
+        revision: 1
+        title: Device and Client Trust Signals
+        status: draft
+
+        description: >
+          Device-related and client-related information
+          used to evaluate authentication context and risk.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported device and client
+            trust signal capabilities.
+
+          quality: >
+            Evaluate signal integrity, association,
+            resistance to manipulation, and accuracy
+            of applicable device trust claims.
+
+          experience: >
+            Evaluate the usability of configuring,
+            managing, and interpreting device trust signals.
+
+        limitations:
+          - Does not prescribe device fingerprinting.
+          - A device identifier does not independently establish device possession.
+          - Persistent session device binding belongs to Session and Token Management.
+
+      - key: network-and-location-risk-signals
+        revision: 1
+        title: Network and Location Risk Signals
+        status: draft
+
+        description: >
+          Network-related and location-related information
+          used to evaluate authentication risk.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported network and location
+            risk signal capabilities.
+
+          quality: >
+            Evaluate signal reliability, provenance,
+            applicable uncertainty, privacy safeguards,
+            and resistance to signal manipulation.
+
+          experience: >
+            Evaluate the usability of configuring
+            and interpreting network and location risk signals.
+
+        limitations:
+          - Does not universally require geographic location collection.
+          - Network addresses do not independently establish physical location or identity.
+          - Network or location signals do not inherently establish authentication factors.
+
+      - key: behavioral-and-anomaly-signals
+        revision: 1
+        title: Behavioral and Anomaly Signals
+        status: draft
+
+        description: >
+          Behavioral information and anomaly indicators
+          used to evaluate authentication-related risk.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported behavioral signal
+            and anomaly detection capabilities.
+
+          quality: >
+            Evaluate signal reliability, detection
+            effectiveness, applicable uncertainty,
+            privacy safeguards, and resistance to manipulation.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and investigating behavioral signals.
+
+        limitations:
+          - Does not prescribe machine learning.
+          - Does not universally require behavioral profiling.
+          - Anomaly detection does not independently establish malicious activity.
+
+      - key: authentication-risk-evaluation
+        revision: 1
+        title: Authentication Risk Evaluation
+        status: draft
+
+        description: >
+          Evaluation of authentication-related risk
+          using applicable contextual information,
+          security signals, and risk requirements.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported authentication
+            risk evaluation capabilities.
+
+          quality: >
+            Evaluate decision correctness,
+            signal handling, uncertainty management,
+            consistency, and resistance to manipulated risk inputs.
+
+          experience: >
+            Evaluate the usability of configuring,
+            interpreting, and investigating risk outcomes.
+
+        limitations:
+          - Does not prescribe numerical risk scoring.
+          - Does not prescribe a particular risk evaluation algorithm.
+          - A risk score alone does not establish decision correctness.
+
+      - key: risk-based-authentication-policies
+        revision: 1
+        title: Risk-Based Authentication Policies
+        status: draft
+
+        description: >
+          Policies governing authentication requirements
+          according to evaluated risk and applicable context.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported risk-based authentication
+            policy definition and configuration capabilities.
+
+          quality: >
+            Evaluate policy correctness, enforcement,
+            conflict handling, and behavior under
+            unavailable or uncertain risk information.
+
+          experience: >
+            Evaluate the usability of defining,
+            testing, and managing risk-based authentication policies.
+
+        limitations:
+          - Does not prescribe a particular policy engine.
+          - Risk-based authentication policies differ from resource access policies.
+
+      - key: adaptive-authentication-responses
+        revision: 1
+        title: Adaptive Authentication Responses
+        status: draft
+
+        description: >
+          Adaptation of authentication interactions
+          and outcomes according to applicable
+          risk evaluations and authentication policies.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported adaptive authentication
+            responses, restrictions, and additional requirements.
+
+          quality: >
+            Evaluate response correctness,
+            requirement enforcement, resistance to bypass,
+            and handling of uncertain or changing conditions.
+
+          experience: >
+            Evaluate the usability and clarity
+            of adaptive authentication interactions,
+            including legitimate access recovery.
+
+        limitations:
+          - Does not prescribe a particular adaptive response.
+          - Additional interaction does not inherently establish stronger authentication.
+          - Post-authentication access restrictions belong to the applicable access management domain.
+
+      - key: risk-signal-integration-and-extensibility
+        revision: 1
+        title: Risk Signal Integration and Extensibility
+        status: draft
+
+        description: >
+          Supported integration and extension of
+          authentication-related risk information
+          and risk evaluation mechanisms.
+
+        dimension_guidance:
+          capability: >
+            Evaluate supported external risk signal
+            integration and extension capabilities.
+
+          quality: >
+            Evaluate signal trust boundaries,
+            integration correctness, validation,
+            failure handling, and preservation of
+            applicable authentication requirements.
+
+          experience: >
+            Evaluate the usability of integrating,
+            configuring, and maintaining risk signal extensions.
+
+        limitations:
+          - Does not prescribe a particular risk provider.
+          - Does not universally require external risk services.
+          - External signal availability does not independently establish effective risk evaluation.
+          - Cross-system security signal protocols belong to Protocols and Federation.

@@ -1,0 +1,2406 @@
+# yaml-language-server: $schema=../schemas/taxonomy.schema.json
+
+schema_version: "0.1.0"
+taxonomy_version: "0.1.0"
+standard_version: "0.1.0"
+
+taxonomy_id: TAX-INF
+
+assessment_type: technical
+domain: INF
+domain_group: extended
+
+title: Infrastructure
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with deployment, data
+  and state infrastructure, distributed operation,
+  scalability, availability, recovery, cryptographic
+  infrastructure, and runtime security.
+
+status: draft
+
+scope_boundaries:
+  - Deployment and hosting.
+  - Data persistence and security state management.
+  - Distributed infrastructure and coordination.
+  - Scalability and performance.
+  - Availability and operational recovery.
+  - Cryptographic infrastructure and key management.
+  - Infrastructure security and isolation.
+
+limitations:
+  - Does not prescribe a particular hosting environment.
+  - Does not prescribe a particular database or storage technology.
+  - Does not prescribe stateful or stateless architecture.
+  - Does not prescribe monolithic or distributed architecture.
+  - Does not universally require distributed operation.
+  - Does not universally require persistent security state.
+  - Does not universally require containerization or orchestration.
+  - Infrastructure technology selection does not independently establish quality.
+  - Dependency capabilities do not independently establish product capabilities.
+  - Supported integrations must be distinguished from theoretical compatibility.
+  - Operational guarantees must be evaluated under applicable operating conditions.
+  - Performance comparisons require comparable functional and security guarantees.
+  - Availability improvements must not silently weaken applicable security requirements.
+  - Recovery must preserve applicable security state invariants.
+  - Cryptographic module validation does not independently establish product validation.
+  - Applicability is established independently through atomic criteria.
+
+subdomains:
+
+  # ============================================================
+  # INF.01 - Deployment & Hosting
+  # ============================================================
+
+  - id: INF.01
+    revision: 1
+    title: Deployment & Hosting
+    status: draft
+
+    description: >
+      Evaluates supported execution environments,
+      deployment models, infrastructure integration,
+      runtime configuration, and deployment lifecycle.
+
+    limitations:
+      - Does not prefer cloud or on-premises deployment.
+      - Does not universally require standalone hosting.
+      - Embedded products may satisfy applicable deployment outcomes.
+      - Hosting platform capabilities must not automatically be attributed to the product.
+
+    topics:
+
+      - key: supported-execution-environments
+        revision: 1
+        title: Supported Execution Environments
+        status: draft
+        description: >
+          Execution of the product within applicable
+          operating systems, runtimes, and environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported execution environments
+            and distinct operational scenarios.
+          quality: >
+            Evaluate runtime compatibility, behavioral
+            consistency, and preservation of security guarantees.
+          experience: >
+            Evaluate the usability of selecting,
+            preparing, and operating supported environments.
+        limitations:
+          - Environment count alone does not establish quality.
+          - Does not prescribe a programming language or runtime.
+
+      - key: hosting-and-deployment-models
+        revision: 1
+        title: Hosting and Deployment Models
+        status: draft
+        description: >
+          Hosting and deployment of the product
+          through applicable operational models.
+        dimension_guidance:
+          capability: >
+            Evaluate supported embedded, standalone,
+            managed, self-hosted, and other deployment models.
+          quality: >
+            Evaluate deployment correctness, isolation,
+            operational consistency, and security preservation.
+          experience: >
+            Evaluate the usability of deploying
+            and maintaining supported hosting models.
+        limitations:
+          - Does not universally require self-hosting.
+          - Does not universally require managed hosting.
+
+      - key: deployment-topology-support
+        revision: 1
+        title: Deployment Topology Support
+        status: draft
+        description: >
+          Operation within supported component
+          arrangements and deployment topologies.
+        dimension_guidance:
+          capability: >
+            Evaluate supported deployment topologies
+            and component placement scenarios.
+          quality: >
+            Evaluate topology compatibility, trust boundary
+            correctness, and operational consistency.
+          experience: >
+            Evaluate the usability of configuring
+            and understanding supported topologies.
+        limitations:
+          - Does not prefer monolithic or distributed deployment.
+          - Additional components do not independently establish capability.
+
+      - key: infrastructure-dependency-integration
+        revision: 1
+        title: Infrastructure Dependency Integration
+        status: draft
+        description: >
+          Integration with applicable external
+          infrastructure services and dependencies.
+        dimension_guidance:
+          capability: >
+            Evaluate supported dependency integrations
+            and operational outcomes.
+          quality: >
+            Evaluate integration correctness, contract
+            compatibility, failure handling, and security preservation.
+          experience: >
+            Evaluate the usability of configuring,
+            replacing, and maintaining dependencies.
+        limitations:
+          - Theoretical compatibility does not establish integration.
+          - Dependency features must not automatically be attributed to the product.
+
+      - key: environment-specific-configuration
+        revision: 1
+        title: Environment-Specific Configuration
+        status: draft
+        description: >
+          Configuration of product behavior across
+          applicable deployment environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported environment-specific
+            configuration and override capabilities.
+          quality: >
+            Evaluate configuration precedence, isolation,
+            effective value correctness, and secure configuration behavior.
+          experience: >
+            Evaluate the usability of configuring
+            and inspecting environment-specific behavior.
+        limitations:
+          - Does not prescribe environment variables or configuration files.
+          - Development configuration must not silently become production configuration.
+
+      - key: deployment-configuration-validation
+        revision: 1
+        title: Deployment Configuration Validation
+        status: draft
+        description: >
+          Detection and handling of invalid,
+          incompatible, or unsafe deployment configuration.
+        dimension_guidance:
+          capability: >
+            Evaluate supported deployment configuration
+            validation and diagnostic capabilities.
+          quality: >
+            Evaluate validation correctness, applicable
+            coverage, and prevention of unsafe runtime initialization.
+          experience: >
+            Evaluate the usability of identifying
+            and resolving deployment configuration problems.
+        limitations:
+          - Does not prescribe startup-only validation.
+          - Configuration validation does not independently establish runtime security.
+
+      - key: deployment-initialization-and-bootstrap
+        revision: 1
+        title: Deployment Initialization and Bootstrap
+        status: draft
+        description: >
+          Initialization of applicable infrastructure,
+          security configuration, and operational prerequisites.
+        dimension_guidance:
+          capability: >
+            Evaluate supported initialization,
+            bootstrap, and prerequisite establishment capabilities.
+          quality: >
+            Evaluate initialization integrity, authorization,
+            repeat execution safety, and secure initial state.
+          experience: >
+            Evaluate the usability of initializing
+            and recovering deployment prerequisites.
+        limitations:
+          - Does not universally require automatic initialization.
+          - Bootstrap must not introduce uncontrolled privileged access.
+
+      - key: runtime-startup-and-shutdown
+        revision: 1
+        title: Runtime Startup and Shutdown
+        status: draft
+        description: >
+          Management of applicable runtime
+          startup, readiness, shutdown, and termination.
+        dimension_guidance:
+          capability: >
+            Evaluate supported runtime lifecycle
+            and controlled termination capabilities.
+          quality: >
+            Evaluate readiness correctness, resource cleanup,
+            operation completion, and security state preservation.
+          experience: >
+            Evaluate the usability of managing
+            and diagnosing runtime lifecycle operations.
+        limitations:
+          - Does not universally require graceful completion of every operation.
+          - Shutdown behavior must preserve applicable security invariants.
+
+      - key: deployment-automation
+        revision: 1
+        title: Deployment Automation
+        status: draft
+        description: >
+          Repeatable or automated establishment
+          and management of deployment environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported deployment automation
+            and repeatable provisioning capabilities.
+          quality: >
+            Evaluate automation correctness, reproducibility,
+            configuration integrity, and secure execution.
+          experience: >
+            Evaluate the usability of implementing
+            and maintaining deployment automation.
+        limitations:
+          - Does not universally require infrastructure as code.
+          - Does not prescribe a deployment automation platform.
+
+      - key: infrastructure-portability
+        revision: 1
+        title: Infrastructure Portability
+        status: draft
+        description: >
+          Transfer or adaptation of product operation
+          between supported infrastructure environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported infrastructure portability
+            and migration scenarios.
+          quality: >
+            Evaluate behavioral compatibility, state preservation,
+            configuration correctness, and security continuity.
+          experience: >
+            Evaluate the usability of adapting
+            and migrating supported deployments.
+        limitations:
+          - Does not universally require cloud portability.
+          - Does not universally require provider independence.
+
+      - key: deployment-upgrade-and-compatibility
+        revision: 1
+        title: Deployment Upgrade and Compatibility
+        status: draft
+        description: >
+          Transition between supported deployed
+          product versions and infrastructure configurations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported deployment upgrade,
+            compatibility, and transition capabilities.
+          quality: >
+            Evaluate upgrade correctness, state integrity,
+            applicable compatibility, and security preservation.
+          experience: >
+            Evaluate the usability of planning,
+            executing, and verifying deployment upgrades.
+        limitations:
+          - Does not universally require zero-downtime upgrades.
+          - Product-wide release management belongs to Product Assessment.
+
+      - key: runtime-dependency-compatibility
+        revision: 1
+        title: Runtime Dependency Compatibility
+        status: draft
+        description: >
+          Compatibility with applicable runtime
+          infrastructure dependencies and their versions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported dependency versions
+            and runtime compatibility scenarios.
+          quality: >
+            Evaluate contract compatibility, version restrictions,
+            operational correctness, and failure behavior.
+          experience: >
+            Evaluate the usability of identifying,
+            configuring, and maintaining compatible dependencies.
+        limitations:
+          - Does not universally require compatibility with every dependency version.
+          - Development supply chain management belongs to Product Assessment.
+
+  # ============================================================
+  # INF.02 - Data & State Infrastructure
+  # ============================================================
+
+  - id: INF.02
+    revision: 1
+    title: Data & State Infrastructure
+    status: draft
+
+    description: >
+      Evaluates infrastructure responsibilities
+      associated with data representation, persistence,
+      integrity, atomicity, consistency, durability,
+      confidentiality, and storage lifecycle.
+
+    limitations:
+      - Does not prescribe a relational or non-relational database.
+      - Does not universally require persistent state.
+      - Database transaction support does not independently establish correct transactional behavior.
+      - Equivalent mechanisms may satisfy applicable state guarantees.
+      - Consistency requirements depend on applicable security invariants.
+
+    topics:
+
+      - key: data-persistence-models
+        revision: 1
+        title: Data Persistence Models
+        status: draft
+        description: >
+          Representation and retention of applicable
+          product data through supported persistence models.
+        dimension_guidance:
+          capability: >
+            Evaluate supported volatile, persistent,
+            external, and other applicable state models.
+          quality: >
+            Evaluate persistence correctness, state integrity,
+            lifecycle behavior, and applicable retention guarantees.
+          experience: >
+            Evaluate the usability of selecting,
+            configuring, and operating persistence models.
+        limitations:
+          - Does not universally require persistent storage.
+          - Stateless operation does not inherently establish superior quality.
+
+      - key: storage-provider-integration
+        revision: 1
+        title: Storage Provider Integration
+        status: draft
+        description: >
+          Integration with applicable storage
+          providers and persistence implementations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported storage integrations
+            and distinct persistence outcomes.
+          quality: >
+            Evaluate integration correctness, provider contract
+            fulfillment, consistency, and security state preservation.
+          experience: >
+            Evaluate the usability of configuring,
+            extending, and maintaining storage integrations.
+        limitations:
+          - Storage provider count alone does not establish quality.
+          - Extension readiness does not establish implemented provider support.
+
+      - key: security-state-representation
+        revision: 1
+        title: Security State Representation
+        status: draft
+        description: >
+          Infrastructure representation of state
+          relevant to applicable security decisions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported security state
+            representation and storage capabilities.
+          quality: >
+            Evaluate state integrity, association correctness,
+            semantic preservation, and protection against unauthorized modification.
+          experience: >
+            Evaluate the usability of integrating,
+            inspecting, and maintaining security state.
+        limitations:
+          - Does not prescribe a particular data model.
+          - Domain-specific security state semantics remain within their primary domains.
+
+      - key: data-integrity-and-constraints
+        revision: 1
+        title: Data Integrity and Constraints
+        status: draft
+        description: >
+          Preservation of applicable data
+          integrity rules and storage constraints.
+        dimension_guidance:
+          capability: >
+            Evaluate supported integrity enforcement
+            and constraint management capabilities.
+          quality: >
+            Evaluate constraint correctness, enforcement coverage,
+            conflict handling, and prevention of invalid state.
+          experience: >
+            Evaluate the usability of defining,
+            maintaining, and diagnosing integrity constraints.
+        limitations:
+          - Does not universally require database-level constraints.
+          - Application-level constraints require evidence of equivalent enforcement.
+
+      - key: atomic-state-modification
+        revision: 1
+        title: Atomic State Modification
+        status: draft
+        description: >
+          Modification of related state while
+          preserving applicable indivisibility guarantees.
+        dimension_guidance:
+          capability: >
+            Evaluate supported atomic state
+            modification and coordination capabilities.
+          quality: >
+            Evaluate atomicity correctness, failure behavior,
+            visibility guarantees, and prevention of prohibited partial state.
+          experience: >
+            Evaluate the usability of implementing
+            and verifying atomic state modifications.
+        limitations:
+          - Does not prescribe database transactions.
+          - Equivalent mechanisms must demonstrate required atomicity.
+          - Atomicity does not independently establish durability.
+
+      - key: transaction-and-operation-boundaries
+        revision: 1
+        title: Transaction and Operation Boundaries
+        status: draft
+        description: >
+          Definition and enforcement of boundaries
+          governing related state-changing operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported operation grouping,
+            transaction coordination, and completion semantics.
+          quality: >
+            Evaluate boundary correctness, applicable rollback
+            or compensation behavior, and preservation of security invariants.
+          experience: >
+            Evaluate the usability of defining,
+            integrating, and diagnosing operation boundaries.
+        limitations:
+          - Does not prescribe a unit-of-work architecture.
+          - Compensation is acceptable where required outcomes remain preserved.
+
+      - key: concurrent-state-modification
+        revision: 1
+        title: Concurrent State Modification
+        status: draft
+        description: >
+          Coordination of concurrent modifications
+          affecting applicable shared state.
+        dimension_guidance:
+          capability: >
+            Evaluate supported concurrent state
+            modification and conflict coordination capabilities.
+          quality: >
+            Evaluate conflict detection, update correctness,
+            applicable isolation, and resistance to lost or invalid updates.
+          experience: >
+            Evaluate the usability of implementing,
+            testing, and resolving concurrent modifications.
+        limitations:
+          - Does not prescribe optimistic or pessimistic concurrency.
+          - Concurrency guarantees must reflect actual storage behavior.
+
+      - key: state-consistency-guarantees
+        revision: 1
+        title: State Consistency Guarantees
+        status: draft
+        description: >
+          Consistency of observable state across
+          applicable operations and storage boundaries.
+        dimension_guidance:
+          capability: >
+            Evaluate supported consistency models
+            and applicable state visibility guarantees.
+          quality: >
+            Evaluate actual consistency behavior,
+            staleness bounds, invariant preservation,
+            and correctness under supported conditions.
+          experience: >
+            Evaluate the usability of understanding,
+            configuring, and verifying consistency guarantees.
+        limitations:
+          - Does not universally require strong consistency.
+          - Eventual consistency must not excuse prohibited security outcomes.
+
+      - key: data-durability
+        revision: 1
+        title: Data Durability
+        status: draft
+        description: >
+          Preservation of applicable committed
+          data across expected infrastructure failures.
+        dimension_guidance:
+          capability: >
+            Evaluate supported durability
+            and committed state preservation capabilities.
+          quality: >
+            Evaluate actual persistence guarantees,
+            failure behavior, data loss boundaries, and state integrity.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying durability guarantees.
+        limitations:
+          - Does not universally require durable state.
+          - Successful operation completion does not independently establish durability.
+
+      - key: cache-and-derived-state-management
+        revision: 1
+        title: Cache and Derived State Management
+        status: draft
+        description: >
+          Management of cached or derived
+          representations of applicable product state.
+        dimension_guidance:
+          capability: >
+            Evaluate supported caching, derived state,
+            refresh, and invalidation capabilities.
+          quality: >
+            Evaluate cache correctness, source association,
+            applicable freshness, and prevention of invalid derived state.
+          experience: >
+            Evaluate the usability of configuring,
+            inspecting, and troubleshooting cached state.
+        limitations:
+          - Does not universally require caching.
+          - Does not prescribe a cache provider.
+          - Authorization decision freshness belongs to Authorization.
+
+      - key: data-confidentiality-at-rest
+        revision: 1
+        title: Data Confidentiality at Rest
+        status: draft
+        description: >
+          Protection of applicable stored data
+          against unauthorized disclosure.
+        dimension_guidance:
+          capability: >
+            Evaluate supported stored data
+            confidentiality and protection capabilities.
+          quality: >
+            Evaluate protection effectiveness, applicable
+            encryption and access restrictions, and exposure resistance.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying stored data protections.
+        limitations:
+          - Does not universally require application-level encryption.
+          - Storage encryption does not independently establish complete confidentiality.
+          - Credential-specific storage protection belongs to Authentication.
+
+      - key: data-retention-and-physical-disposal
+        revision: 1
+        title: Data Retention and Physical Disposal
+        status: draft
+        description: >
+          Retention and disposal of applicable
+          stored data and physical representations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported retention,
+            deletion, and disposal capabilities.
+          quality: >
+            Evaluate retention enforcement, disposal correctness,
+            applicable residual data handling, and prevention of unauthorized recovery.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying data retention and disposal.
+        limitations:
+          - Logical deletion does not independently establish physical erasure.
+          - Does not prescribe a universal retention period.
+          - Identity lifecycle operations belong to Identity.
+
+      - key: storage-schema-and-data-migration
+        revision: 1
+        title: Storage Schema and Data Migration
+        status: draft
+        description: >
+          Transition of storage representations,
+          schemas, and applicable persisted data.
+        dimension_guidance:
+          capability: >
+            Evaluate supported storage migration,
+            schema evolution, and data transformation capabilities.
+          quality: >
+            Evaluate migration correctness, state integrity,
+            failure recovery, and preservation of security semantics.
+          experience: >
+            Evaluate the usability of planning,
+            executing, and verifying storage migrations.
+        limitations:
+          - Does not universally require a relational schema.
+          - Does not universally require automatic migration.
+
+      - key: storage-failure-and-conflict-handling
+        revision: 1
+        title: Storage Failure and Conflict Handling
+        status: draft
+        description: >
+          Handling of storage errors, unavailable
+          state, and conflicting operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported storage failure,
+            conflict resolution, and recovery capabilities.
+          quality: >
+            Evaluate failure semantics, retry safety,
+            state integrity, and prevention of unauthorized fallback behavior.
+          experience: >
+            Evaluate the usability of diagnosing
+            and resolving storage failures and conflicts.
+        limitations:
+          - Does not universally require automatic retry.
+          - Storage failure must not silently bypass applicable security checks.
+
+      - key: storage-access-isolation
+        revision: 1
+        title: Storage Access Isolation
+        status: draft
+        description: >
+          Separation of applicable storage access
+          responsibilities and data boundaries.
+        dimension_guidance:
+          capability: >
+            Evaluate supported storage access
+            restriction and isolation capabilities.
+          quality: >
+            Evaluate boundary enforcement, access scope,
+            privilege restrictions, and resistance to unauthorized cross-context access.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying storage access boundaries.
+        limitations:
+          - Does not universally require separate databases.
+          - Logical and physical isolation must be evaluated against applicable requirements.
+
+  # ============================================================
+  # INF.03 - Distributed Infrastructure
+  # ============================================================
+
+  - id: INF.03
+    revision: 1
+    title: Distributed Infrastructure
+    status: draft
+
+    description: >
+      Evaluates operation across multiple
+      instances, components, locations, and
+      applicable distributed state boundaries.
+
+    limitations:
+      - Does not universally require distributed operation.
+      - Does not prescribe microservices.
+      - Does not prescribe distributed locks or consensus algorithms.
+      - Infrastructure distribution does not independently establish scalability or availability.
+      - Distributed guarantees must be evaluated under applicable failure conditions.
+
+    topics:
+
+      - key: multi-instance-operation
+        revision: 1
+        title: Multi-Instance Operation
+        status: draft
+        description: >
+          Concurrent operation of multiple
+          applicable product instances.
+        dimension_guidance:
+          capability: >
+            Evaluate supported multi-instance
+            deployment and execution scenarios.
+          quality: >
+            Evaluate instance coordination, state compatibility,
+            behavioral consistency, and security preservation.
+          experience: >
+            Evaluate the usability of configuring
+            and operating multiple instances.
+        limitations:
+          - Does not universally require multiple instances.
+          - Replication of instances does not independently establish safe operation.
+
+      - key: shared-and-distributed-state
+        revision: 1
+        title: Shared and Distributed State
+        status: draft
+        description: >
+          Availability and coordination of
+          applicable state across distributed components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported shared and
+            distributed state capabilities.
+          quality: >
+            Evaluate state visibility, association correctness,
+            applicable consistency, and security invariant preservation.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing shared state.
+        limitations:
+          - Does not universally require shared persistent storage.
+          - Does not prescribe a distributed storage technology.
+
+      - key: distributed-operation-coordination
+        revision: 1
+        title: Distributed Operation Coordination
+        status: draft
+        description: >
+          Coordination of related operations
+          across applicable distributed components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported distributed
+            operation coordination capabilities.
+          quality: >
+            Evaluate coordination correctness, failure behavior,
+            operation completion, and prevention of invalid distributed state.
+          experience: >
+            Evaluate the usability of integrating
+            and troubleshooting distributed operations.
+        limitations:
+          - Does not prescribe orchestration or choreography.
+          - Does not universally require distributed transactions.
+
+      - key: distributed-concurrency-control
+        revision: 1
+        title: Distributed Concurrency Control
+        status: draft
+        description: >
+          Coordination of concurrent operations
+          across distributed execution boundaries.
+        dimension_guidance:
+          capability: >
+            Evaluate supported distributed concurrency
+            and conflict management capabilities.
+          quality: >
+            Evaluate conflict correctness, coordination guarantees,
+            applicable fencing, and prevention of prohibited concurrent outcomes.
+          experience: >
+            Evaluate the usability of implementing
+            and verifying distributed concurrency controls.
+        limitations:
+          - Does not prescribe distributed locking.
+          - Local synchronization does not independently establish distributed coordination.
+
+      - key: inter-component-communication
+        revision: 1
+        title: Inter-Component Communication
+        status: draft
+        description: >
+          Communication between applicable
+          distributed product components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported component communication
+            models and interaction capabilities.
+          quality: >
+            Evaluate communication correctness, participant association,
+            failure handling, and applicable security properties.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing component communication.
+        limitations:
+          - Does not prescribe synchronous or asynchronous communication.
+          - Does not prescribe HTTP, RPC, or messaging.
+
+      - key: event-publication-and-consumption
+        revision: 1
+        title: Event Publication and Consumption
+        status: draft
+        description: >
+          Publication and processing of applicable
+          infrastructure and product lifecycle events.
+        dimension_guidance:
+          capability: >
+            Evaluate supported event publication,
+            consumption, and integration capabilities.
+          quality: >
+            Evaluate event integrity, state association,
+            processing correctness, and failure handling.
+          experience: >
+            Evaluate the usability of integrating
+            and observing event processing.
+        limitations:
+          - Does not universally require event-driven architecture.
+          - Standardized security signal exchange belongs to Protocols and Federation.
+
+      - key: message-delivery-semantics
+        revision: 1
+        title: Message Delivery Semantics
+        status: draft
+        description: >
+          Guarantees governing delivery and
+          processing of distributed messages.
+        dimension_guidance:
+          capability: >
+            Evaluate supported message delivery
+            and acknowledgment semantics.
+          quality: >
+            Evaluate actual delivery guarantees,
+            loss handling, retry behavior, and processing correctness.
+          experience: >
+            Evaluate the usability of configuring
+            and understanding message delivery guarantees.
+        limitations:
+          - Does not universally require exactly-once delivery.
+          - Broker guarantees do not independently establish application processing guarantees.
+
+      - key: duplicate-operation-handling
+        revision: 1
+        title: Duplicate Operation Handling
+        status: draft
+        description: >
+          Handling of repeated or duplicated
+          operations across distributed infrastructure.
+        dimension_guidance:
+          capability: >
+            Evaluate supported duplicate detection,
+            idempotency, and repeat execution controls.
+          quality: >
+            Evaluate duplicate processing safety,
+            operation association, state integrity, and prevention of unintended effects.
+          experience: >
+            Evaluate the usability of implementing
+            and diagnosing repeat execution behavior.
+        limitations:
+          - Does not universally require idempotency for every operation.
+          - Does not prescribe a deduplication mechanism.
+
+      - key: operation-ordering-and-causality
+        revision: 1
+        title: Operation Ordering and Causality
+        status: draft
+        description: >
+          Preservation of applicable ordering
+          and causal relationships between operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported operation ordering
+            and causal coordination capabilities.
+          quality: >
+            Evaluate ordering correctness, dependency preservation,
+            reordered operation handling, and security invariant preservation.
+          experience: >
+            Evaluate the usability of understanding
+            and diagnosing distributed ordering behavior.
+        limitations:
+          - Does not universally require global ordering.
+          - Required ordering guarantees depend on operation semantics.
+
+      - key: state-replication-and-propagation
+        revision: 1
+        title: State Replication and Propagation
+        status: draft
+        description: >
+          Replication and propagation of applicable
+          state between distributed components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported replication
+            and state propagation capabilities.
+          quality: >
+            Evaluate replication correctness, applicable
+            propagation bounds, conflict handling, and state integrity.
+          experience: >
+            Evaluate the usability of configuring
+            and monitoring state replication.
+        limitations:
+          - Does not prescribe synchronous replication.
+          - Replication does not independently establish safe failover.
+
+      - key: distributed-cache-consistency
+        revision: 1
+        title: Distributed Cache Consistency
+        status: draft
+        description: >
+          Consistency of cached state across
+          applicable distributed execution boundaries.
+        dimension_guidance:
+          capability: >
+            Evaluate supported distributed cache
+            coordination and invalidation capabilities.
+          quality: >
+            Evaluate cache consistency, applicable freshness,
+            invalidation behavior, and prevention of prohibited stale state.
+          experience: >
+            Evaluate the usability of configuring
+            and troubleshooting distributed caches.
+        limitations:
+          - Does not universally require distributed caching.
+          - Does not prescribe a cache technology.
+
+      - key: clock-synchronization-and-time-consistency
+        revision: 1
+        title: Clock Synchronization and Time Consistency
+        status: draft
+        description: >
+          Management of applicable time consistency
+          across distributed execution environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported time synchronization,
+            clock tolerance, and temporal coordination capabilities.
+          quality: >
+            Evaluate temporal correctness, clock divergence handling,
+            applicable tolerance boundaries, and security preservation.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing distributed time behavior.
+        limitations:
+          - Does not prescribe a clock synchronization protocol.
+          - Does not assume perfectly synchronized clocks.
+          - Domain-specific expiration semantics remain within their primary domains.
+
+      - key: network-partition-and-partial-failure-handling
+        revision: 1
+        title: Network Partition and Partial Failure Handling
+        status: draft
+        description: >
+          Operation during applicable network
+          partitions and partial infrastructure failures.
+        dimension_guidance:
+          capability: >
+            Evaluate supported partition handling,
+            degraded operation, and recovery capabilities.
+          quality: >
+            Evaluate failure isolation, consistency behavior,
+            security preservation, and prevention of unsafe split-state operation.
+          experience: >
+            Evaluate the usability of detecting,
+            diagnosing, and recovering from partial failures.
+        limitations:
+          - Does not universally require availability during network partitions.
+          - Security-preserving denial may be an appropriate failure outcome.
+
+      - key: geographic-and-regional-distribution
+        revision: 1
+        title: Geographic and Regional Distribution
+        status: draft
+        description: >
+          Operation across applicable geographic
+          locations and infrastructure regions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported geographic
+            and regional distribution scenarios.
+          quality: >
+            Evaluate regional consistency, isolation,
+            applicable latency and residency constraints, and security preservation.
+          experience: >
+            Evaluate the usability of configuring
+            and operating geographically distributed deployments.
+        limitations:
+          - Does not universally require multi-region deployment.
+          - Regional deployment does not independently establish data residency compliance.
+
+  # ============================================================
+  # INF.04 - Scalability & Performance
+  # ============================================================
+
+  - id: INF.04
+    revision: 1
+    title: Scalability & Performance
+    status: draft
+
+    description: >
+      Evaluates processing capacity, latency,
+      resource efficiency, scaling behavior,
+      workload management, and resistance
+      to applicable resource exhaustion.
+
+    limitations:
+      - Does not prescribe universal throughput or latency thresholds.
+      - Performance must be evaluated under identified operating conditions.
+      - Comparisons require equivalent workloads and security guarantees.
+      - Necessary cryptographic processing cost must not automatically be treated as inefficiency.
+      - Claimed scalability requires supporting evidence.
+
+    topics:
+
+      - key: request-processing-capacity
+        revision: 1
+        title: Request Processing Capacity
+        status: draft
+        description: >
+          Capacity to process applicable
+          requests and product interactions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported request workloads
+            and processing capacity scenarios.
+          quality: >
+            Evaluate measured throughput, processing correctness,
+            error behavior, and security preservation under load.
+          experience: >
+            Evaluate the usability of measuring
+            and configuring request processing capacity.
+        limitations:
+          - Does not prescribe a universal requests-per-second target.
+          - Request complexity and security processing must be considered.
+
+      - key: concurrent-operation-capacity
+        revision: 1
+        title: Concurrent Operation Capacity
+        status: draft
+        description: >
+          Capacity to execute applicable
+          operations concurrently.
+        dimension_guidance:
+          capability: >
+            Evaluate supported concurrent
+            workload and execution scenarios.
+          quality: >
+            Evaluate measured concurrency capacity,
+            contention behavior, operation correctness, and state integrity.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing concurrent workloads.
+        limitations:
+          - Does not prescribe a threading or asynchronous execution model.
+          - Concurrency capacity does not independently establish concurrency correctness.
+
+      - key: identity-and-security-state-capacity
+        revision: 1
+        title: Identity and Security State Capacity
+        status: draft
+        description: >
+          Capacity to represent and manage
+          applicable identity and security state volumes.
+        dimension_guidance:
+          capability: >
+            Evaluate supported identity populations,
+            security state volumes, and storage capacity scenarios.
+          quality: >
+            Evaluate measured capacity behavior,
+            state access efficiency, integrity, and applicable growth characteristics.
+          experience: >
+            Evaluate the usability of estimating,
+            monitoring, and managing state capacity.
+        limitations:
+          - Does not prescribe a universal identity population.
+          - Record count alone does not establish operational scalability.
+
+      - key: end-to-end-operation-latency
+        revision: 1
+        title: End-to-End Operation Latency
+        status: draft
+        description: >
+          Elapsed time required to complete
+          applicable product operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported latency-sensitive
+            operational scenarios and performance controls.
+          quality: >
+            Evaluate measured end-to-end latency,
+            dependency contribution, and preservation of required processing guarantees.
+          experience: >
+            Evaluate the usability of measuring
+            and diagnosing operation latency.
+        limitations:
+          - Does not prescribe a universal latency target.
+          - Comparisons must include equivalent operation boundaries.
+
+      - key: tail-latency-and-performance-stability
+        revision: 1
+        title: Tail Latency and Performance Stability
+        status: draft
+        description: >
+          Variability and higher-percentile latency
+          of applicable product operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported performance
+            stability and latency management capabilities.
+          quality: >
+            Evaluate latency distributions, variability,
+            contention effects, and stability under representative workloads.
+          experience: >
+            Evaluate the usability of observing
+            and diagnosing performance variability.
+        limitations:
+          - Average latency alone does not establish performance stability.
+          - Does not prescribe universal percentile thresholds.
+
+      - key: sustained-workload-handling
+        revision: 1
+        title: Sustained Workload Handling
+        status: draft
+        description: >
+          Operation under applicable workloads
+          maintained over extended periods.
+        dimension_guidance:
+          capability: >
+            Evaluate supported sustained
+            workload scenarios and capacity controls.
+          quality: >
+            Evaluate long-duration stability, resource behavior,
+            throughput preservation, and security correctness.
+          experience: >
+            Evaluate the usability of monitoring
+            and managing sustained workloads.
+        limitations:
+          - Short-duration benchmarks do not establish sustained capacity.
+          - Workload duration must reflect applicable operating requirements.
+
+      - key: burst-workload-handling
+        revision: 1
+        title: Burst Workload Handling
+        status: draft
+        description: >
+          Handling of applicable temporary
+          increases in operational demand.
+        dimension_guidance:
+          capability: >
+            Evaluate supported burst workloads
+            and temporary capacity management capabilities.
+          quality: >
+            Evaluate burst tolerance, recovery behavior,
+            overload handling, and security preservation.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing workload bursts.
+        limitations:
+          - Does not universally require elastic scaling.
+          - Burst capacity must be distinguished from sustained capacity.
+
+      - key: horizontal-scaling
+        revision: 1
+        title: Horizontal Scaling
+        status: draft
+        description: >
+          Capacity expansion through additional
+          applicable execution instances or components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported horizontal
+            scaling and capacity expansion scenarios.
+          quality: >
+            Evaluate measured scaling effectiveness,
+            coordination overhead, state correctness, and security preservation.
+          experience: >
+            Evaluate the usability of configuring
+            and operating horizontal scaling.
+        limitations:
+          - Does not universally require horizontal scaling.
+          - Does not prescribe container orchestration.
+          - Additional instances do not independently establish proportional capacity growth.
+
+      - key: vertical-scaling
+        revision: 1
+        title: Vertical Scaling
+        status: draft
+        description: >
+          Capacity expansion through additional
+          resources within applicable execution environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported vertical
+            scaling and resource expansion scenarios.
+          quality: >
+            Evaluate resource utilization, measured capacity
+            improvement, bottlenecks, and operational correctness.
+          experience: >
+            Evaluate the usability of sizing
+            and configuring execution resources.
+        limitations:
+          - Does not universally require vertical scaling.
+          - Resource allocation alone does not establish capacity improvement.
+
+      - key: resource-utilization-and-efficiency
+        revision: 1
+        title: Resource Utilization and Efficiency
+        status: draft
+        description: >
+          Consumption and utilization of applicable
+          computational and runtime resources.
+        dimension_guidance:
+          capability: >
+            Evaluate supported resource
+            management and efficiency controls.
+          quality: >
+            Evaluate measured processor, memory,
+            allocation, and other applicable resource consumption.
+          experience: >
+            Evaluate the usability of measuring
+            and optimizing resource utilization.
+        limitations:
+          - Comparisons require equivalent security and functional outcomes.
+          - Necessary security processing must not automatically be penalized.
+
+      - key: storage-and-communication-efficiency
+        revision: 1
+        title: Storage and Communication Efficiency
+        status: draft
+        description: >
+          Efficiency of applicable storage
+          access and communication operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported storage and
+            communication optimization capabilities.
+          quality: >
+            Evaluate measured storage operations,
+            transferred data, communication overhead, and correctness.
+          experience: >
+            Evaluate the usability of measuring
+            and optimizing storage and communication behavior.
+        limitations:
+          - Does not prescribe caching or batching.
+          - Reduced communication must not weaken required state freshness.
+
+      - key: capacity-management-and-backpressure
+        revision: 1
+        title: Capacity Management and Backpressure
+        status: draft
+        description: >
+          Regulation of workload admission
+          and processing under applicable capacity constraints.
+        dimension_guidance:
+          capability: >
+            Evaluate supported capacity limits,
+            workload admission, and backpressure capabilities.
+          quality: >
+            Evaluate overload correctness, bounded resource behavior,
+            recovery, and preservation of security guarantees.
+          experience: >
+            Evaluate the usability of configuring
+            and monitoring capacity controls.
+        limitations:
+          - Does not prescribe queues or admission algorithms.
+          - Does not universally require automatic capacity adjustment.
+
+      - key: resource-exhaustion-resistance
+        revision: 1
+        title: Resource Exhaustion Resistance
+        status: draft
+        description: >
+          Protection against applicable exhaustion
+          of infrastructure and runtime resources.
+        dimension_guidance:
+          capability: >
+            Evaluate supported resource exhaustion
+            prevention and mitigation capabilities.
+          quality: >
+            Evaluate resource bounds, overload resistance,
+            recovery behavior, and prevention of uncontrolled consumption.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying resource exhaustion protections.
+        limitations:
+          - Does not universally require protection against every denial-of-service scenario.
+          - Authentication-specific automated abuse protection belongs to Authentication.
+
+      - key: performance-isolation-and-fairness
+        revision: 1
+        title: Performance Isolation and Fairness
+        status: draft
+        description: >
+          Separation and allocation of applicable
+          processing capacity between competing workloads.
+        dimension_guidance:
+          capability: >
+            Evaluate supported workload isolation,
+            prioritization, and resource allocation capabilities.
+          quality: >
+            Evaluate interference resistance, allocation correctness,
+            applicable fairness guarantees, and workload stability.
+          experience: >
+            Evaluate the usability of configuring
+            and monitoring workload allocation.
+        limitations:
+          - Does not universally require equal resource allocation.
+          - Fairness requirements depend on applicable workload policies.
+
+  # ============================================================
+  # INF.05 - Availability & Recovery
+  # ============================================================
+
+  - id: INF.05
+    revision: 1
+    title: Availability & Recovery
+    status: draft
+
+    description: >
+      Evaluates operational availability,
+      failure detection, redundancy, continuity,
+      backup, restoration, and preservation
+      of security guarantees during recovery.
+
+    limitations:
+      - Does not prescribe a universal availability target.
+      - Does not universally require redundant infrastructure.
+      - Does not universally require automatic failover.
+      - Availability and security are distinct properties.
+      - Security-preserving service denial may be an appropriate failure outcome.
+      - Recovery must not silently restore prohibited security state.
+
+    topics:
+
+      - key: service-availability
+        revision: 1
+        title: Service Availability
+        status: draft
+        description: >
+          Availability of applicable product
+          operations under identified operating conditions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported availability
+            scenarios and service continuity capabilities.
+          quality: >
+            Evaluate measured availability, operation success,
+            interruption behavior, and security preservation.
+          experience: >
+            Evaluate the usability of monitoring
+            and understanding service availability.
+        limitations:
+          - Does not prescribe a universal availability percentage.
+          - Process uptime does not independently establish operation availability.
+
+      - key: infrastructure-redundancy
+        revision: 1
+        title: Infrastructure Redundancy
+        status: draft
+        description: >
+          Provision of alternative infrastructure
+          resources for applicable failure scenarios.
+        dimension_guidance:
+          capability: >
+            Evaluate supported redundancy
+            and alternative resource configurations.
+          quality: >
+            Evaluate redundancy effectiveness, failure independence,
+            state compatibility, and preservation of security guarantees.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying redundant infrastructure.
+        limitations:
+          - Does not universally require redundant resources.
+          - Redundancy does not independently establish successful failover.
+
+      - key: failure-detection
+        revision: 1
+        title: Failure Detection
+        status: draft
+        description: >
+          Recognition of applicable infrastructure,
+          dependency, and runtime failures.
+        dimension_guidance:
+          capability: >
+            Evaluate supported failure detection
+            and health assessment capabilities.
+          quality: >
+            Evaluate detection correctness, applicable detection delay,
+            false indications, and failure visibility.
+          experience: >
+            Evaluate the usability of configuring
+            and interpreting failure detection.
+        limitations:
+          - Does not prescribe health check endpoints.
+          - Failure detection does not independently establish recovery.
+
+      - key: dependency-failure-handling
+        revision: 1
+        title: Dependency Failure Handling
+        status: draft
+        description: >
+          Handling of unavailable or malfunctioning
+          infrastructure dependencies.
+        dimension_guidance:
+          capability: >
+            Evaluate supported dependency failure
+            responses and recovery capabilities.
+          quality: >
+            Evaluate failure semantics, resource behavior,
+            fallback correctness, and preservation of security requirements.
+          experience: >
+            Evaluate the usability of diagnosing
+            and managing dependency failures.
+        limitations:
+          - Does not universally require fallback dependencies.
+          - Failure handling must not silently authorize prohibited operations.
+
+      - key: fault-isolation
+        revision: 1
+        title: Fault Isolation
+        status: draft
+        description: >
+          Containment of applicable failures
+          within intended operational boundaries.
+        dimension_guidance:
+          capability: >
+            Evaluate supported fault isolation
+            and failure containment capabilities.
+          quality: >
+            Evaluate containment effectiveness,
+            cascading failure resistance, and unaffected operation correctness.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing fault boundaries.
+        limitations:
+          - Does not prescribe separate processes or services.
+          - Does not universally require complete failure independence.
+
+      - key: failover-and-service-continuity
+        revision: 1
+        title: Failover and Service Continuity
+        status: draft
+        description: >
+          Transition to alternative infrastructure
+          resources following applicable failures.
+        dimension_guidance:
+          capability: >
+            Evaluate supported failover
+            and service continuity scenarios.
+          quality: >
+            Evaluate failover correctness, state consistency,
+            interruption duration, and security invariant preservation.
+          experience: >
+            Evaluate the usability of configuring,
+            executing, and verifying failover.
+        limitations:
+          - Does not universally require automatic failover.
+          - Infrastructure failover does not independently establish safe product failover.
+
+      - key: graceful-degradation
+        revision: 1
+        title: Graceful Degradation
+        status: draft
+        description: >
+          Controlled reduction of available
+          functionality during applicable failures.
+        dimension_guidance:
+          capability: >
+            Evaluate supported degraded
+            operation and functionality restriction capabilities.
+          quality: >
+            Evaluate degradation correctness, boundary enforcement,
+            outcome reporting, and security preservation.
+          experience: >
+            Evaluate the usability of understanding
+            and managing degraded operation.
+        limitations:
+          - Does not universally require degraded operation.
+          - Reduced functionality must not silently weaken security.
+
+      - key: retry-and-recovery-coordination
+        revision: 1
+        title: Retry and Recovery Coordination
+        status: draft
+        description: >
+          Coordination of repeated operations
+          and recovery attempts following applicable failures.
+        dimension_guidance:
+          capability: >
+            Evaluate supported retry,
+            recovery coordination, and operation resumption capabilities.
+          quality: >
+            Evaluate retry safety, resource bounds,
+            state correctness, and prevention of unintended repeated effects.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing retry and recovery behavior.
+        limitations:
+          - Does not universally require automatic retry.
+          - Not every failed operation is safe to repeat.
+
+      - key: backup-and-restore-integration
+        revision: 1
+        title: Backup and Restore Integration
+        status: draft
+        description: >
+          Integration with applicable backup
+          and restoration mechanisms.
+        dimension_guidance:
+          capability: >
+            Evaluate supported backup,
+            restoration, and state preservation capabilities.
+          quality: >
+            Evaluate backup integrity, restoration correctness,
+            confidentiality, consistency, and security state preservation.
+          experience: >
+            Evaluate the usability of configuring,
+            executing, and verifying backup and restoration.
+        limitations:
+          - Does not universally require product-managed backups.
+          - Backup creation does not independently establish recoverability.
+
+      - key: disaster-recovery
+        revision: 1
+        title: Disaster Recovery
+        status: draft
+        description: >
+          Restoration of applicable product
+          operations following major infrastructure loss.
+        dimension_guidance:
+          capability: >
+            Evaluate supported disaster
+            recovery and operational reconstruction scenarios.
+          quality: >
+            Evaluate recovery correctness, state integrity,
+            dependency restoration, and security continuity.
+          experience: >
+            Evaluate the usability of planning,
+            executing, and validating disaster recovery.
+        limitations:
+          - Does not universally require a secondary geographic region.
+          - Recovery requirements depend on the operational context.
+
+      - key: recovery-time-objectives
+        revision: 1
+        title: Recovery Time Objectives
+        status: draft
+        description: >
+          Applicable time objectives and
+          guarantees for restoring product operation.
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery time
+            objectives and recovery coordination capabilities.
+          quality: >
+            Evaluate measured recovery duration,
+            objective fulfillment, and correctness of restored operations.
+          experience: >
+            Evaluate the usability of defining,
+            measuring, and verifying recovery time objectives.
+        limitations:
+          - Does not prescribe a universal RTO.
+          - Declared objectives do not independently establish achieved recovery times.
+
+      - key: recovery-point-objectives
+        revision: 1
+        title: Recovery Point Objectives
+        status: draft
+        description: >
+          Applicable objectives and guarantees
+          concerning recoverable state and data loss.
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery point
+            objectives and state recovery capabilities.
+          quality: >
+            Evaluate actual data loss boundaries,
+            state recovery correctness, and objective fulfillment.
+          experience: >
+            Evaluate the usability of defining,
+            measuring, and verifying recovery point objectives.
+        limitations:
+          - Does not prescribe a universal RPO.
+          - Recovery point fulfillment does not independently establish security state correctness.
+
+      - key: security-state-reconciliation
+        revision: 1
+        title: Security State Reconciliation
+        status: draft
+        description: >
+          Reconciliation of applicable security
+          state following infrastructure recovery.
+        dimension_guidance:
+          capability: >
+            Evaluate supported security state
+            reconciliation and invalidation capabilities.
+          quality: >
+            Evaluate reconciliation correctness, state freshness,
+            restriction preservation, and prevention of prohibited state resurrection.
+          experience: >
+            Evaluate the usability of identifying,
+            reconciling, and verifying recovered security state.
+        limitations:
+          - Does not prescribe a reconciliation mechanism.
+          - Restoration of historical state must not silently restore revoked authority.
+
+      - key: recovery-time-security-guarantees
+        revision: 1
+        title: Recovery-Time Security Guarantees
+        status: draft
+        description: >
+          Preservation of applicable security
+          requirements during recovery operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery-time
+            security restrictions and protective controls.
+          quality: >
+            Evaluate trust boundary enforcement,
+            authorization correctness, key validity, and security preservation during recovery.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying recovery-time security controls.
+        limitations:
+          - Availability recovery must not bypass applicable authentication or authorization.
+          - Temporary recovery configuration must preserve applicable security boundaries.
+
+      - key: recovery-verification
+        revision: 1
+        title: Recovery Verification
+        status: draft
+        description: >
+          Verification of applicable recovery
+          procedures and restored operational guarantees.
+        dimension_guidance:
+          capability: >
+            Evaluate supported recovery validation,
+            testing, and diagnostic capabilities.
+          quality: >
+            Evaluate verification relevance, recovery correctness,
+            applicable scenario coverage, and demonstrated security preservation.
+          experience: >
+            Evaluate the usability of executing
+            and interpreting recovery verification.
+        limitations:
+          - Recovery documentation does not establish successful recovery.
+          - Test existence does not establish successful execution.
+
+  # ============================================================
+  # INF.06 - Cryptographic Infrastructure
+  # ============================================================
+
+  - id: INF.06
+    revision: 1
+    title: Cryptographic Infrastructure
+    status: draft
+
+    description: >
+      Evaluates infrastructure responsibilities
+      associated with cryptographic material,
+      randomness, key lifecycle, protected execution,
+      cryptographic agility, and migration.
+
+    limitations:
+      - Does not universally require asymmetric cryptography.
+      - Does not universally require an external key management service.
+      - Does not universally require hardware security modules.
+      - Algorithm availability does not independently establish secure usage.
+      - Cryptographic module validation does not independently establish product validation.
+      - Domain-specific cryptographic processing remains within its primary domain.
+      - Post-quantum readiness must consider applicable cryptographic dependencies.
+
+    topics:
+
+      - key: cryptographic-inventory
+        revision: 1
+        title: Cryptographic Inventory
+        status: draft
+        description: >
+          Identification and management of applicable
+          cryptographic algorithms, material, and dependencies.
+        dimension_guidance:
+          capability: >
+            Evaluate supported cryptographic discovery,
+            inventory, and usage identification capabilities.
+          quality: >
+            Evaluate inventory accuracy, applicable completeness,
+            freshness, and correspondence with effective cryptographic usage.
+          experience: >
+            Evaluate the usability of inspecting
+            and maintaining cryptographic inventories.
+        limitations:
+          - Does not universally require a dedicated inventory tool.
+          - Algorithm listings do not independently establish complete cryptographic visibility.
+
+      - key: cryptographic-key-generation
+        revision: 1
+        title: Cryptographic Key Generation
+        status: draft
+        description: >
+          Generation of cryptographic keys
+          for applicable security purposes.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key generation
+            and key provisioning capabilities.
+          quality: >
+            Evaluate generation correctness, applicable strength,
+            randomness, purpose suitability, and material protection.
+          experience: >
+            Evaluate the usability of generating,
+            provisioning, and validating cryptographic keys.
+        limitations:
+          - Does not universally require product-local key generation.
+          - Key length alone does not establish cryptographic strength.
+
+      - key: entropy-and-randomness-infrastructure
+        revision: 1
+        title: Entropy and Randomness Infrastructure
+        status: draft
+        description: >
+          Provision and consumption of randomness
+          required for applicable cryptographic operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported secure randomness
+            and entropy infrastructure integration.
+          quality: >
+            Evaluate randomness suitability, source correctness,
+            failure handling, and resistance to predictable cryptographic material.
+          experience: >
+            Evaluate the usability of integrating
+            and verifying randomness infrastructure.
+        limitations:
+          - Does not require a product-specific random number generator.
+          - Statistical randomness alone does not establish cryptographic unpredictability.
+
+      - key: cryptographic-key-storage
+        revision: 1
+        title: Cryptographic Key Storage
+        status: draft
+        description: >
+          Storage and protection of applicable
+          cryptographic key material.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key storage
+            and key protection capabilities.
+          quality: >
+            Evaluate confidentiality, integrity, access restrictions,
+            applicable durability, and exposure resistance.
+          experience: >
+            Evaluate the usability of configuring
+            and maintaining protected key storage.
+        limitations:
+          - Does not universally require hardware-backed storage.
+          - Does not prescribe a key storage provider.
+
+      - key: key-access-and-usage-control
+        revision: 1
+        title: Key Access and Usage Control
+        status: draft
+        description: >
+          Restriction of access to and use
+          of applicable cryptographic keys.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key access
+            restrictions and usage control capabilities.
+          quality: >
+            Evaluate authorization enforcement, purpose restrictions,
+            privilege isolation, and resistance to unauthorized key usage.
+          experience: >
+            Evaluate the usability of configuring
+            and reviewing key access policies.
+        limitations:
+          - Does not universally require non-exportable keys.
+          - Key possession and authorized key usage are distinct properties.
+
+      - key: key-distribution-and-synchronization
+        revision: 1
+        title: Key Distribution and Synchronization
+        status: draft
+        description: >
+          Distribution and synchronization of
+          applicable cryptographic key material.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key distribution
+            and synchronization capabilities.
+          quality: >
+            Evaluate material integrity, recipient authorization,
+            confidentiality, version consistency, and distribution correctness.
+          experience: >
+            Evaluate the usability of configuring
+            and diagnosing key distribution.
+        limitations:
+          - Does not universally require shared keys.
+          - Cross-system trust material exchange belongs to Protocols and Federation.
+
+      - key: key-identification-and-version-management
+        revision: 1
+        title: Key Identification and Version Management
+        status: draft
+        description: >
+          Identification and management of applicable
+          cryptographic keys and key versions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key identification,
+            selection, and version management capabilities.
+          quality: >
+            Evaluate key association, version correctness,
+            selection restrictions, and resistance to key confusion.
+          experience: >
+            Evaluate the usability of inspecting,
+            selecting, and managing key versions.
+        limitations:
+          - Does not prescribe key identifiers in a particular format.
+          - Key identification does not independently establish key trust.
+
+      - key: key-rotation-and-rollover
+        revision: 1
+        title: Key Rotation and Rollover
+        status: draft
+        description: >
+          Replacement and transition of applicable
+          cryptographic keys during normal operation.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key rotation,
+            rollover, and transition capabilities.
+          quality: >
+            Evaluate rotation correctness, applicable overlap,
+            material validity, continuity, and security preservation.
+          experience: >
+            Evaluate the usability of planning,
+            executing, and verifying key rotation.
+        limitations:
+          - Does not prescribe a universal rotation interval.
+          - Routine rotation and compromise response are distinct operations.
+
+      - key: key-expiration-and-retirement
+        revision: 1
+        title: Key Expiration and Retirement
+        status: draft
+        description: >
+          Termination or restriction of applicable
+          cryptographic key usage over time.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key expiration,
+            retirement, and usage restriction capabilities.
+          quality: >
+            Evaluate lifecycle enforcement, temporal correctness,
+            permitted historical usage, and prevention of unauthorized continued use.
+          experience: >
+            Evaluate the usability of configuring
+            and managing key retirement.
+        limitations:
+          - Does not prescribe a universal cryptoperiod.
+          - Retirement does not necessarily require immediate destruction.
+
+      - key: key-revocation-and-compromise-response
+        revision: 1
+        title: Key Revocation and Compromise Response
+        status: draft
+        description: >
+          Restriction and replacement of cryptographic
+          material following applicable compromise or revocation.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key revocation,
+            compromise containment, and replacement capabilities.
+          quality: >
+            Evaluate revocation enforcement, applicable propagation,
+            compromised material rejection, and security state reconciliation.
+          experience: >
+            Evaluate the usability of identifying,
+            revoking, and replacing compromised keys.
+        limitations:
+          - Routine rotation does not independently establish compromise recovery.
+          - Compromise response must consider affected security material and trust relationships.
+
+      - key: key-backup-and-recovery
+        revision: 1
+        title: Key Backup and Recovery
+        status: draft
+        description: >
+          Preservation and recovery of applicable
+          cryptographic material.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key backup
+            and recovery capabilities.
+          quality: >
+            Evaluate backup protection, recovery authorization,
+            material integrity, and prevention of unauthorized key restoration.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying key recovery.
+        limitations:
+          - Does not universally require recoverable keys.
+          - Some key purposes require non-recoverability.
+          - Recovery must not silently reactivate revoked keys.
+
+      - key: key-destruction-and-sanitization
+        revision: 1
+        title: Key Destruction and Sanitization
+        status: draft
+        description: >
+          Disposal and sanitization of applicable
+          cryptographic key material.
+        dimension_guidance:
+          capability: >
+            Evaluate supported key destruction
+            and material disposal capabilities.
+          quality: >
+            Evaluate destruction correctness, applicable residual material
+            handling, and prevention of unauthorized material recovery.
+          experience: >
+            Evaluate the usability of executing
+            and verifying key disposal.
+        limitations:
+          - Logical deletion does not independently establish key destruction.
+          - Sanitization requirements depend on the applicable storage environment.
+
+      - key: external-key-management-integration
+        revision: 1
+        title: External Key Management Integration
+        status: draft
+        description: >
+          Integration with external cryptographic
+          key management services or providers.
+        dimension_guidance:
+          capability: >
+            Evaluate supported external key
+            management integrations and operational capabilities.
+          quality: >
+            Evaluate integration correctness, access enforcement,
+            key lifecycle coordination, and failure behavior.
+          experience: >
+            Evaluate the usability of configuring
+            and operating external key management.
+        limitations:
+          - Does not universally require an external KMS.
+          - Provider capabilities must not automatically be attributed to the product.
+
+      - key: protected-cryptographic-execution
+        revision: 1
+        title: Protected Cryptographic Execution
+        status: draft
+        description: >
+          Execution of applicable cryptographic
+          operations within protected environments.
+        dimension_guidance:
+          capability: >
+            Evaluate supported protected execution
+            and cryptographic isolation capabilities.
+          quality: >
+            Evaluate execution isolation, material exposure resistance,
+            usage enforcement, and preservation of applicable protection guarantees.
+          experience: >
+            Evaluate the usability of integrating
+            and verifying protected cryptographic execution.
+        limitations:
+          - Does not universally require an HSM.
+          - Does not universally require a trusted execution environment.
+          - Module validation applies only to its identified scope.
+
+      - key: cryptographic-purpose-and-scope-separation
+        revision: 1
+        title: Cryptographic Purpose and Scope Separation
+        status: draft
+        description: >
+          Separation of applicable cryptographic
+          purposes, keys, and security contexts.
+        dimension_guidance:
+          capability: >
+            Evaluate supported cryptographic purpose
+            separation and key scope restriction capabilities.
+          quality: >
+            Evaluate purpose enforcement, key association,
+            context isolation, and resistance to cross-purpose misuse.
+          experience: >
+            Evaluate the usability of defining
+            and verifying cryptographic separation requirements.
+        limitations:
+          - Does not prescribe a universal key hierarchy.
+          - Key reuse must be evaluated against applicable cryptographic requirements.
+
+      - key: certificate-lifecycle-management
+        revision: 1
+        title: Certificate Lifecycle Management
+        status: draft
+        description: >
+          Management of applicable certificate
+          provisioning, validation, renewal, and retirement.
+        dimension_guidance:
+          capability: >
+            Evaluate supported certificate
+            lifecycle and management capabilities.
+          quality: >
+            Evaluate certificate association, validity enforcement,
+            renewal correctness, and applicable revocation handling.
+          experience: >
+            Evaluate the usability of provisioning,
+            inspecting, renewing, and retiring certificates.
+        limitations:
+          - Does not universally require certificates.
+          - Does not prescribe a certificate authority.
+          - Federation-specific trust validation belongs to Protocols and Federation.
+
+      - key: cryptographic-agility-and-migration
+        revision: 1
+        title: Cryptographic Agility and Migration
+        status: draft
+        description: >
+          Ability to transition applicable
+          cryptographic algorithms, parameters,
+          providers, and material representations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported cryptographic
+            replacement and migration capabilities.
+          quality: >
+            Evaluate transition correctness, algorithm restrictions,
+            downgrade resistance, and preservation of security properties.
+          experience: >
+            Evaluate the usability of planning,
+            configuring, and verifying cryptographic migrations.
+        limitations:
+          - Does not universally require runtime algorithm selection.
+          - Algorithm count alone does not establish cryptographic agility.
+          - Migration must not silently enable prohibited algorithms.
+
+      - key: post-quantum-cryptographic-readiness
+        revision: 1
+        title: Post-Quantum Cryptographic Readiness
+        status: draft
+        description: >
+          Ability to identify and address applicable
+          quantum-related cryptographic risks and
+          transition requirements.
+        dimension_guidance:
+          capability: >
+            Evaluate supported post-quantum
+            cryptographic capabilities and migration readiness.
+          quality: >
+            Evaluate applicable dependency coverage,
+            implemented protection correctness, transition safety,
+            and accuracy of quantum-resistance claims.
+          experience: >
+            Evaluate the usability of identifying,
+            planning, and executing applicable post-quantum transitions.
+        limitations:
+          - Does not universally require post-quantum algorithms.
+          - Symmetric cryptography alone does not establish complete post-quantum readiness.
+          - Token format does not independently establish quantum resistance.
+          - Applicable transport, trust, signing, and dependency risks must be considered.
+          - Emerging criteria remain subject to ARS maturity and scoring rules.
+
+  # ============================================================
+  # INF.07 - Infrastructure Security & Isolation
+  # ============================================================
+
+  - id: INF.07
+    revision: 1
+    title: Infrastructure Security & Isolation
+    status: draft
+
+    description: >
+      Evaluates runtime trust boundaries,
+      infrastructure access restrictions,
+      process and resource isolation,
+      communication protection, secret management,
+      and operational security controls.
+
+    limitations:
+      - Does not prescribe a particular infrastructure security architecture.
+      - Does not universally require containers or virtual machines.
+      - Infrastructure isolation does not independently establish application authorization.
+      - External security controls must be attributed to their responsible components.
+      - Product-wide security governance belongs to Product Assessment.
+
+    topics:
+
+      - key: infrastructure-trust-boundaries
+        revision: 1
+        title: Infrastructure Trust Boundaries
+        status: draft
+        description: >
+          Definition and enforcement of applicable
+          infrastructure trust relationships and boundaries.
+        dimension_guidance:
+          capability: >
+            Evaluate supported infrastructure trust
+            separation and boundary enforcement capabilities.
+          quality: >
+            Evaluate boundary correctness, trust assumptions,
+            access restrictions, and resistance to unauthorized boundary crossing.
+          experience: >
+            Evaluate the usability of identifying,
+            configuring, and verifying infrastructure trust boundaries.
+        limitations:
+          - Does not prescribe a particular network topology.
+          - Internal network placement does not independently establish trust.
+
+      - key: runtime-identity-and-privilege-management
+        revision: 1
+        title: Runtime Identity and Privilege Management
+        status: draft
+        description: >
+          Management of identities and privileges
+          used by applicable runtime components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported runtime identity
+            and privilege restriction capabilities.
+          quality: >
+            Evaluate identity association, privilege boundaries,
+            least privilege enforcement, and unauthorized privilege resistance.
+          experience: >
+            Evaluate the usability of configuring
+            and reviewing runtime identities and privileges.
+        limitations:
+          - Does not prescribe a workload identity provider.
+          - Runtime infrastructure privileges are distinct from application user permissions.
+
+      - key: infrastructure-access-control
+        revision: 1
+        title: Infrastructure Access Control
+        status: draft
+        description: >
+          Restriction of access to applicable
+          infrastructure resources and operations.
+        dimension_guidance:
+          capability: >
+            Evaluate supported infrastructure
+            access restriction and management capabilities.
+          quality: >
+            Evaluate access enforcement, privilege scope,
+            boundary correctness, and prevention of unauthorized infrastructure access.
+          experience: >
+            Evaluate the usability of configuring
+            and reviewing infrastructure access controls.
+        limitations:
+          - Does not prescribe a particular infrastructure access model.
+          - Product-level authorization belongs to Authorization.
+
+      - key: runtime-and-process-isolation
+        revision: 1
+        title: Runtime and Process Isolation
+        status: draft
+        description: >
+          Separation of applicable execution
+          environments, processes, and runtime contexts.
+        dimension_guidance:
+          capability: >
+            Evaluate supported runtime
+            and process isolation capabilities.
+          quality: >
+            Evaluate isolation effectiveness, boundary enforcement,
+            shared resource restrictions, and resistance to unauthorized interference.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying runtime isolation.
+        limitations:
+          - Does not universally require separate processes.
+          - Containerization does not independently establish effective isolation.
+
+      - key: infrastructure-level-tenant-isolation
+        revision: 1
+        title: Infrastructure-Level Tenant Isolation
+        status: draft
+        description: >
+          Separation of applicable tenant
+          infrastructure, data, and execution resources.
+        dimension_guidance:
+          capability: >
+            Evaluate supported infrastructure-level
+            tenant isolation and resource separation capabilities.
+          quality: >
+            Evaluate tenant boundary enforcement, resource association,
+            data isolation, and resistance to cross-tenant infrastructure access.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying tenant infrastructure boundaries.
+        limitations:
+          - Does not universally require multi-tenancy.
+          - Does not universally require dedicated infrastructure per tenant.
+          - Application-level tenant authorization belongs to Authorization.
+
+      - key: network-and-communication-protection
+        revision: 1
+        title: Network and Communication Protection
+        status: draft
+        description: >
+          Protection of applicable infrastructure
+          communication and network interactions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported communication
+            protection and network restriction capabilities.
+          quality: >
+            Evaluate confidentiality, integrity, endpoint authenticity,
+            applicable transport security, and exposure resistance.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying protected communication.
+        limitations:
+          - Does not prescribe a universal network architecture.
+          - Does not universally require mutual TLS.
+          - Equivalent communication protections must satisfy applicable requirements.
+
+      - key: infrastructure-dependency-authentication
+        revision: 1
+        title: Infrastructure Dependency Authentication
+        status: draft
+        description: >
+          Authentication of applicable infrastructure
+          dependencies and their consuming components.
+        dimension_guidance:
+          capability: >
+            Evaluate supported dependency
+            authentication and identity verification capabilities.
+          quality: >
+            Evaluate participant authenticity, credential protection,
+            trust association, and resistance to dependency impersonation.
+          experience: >
+            Evaluate the usability of configuring
+            and maintaining dependency authentication.
+        limitations:
+          - Does not universally require shared secrets.
+          - Dependency connectivity does not independently establish authenticity.
+
+      - key: infrastructure-secret-management
+        revision: 1
+        title: Infrastructure Secret Management
+        status: draft
+        description: >
+          Provision, protection, distribution,
+          and lifecycle management of infrastructure secrets.
+        dimension_guidance:
+          capability: >
+            Evaluate supported infrastructure secret
+            management and protection capabilities.
+          quality: >
+            Evaluate confidentiality, access restrictions,
+            lifecycle correctness, and resistance to unintended secret exposure.
+          experience: >
+            Evaluate the usability of provisioning,
+            rotating, and maintaining infrastructure secrets.
+        limitations:
+          - Does not universally require an external secret manager.
+          - Cryptographic key lifecycle belongs to INF.06.
+          - User authenticator lifecycle belongs to Authentication.
+
+      - key: secure-runtime-configuration
+        revision: 1
+        title: Secure Runtime Configuration
+        status: draft
+        description: >
+          Configuration of applicable runtime
+          security controls and operational restrictions.
+        dimension_guidance:
+          capability: >
+            Evaluate supported runtime security
+            configuration and hardening capabilities.
+          quality: >
+            Evaluate effective configuration security,
+            restriction enforcement, default behavior, and unsafe configuration handling.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying secure runtime operation.
+        limitations:
+          - Does not prescribe a particular hardening framework.
+          - Documented secure configuration does not independently establish secure defaults.
+
+      - key: infrastructure-exposure-and-attack-surface
+        revision: 1
+        title: Infrastructure Exposure and Attack Surface
+        status: draft
+        description: >
+          Management of applicable infrastructure
+          interfaces, exposed services, and reachable functionality.
+        dimension_guidance:
+          capability: >
+            Evaluate supported exposure restriction
+            and infrastructure interface management capabilities.
+          quality: >
+            Evaluate exposure correctness, unnecessary interface restrictions,
+            boundary enforcement, and resistance to unauthorized access.
+          experience: >
+            Evaluate the usability of identifying,
+            configuring, and reviewing infrastructure exposure.
+        limitations:
+          - Interface count alone does not establish security quality.
+          - Exposure must be evaluated against applicable operational requirements.
+
+      - key: infrastructure-resource-isolation
+        revision: 1
+        title: Infrastructure Resource Isolation
+        status: draft
+        description: >
+          Separation and restriction of applicable
+          infrastructure resource usage.
+        dimension_guidance:
+          capability: >
+            Evaluate supported resource
+            isolation and allocation restriction capabilities.
+          quality: >
+            Evaluate resource boundary enforcement,
+            unauthorized resource access resistance, and interference containment.
+          experience: >
+            Evaluate the usability of configuring
+            and verifying infrastructure resource isolation.
+        limitations:
+          - Does not universally require physically separate resources.
+          - Performance fairness is evaluated within INF.04.
+
+      - key: administrative-interface-protection
+        revision: 1
+        title: Administrative Interface Protection
+        status: draft
+        description: >
+          Protection of applicable infrastructure
+          administration and operational control interfaces.
+        dimension_guidance:
+          capability: >
+            Evaluate supported administrative
+            interface restriction and protection capabilities.
+          quality: >
+            Evaluate administrative access enforcement,
+            privilege restrictions, interface exposure, and resistance to unauthorized control.
+          experience: >
+            Evaluate the usability of securely configuring
+            and operating administrative interfaces.
+        limitations:
+          - Does not universally require a graphical administration interface.
+          - Product-level administrative authorization belongs to Authorization.
+
+      - key: infrastructure-telemetry-and-health-signals
+        revision: 1
+        title: Infrastructure Telemetry and Health Signals
+        status: draft
+        description: >
+          Collection and communication of applicable
+          runtime health, operational, and security telemetry.
+        dimension_guidance:
+          capability: >
+            Evaluate supported infrastructure telemetry,
+            health reporting, and diagnostic capabilities.
+          quality: >
+            Evaluate telemetry accuracy, applicable coverage,
+            freshness, integrity, and protection of sensitive information.
+          experience: >
+            Evaluate the usability of configuring,
+            observing, and interpreting infrastructure telemetry.
+        limitations:
+          - Does not prescribe a telemetry platform.
+          - Telemetry availability does not independently establish effective monitoring.
+          - Product-wide security monitoring processes belong to Product Assessment.
+
+      - key: infrastructure-compromise-containment
+        revision: 1
+        title: Infrastructure Compromise Containment
+        status: draft
+        description: >
+          Restriction of applicable security effects
+          following infrastructure compromise.
+        dimension_guidance:
+          capability: >
+            Evaluate supported compromise containment,
+            isolation, and infrastructure restriction capabilities.
+          quality: >
+            Evaluate containment effectiveness, trust boundary preservation,
+            privilege restrictions, and resistance to unauthorized lateral expansion.
+          experience: >
+            Evaluate the usability of identifying,
+            isolating, and managing compromised infrastructure.
+        limitations:
+          - Does not universally require automatic containment.
+          - Compromise containment does not independently establish complete incident recovery.
+          - Product-wide incident response governance belongs to Product Assessment.
+
+      - key: infrastructure-security-configuration-changes
+        revision: 1
+        title: Infrastructure Security Configuration Changes
+        status: draft
+        description: >
+          Management of changes to applicable
+          infrastructure security configuration.
+        dimension_guidance:
+          capability: >
+            Evaluate supported security configuration
+            updates, validation, and transition capabilities.
+          quality: >
+            Evaluate change authorization, configuration integrity,
+            transition correctness, and preservation of security boundaries.
+          experience: >
+            Evaluate the usability of reviewing,
+            applying, and verifying infrastructure security changes.
+        limitations:
+          - Does not universally require dynamic configuration updates.
+          - Does not universally require automatic rollback.
+          - Configuration transitions must not silently weaken applicable security requirements.

@@ -1,0 +1,888 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARS Reference Test Vector Suite",
+  "description": "Defines a versioned, implementation-independent suite of ARS reference test vectors, reusable fixtures, execution contracts, and normative requirement mappings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "vector_version",
+    "suite_id",
+    "title",
+    "description",
+    "status",
+    "dependencies",
+    "vectors"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/version"
+    },
+    "vector_version": {
+      "$ref": "#/$defs/version"
+    },
+    "suite_id": {
+      "$ref": "#/$defs/suiteId"
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "status": {
+      "$ref": "#/$defs/lifecycleStatus"
+    },
+    "dependencies": {
+      "$ref": "#/$defs/dependencies"
+    },
+    "fixtures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/fixture"
+      }
+    },
+    "vectors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/vector"
+      }
+    },
+    "limitations": {
+      "$ref": "#/$defs/stringList"
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/lifecycle"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "candidate"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "dependencies"
+        ],
+        "properties": {
+          "dependencies": {
+            "required": [
+              "execution_contracts"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "dependencies": {
+            "required": [
+              "execution_contracts"
+            ]
+          },
+          "lifecycle": {
+            "required": [
+              "introduced_in"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "deprecated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "lifecycle": {
+            "required": [
+              "introduced_in",
+              "deprecated_in",
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "retired"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lifecycle"
+        ],
+        "properties": {
+          "lifecycle": {
+            "required": [
+              "introduced_in",
+              "deprecated_in",
+              "retired_in",
+              "reason"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "canonicalKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "lifecycleStatus": {
+      "enum": [
+        "draft",
+        "candidate",
+        "active",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "category": {
+      "enum": [
+        "APP",
+        "SCR",
+        "GATE",
+        "VOC",
+        "TAX",
+        "CRT",
+        "CAT"
+      ]
+    },
+    "suiteId": {
+      "type": "string",
+      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$"
+    },
+    "vectorId": {
+      "type": "string",
+      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-(?!0+$)[0-9]{3,}$"
+    },
+    "vectorIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/vectorId"
+      }
+    },
+    "suiteIdList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/suiteId"
+      }
+    },
+    "fixtureId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"
+    },
+    "ruleId": {
+      "type": "string",
+      "pattern": "^VAL-[A-Z][A-Z0-9]*-(?!0+$)[0-9]{3,}$"
+    },
+    "ruleIdList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ruleId"
+      }
+    },
+    "executionModel": {
+      "enum": [
+        "deterministic",
+        "semantic",
+        "hybrid"
+      ]
+    },
+    "executionKind": {
+      "$ref": "#/$defs/canonicalKey"
+    },
+    "vocabularyCategory": {
+      "enum": [
+        "RSP",
+        "CAP",
+        "MEC",
+        "SEC",
+        "THR",
+        "ACT",
+        "LFC",
+        "VFM",
+        "CFG",
+        "SCN",
+        "TAG"
+      ]
+    },
+    "catalogId": {
+      "type": "string",
+      "pattern": "^CAT-(IDN|ATH|STM|AZN|PFD|INF|PRA)-(0[1-9]|[1-9][0-9])$"
+    },
+    "schemaDependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "vocabularyDependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/vocabularyCategory"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "criterionCatalogDependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/catalogId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "executionContractDependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/executionKind"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "suiteDependencies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/suiteId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "artifactDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "version",
+        "locator"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "integrity": {
+          "$ref": "#/$defs/artifactIntegrity"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "artifactIntegrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "digest"
+      ],
+      "properties": {
+        "algorithm": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard"
+      ],
+      "properties": {
+        "standard": {
+          "$ref": "#/$defs/version"
+        },
+        "schemas": {
+          "$ref": "#/$defs/schemaDependencies"
+        },
+        "taxonomy": {
+          "$ref": "#/$defs/version"
+        },
+        "vocabulary": {
+          "$ref": "#/$defs/vocabularyDependencies"
+        },
+        "profiles": {
+          "$ref": "#/$defs/version"
+        },
+        "references": {
+          "$ref": "#/$defs/version"
+        },
+        "conformance_claims": {
+          "$ref": "#/$defs/version"
+        },
+        "security_gates": {
+          "$ref": "#/$defs/version"
+        },
+        "scenarios": {
+          "$ref": "#/$defs/version"
+        },
+        "criterion_catalogs": {
+          "$ref": "#/$defs/criterionCatalogDependencies"
+        },
+        "execution_contracts": {
+          "$ref": "#/$defs/executionContractDependencies"
+        },
+        "test_vector_suites": {
+          "$ref": "#/$defs/suiteDependencies"
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/artifactDependency"
+          }
+        }
+      }
+    },
+    "jsonPointer": {
+      "type": "string",
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+    },
+    "patchAdd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "path",
+        "value"
+      ],
+      "properties": {
+        "op": {
+          "const": "add"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "value": {}
+      }
+    },
+    "patchRemove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "path"
+      ],
+      "properties": {
+        "op": {
+          "const": "remove"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        }
+      }
+    },
+    "patchReplace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "path",
+        "value"
+      ],
+      "properties": {
+        "op": {
+          "const": "replace"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "value": {}
+      }
+    },
+    "patchCopy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "from",
+        "path"
+      ],
+      "properties": {
+        "op": {
+          "const": "copy"
+        },
+        "from": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        }
+      }
+    },
+    "patchMove": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "from",
+        "path"
+      ],
+      "properties": {
+        "op": {
+          "const": "move"
+        },
+        "from": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        }
+      }
+    },
+    "patchTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "path",
+        "value"
+      ],
+      "properties": {
+        "op": {
+          "const": "test"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "value": {}
+      }
+    },
+    "patchOperation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/patchAdd"
+        },
+        {
+          "$ref": "#/$defs/patchRemove"
+        },
+        {
+          "$ref": "#/$defs/patchReplace"
+        },
+        {
+          "$ref": "#/$defs/patchCopy"
+        },
+        {
+          "$ref": "#/$defs/patchMove"
+        },
+        {
+          "$ref": "#/$defs/patchTest"
+        }
+      ]
+    },
+    "transformations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/patchOperation"
+      }
+    },
+    "fixtureReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_ref"
+      ],
+      "properties": {
+        "fixture_ref": {
+          "$ref": "#/$defs/fixtureId"
+        },
+        "suite_ref": {
+          "$ref": "#/$defs/suiteId"
+        },
+        "transformations": {
+          "$ref": "#/$defs/transformations"
+        }
+      }
+    },
+    "fixtureRepresentation": {
+      "enum": [
+        "complete",
+        "projected",
+        "synthetic",
+        "raw"
+      ]
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "representation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/fixtureId"
+        },
+        "kind": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "representation": {
+          "$ref": "#/$defs/fixtureRepresentation"
+        },
+        "data": {},
+        "source": {
+          "$ref": "#/$defs/fixtureReference"
+        },
+        "media_type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "data"
+          ],
+          "not": {
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "required": [
+            "source"
+          ],
+          "not": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "representation": {
+                "const": "raw"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "media_type"
+            ],
+            "properties": {
+              "data": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "specificationMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "version",
+        "section"
+      ],
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "section": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "requirement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "specificationMappings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/specificationMapping"
+      }
+    },
+    "comparisonMode": {
+      "enum": [
+        "contract-defined",
+        "expected-properties",
+        "exact"
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/comparisonMode"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "execution_model",
+        "input",
+        "expected"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/vectorId"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/executionKind"
+        },
+        "execution_model": {
+          "$ref": "#/$defs/executionModel"
+        },
+        "rule_ids": {
+          "$ref": "#/$defs/ruleIdList"
+        },
+        "specification_mappings": {
+          "$ref": "#/$defs/specificationMappings"
+        },
+        "input": {},
+        "expected": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "preconditions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "comparison": {
+          "$ref": "#/$defs/comparison"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/vectorLifecycle"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "rule_ids"
+          ]
+        },
+        {
+          "required": [
+            "specification_mappings"
+          ]
+        }
+      ]
+    },
+    "vectorLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/lifecycleStatus"
+        },
+        "introduced_in": {
+          "$ref": "#/$defs/version"
+        },
+        "deprecated_in": {
+          "$ref": "#/$defs/version"
+        },
+        "retired_in": {
+          "$ref": "#/$defs/version"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "replaces": {
+          "$ref": "#/$defs/vectorIdList"
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/vectorIdList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "active"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "introduced_in"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "deprecated"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "introduced_in",
+              "deprecated_in",
+              "reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "retired"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "introduced_in",
+              "deprecated_in",
+              "retired_in",
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "introduced_in": {
+          "$ref": "#/$defs/version"
+        },
+        "deprecated_in": {
+          "$ref": "#/$defs/version"
+        },
+        "retired_in": {
+          "$ref": "#/$defs/version"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "replaces": {
+          "$ref": "#/$defs/suiteIdList"
+        },
+        "replaced_by": {
+          "$ref": "#/$defs/suiteIdList"
+        }
+      }
+    }
+  }
+}

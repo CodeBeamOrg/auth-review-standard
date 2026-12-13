@@ -1,0 +1,1118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARS Reference Test Vector Result",
+  "description": "Defines a traceable execution result for an individual ARS reference test vector, including its governing definition, execution context, observed outcomes, assertion results, and execution limitations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "result_id",
+    "vector",
+    "execution",
+    "status"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/version"
+    },
+    "result_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "run_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "vector": {
+      "$ref": "#/$defs/vectorReference"
+    },
+    "execution": {
+      "$ref": "#/$defs/executionContext"
+    },
+    "status": {
+      "$ref": "#/$defs/executionStatus"
+    },
+    "observed": {
+      "type": "object"
+    },
+    "assertions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/assertion"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "semantic_review": {
+      "$ref": "#/$defs/semanticReview"
+    },
+    "diagnostics": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceReference"
+      }
+    },
+    "reason": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "limitations": {
+      "$ref": "#/$defs/stringList"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "observed",
+          "assertions"
+        ],
+        "properties": {
+          "execution": {
+            "required": [
+              "started_at",
+              "completed_at",
+              "executors",
+              "contract"
+            ],
+            "properties": {
+              "attempted": {
+                "const": true
+              }
+            }
+          },
+          "assertions": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "outcome": {
+                  "const": "matched"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "observed",
+          "assertions"
+        ],
+        "properties": {
+          "execution": {
+            "required": [
+              "started_at",
+              "completed_at",
+              "executors",
+              "contract"
+            ],
+            "properties": {
+              "attempted": {
+                "const": true
+              }
+            }
+          },
+          "assertions": {
+            "minItems": 1,
+            "contains": {
+              "properties": {
+                "outcome": {
+                  "const": "mismatched"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "inconclusive"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason",
+          "assertions"
+        ],
+        "properties": {
+          "execution": {
+            "required": [
+              "started_at",
+              "completed_at",
+              "executors",
+              "contract"
+            ],
+            "properties": {
+              "attempted": {
+                "const": true
+              }
+            }
+          },
+          "assertions": {
+            "minItems": 1,
+            "items": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "matched",
+                    "undetermined"
+                  ]
+                }
+              }
+            },
+            "contains": {
+              "properties": {
+                "outcome": {
+                  "const": "undetermined"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "assertions": {
+            "items": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "matched",
+                    "undetermined"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "not-executed",
+              "not-applicable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "execution": {
+            "properties": {
+              "attempted": {
+                "const": false
+              }
+            }
+          },
+          "assertions": {
+            "maxItems": 0
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "observed"
+              ]
+            },
+            {
+              "required": [
+                "semantic_review"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "passed",
+              "failed"
+            ]
+          },
+          "execution": {
+            "properties": {
+              "model": {
+                "enum": [
+                  "semantic",
+                  "hybrid"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "semantic_review"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "canonicalKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "suiteId": {
+      "type": "string",
+      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$"
+    },
+    "vectorId": {
+      "type": "string",
+      "pattern": "^TV-(APP|SCR|GATE|VOC|TAX|CRT|CAT)-(?!0+$)[0-9]{3,}$"
+    },
+    "ruleId": {
+      "type": "string",
+      "pattern": "^VAL-[A-Z][A-Z0-9]*-(?!0+$)[0-9]{3,}$"
+    },
+    "jsonPointer": {
+      "type": "string",
+      "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+    },
+    "artifactIntegrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "digest"
+      ],
+      "properties": {
+        "algorithm": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "vectorReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite_id",
+        "vector_id",
+        "vector_version",
+        "standard_version",
+        "kind"
+      ],
+      "properties": {
+        "suite_id": {
+          "$ref": "#/$defs/suiteId"
+        },
+        "vector_id": {
+          "$ref": "#/$defs/vectorId"
+        },
+        "vector_version": {
+          "$ref": "#/$defs/version"
+        },
+        "standard_version": {
+          "$ref": "#/$defs/version"
+        },
+        "suite_schema_version": {
+          "$ref": "#/$defs/version"
+        },
+        "kind": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "integrity": {
+          "$ref": "#/$defs/artifactIntegrity"
+        }
+      }
+    },
+    "executionStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "inconclusive",
+        "blocked",
+        "not-executed",
+        "not-applicable"
+      ]
+    },
+    "executionModel": {
+      "enum": [
+        "deterministic",
+        "semantic",
+        "hybrid"
+      ]
+    },
+    "executionContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "version"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "integrity": {
+          "$ref": "#/$defs/artifactIntegrity"
+        }
+      }
+    },
+    "dependencyRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "required_version",
+        "resolution_status"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "required_version": {
+          "$ref": "#/$defs/version"
+        },
+        "resolved_version": {
+          "$ref": "#/$defs/version"
+        },
+        "resolution_status": {
+          "enum": [
+            "resolved",
+            "unavailable",
+            "incompatible",
+            "invalid",
+            "undetermined"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "integrity": {
+          "$ref": "#/$defs/artifactIntegrity"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "resolution_status": {
+                "const": "resolved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "resolved_version"
+            ]
+          }
+        }
+      ]
+    },
+    "executorType": {
+      "enum": [
+        "software",
+        "human",
+        "ai-agent"
+      ]
+    },
+    "executorRole": {
+      "enum": [
+        "primary-execution",
+        "supporting-execution",
+        "verification",
+        "semantic-review",
+        "result-comparison",
+        "coordination"
+      ]
+    },
+    "toolRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "purpose": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "tokenUsage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "measurement_scope": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "minProperties": 1
+    },
+    "aiMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reasoning_configuration": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "token_usage": {
+          "$ref": "#/$defs/tokenUsage"
+        },
+        "unavailable_metadata": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "executor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "name",
+        "roles"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "$ref": "#/$defs/executorType"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/executorRole"
+          }
+        },
+        "ai": {
+          "$ref": "#/$defs/aiMetadata"
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/toolRecord"
+          }
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ai-agent"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ai"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "ai"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "description"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "established",
+            "partial",
+            "not-established",
+            "undetermined"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "independent_executor_ids": {
+          "$ref": "#/$defs/stringList"
+        },
+        "shared_context": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operating_system": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "architecture": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "runtime": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "runtime_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "implementation_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "configuration": {
+          "type": "object"
+        },
+        "source_access": {
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable",
+            "not-required",
+            "undetermined"
+          ]
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "executionContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "attempted",
+        "recorded_at"
+      ],
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/executionModel"
+        },
+        "attempted": {
+          "type": "boolean"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "started_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "completed_at": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "duration_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "contract": {
+          "$ref": "#/$defs/executionContract"
+        },
+        "executors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/executor"
+          }
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/dependencyRecord"
+          }
+        },
+        "independence": {
+          "$ref": "#/$defs/independence"
+        },
+        "expected_outcome_visibility": {
+          "enum": [
+            "hidden-during-evaluation",
+            "visible-during-evaluation",
+            "partially-visible",
+            "undetermined"
+          ]
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "attempted": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "started_at",
+              "executors"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "started_at"
+                  ]
+                },
+                {
+                  "required": [
+                    "completed_at"
+                  ]
+                },
+                {
+                  "required": [
+                    "duration_ms"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "assertionOutcome": {
+      "enum": [
+        "matched",
+        "mismatched",
+        "undetermined"
+      ]
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "outcome"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "$ref": "#/$defs/jsonPointer"
+        },
+        "outcome": {
+          "$ref": "#/$defs/assertionOutcome"
+        },
+        "expected": {},
+        "observed": {},
+        "observed_presence": {
+          "enum": [
+            "present",
+            "absent",
+            "undetermined"
+          ]
+        },
+        "comparison_method": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "observation_ids": {
+          "$ref": "#/$defs/stringList"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "mismatched",
+                  "undetermined"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rationale"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "observed_presence"
+            ],
+            "properties": {
+              "observed_presence": {
+                "const": "present"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "observed"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "observed_presence"
+            ],
+            "properties": {
+              "observed_presence": {
+                "enum": [
+                  "absent",
+                  "undetermined"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "observed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "enum": [
+            "deterministic",
+            "semantic",
+            "environmental",
+            "dependency",
+            "execution"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "executor_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "value": {},
+        "evidence_ids": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "semanticReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "established_conditions",
+        "analysis_summary",
+        "conclusions"
+      ],
+      "properties": {
+        "established_conditions": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "analysis_summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conclusions": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "assumptions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "unresolved_questions": {
+          "$ref": "#/$defs/stringList"
+        },
+        "observation_ids": {
+          "$ref": "#/$defs/stringList"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/stringList"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "severity",
+        "message"
+      ],
+      "properties": {
+        "rule_id": {
+          "$ref": "#/$defs/ruleId"
+        },
+        "category": {
+          "$ref": "#/$defs/canonicalKey"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "information"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "definition-validation",
+            "dependency-resolution",
+            "fixture-resolution",
+            "transformation",
+            "execution",
+            "semantic-review",
+            "comparison",
+            "reporting"
+          ]
+        },
+        "message": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "location": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expected": {},
+        "observed": {},
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "evidenceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "type": {
+          "enum": [
+            "execution-log",
+            "tool-output",
+            "calculation-record",
+            "source-reference",
+            "review-record",
+            "artifact",
+            "other"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "integrity": {
+          "$ref": "#/$defs/artifactIntegrity"
+        },
+        "executor_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "limitations": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    }
+  }
+}

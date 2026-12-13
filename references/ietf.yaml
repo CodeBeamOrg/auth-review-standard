@@ -1,0 +1,41 @@
+registry_version: "0.1.0"
+
+publisher: IETF
+
+references:
+
+  - id: REF-IETF-RFC7643
+
+    publication_id: RFC 7643
+    title: "System for Cross-domain Identity Management: Core Schema"
+    version: RFC 7643
+    published: "2015-09"
+    publication_status: Proposed Standard
+
+    canonical_url: https://www.rfc-editor.org/info/rfc7643
+    version_url: https://www.rfc-editor.org/rfc/rfc7643
+
+    reference_roles:
+      - NR
+      - RP
+
+    ars_adoption_status: Candidate
+
+    domains:
+      - IDN
+
+    limitations:
+      - Normative schema requirements apply within the applicable SCIM conformance scope.
+      - Identity resource and identifier semantics may inform independently defined ARS requirements.
+      - Does not universally require SCIM resource representations.
+      - Does not prescribe an internal identity persistence model.
+      - Equivalent identity management outcomes do not independently establish SCIM conformance.
+
+    verification:
+      identity_verified: false
+      publication_status_verified: false
+      version_verified: false
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false

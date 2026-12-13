@@ -13,6 +13,88 @@ description: >
 entries:
 
   # Identity
+  
+  - key: human-identity-representation
+    revision: 1
+    title: Human Identity Representation
+    status: draft
+    definition: >
+      Ability to represent digital identities
+      associated with human subjects.
+    limitations:
+      - Does not independently establish real-world identity proofing.
+      - Does not require a particular account model.
+      - Does not require collection of real-world personal information.
+
+  - key: non-human-identity-representation
+    revision: 1
+    title: Non-Human Identity Representation
+    status: draft
+    definition: >
+      Ability to represent digital identities
+      associated with non-human subjects.
+    limitations:
+      - Does not require support for every non-human identity type.
+      - Does not require human identity assurance mechanisms.
+      - Does not independently establish workload or device authenticity.
+
+  - key: identity-representation
+    revision: 1
+    title: Identity Representation
+    status: draft
+    definition: >
+      Ability to represent distinguishable digital
+      identities within an applicable system boundary.
+    limitations:
+      - Does not prescribe a particular identity model.
+      - Does not require persistent identity records.
+      - Does not independently establish identity integrity.
+
+  - key: identity-representation-extensibility
+    revision: 1
+    title: Identity Representation Extensibility
+    status: draft
+    definition: >
+      Ability to extend or adapt digital identity
+      representations to accommodate additional
+      identity semantics required within an
+      applicable functional scope.
+    limitations:
+      - Does not prescribe a particular extension mechanism.
+      - Does not require object-oriented inheritance.
+      - Does not require modification of the underlying persistence model.
+      - Does not independently establish extension correctness or security.
+      - Does not include arbitrary extensibility unrelated to identity representation.
+    relationships:
+      - type: narrower-than
+        target: CAP:identity-representation
+
+  - key: stable-identity-identification
+    revision: 1
+    title: Stable Identity Identification
+    status: draft
+    definition: >
+      Ability to consistently reference an intended
+      identity within its applicable identification
+      boundary and supported identity lifetime.
+    limitations:
+      - Does not require a particular identifier format.
+      - Does not universally require global uniqueness.
+      - Does not require identifiers to remain unchanged beyond their defined validity scope.
+      - Does not independently establish collision resistance or correct identity resolution.
+
+  - key: external-identity-referencing
+    revision: 1
+    title: External Identity Referencing
+    status: draft
+    definition: >
+      Ability to represent references to identities
+      or identity records maintained by external systems.
+    limitations:
+      - Does not require a particular federation protocol.
+      - Does not independently establish trusted identity linking.
+      - Does not independently establish external identity ownership.
+      - Does not require a locally persisted identity record.
 
   - key: identity-creation
     revision: 1

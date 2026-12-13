@@ -1,0 +1,78 @@
+registry_version: "0.1.0"
+
+publisher: NIST
+
+references:
+
+  - id: REF-NIST-800-63-4
+
+    publication_id: NIST SP 800-63-4
+    title: Digital Identity Guidelines
+    version: July 2025
+    published: "2025-07"
+    publication_status: Final
+
+    canonical_url: https://doi.org/10.6028/NIST.SP.800-63-4
+    version_url: https://pages.nist.gov/800-63-4/sp800-63.html
+
+    reference_roles:
+      - NR
+      - RP
+
+    ars_adoption_status: Candidate
+
+    domains:
+      - IDN
+      - ATH
+      - STM
+      - PFD
+
+    limitations:
+      - Digital identity assurance requirements must retain their applicable scope.
+      - Human identity assurance requirements must not automatically apply to non-human identities.
+      - System-level requirements must not automatically be attributed to individual products.
+      - ARS scores do not independently establish NIST conformance.
+
+    verification:
+      identity_verified: false
+      publication_status_verified: false
+      version_verified: false
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false
+
+  - id: REF-NIST-800-63A-4
+
+    publication_id: NIST SP 800-63A-4
+    title: Identity Proofing and Enrollment
+    version: July 2025
+    published: "2025-07"
+    publication_status: Final
+
+    canonical_url: https://doi.org/10.6028/NIST.SP.800-63A-4
+    version_url: https://pages.nist.gov/800-63-4/sp800-63a.html
+
+    reference_roles:
+      - NR
+      - RP
+
+    ars_adoption_status: Candidate
+
+    domains:
+      - IDN
+
+    limitations:
+      - Identity representation does not independently establish identity proofing.
+      - Subscriber account requirements must retain their applicable responsibility boundaries.
+      - Identity assurance requirements must not be applied outside their defined scope.
+      - Does not universally require identity proofing for all identity management products.
+
+    verification:
+      identity_verified: false
+      publication_status_verified: false
+      version_verified: false
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false

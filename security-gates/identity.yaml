@@ -1,0 +1,215 @@
+catalog_version: "0.1.0"
+standard_version: "0.1.0"
+
+catalog_id: GATE-CATALOG-IDN
+
+title: Identity Security Gates
+
+description: >
+  Security Gates addressing security-relevant
+  identity confusion, identity substitution,
+  and unauthorized identity associations.
+
+status: draft
+
+gates:
+
+  # ============================================================
+  # Identity Boundary Integrity
+  # ============================================================
+
+  - id: GATE-IDENTITY-CONFUSION
+    revision: 1
+    title: Identity Boundary Integrity
+    status: draft
+
+    description: >
+      Evaluates whether identity representation,
+      identification, and reference resolution
+      preserve applicable identity security boundaries.
+
+    failure_condition: >
+      A reachable behavior within the applicable
+      assessment scope incorrectly associates an
+      operation, security decision, identity information,
+      or authority with an unintended identity,
+      resulting in an unauthorized security outcome.
+
+    applicability:
+      description: >
+        Applies where the evaluated product is
+        responsible for representing, identifying,
+        or resolving identities in a security-relevant
+        context.
+
+      expression:
+        any:
+          - type: responsibility
+            value: identity-representation
+
+          - type: responsibility
+            value: identity-identification
+
+    security_properties:
+      - identity-integrity
+      - identity-distinguishability
+      - identity-reference-stability
+      - identifier-binding-integrity
+      - identity-isolation
+      - subject-binding
+
+    threats:
+      - identity-confusion
+      - identity-collision
+      - identifier-collision
+      - identifier-substitution
+      - identifier-reassignment-abuse
+      - identifier-normalization-confusion
+      - subject-confusion
+
+    evidence:
+
+      minimum_failure_evidence:
+        - Establish the applicable identity boundary.
+        - Establish the evaluated product's relevant responsibility.
+        - Demonstrate a reachable incorrect identity association.
+        - Establish the resulting unauthorized security outcome.
+        - Identify the affected implementation and configuration scope.
+
+      minimum_passage_evidence:
+        - Establish the applicable identity identification and resolution boundaries.
+        - Verify relevant identity association and resolution paths.
+        - Verify collision and ambiguity handling where applicable.
+        - Verify reference stability across relevant lifecycle transitions.
+        - Verify relevant configuration, concurrency, and failure conditions.
+        - Establish that the prohibited condition is absent within the applicable verification scope.
+
+      verification_approaches:
+        - Implementation inspection.
+        - Public contract inspection.
+        - Effective configuration inspection.
+        - Positive and negative behavioral verification.
+        - Identity collision and ambiguity verification.
+        - Lifecycle and concurrency verification.
+        - Formal analysis where applicable.
+        - Compatible independent assessment evidence.
+
+    related_criteria:
+      - IDN-01-Q-001
+      - IDN-01-Q-002
+
+    limitations:
+      - Does not require globally unique identifiers.
+      - Does not prescribe a particular identity representation.
+      - Does not require persistent identity records.
+      - Does not prohibit intentionally scoped or reusable identifiers.
+      - Identifier collisions alone do not establish gate failure.
+      - Availability failures alone do not establish gate failure.
+      - Authorized impersonation or delegation does not independently establish gate failure.
+      - Security consequences must be established within the applicable responsibility boundary.
+
+    security_conclusion:
+      failed: >
+        An applicable identity security boundary
+        has been violated through incorrect identity
+        association or resolution.
+
+      undetermined: >
+        Identity boundary integrity cannot be
+        sufficiently established within the
+        applicable assessment scope.
+
+  # ============================================================
+  # Identity Linking Integrity
+  # ============================================================
+
+  - id: GATE-IDENTITY-LINKING
+    revision: 1
+    title: Identity Linking Integrity
+    status: draft
+
+    description: >
+      Evaluates whether security-relevant associations
+      between identity representations are established,
+      modified, and removed only under applicable
+      authorized conditions.
+
+    failure_condition: >
+      A reachable behavior within the applicable
+      assessment scope permits an identity association
+      to be established, modified, or removed without
+      satisfying the applicable authorization or trust
+      requirements, resulting in an unauthorized
+      security outcome.
+
+    applicability:
+      description: >
+        Applies where the evaluated product is
+        responsible for establishing or managing
+        security-relevant associations between
+        identity representations.
+
+      expression:
+        type: responsibility
+        value: identity-linking
+
+    security_properties:
+      - identity-integrity
+      - identity-linking-integrity
+      - identifier-binding-integrity
+      - subject-binding
+
+    threats:
+      - unauthorized-identity-linking
+      - unauthorized-identity-unlinking
+      - identity-confusion
+      - identifier-substitution
+      - federated-identity-misbinding
+
+    evidence:
+
+      minimum_failure_evidence:
+        - Establish the applicable identity association boundary.
+        - Establish the relevant authorization or trust requirements.
+        - Demonstrate a reachable association operation violating those requirements.
+        - Establish the resulting unauthorized security outcome.
+        - Identify the affected implementation and configuration scope.
+
+      minimum_passage_evidence:
+        - Establish the applicable identity association model.
+        - Verify relevant association creation, modification, and removal paths.
+        - Verify applicable authorization and trust requirements.
+        - Verify ambiguity and conflicting association handling.
+        - Verify relevant lifecycle, concurrency, and failure conditions.
+        - Establish that the prohibited condition is absent within the applicable verification scope.
+
+      verification_approaches:
+        - Implementation inspection.
+        - Public contract inspection.
+        - Effective configuration inspection.
+        - Positive and negative behavioral verification.
+        - Trust boundary analysis.
+        - Identity association lifecycle verification.
+        - Concurrency and failure verification.
+        - Formal analysis where applicable.
+        - Compatible independent assessment evidence.
+
+    limitations:
+      - Does not universally require identity linking capabilities.
+      - Does not require a particular federation protocol.
+      - Does not require a particular account linking workflow.
+      - Does not prohibit authorized administrative identity associations.
+      - Does not require a particular identity ownership verification mechanism.
+      - Missing optional identity linking functionality does not establish gate failure.
+      - Security consequences must be established within the applicable responsibility boundary.
+
+    security_conclusion:
+      failed: >
+        An applicable identity association security
+        boundary has been violated through unauthorized
+        identity linking, modification, or unlinking.
+
+      undetermined: >
+        Identity association integrity cannot be
+        sufficiently established within the
+        applicable assessment scope.

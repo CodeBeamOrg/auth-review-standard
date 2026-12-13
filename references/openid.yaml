@@ -1,0 +1,43 @@
+registry_version: "0.1.0"
+
+publisher: OpenID Foundation
+
+references:
+
+  - id: REF-OIDF-OIDC-CORE
+
+    publication_id: OpenID Connect Core 1.0
+    title: OpenID Connect Core 1.0 incorporating errata set 2
+    version: "1.0 incorporating errata set 2"
+    publication_status: Final Specification
+
+    canonical_url: https://openid.net/specs/openid-connect-core-1_0.html
+    version_url: https://openid.net/specs/openid-connect-core-1_0-errata2.html
+
+    reference_roles:
+      - NR
+      - RP
+
+    ars_adoption_status: Candidate
+
+    domains:
+      - IDN
+      - ATH
+      - STM
+      - PFD
+
+    limitations:
+      - Normative protocol requirements apply within the applicable OpenID Connect role and conformance scope.
+      - Subject identification semantics may inform independently defined identity reference requirements.
+      - Equivalent identity identification mechanisms do not independently establish OpenID Connect conformance.
+      - OpenID Connect support does not independently establish correct identity linking.
+      - Protocol-specific subject identifier requirements must not become universal identity model requirements.
+
+    verification:
+      identity_verified: false
+      publication_status_verified: false
+      version_verified: false
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false

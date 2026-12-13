@@ -1,0 +1,1039 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: "0.1.0"
+catalog_version: "0.1.0"
+
+catalog_id: CAT-IDN-01
+
+title: Identity Model
+
+description: >
+  Evaluates the capabilities, implementation quality,
+  and experience associated with representing,
+  distinguishing, and referencing human and non-human
+  digital identities.
+
+status: draft
+
+classification:
+  assessment_type: technical
+  domain: IDN
+  subdomain: IDN.01
+
+dependencies:
+  standard: "0.1.0"
+
+  schemas:
+    criterion: "0.1.0"
+
+  taxonomy: "0.1.0"
+
+  vocabulary:
+    RSP: "0.1.0"
+    CAP: "0.1.0"
+    SEC: "0.1.0"
+    THR: "0.1.0"
+    VFM: "0.1.0"
+
+  security_gates: "0.1.0"
+
+limitations:
+  - This catalog is under development and does not establish complete Identity Model coverage.
+  - Does not prescribe a particular identity representation or persistence model.
+  - Does not universally require support for every identity type.
+  - Does not independently establish real-world identity proofing.
+  - Does not establish protocol conformance or security certification.
+
+criteria:
+
+  # ============================================================
+  # Human Identities
+  # ============================================================
+
+  - id: IDN-01-C-001
+    revision: 1
+    title: Human Identity Representation
+    status: draft
+
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: human-identities
+      dimension: capability
+
+    maturity: baseline
+
+    basis:
+      types:
+        - industry-need
+        - ars-methodology
+      description: >
+        Products responsible for representing human
+        identities require a functional means of
+        representing digital subjects associated
+        with human participants.
+
+    requirement: >
+      The product must provide a functional
+      representation of digital identities associated
+      with human subjects within its required
+      functional scope.
+
+    rationale: >
+      Human identity representation provides a
+      foundation for identity-dependent operations
+      without prescribing how human subjects are
+      identified, authenticated, or managed.
+
+    expected_outcomes:
+      - Human subjects can be represented as digital identities.
+      - Human identity representations are available to applicable identity-dependent operations.
+      - The representation supports the required human identity scope.
+
+    responsibility:
+      description: >
+        Evaluates the product's responsibility for
+        providing human identity representations
+        within the established assessment boundary.
+
+      primary:
+        - identity-representation
+
+      delegation_considerations:
+        - Externally maintained identity representations may satisfy the requirement when their integration is implemented and included in the assessment scope.
+        - Theoretical integration capability does not independently establish satisfaction.
+
+      boundary_considerations:
+        - Identity proofing is evaluated separately.
+        - Authentication mechanisms are evaluated separately.
+        - Identity lifecycle operations are evaluated separately.
+
+    applicability:
+      description: >
+        Applies where human identity representation
+        belongs to the required functional scope,
+        regardless of whether the capability is
+        currently implemented.
+
+      expression:
+        type: required-capability
+        value: human-identity-representation
+
+    assessment:
+      model: binary
+
+      anchors:
+        "0": >
+          The product does not provide a functional
+          human identity representation satisfying
+          the required functional scope.
+
+        "4": >
+          The product provides a functional human
+          identity representation satisfying the
+          required functional scope and makes it
+          available to applicable identity-dependent
+          operations.
+
+      guidance:
+        - Evaluate implemented functionality rather than roadmap commitments.
+        - Evaluate the required functional scope rather than the number of supported account models.
+        - Do not require real-world identity proofing.
+        - Do not interpret unavailable evidence as non-satisfaction.
+        - Security and usability properties are evaluated through separate applicable criteria.
+
+    evidence:
+      expected_properties:
+        - An identifiable representation of human digital subjects.
+        - Functional availability of the representation.
+        - Availability to applicable identity-dependent operations.
+        - Coverage of the required human identity scope.
+
+      minimum_evidence: >
+        Evidence must establish the required human
+        identity scope and demonstrate whether the
+        product provides an implemented representation
+        usable by applicable identity-dependent
+        operations. A product declaration alone is
+        insufficient to establish full satisfaction.
+
+      verification_methods:
+        - documentation-inspection
+        - interface-inspection
+        - implementation-analysis
+        - behavioral-verification
+        - positive-functional-testing
+
+      positive_conditions:
+        - Represent a human digital subject through an applicable supported interface or integration.
+        - Consume the resulting representation in an applicable identity-dependent operation.
+
+      boundary_conditions:
+        - Consider externally maintained identities where included in scope.
+        - Consider transient and persistent representations where applicable.
+        - Consider pseudonymous human identities where supported.
+
+      limitations:
+        - Does not require a particular identity class or database schema.
+        - Does not require persistent identity records.
+        - Does not require collection of real-world personal information.
+        - Does not establish identity uniqueness or security integrity.
+        - Does not establish usability satisfaction.
+
+    equivalence:
+      allowed: true
+
+      description: >
+        Different identity representation mechanisms
+        may satisfy the requirement when they provide
+        the required functional outcome.
+
+      required_properties:
+        - Functional representation of human digital subjects.
+        - Availability to applicable identity-dependent operations.
+        - Satisfaction of the required human identity scope.
+
+      limitations:
+        - Mechanism diversity does not independently increase satisfaction.
+        - Equivalent representation does not establish equivalent identity assurance.
+
+    configuration:
+      scope: assessment-scope
+      aggregation: single-instance
+
+      rationale: >
+        Functional availability is evaluated within
+        the established product and configuration
+        scope without assuming availability in
+        excluded configurations.
+
+    security:
+      relevant: false
+      critical_verification: false
+
+  # ============================================================
+  # Non-Human Identities
+  # ============================================================
+
+  - id: IDN-01-C-002
+    revision: 1
+    title: Non-Human Identity Representation
+    status: draft
+
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: non-human-identities
+      dimension: capability
+
+    maturity: baseline
+
+    basis:
+      types:
+        - industry-need
+        - ars-methodology
+      description: >
+        Products operating within non-human identity
+        contexts require functional representations
+        of the non-human subjects included in their
+        required responsibilities.
+
+    requirement: >
+      The product must support the representation
+      of non-human identities required within its
+      functional scope.
+
+    rationale: >
+      Non-human subjects require identifiable
+      digital representations when participating
+      in identity-dependent operations. Their
+      representation must not depend on assumptions
+      applicable exclusively to human subjects.
+
+    expected_outcomes:
+      - Required non-human subjects can be represented as digital identities.
+      - Non-human identity representations are available to applicable identity-dependent operations.
+      - The representation supports the required non-human identity types.
+
+    responsibility:
+      description: >
+        Evaluates the product's responsibility for
+        providing non-human identity representations
+        within the established assessment boundary.
+
+      primary:
+        - identity-representation
+
+      delegation_considerations:
+        - Integrated or externally maintained non-human identity representations may satisfy the requirement when their functional availability is demonstrated.
+        - An unsupported integration possibility does not establish implemented functionality.
+
+      boundary_considerations:
+        - Workload authentication is evaluated separately.
+        - Device authentication is evaluated separately.
+        - Delegated authority and access permissions are evaluated separately.
+        - Non-human identity lifecycle management is evaluated separately.
+
+    applicability:
+      description: >
+        Applies where non-human identity
+        representation belongs to the required
+        functional scope.
+
+      expression:
+        type: required-capability
+        value: non-human-identity-representation
+
+    assessment:
+      model: binary
+
+      anchors:
+        "0": >
+          The product does not provide functional
+          representations satisfying the required
+          non-human identity scope.
+
+        "4": >
+          The product provides functional
+          representations for the required
+          non-human identity types and makes
+          them available to applicable
+          identity-dependent operations.
+
+      guidance:
+        - Evaluate the non-human identity types required within the established scope.
+        - Do not require support for unrelated non-human identity types.
+        - Do not require a separate identity class or storage model.
+        - A shared representation model may satisfy the requirement.
+        - Do not interpret unavailable evidence as non-satisfaction.
+        - Authentication assurance and security attribution are evaluated separately.
+
+    evidence:
+      expected_properties:
+        - Identifiable representations of required non-human subjects.
+        - Functional availability of the representations.
+        - Availability to applicable identity-dependent operations.
+        - Coverage of the required non-human identity types.
+
+      minimum_evidence: >
+        Evidence must establish the required
+        non-human identity scope and demonstrate
+        whether the product provides functional
+        representations for the required subject
+        types. Merely naming a service account,
+        application, device, workload, or agent
+        capability does not establish satisfaction.
+
+      verification_methods:
+        - documentation-inspection
+        - interface-inspection
+        - implementation-analysis
+        - behavioral-verification
+        - positive-functional-testing
+
+      positive_conditions:
+        - Represent the required non-human subject types through applicable supported mechanisms.
+        - Consume the resulting representations in applicable identity-dependent operations.
+
+      boundary_conditions:
+        - Consider shared human and non-human representation models.
+        - Consider externally maintained non-human identities where included in scope.
+        - Consider transient and persistent identity representations.
+        - Consider only non-human identity types included in the required functional scope.
+
+      limitations:
+        - Does not require support for every non-human identity type.
+        - Does not require human identity proofing.
+        - Does not require a particular workload identity standard.
+        - Does not independently establish non-human subject authenticity.
+        - Does not establish authorization or delegation correctness.
+
+    equivalence:
+      allowed: true
+
+      description: >
+        Shared, specialized, local, external,
+        persistent, and transient identity models
+        may satisfy the requirement when they
+        provide the required functional outcome.
+
+      required_properties:
+        - Functional representation of required non-human subjects.
+        - Availability to applicable identity-dependent operations.
+        - Satisfaction of the required non-human identity scope.
+
+      limitations:
+        - A particular representation mechanism does not independently establish satisfaction.
+        - Representation does not independently establish authentication assurance.
+
+    configuration:
+      scope: assessment-scope
+      aggregation: single-instance
+
+      rationale: >
+        Non-human identity capability is evaluated
+        within the established product and
+        configuration scope.
+
+    security:
+      relevant: false
+      critical_verification: false
+
+  - id: IDN-01-Q-001
+    revision: 1
+    title: Non-Human Identity Attribution
+    status: draft
+
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: non-human-identities
+      dimension: quality
+
+    maturity: baseline
+
+    basis:
+      types:
+        - best-practice
+        - ars-methodology
+      description: >
+        Security-relevant identity representations
+        must preserve distinctions between acting
+        subjects and represented subjects where
+        their responsibilities or authority differ.
+
+    requirement: >
+      Non-human identity representations must
+      preserve the distinction between the acting
+      non-human subject and any associated or
+      represented subject where that distinction
+      is security-relevant.
+
+    rationale: >
+      Incorrect attribution may cause operations
+      performed by a non-human subject to be
+      associated with an unintended identity,
+      obscuring applicable responsibility and
+      security boundaries.
+
+    expected_outcomes:
+      - Acting non-human subjects remain distinguishable from represented subjects where required.
+      - Identity representations preserve applicable attribution semantics.
+      - Security-relevant identity transformations do not introduce unintended subject substitution.
+
+    responsibility:
+      description: >
+        Evaluates identity representation and
+        identification responsibilities where
+        non-human subjects participate in
+        security-relevant identity relationships.
+
+      primary:
+        - identity-representation
+
+      related:
+        - identity-identification
+
+      delegation_considerations:
+        - Delegated identity representation does not remove retained responsibility for correctly interpreting subject relationships.
+        - Integrated system assessment must consider attribution across applicable component boundaries.
+
+      boundary_considerations:
+        - Evaluates identity attribution semantics rather than authorization decisions.
+        - Does not evaluate whether delegated permissions are appropriate.
+        - Does not evaluate audit record completeness.
+        - General identity reference uniqueness is evaluated separately.
+        - General identity resolution correctness is evaluated separately.
+
+    applicability:
+      description: >
+        Applies where the product has identity
+        representation responsibility and is
+        required to support, or implements,
+        non-human identity representation.
+
+        Evaluation is limited to identity
+        relationships where distinguishing an
+        acting non-human subject from an associated
+        or represented subject is security-relevant.
+
+      expression:
+        all:
+          - type: responsibility
+            value: identity-representation
+
+          - any:
+              - type: required-capability
+                value: non-human-identity-representation
+
+              - type: implemented-capability
+                value: non-human-identity-representation
+
+    assessment:
+      model: binary
+
+      anchors:
+        "0": >
+          An applicable non-human identity
+          representation fails to preserve a
+          required security-relevant distinction
+          between an acting subject and an
+          associated or represented subject.
+
+        "4": >
+          Applicable non-human identity
+          representations preserve all required
+          security-relevant distinctions between
+          acting subjects and associated or
+          represented subjects throughout the
+          evaluated scope.
+
+      guidance:
+        - Evaluate attribution semantics rather than the presence of particular fields or claims.
+        - Do not require separate actor and subject fields where equivalent semantics are preserved.
+        - Authorized representation or impersonation does not independently establish non-satisfaction.
+        - A confirmed counterexample violating the requirement establishes non-satisfaction.
+        - Absence of an observed counterexample does not independently establish full satisfaction.
+        - Insufficient evidence must remain separate from satisfaction.
+        - Evaluate distinct attribution properties without duplicating general identity resolution penalties.
+
+    evidence:
+      expected_properties:
+        - Explicitly established subject relationship semantics.
+        - Preservation of applicable acting and represented subject distinctions.
+        - Correct attribution across relevant representation transformations.
+        - Prevention of unintended subject substitution.
+
+      minimum_evidence: >
+        Evidence must establish the applicable
+        subject relationships and identify where
+        attribution distinctions are required.
+        Full satisfaction requires sufficient
+        verification of relevant representation
+        paths and transformations. A sufficiently
+        verified counterexample may establish
+        non-satisfaction without exhaustive
+        verification of the remaining scope.
+
+      verification_methods:
+        - documentation-inspection
+        - interface-inspection
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - security-testing
+        - formal-analysis
+
+      positive_conditions:
+        - Preserve the identity of an acting non-human subject in applicable represented-subject interactions.
+        - Preserve required subject distinctions across relevant interfaces and representation transformations.
+
+      negative_conditions:
+        - Investigate unintended substitution of a represented subject for an acting subject.
+        - Investigate loss of required attribution semantics during identity representation transformations.
+        - Investigate ambiguous interpretation of associated identity information.
+
+      boundary_conditions:
+        - Consider relationships involving human and non-human subjects.
+        - Consider relationships between multiple non-human subjects.
+        - Consider externally maintained identity representations.
+        - Consider authorized representation and impersonation where applicable.
+
+      lifecycle_conditions:
+        - Verify preservation of attribution semantics when applicable subject relationships change.
+        - Verify handling of references to removed or replaced subject relationships.
+
+      failure_conditions:
+        - Verify handling of missing or ambiguous attribution information.
+        - Verify handling of invalid or inconsistent subject relationships.
+
+      configuration_conditions:
+        - Evaluate material configuration differences affecting identity attribution.
+        - Do not infer equivalent attribution behavior across configurations without sufficient evidence.
+
+      limitations:
+        - Does not prescribe particular token claims or identity fields.
+        - Does not require support for delegated identity relationships.
+        - Does not require a particular non-human identity standard.
+        - Does not independently establish authorization correctness.
+        - Does not independently establish audit completeness.
+
+    equivalence:
+      allowed: true
+
+      description: >
+        Different identity models and representation
+        mechanisms may satisfy the requirement when
+        they preserve equivalent security-relevant
+        subject attribution semantics.
+
+      required_properties:
+        - Preservation of required acting-subject distinctions.
+        - Preservation of required represented-subject distinctions.
+        - Prevention of unintended subject substitution.
+        - Correct interpretation across applicable representation boundaries.
+
+      limitations:
+        - Equivalent representation syntax does not independently establish equivalent attribution semantics.
+        - Applicable normative conformance requirements remain effective.
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+
+      rationale: >
+        Security-relevant attribution failures
+        must not be concealed through averaging
+        across applicable configurations.
+
+      limitations:
+        - Configuration scope remains governed by the established assessment boundary.
+        - Unresolved configuration results must follow the governing scoring methodology.
+
+    security:
+      relevant: true
+      critical_verification: true
+
+      criticality_rationale: >
+        Incorrect non-human subject attribution
+        may associate operations or authority
+        with an unintended identity and violate
+        applicable identity security boundaries.
+
+      properties:
+        - identity-integrity
+        - identity-distinguishability
+        - subject-binding
+
+      threats:
+        - identity-confusion
+        - subject-confusion
+        - actor-attribution-confusion
+
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >
+            Incorrect attribution of an acting
+            or represented subject results in
+            an unauthorized security outcome
+            within the applicable identity boundary.
+
+  # ============================================================
+  # Identity Representation
+  # ============================================================
+
+  - id: IDN-01-C-003
+    revision: 1
+    title: Identity Representation Extensibility
+    status: draft
+
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-representation
+      dimension: capability
+
+    maturity: established
+
+    basis:
+      types:
+        - industry-need
+        - ars-methodology
+      description: >
+        Products with extensible identity representation
+        responsibilities require functional mechanisms
+        for accommodating additional identity semantics
+        within their intended application scope.
+
+    requirement: >
+      The product must support the identity
+      representation extensions required within
+      its functional scope.
+
+    rationale: >
+      Identity representation requirements may vary
+      across applications, identity types, and
+      integration boundaries. Supported extension
+      mechanisms allow products to accommodate
+      additional identity semantics without
+      prescribing a particular implementation model.
+
+    expected_outcomes:
+      - Required identity representation extensions can be established.
+      - Extended identity representations are available to applicable identity-dependent operations.
+      - Supported extensions accommodate the required identity semantics.
+
+    responsibility:
+      description: >
+        Evaluates the product's responsibility for
+        providing functional identity representation
+        extension mechanisms.
+
+      primary:
+        - identity-representation
+
+      delegation_considerations:
+        - Implemented extension mechanisms provided through supported integrations may satisfy the requirement.
+        - A documented extension point may establish functionality when its supported behavior is sufficiently demonstrated.
+        - Theoretical modification of product source code does not independently establish supported extensibility.
+
+      boundary_considerations:
+        - Evaluates identity representation extensibility rather than general product extensibility.
+        - Identity attribute value management is evaluated separately.
+        - Extension correctness and security are evaluated through applicable Quality criteria.
+        - Extension workflow usability is evaluated through applicable Experience criteria.
+
+    applicability:
+      description: >
+        Applies where identity representation
+        extensibility belongs to the required
+        functional scope.
+
+      expression:
+        type: required-capability
+        value: identity-representation-extensibility
+
+    assessment:
+      model: ternary
+
+      anchors:
+        "0": >
+          No required identity representation
+          extension outcome is functionally
+          supported.
+
+        "2": >
+          At least one required identity
+          representation extension outcome is
+          functionally supported, but one or
+          more other required extension outcomes
+          remain unsupported or functionally
+          incomplete.
+
+        "4": >
+          All required identity representation
+          extension outcomes are functionally
+          supported, and the resulting extended
+          representations are available to
+          applicable identity-dependent operations.
+
+      guidance:
+        - Establish required extension outcomes before evaluating product satisfaction.
+        - Count distinct functional outcomes rather than extension mechanisms.
+        - Evaluate implemented and supported functionality.
+        - Do not award partial satisfaction solely because an extension interface exists.
+        - Do not award satisfaction for hypothetical source code modifications.
+        - Do not require multiple extension mechanisms where one mechanism satisfies all required outcomes.
+        - Unknown extension support must not be interpreted as confirmed unsupported functionality.
+        - Assign an intermediate score only when evidence sufficiently establishes both supported and unmet required outcomes.
+
+    evidence:
+      expected_properties:
+        - Identifiable required identity representation extension outcomes.
+        - Functional availability of supported extension mechanisms.
+        - Availability of extended representations to applicable identity-dependent operations.
+        - Demonstrable coverage of required extension outcomes.
+
+      minimum_evidence: >
+        Evidence must establish the required
+        extension outcomes and demonstrate the
+        functional availability of corresponding
+        supported extension mechanisms. Full
+        satisfaction requires sufficient evidence
+        for every required extension outcome.
+        Partial satisfaction requires evidence
+        establishing both supported and unmet
+        required outcomes. An extension interface
+        or product declaration alone is insufficient.
+
+      verification_methods:
+        - documentation-inspection
+        - interface-inspection
+        - implementation-analysis
+        - behavioral-verification
+        - positive-functional-testing
+
+      positive_conditions:
+        - Establish a required identity representation extension through a supported mechanism.
+        - Consume the extended representation through applicable identity-dependent operations.
+        - Demonstrate each independently required extension outcome.
+
+      boundary_conditions:
+        - Consider local and externally maintained identity representations.
+        - Consider persistent and transient identity models.
+        - Consider configuration-based and programmatic extension mechanisms.
+        - Consider integrated and delegated extension mechanisms where included in scope.
+
+      limitations:
+        - Does not prescribe a particular identity extension architecture.
+        - Does not require modification of product source code.
+        - Does not require arbitrary identity model customization.
+        - Does not independently establish extension integrity or security.
+        - Does not establish extension workflow usability.
+
+    equivalence:
+      allowed: true
+
+      description: >
+        Different identity extension mechanisms
+        may satisfy the requirement when they
+        provide equivalent required functional
+        outcomes.
+
+      required_properties:
+        - Functional support for required identity representation extensions.
+        - Preservation of the required extended identity semantics as a functional capability.
+        - Availability of extended representations to applicable identity-dependent operations.
+
+      limitations:
+        - Mechanism count does not independently increase satisfaction.
+        - Equivalent functional support does not independently establish equivalent implementation quality.
+
+    configuration:
+      scope: assessment-scope
+      aggregation: single-instance
+
+      rationale: >
+        Identity representation extensibility
+        is evaluated within the established
+        product and configuration scope.
+
+    security:
+      relevant: false
+      critical_verification: false
+
+  
+  - id: IDN-01-Q-002
+    revision: 1
+    title: Identity Representation Consistency
+    status: draft
+
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.01
+      topic: identity-representation
+      dimension: quality
+
+    maturity: baseline
+
+    basis:
+      types:
+        - best-practice
+        - ars-methodology
+      description: >
+        Identity representations must retain their
+        intended semantics when transferred,
+        interpreted, or transformed across
+        applicable representation boundaries.
+
+    requirement: >
+      Identity representations must preserve
+      their required identity semantics across
+      applicable product interfaces and
+      representation transformations.
+
+    rationale: >
+      Inconsistent identity representations may
+      cause components to interpret the same
+      identity information differently, resulting
+      in incorrect identity-dependent behavior
+      or security-relevant semantic changes.
+
+    expected_outcomes:
+      - Required identity semantics remain consistent across applicable interfaces.
+      - Representation transformations preserve required identity meaning.
+      - Unsupported or ambiguous transformations do not silently introduce incorrect identity semantics.
+
+    responsibility:
+      description: >
+        Evaluates the product's responsibility
+        for preserving required identity semantics
+        across applicable representation boundaries.
+
+      primary:
+        - identity-representation
+
+      related:
+        - identity-identification
+
+      delegation_considerations:
+        - External representation mechanisms do not remove retained responsibility for correctly interpreting identity semantics.
+        - Integrated system assessment must consider relevant transformations across component boundaries.
+
+      boundary_considerations:
+        - Evaluates semantic consistency rather than representation syntax.
+        - General identity reference uniqueness is evaluated separately.
+        - Identity reference stability across lifecycle transitions is evaluated separately.
+        - Runtime identity resolution integrity is evaluated separately.
+        - Acting and represented subject distinctions are evaluated separately.
+        - Protocol-specific representation conformance is evaluated separately.
+
+    applicability:
+      description: >
+        Applies where the evaluated product
+        is responsible for maintaining identity
+        representations.
+
+      expression:
+        type: responsibility
+        value: identity-representation
+
+    assessment:
+      model: binary
+
+      anchors:
+        "0": >
+          At least one applicable identity
+          representation interface or transformation
+          fails to preserve required identity
+          semantics or silently introduces an
+          incorrect semantic interpretation.
+
+        "4": >
+          All applicable identity representation
+          interfaces and transformations preserve
+          required identity semantics or explicitly
+          handle unsupported representations
+          without introducing incorrect semantic
+          interpretations.
+
+      guidance:
+        - Evaluate semantic equivalence rather than identical data structures.
+        - Do not require every interface to expose every identity property.
+        - Intentional projection, redaction, or transformation is permitted when required semantics are preserved.
+        - A confirmed semantic inconsistency establishes non-satisfaction.
+        - A verified secure rejection does not independently establish a semantic consistency failure.
+        - Insufficient evidence must not be interpreted as non-satisfaction.
+        - Do not duplicate penalties for identity properties governed by more specific criteria.
+
+    evidence:
+      expected_properties:
+        - Identifiable identity representation semantics.
+        - Consistent interpretation across applicable product interfaces.
+        - Preservation of required semantics during representation transformations.
+        - Explicit handling of unsupported or ambiguous representations.
+
+      minimum_evidence: >
+        Evidence must establish the required
+        identity semantics and identify applicable
+        representation interfaces and transformations.
+        Full satisfaction requires sufficient
+        verification that those semantics are
+        preserved throughout the evaluated scope.
+        A sufficiently verified counterexample
+        may establish non-satisfaction without
+        exhaustive verification of the remaining
+        representation paths.
+
+      verification_methods:
+        - documentation-inspection
+        - interface-inspection
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+        - positive-functional-testing
+        - negative-functional-testing
+        - failure-condition-testing
+        - formal-analysis
+
+      positive_conditions:
+        - Preserve required identity semantics across applicable representation interfaces.
+        - Preserve required semantics during supported representation transformations.
+        - Preserve required semantics when consuming supported extended identity representations.
+
+      negative_conditions:
+        - Investigate unintended semantic changes during representation conversion.
+        - Investigate inconsistent interpretation of equivalent identity information.
+        - Investigate silent acceptance of unsupported or ambiguous identity representations.
+
+      boundary_conditions:
+        - Consider API, SDK, internal, and external representation boundaries where applicable.
+        - Consider serialization and deserialization where applicable.
+        - Consider intentionally reduced or projected identity representations.
+        - Consider optional, missing, and unknown representation elements.
+        - Consider supported representation extensions.
+
+      failure_conditions:
+        - Verify handling of invalid identity representations.
+        - Verify handling of unsupported representation transformations.
+        - Verify handling of ambiguous or inconsistent identity semantics.
+
+      configuration_conditions:
+        - Evaluate material configuration differences affecting identity representation semantics.
+        - Do not assume equivalent transformation behavior across configurations without sufficient evidence.
+
+      limitations:
+        - Does not require identical identity representations across interfaces.
+        - Does not prohibit intentional information projection.
+        - Does not require lossless preservation of information outside the required semantic scope.
+        - Does not independently establish identity reference uniqueness.
+        - Does not independently establish authorization correctness.
+
+    equivalence:
+      allowed: true
+
+      description: >
+        Different representation structures,
+        formats, and transformation mechanisms
+        may satisfy the requirement when they
+        preserve equivalent required identity
+        semantics.
+
+      required_properties:
+        - Preservation of required identity meaning.
+        - Consistent interpretation across applicable representation boundaries.
+        - Correct handling of unsupported or ambiguous representations.
+        - Prevention of unintended semantic substitution.
+
+      limitations:
+        - Identical representation syntax does not independently establish semantic consistency.
+        - Applicable normative conformance requirements remain effective.
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+
+      rationale: >
+        Material identity representation
+        inconsistencies must not be concealed
+        through averaging across applicable
+        configurations.
+
+      limitations:
+        - Configuration scope remains governed by the established assessment boundary.
+        - Unresolved configuration results must follow the governing scoring methodology.
+
+    security:
+      relevant: true
+      critical_verification: true
+
+      criticality_rationale: >
+        Incorrect transformation or interpretation
+        of security-relevant identity semantics
+        may associate operations, information,
+        or authority with an unintended identity.
+
+      properties:
+        - identity-integrity
+        - identity-distinguishability
+
+      threats:
+        - identity-confusion
+        - security-context-confusion
+        - parser-confusion
+
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >
+            An identity representation inconsistency
+            causes incorrect identity association
+            resulting in an unauthorized security
+            outcome within the applicable identity
+            boundary.

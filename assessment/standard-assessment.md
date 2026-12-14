@@ -14,6 +14,44 @@ It applies the workflow below and the same evidence and scoring requirements.
 6. Calculate Observed Scores, coverage, uncertainty bounds, and qualification for the declared scope, evaluated domains and subdomains, dimensions, and evaluated Product Assessment areas under the [scoring methodology](../standard/scoring.md). Reconcile the counts to the candidate inventory. Evaluate [Security Gates](../standard/security-gates.md) independently, including retained integration guarantees and unresolved verification obligations.
 7. Report the result for the declared scope using the structure below. Record enough evidence references, methods, scope facts, and calculation inputs for another reviewer to reproduce the assessment.
 
+## Select scope, instances and evidence
+
+1. Name the property and the supported or required operation. Identify the product’s retained decision, enforcement or delivery duty, including the part performed by another component.
+2. Record the shipped default, recommended-use settings and scoped supported alternatives. Note the effective configured path, who selects it and what the provider or host promises.
+3. Identify differences that can change this property or an adverse outcome. Consider provider behavior, effective policy, actor, trust crossing, state age and operating conditions. Preserve distinct applicability decisions.
+4. Group variants only where evidence shows the same property and relevant adverse behavior. Different front ends may share an equivalent normalized-input decision path. A separate verifier or provider cache with different failure behavior remains a distinct instance even if it implements the same interface. Independently show that stricter and looser policy settings select equivalent behavior before grouping them.
+5. Trace representative cases for each material class, including the required-path cases within that class. Avoid a Cartesian product of unrelated settings. A known supported difference or adverse path remains in scope. Apply only the [declared aggregation rule](../standard/scoring.md#configuration-and-evaluation-instance-aggregation) to distinct instance outcomes.
+6. Record class membership, the representative, the evidence for equivalence, and unresolved differences. Do not claim equivalence for an unexamined path just because the successful path passed.
+
+### Allocate responsibility
+
+For a reference service with a bundled verifier and a supported remote verifier, the shipped default and recommended deployment settings each have a documented security boundary. An unsafe shipped default remains a finding even if the recommended setting is safer. A supported fallback that changes the decision is an in-scope variant when applicable. A host-supplied hook may implement arbitrary policy; assess the documented hook contract, supplied implementations and product-owned validation or fallback. Attribute a bespoke consumer algorithm to the consumer. For a delegate, verify the product’s selection, trust checks, result interpretation and adverse response. Unavailable external assurance leaves the relevant delegated claim unverified unless other evidence establishes it. See [Profiles §§4.2 and 8.5](../standard/profiles.md#42-product-and-component-boundaries) and [Dimensions §5.9](../standard/dimensions.md#59-quality-and-configuration-variants).
+
+### Choose proportionate verification
+
+A static trace can establish a configured rejection if it identifies the entry and effective setting, follows all material paths into the decision and its consumer, and demonstrates that an unavailable response reaches rejection without a working alternative. A registered validator or an isolated guard cannot establish that result: the fallback can still reach acceptance. If inspection or version-aligned equivalent assurance cannot resolve the effective path, use proportionate targeted execution. Where the property or minimum requires observations, empirical measurements, independent corroboration or specific adverse cases, retain those requirements. A complete integrated source and configuration trace need not add a second method solely for confirmation.
+
+An authored test establishes the scenario and expected assertion; cite the separate execution record to assert what ran and what happened. An inspected Experience walkthrough can establish the intended actor’s supported task, prerequisites, successful and unsuccessful feedback, and next actions if the interaction contract is sufficiently evidenced. It does not establish actual operator behavior. Establish absence through a bounded review of supported routes, configurations and delegates, and establish an adverse outcome through its cause and effect. Missing evidence alone establishes neither. See [Evidence §§2.6–2.8, 6, 8 and 13.3](../standard/evidence.md#133-standard-assessment) and [Dimensions §6.10](../standard/dimensions.md#610-experience-verification).
+
+### Match the outcome to the evidence
+
+Consider an assessed administrative disposition task and its required functional operation. A complete supported trace of the operation and its resulting state can support full Capability satisfaction. For an Experience anchor that permits a middle result, a walkthrough can establish selection and effects but show a missing required next action after rejection; assign the documented middle anchor only when the omission is demonstrated. If an independently required operation is demonstrably unavailable, retain applicability and assign zero when that is the defined anchor. An observed unauthorized disposition can support the matching failure anchor and a separate gate finding when the gate’s prohibited outcome is established.
+
+If a required route is unexamined, record applicable and unscored unless the declared model already fixes the aggregate. If the relevant predicate is confirmed false, record Not Applicable with the reason. If the expression is still undecidable, record Undetermined applicability. A verified applicable zero fixes a declared minimum across other unresolved instances, but does not complete their critical verification or establish gate passage. Preserve those gaps and qualification independently.
+
+### Reuse evidence across domains
+
+For an authoritative account restriction, record the pinned change event, affected identity and authority, propagation observations and effective state/decision at each inspected consumer. Refer to those same observations wherever they support the relevant property:
+
+- **IDN** traces the identity’s status and effective eligibility.
+- **ATH** traces whether the affected authentication operation can still complete.
+- **STM** traces whether already issued access material remains accepted.
+- **AZN** traces the decision and enforcement of the scoped operation.
+- **PFD** traces any supported cross-authority withdrawal and retained relying decision.
+- **INF** traces the applicable delivery or convergence guarantee, including relevant partitions or retry.
+
+One persisted status change cannot establish every downstream effect. A bound at the replication layer cannot establish consumer enforcement. Preserve separate applicability, anchors, evidence sufficiency and gate conclusions. Reuse only version-aligned and scope-aligned observations.
+
 ## Effective policy evidence
 
 Establish the independently applicable security obligation for the assessed property before evaluating the

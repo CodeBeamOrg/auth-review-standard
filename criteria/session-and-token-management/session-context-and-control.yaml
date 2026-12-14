@@ -1,0 +1,700 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-STM-05
+title: Session Context & Control
+description: >-
+  Evaluates the ability of a product to associate access with relevant security contexts and provide
+  visibility and control over established access.
+status: draft
+classification:
+  assessment_type: technical
+  domain: STM
+  subdomain: STM.05
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: STM-05-C-001
+    revision: 1
+    status: draft
+    title: Consumer access context
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: access-context-representation
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must expose the required access context attributes with defined semantics to the
+      intended consumer.
+    rationale: The scoped contract depends on this consumer access context outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: >-
+        Establish required capability for access context representation from scope and responsibility
+        evidence.
+      expression:
+        type: required-capability
+        value: access-context-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to expose the required access context attributes with
+          defined semantics to the intended consumer.
+        "4": >-
+          All scoped cases satisfy the requirement to expose the required access context attributes with
+          defined semantics to the intended consumer.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to expose the required access context attributes with
+          defined semantics to the intended consumer.
+      minimum_evidence: >-
+        Inspect the context contract and follow one supported consumption of the attributes defined by
+        scope.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-05-Q-001
+    revision: 1
+    status: draft
+    title: Client association accuracy
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: client-and-application-association
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must associate access with the authoritative client or application identity whenever
+      the access context represents that identity.
+    rationale: The scoped contract depends on this client association accuracy outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: >-
+        Establish responsibility for access context management from scope and responsibility evidence.
+        The access context carries or must carry an authoritative client or application association.
+      expression:
+        all:
+          - type: responsibility
+            value: access-context-management
+          - type: scenario
+            value: client-associated-access
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to associate access with the authoritative client or
+          application identity whenever the access context represents that identity.
+        "4": >-
+          All scoped cases satisfy the requirement to associate access with the authoritative client or
+          application identity whenever the access context represents that identity.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to associate access with the authoritative client or
+          application identity whenever the access context represents that identity.
+      minimum_evidence: >-
+        Trace client identity selection from trusted evidence to the recorded association, including
+        ambiguous and mismatched identities.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-context-integrity
+      threats:
+        - session-context-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-05-Q-002
+    revision: 1
+    status: draft
+    title: Device association semantics
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: device-association
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must resolve and retain the device association using the evidence and strength required
+      by its declared and applicable meaning.
+    rationale: The scoped contract depends on this device association semantics outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: >-
+        Establish responsibility for access context management from scope and responsibility evidence.
+        The access context retains or must retain a device association with specified semantics.
+      expression:
+        all:
+          - type: responsibility
+            value: access-context-management
+          - type: scenario
+            value: device-associated-access
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to resolve and retain the device association using the
+          evidence and strength required by its declared and applicable meaning.
+        "4": >-
+          All scoped cases satisfy the requirement to resolve and retain the device association using the
+          evidence and strength required by its declared and applicable meaning.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to resolve and retain the device association using the
+          evidence and strength required by its declared and applicable meaning.
+      minimum_evidence: >-
+        Trace device association creation and update from the authoritative identifier or authenticated
+        evidence. Identify what the association proves.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - device-binding-integrity
+      threats:
+        - device-identifier-spoofing
+  - id: STM-05-Q-003
+    revision: 1
+    status: draft
+    title: Access context binding
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: context-binding-and-verification
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must require evidence of the prescribed contextual binding when accepting access tied
+      to an external context.
+    rationale: The scoped contract depends on this access context binding outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-binding
+    applicability:
+      description: >-
+        Establish responsibility for access binding from scope and responsibility evidence. An
+        independent constraint requires acceptance to depend on an external context binding other than
+        sender possession.
+      expression:
+        all:
+          - type: responsibility
+            value: access-binding
+          - type: scenario
+            value: bound-access-context
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to require evidence of the prescribed contextual binding
+          when accepting access tied to an external context.
+        "4": >-
+          All scoped cases satisfy the requirement to require evidence of the prescribed contextual
+          binding when accepting access tied to an external context.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to require evidence of the prescribed contextual
+          binding when accepting access tied to an external context.
+      minimum_evidence: >-
+        Trace relevant binding evidence and compare validation for matching and mismatched circumstances.
+        Assess sender possession separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-context-integrity
+      threats:
+        - session-context-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-VALIDITY.
+      gate_conditions:
+        - gate_id: GATE-STM-VALIDITY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-05-C-002
+    revision: 1
+    status: draft
+    title: Concurrent access control operation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: concurrent-access-management
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must offer a supported operation enabling the intended actor to manage concurrent
+      access according to the required policy.
+    rationale: The scoped contract depends on this concurrent access control operation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: The assessed actor needs a defined operation to manage multiple simultaneous access contexts.
+      expression:
+        type: scenario
+        value: required-concurrent-access-management
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to offer a supported operation enabling the intended actor
+          to manage concurrent access according to the required policy.
+        "4": >-
+          All scoped cases satisfy the requirement to offer a supported operation enabling the intended
+          actor to manage concurrent access according to the required policy.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to offer a supported operation enabling the intended
+          actor to manage concurrent access according to the required policy.
+      minimum_evidence: >-
+        Walk through the required actor's control action against overlapping contexts and identify the
+        contractual result.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-05-Q-004
+    revision: 1
+    status: draft
+    title: Admission limit enforcement
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: access-limits-and-admission-policies
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must keep active access within independently applicable admission limits under the
+      effective admission and eviction policy.
+    rationale: The scoped contract depends on this admission limit enforcement outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - concurrent-access-management
+    applicability:
+      description: >-
+        Establish responsibility for concurrent access management from scope and responsibility evidence.
+        The scope imposes a limit on active access or a supported admission limit is enabled.
+      expression:
+        all:
+          - type: responsibility
+            value: concurrent-access-management
+          - type: scenario
+            value: bounded-access-admission
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to keep active access within independently applicable
+          admission limits under the effective admission and eviction policy.
+        "4": >-
+          All scoped cases satisfy the requirement to keep active access within independently applicable
+          admission limits under the effective admission and eviction policy.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to keep active access within independently applicable
+          admission limits under the effective admission and eviction policy.
+      minimum_evidence: >-
+        Trace admissions at the limit and overlapping requests where supported. Check the target of any
+        eviction and whether committed access remains within the limit.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - concurrent-access-limit-enforcement
+      threats:
+        - access-limit-bypass
+  - id: STM-05-Q-005
+    revision: 1
+    status: draft
+    title: Access inventory accuracy
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: access-visibility-and-inventory
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must report the intended actor's access contexts with associations and status accurate
+      within the independently applicable freshness allowance.
+    rationale: The scoped contract depends on this access inventory accuracy outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-inventory
+    applicability:
+      description: Establish responsibility for access inventory from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: access-inventory
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to report the intended actor's access contexts with
+          associations and status accurate within the independently applicable freshness allowance.
+        "4": >-
+          All scoped cases satisfy the requirement to report the intended actor's access contexts with
+          associations and status accurate within the independently applicable freshness allowance.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to report the intended actor's access contexts with
+          associations and status accurate within the independently applicable freshness allowance.
+      minimum_evidence: >-
+        Compare inventory scope and state transitions to authoritative access state, including recently
+        terminated entries.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - access-context-integrity
+      threats:
+        - session-context-confusion
+  - id: STM-05-E-001
+    revision: 1
+    status: draft
+    title: Subject access management task
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: subject-initiated-access-management
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable a subject to distinguish the relevant access context, request the supported
+      control, and determine its result.
+    rationale: The scoped contract depends on this subject access management task outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: A subject manages a specific established access context in a supported workflow.
+      expression:
+        type: scenario
+        value: subject-access-management-task
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enable a subject to distinguish the relevant access
+          context, request the supported control, and determine its result.
+        "4": >-
+          All scoped cases satisfy the requirement to enable a subject to distinguish the relevant access
+          context, request the supported control, and determine its result.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enable a subject to distinguish the relevant access
+          context, request the supported control, and determine its result.
+      minimum_evidence: >-
+        Walk through a subject task with two distinguishable contexts and confirm the target and outcome
+        from the product surfaces.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-05-Q-006
+    revision: 1
+    status: draft
+    title: Administrative context authority
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: administrative-access-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must restrict privileged access context inspection or changes to the actor's permitted
+      administrative scope.
+    rationale: The scoped contract depends on this administrative context authority outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: >-
+        Establish responsibility for access context management from scope and responsibility evidence. A
+        retained administrative operation inspects or changes access context apart from invalidation.
+      expression:
+        all:
+          - type: responsibility
+            value: access-context-management
+          - type: scenario
+            value: administrative-context-management
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to restrict privileged access context inspection or changes
+          to the actor's permitted administrative scope.
+        "4": >-
+          All scoped cases satisfy the requirement to restrict privileged access context inspection or
+          changes to the actor's permitted administrative scope.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to restrict privileged access context inspection or
+          changes to the actor's permitted administrative scope.
+      minimum_evidence: >-
+        Trace actor and target scoping for privileged context operations other than invalidation,
+        including cross-boundary requests.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - access-context-integrity
+      threats:
+        - unauthorized-access
+  - id: STM-05-Q-007
+    revision: 1
+    status: draft
+    title: Session activity semantics
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: session-activity-and-monitoring
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must attribute reported activity to the correct access context using the event and time
+      semantics defined by the product contract.
+    rationale: The scoped contract depends on this session activity semantics outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: >-
+        Establish responsibility for access context management from scope and responsibility evidence. A
+        retained interface reports activity for established access contexts.
+      expression:
+        all:
+          - type: responsibility
+            value: access-context-management
+          - type: scenario
+            value: access-activity-reporting
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to attribute reported activity to the correct access
+          context using the event and time semantics defined by the product contract.
+        "4": >-
+          All scoped cases satisfy the requirement to attribute reported activity to the correct access
+          context using the event and time semantics defined by the product contract.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to attribute reported activity to the correct access
+          context using the event and time semantics defined by the product contract.
+      minimum_evidence: >-
+        Trace representative events from the context reference and event time to the read surface. Check
+        absent and delayed activity signals.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-05-Q-008
+    revision: 1
+    status: draft
+    title: Required context change response
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.05
+      topic: context-change-handling
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must apply the independently required access response when a relevant context change is
+      established.
+    rationale: The scoped contract depends on this required context change response outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-context-management
+    applicability:
+      description: >-
+        Establish responsibility for access context management from scope and responsibility evidence.
+        The scoped access policy requires a lifecycle or validity response to an external context change.
+      expression:
+        all:
+          - type: responsibility
+            value: access-context-management
+          - type: scenario
+            value: access-context-change-obligation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to apply the independently required access response when a
+          relevant context change is established.
+        "4": >-
+          All scoped cases satisfy the requirement to apply the independently required access response
+          when a relevant context change is established.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to apply the independently required access response
+          when a relevant context change is established.
+      minimum_evidence: >-
+        Trace a relevant and an irrelevant change across the retained boundary to the effective access
+        result.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-context-integrity
+      threats:
+        - session-context-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-VALIDITY.
+      gate_conditions:
+        - gate_id: GATE-STM-VALIDITY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.

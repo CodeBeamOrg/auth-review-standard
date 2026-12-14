@@ -1,0 +1,114 @@
+schema_version: 0.1.0
+vector_version: 0.1.0
+suite_id: TV-SCR-KNOWN-MINIMUM
+title: Known minimum with incomplete instance verification
+description: Numerical regression cases on the raw satisfaction scale.
+status: draft
+dependencies:
+  standard: 0.1.0
+vectors:
+  - id: TV-SCR-701
+    title: Known zero with applicable unexamined and unresolved instances
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 0, verified: true}
+        - {applicability: applicable}
+        - {applicability: undetermined}
+    expected: {score: 0, bounds: [0, 0], verification_complete: false, unresolved: 1}
+  - id: TV-SCR-702
+    title: Successful representative leaves possible deficiencies
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 4, verified: true}
+        - {applicability: applicable}
+    expected: {score: null, bounds: [0, 4], verification_complete: false, unresolved: 0}
+  - id: TV-SCR-703
+    title: Sound instance lower bound establishes a nonzero minimum
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 2, verified: true}
+        - {applicability: applicable, lower: 2}
+        - {applicability: not-applicable}
+    expected: {score: 2, bounds: [2, 2], verification_complete: false, unresolved: 0}
+  - id: TV-SCR-704
+    title: Potentially applicable instances can lower the minimum
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 2, verified: true}
+        - {applicability: undetermined}
+    expected: {score: null, bounds: [0, 2], verification_complete: false, unresolved: 1}
+  - id: TV-SCR-705
+    title: Possible zero with no confirmed applicable instance cannot receive a score
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: undetermined, lower: 0, upper: 0}
+    expected: {score: null, bounds: [0, 4], verification_complete: false, unresolved: 1}
+  - id: TV-SCR-706
+    title: Complete instance verification retains a confirmed minimum
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 2, verified: true}
+        - {applicability: applicable, score: 4, verified: true}
+        - {applicability: not-applicable}
+    expected: {score: 2, bounds: [2, 2], verification_complete: true, unresolved: 0}
+  - id: TV-SCR-707
+    title: An instance score alone does not complete its required verification
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 0, verified: false}
+    expected: {score: 0, bounds: [0, 0], verification_complete: false, unresolved: 0}
+  - id: TV-SCR-708
+    title: Evidence with contradictory applicable zero does not fix the outcome
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 0, material_conflict: true}
+        - {applicability: applicable, score: 4, verified: true}
+    expected: {score: null, bounds: [0, 4], verification_complete: false, unresolved: 0}

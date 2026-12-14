@@ -1,0 +1,488 @@
+catalog_version: 0.1.0
+standard_version: 0.1.0
+catalog_id: GATE-CATALOG-STM
+title: Session & Token Management Security Gates
+description: Prohibited outcomes at retained established access boundaries.
+status: draft
+dependencies:
+  vocabulary:
+    RSP: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+gates:
+  - id: GATE-STM-ISSUE
+    revision: 1
+    status: draft
+    title: Authorized access establishment
+    description: >-
+      Authentication owns the production of authentication evidence. Trace retained trust in that result,
+      mapping, and resulting access at external issuer and extension boundaries.
+    failure_condition: >-
+      A retained producer establishes exercisable access without required authoritative prerequisites or
+      issuance authority, assigns it to an unintended subject or client, or gives newly established
+      authority to a preexisting reference controlled by an unauthorized actor.
+    applicability:
+      description: >-
+        Resolve the retained responsibility and the applicable exposure independently of scored criteria.
+        Authentication owns the production of authentication evidence. Trace retained trust in that
+        result, mapping, and resulting access at external issuer and extension boundaries.
+      expression:
+        any:
+          - type: responsibility
+            value: access-establishment
+          - type: responsibility
+            value: security-material-issuance
+          - type: responsibility
+            value: access-representation
+          - type: responsibility
+            value: access-context-management
+    security_properties:
+      - access-lifecycle-integrity
+      - security-material-authenticity
+      - subject-binding
+      - purpose-binding
+      - access-context-integrity
+      - session-fixation-resistance
+    threats:
+      - unauthorized-access
+      - token-forgery
+      - subject-confusion
+      - token-purpose-confusion
+      - session-context-confusion
+      - session-fixation
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the effective scope, the retained boundary and the applicable obligation for the
+          decision or exposure.
+        - >-
+          Show a reachable prohibited outcome, with evidence tying it to the affected access context and
+          its security consequence.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained and delegated paths, effective configurations and independently
+          applicable obligations.
+        - >-
+          Trace the final grant, subject and client binding, required issuance constraints and relevant
+          reference transitions from every material establishment route.
+        - >-
+          Corroborate each material guarantee with implementation, configuration, scoped verification or
+          equivalent evidence. Resolve material contradictions.
+      verification_approaches:
+        - Implementation analysis and effective configuration inspection.
+        - >-
+          Scoped independent assurance or targeted behavioral verification when needed to resolve
+          material evidence gaps.
+    related_criteria:
+      - STM-01-Q-001
+      - STM-01-Q-002
+      - STM-01-Q-003
+      - STM-01-Q-004
+      - STM-01-Q-005
+      - STM-01-Q-006
+      - STM-01-Q-007
+      - STM-01-Q-008
+      - STM-05-Q-001
+      - STM-06-Q-008
+    security_conclusion:
+      failed: Restrict favorable conclusions about authorized access establishment for the affected scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence is unresolved.
+  - id: GATE-STM-VALIDITY
+    revision: 1
+    status: draft
+    title: Valid access acceptance
+    description: >-
+      A provider can supply evidence or a validation decision. Establish trust, request association,
+      freshness and propagation of that decision into the retained acceptance interface. Authorization
+      owns resource permission decisions.
+    failure_condition: >-
+      A retained access path treats material as valid despite a violated authenticity, integrity,
+      temporal, issuer, state, semantic type, subject or intended-use requirement, giving access to a
+      context that must reject it.
+    applicability:
+      description: >-
+        Resolve the retained responsibility and the applicable exposure independently of scored criteria.
+        A provider can supply evidence or a validation decision. Establish trust, request association,
+        freshness and propagation of that decision into the retained acceptance interface. Authorization
+        owns resource permission decisions.
+      expression:
+        any:
+          - type: responsibility
+            value: access-validation
+          - type: responsibility
+            value: security-material-validation
+          - type: responsibility
+            value: access-binding
+          - type: responsibility
+            value: access-context-management
+          - type: responsibility
+            value: access-expiration
+          - type: responsibility
+            value: access-representation
+          - type: responsibility
+            value: security-material-issuance
+          - type: responsibility
+            value: security-material-protection
+    security_properties:
+      - security-material-validation-integrity
+      - security-material-authenticity
+      - issuer-binding
+      - audience-binding
+      - expiration-enforcement
+      - subject-binding
+      - access-context-integrity
+      - security-material-unpredictability
+      - security-material-integrity
+      - purpose-binding
+    threats:
+      - token-validation-bypass
+      - token-forgery
+      - issuer-confusion
+      - audience-confusion
+      - expiration-bypass
+      - subject-confusion
+      - stale-access-state
+      - session-context-confusion
+      - token-prediction
+      - token-substitution
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the effective scope, the retained boundary and the applicable obligation for the
+          decision or exposure.
+        - >-
+          Show a reachable prohibited outcome, with evidence tying it to the affected access context and
+          its security consequence.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained and delegated paths, effective configurations and independently
+          applicable obligations.
+        - >-
+          Trace applicable validity checks through the final decision, including malformed, fabricated,
+          expired, stale, mismatched and substituted material as applicable. Verify that retained
+          fallback and key transitions preserve these checks.
+        - >-
+          Corroborate each material guarantee with implementation, configuration, scoped verification or
+          equivalent evidence. Resolve material contradictions.
+      verification_approaches:
+        - Implementation analysis and effective configuration inspection.
+        - >-
+          Scoped independent assurance or targeted behavioral verification when needed to resolve
+          material evidence gaps.
+    related_criteria:
+      - STM-02-Q-001
+      - STM-02-Q-002
+      - STM-02-Q-003
+      - STM-02-Q-004
+      - STM-02-Q-005
+      - STM-02-Q-006
+      - STM-02-Q-007
+      - STM-02-Q-008
+      - STM-02-Q-009
+      - STM-05-Q-003
+      - STM-05-Q-008
+      - STM-06-Q-001
+      - STM-06-Q-003
+      - STM-06-Q-013
+      - STM-06-Q-014
+    security_conclusion:
+      failed: Restrict favorable conclusions about valid access acceptance for the affected scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence is unresolved.
+  - id: GATE-STM-CONTINUATION
+    revision: 1
+    status: draft
+    title: Authorized access continuation
+    description: >-
+      Evaluate retained renewal and restore decisions with delegated lifetime or state inputs.
+      Authentication owns fresh authentication evidence.
+    failure_condition: >-
+      An access continuation, replacement or restore path extends or reactivates authority outside its
+      applicable lifecycle, eligibility, subject or authentication freshness restrictions.
+    applicability:
+      description: >-
+        Resolve the retained responsibility and the applicable exposure independently of scored criteria.
+        Evaluate retained renewal and restore decisions with delegated lifetime or state inputs.
+        Authentication owns fresh authentication evidence.
+      expression:
+        any:
+          - type: responsibility
+            value: access-continuity
+          - type: responsibility
+            value: access-expiration
+          - type: responsibility
+            value: access-renewal
+          - type: responsibility
+            value: access-validation
+    security_properties:
+      - expiration-enforcement
+      - renewal-integrity
+      - subject-binding
+      - rotation-integrity
+      - access-context-integrity
+    threats:
+      - expiration-bypass
+      - unauthorized-access-renewal
+      - subject-confusion
+      - rotation-bypass
+      - session-context-confusion
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the effective scope, the retained boundary and the applicable obligation for the
+          decision or exposure.
+        - >-
+          Show a reachable prohibited outcome, with evidence tying it to the affected access context and
+          its security consequence.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained and delegated paths, effective configurations and independently
+          applicable obligations.
+        - >-
+          Trace required renewal and continuation invariants through the applicable deadlines, reference
+          transitions, retries and overlapping operations. Evaluate reactivation of expressly terminated
+          access under the termination gate.
+        - >-
+          Corroborate each material guarantee with implementation, configuration, scoped verification or
+          equivalent evidence. Resolve material contradictions.
+      verification_approaches:
+        - Implementation analysis and effective configuration inspection.
+        - >-
+          Scoped independent assurance or targeted behavioral verification when needed to resolve
+          material evidence gaps.
+    related_criteria:
+      - STM-03-Q-001
+      - STM-03-Q-002
+      - STM-03-Q-003
+      - STM-03-Q-004
+      - STM-03-Q-005
+      - STM-03-Q-006
+      - STM-03-Q-007
+      - STM-03-Q-008
+      - STM-03-Q-009
+    security_conclusion:
+      failed: Restrict favorable conclusions about authorized access continuation for the affected scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence is unresolved.
+  - id: GATE-STM-TERMINATION
+    revision: 1
+    status: draft
+    title: Effective and scoped access termination
+    description: >-
+      Document client removal, expiration and effective validator rejection as distinct guarantees.
+      Assess the retained enforcement and handoff for externally supplied state or events.
+    failure_condition: >-
+      A retained path permits an unauthorized or out-of-scope termination, or accepts or restores
+      targeted access in violation of an applicable termination or containment guarantee, causing
+      unintended loss of access or unauthorized continued access.
+    applicability:
+      description: >-
+        Resolve the retained responsibility and the applicable exposure independently of scored criteria.
+        Document client removal, expiration and effective validator rejection as distinct guarantees.
+        Assess the retained enforcement and handoff for externally supplied state or events.
+      expression:
+        any:
+          - type: responsibility
+            value: access-termination
+          - type: responsibility
+            value: access-invalidation
+          - all:
+              - any:
+                  - type: responsibility
+                    value: access-renewal
+                  - type: responsibility
+                    value: access-validation
+                  - type: responsibility
+                    value: access-state-reconciliation
+              - type: scenario
+                value: retained-access-withdrawal
+    security_properties:
+      - access-lifecycle-integrity
+      - selective-revocation-integrity
+      - revocation-effectiveness
+      - renewal-invalidation-effectiveness
+      - revocation-consistency
+      - invalidated-access-non-resurrection
+    threats:
+      - invalidation-bypass
+      - revocation-propagation-failure
+      - access-state-resurrection
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the effective scope, the retained boundary and the applicable obligation for the
+          decision or exposure.
+        - >-
+          Show a reachable prohibited outcome, with evidence tying it to the affected access context and
+          its security consequence.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained and delegated paths, effective configurations and independently
+          applicable obligations.
+        - >-
+          Trace initiating authority, target scope, acceptance deadline, related material and applicable
+          recovery or propagation across affected accepting boundaries. Include overlapping renewal where
+          relevant.
+        - >-
+          Corroborate each material guarantee with implementation, configuration, scoped verification or
+          equivalent evidence. Resolve material contradictions.
+      verification_approaches:
+        - Implementation analysis and effective configuration inspection.
+        - >-
+          Scoped independent assurance or targeted behavioral verification when needed to resolve
+          material evidence gaps.
+    related_criteria:
+      - STM-04-Q-001
+      - STM-04-Q-002
+      - STM-04-Q-003
+      - STM-04-Q-004
+      - STM-04-Q-005
+      - STM-04-Q-006
+      - STM-04-Q-007
+      - STM-04-Q-008
+      - STM-04-Q-009
+      - STM-06-Q-015
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about effective and scoped access termination for the affected
+        scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence is unresolved.
+  - id: GATE-STM-DISCLOSURE
+    revision: 1
+    status: draft
+    title: Confidentiality of usable access material
+    description: >-
+      Trace the product side of each handoff and the evidence supporting the delegated boundary. Primary
+      authentication secrets remain in Authentication.
+    failure_condition: >-
+      A retained path discloses usable access material across a prohibited confidentiality boundary,
+      exposing authority or sensitive access information to an unauthorized recipient.
+    applicability:
+      description: >-
+        Resolve the retained responsibility and the applicable exposure independently of scored criteria.
+        Trace the product side of each handoff and the evidence supporting the delegated boundary.
+        Primary authentication secrets remain in Authentication.
+      expression:
+        any:
+          - type: responsibility
+            value: security-material-issuance
+          - type: responsibility
+            value: security-material-protection
+          - type: responsibility
+            value: security-material-transport
+          - type: responsibility
+            value: security-material-storage
+          - type: responsibility
+            value: access-representation
+          - type: responsibility
+            value: access-validation
+    security_properties:
+      - security-material-confidentiality
+    threats:
+      - token-theft
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the effective scope, the retained boundary and the applicable obligation for the
+          decision or exposure.
+        - >-
+          Show a reachable prohibited outcome, with evidence tying it to the affected access context and
+          its security consequence.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained and delegated paths, effective configurations and independently
+          applicable obligations.
+        - >-
+          Trace the usable material through retained transmission, storage, representation and output
+          boundaries. Check effective controls and recipients in material configurations.
+        - >-
+          Corroborate each material guarantee with implementation, configuration, scoped verification or
+          equivalent evidence. Resolve material contradictions.
+      verification_approaches:
+        - Implementation analysis and effective configuration inspection.
+        - >-
+          Scoped independent assurance or targeted behavioral verification when needed to resolve
+          material evidence gaps.
+    related_criteria:
+      - STM-06-Q-002
+      - STM-06-Q-004
+      - STM-06-Q-005
+      - STM-06-Q-006
+      - STM-06-Q-007
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about confidentiality of usable access material for the affected
+        scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence is unresolved.
+  - id: GATE-STM-BOUNDARY
+    revision: 1
+    status: draft
+    title: Authorized exercise of established access
+    description: >-
+      Evaluate retained treatment of delegated proof or request validation. Primary authentication replay
+      remains in Authentication and resource permission decisions remain in Authorization.
+    failure_condition: >-
+      A retained acceptance path allows an unauthorized party to exercise established access by violating
+      an applicable reuse, sender or ambient request integrity boundary.
+    applicability:
+      description: >-
+        Resolve the retained responsibility and the applicable exposure independently of scored criteria.
+        Evaluate retained treatment of delegated proof or request validation. Primary authentication
+        replay remains in Authentication and resource permission decisions remain in Authorization.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: access-validation
+              - type: responsibility
+                value: access-binding
+              - type: responsibility
+                value: security-material-validation
+              - type: responsibility
+                value: access-context-management
+          - any:
+              - type: scenario
+                value: prohibited-access-reuse
+              - type: scenario
+                value: sender-constraint-obligation
+              - type: scenario
+                value: ambient-cross-site-authority
+    security_properties:
+      - replay-resistance
+      - sender-binding
+      - cross-site-request-forgery-resistance
+    threats:
+      - token-replay
+      - sender-binding-bypass
+      - cross-site-request-forgery
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the effective scope, the retained boundary and the applicable obligation for the
+          decision or exposure.
+        - >-
+          Show a reachable prohibited outcome, with evidence tying it to the affected access context and
+          its security consequence.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained and delegated paths, effective configurations and independently
+          applicable obligations.
+        - >-
+          Trace final acceptance for each applicable request integrity, reuse or sender restriction, with
+          evidence covering relevant client behavior, proof handling and equivalent configurations.
+        - >-
+          Corroborate each material guarantee with implementation, configuration, scoped verification or
+          equivalent evidence. Resolve material contradictions.
+      verification_approaches:
+        - Implementation analysis and effective configuration inspection.
+        - >-
+          Scoped independent assurance or targeted behavioral verification when needed to resolve
+          material evidence gaps.
+    related_criteria:
+      - STM-06-Q-010
+      - STM-06-Q-011
+      - STM-06-Q-012
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about authorized exercise of established access for the affected
+        scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence is unresolved.

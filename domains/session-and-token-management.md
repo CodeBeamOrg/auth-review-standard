@@ -6,6 +6,8 @@
 | Domain Group | Core |
 | Status | Draft |
 
+See the [six Draft criterion catalogs and topic inventory](../criteria/session-and-token-management/coverage.md), [scope scenarios](../scenarios/session-and-token-management.yaml), and [independent Security Gates](../security-gates/session-and-token-management.yaml).
+
 ## 1. Purpose
 
 The Session & Token Management domain evaluates a product's capabilities, implementation quality, and experience related to establishing, representing, maintaining, validating, protecting, and terminating authenticated or delegated access.

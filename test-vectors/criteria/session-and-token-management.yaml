@@ -1,0 +1,106 @@
+schema_version: 0.1.0
+vector_version: 0.1.0
+suite_id: TV-CRT-SESSION-TOKEN-MANAGEMENT
+title: Session and Token Management evidence equivalence
+description: Human-reviewed synthetic outcomes. The validator checks structure and criterion references.
+status: draft
+dependencies:
+  standard: 0.1.0
+vectors:
+  - id: TV-CRT-701
+    title: Authoritative online and offline authenticity checks are equivalent
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: STM-02-Q-002
+      evidence: >-
+        Source and effective configuration establish provenance and integrity across all material
+        acceptance routes. One model resolves an unpredictable reference against authoritative state.
+        The other model validates an authenticated representation against trusted verification material.
+        The evidence in both cases also establishes rejection of fabricated material.
+    expected: {each_score: 4, executed: false}
+  - id: TV-CRT-702
+    title: Renewal leaves original authentication time intact
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: STM-03-Q-006
+      evidence: >-
+        Flow inspection shows a new issuance timestamp alongside an unchanged authentication timestamp.
+        Only a new authoritative authentication event changes the latter. This holds across the scoped
+        renewal paths carrying authentication freshness.
+    expected: {score: 4, executed: false}
+  - id: TV-CRT-703
+    title: Client-side removal and bounded server-side invalidation
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/applicability.md, version: 0.1.0, section: '7.7'}]
+    input:
+      criterion: STM-04-Q-005
+      evidence: >-
+        Three editions are assessed independently. One removes local material and has no independent
+        server-side withdrawal obligation. A second acknowledges withdrawal with an independent one-minute
+        acceptance bound that source confirms. A third has the same obligation and performs local removal
+        alone while continued acceptance beyond one minute is established.
+    expected: {first: not-applicable, second_score: 4, third_score: 0}
+  - id: TV-CRT-704
+    title: Device association provides no sender proof
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: STM-06-Q-011
+      evidence: >-
+        The validator reliably carries a pseudonymous device label. The scope requires sender possession,
+        and the inspected accepting path uses the device label without evidence of possession.
+    expected: {score: 0, executed: false}
+  - id: TV-CRT-705
+    title: Replay rejection applies to the specified artifact
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/applicability.md, version: 0.1.0, section: '7.7'}]
+    input:
+      criterion: STM-06-Q-010
+      evidence: >-
+        The product permits legitimate reuse of access material. An attached proof is independently
+        subject to a single-use requirement. Effective source evidence establishes the applicable
+        consumption guarantee for that proof.
+    expected: {score: 4, allowed_material_reuse: true}
+  - id: TV-CRT-706
+    title: Delegated validation remains subject to retained decision handling
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: assessment/standard-assessment.md, version: 0.1.0, section: Whole-product integration example}]
+    input:
+      criterion: STM-02-Q-009
+      evidence: >-
+        The supported attestation for the pinned remote provider establishes its negative decisions.
+        Inspection of the product identifies an effective error path that treats missing required
+        validation evidence as a positive local validity decision. Additional load behavior is unknown.
+    expected: {score: 0, executed: false}
+  - id: TV-CRT-707
+    title: Known minimum and independent gate uncertainty
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/scoring.md, version: 0.1.0, section: Configuration and Evaluation Instance Aggregation}]
+    input:
+      criterion: STM-04-Q-005
+      evidence: >-
+        A confirmed accepting instance exceeds a supported scoped invalidation deadline. Other instances
+        remain unexamined. The independent gate review has not established whether the observed deadline
+        is an applicable security guarantee for an affected access boundary.
+    expected: {criterion_score: 0, instance_verification_complete: false, gate: undetermined}
+  - id: TV-CRT-708
+    title: Inspected test artifact supports a source walkthrough
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: STM-03-E-001
+      evidence: >-
+        A version-aligned test specifies client-visible retry and terminal recovery results. A contract
+        and source walkthrough establishes those results on the scoped entry points. The artifact has
+        no execution record.
+    expected: {score: 4, inspected_test: true, executed: false}

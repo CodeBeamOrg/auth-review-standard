@@ -652,6 +652,19 @@ A conformance conclusion still requires verification of the claim's applicable e
 Products can retain verification or enforcement responsibilities even where an external provider
 performs authentication or supplies risk evidence.
 
+### Session & Token Management scope and fact mapping
+
+| Area | Independently establish |
+|---|---|
+| STM.01 Establishment | Which party provides authoritative prerequisites, establishes access, creates material, represents constraints and owns subject binding. |
+| STM.02 Validation | Which local or delegated component resolves material and supplies validity evidence, how the retained path uses that evidence, which trust and context restrictions apply, and which paths can return a valid decision. |
+| STM.03 Renewal | Which access can continue, what bounds govern its duration, which operations create a successor or require fresh authentication, and which transitions can overlap or partially fail. |
+| STM.04 Termination | Who can withdraw what access, which accepting components must honor the withdrawal, and whether the scoped guarantee is local removal, immediate rejection, bounded rejection or expiration. |
+| STM.05 Context | Where context originates, who manages it, what device association actually establishes, and which actor operations and concurrency limits are required. |
+| STM.06 Protection | Where usable material is generated, carried, retained or exposed, and which reuse, sender, cross-site, key transition or compromise boundaries apply to the effective access model. |
+
+Resolve the concrete [Draft scenarios](../scenarios/session-and-token-management.yaml) against required outcomes, implemented behavior and retained responsibilities. An independently applicable scenario can be true with its required control missing. Record unsupported required capability separately from unproven behavior of an implemented mechanism. An external dependency leaves retained acceptance and handling in scope. An unavailable responsibility fact remains unknown. Determine browser threat applicability from client request behavior and automatically attached authority. Distinguish an identity or device label from proof of possession.
+
 ### 7.8. Implemented Capability Conditions
 
 Implemented capability conditions determine whether a relevant implementation is present.

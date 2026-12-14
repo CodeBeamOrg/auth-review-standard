@@ -1,4 +1,4 @@
-name: Identity and Authentication catalog validation
+name: Identity, Authentication, and Session & Token Management catalog validation
 
 on:
   pull_request:

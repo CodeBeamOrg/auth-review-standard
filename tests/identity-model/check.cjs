@@ -36,7 +36,7 @@ for (const file of fs.readdirSync(path.join(root, 'schemas'))) {
 for (const [key, definition] of Object.entries(schema)) ajv.getSchema(definition.$id ?? key + '.schema.json');
 const records = new Map();
 const yamlCounts = [];
-const domainFiles = ['identity', 'authentication'];
+const domainFiles = ['identity', 'authentication', 'session-and-token-management'];
 const criterionDirs = domainFiles.map(name => 'criteria/' + name);
 for (const directory of [...criterionDirs, 'vocabulary', 'taxonomy', 'references', 'security-gates', 'scenarios', 'conformance-claims']) {
   const files = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'));
@@ -238,6 +238,23 @@ for (const catalog of catalogs) {
   assert.deepEqual(new Set(catalog.criteria.map(c => c.classification.topic)), topics, 'Topic coverage: ' + subdomain.id);
 }
 assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Auth Review Standard subdomain coverage');
+const inventory = read('criteria/session-and-token-management/coverage.md');
+for (const catalog of catalogs.filter(item => item.classification.domain === 'STM')) {
+  const subdomain = subdomains.get(catalog.classification.subdomain);
+  assert(inventory.includes('## ' + subdomain.id + ' ' + subdomain.title), subdomain.id);
+  for (const topic of subdomain.topics) {
+    const inventoryRows = inventory.split(/\r?\n/).filter(line => line.startsWith('| ' + topic.key + ' |'));
+    assert.equal(inventoryRows.length, 1, topic.key);
+    const expectedIds = catalog.criteria.filter(criterion => criterion.classification.topic === topic.key)
+      .map(criterion => criterion.id);
+    const criterionCell = inventoryRows[0].split('|')[2];
+    assert.deepEqual(criterionCell.match(/STM-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
+  }
+  for (const criterion of catalog.criteria) {
+    assert.equal(criterion.configuration?.aggregation, 'minimum-satisfaction', criterion.id);
+  }
+}
+
 function checkPrerequisites(id, route = []) {
   assert(!route.includes(id), 'Circular criterion prerequisite: ' + [...route, id].join(' -> '));
   for (const prerequisite of criteria.get(id).relationships?.prerequisites ?? []) checkPrerequisites(prerequisite, [...route, id]);
@@ -269,7 +286,7 @@ for (const { taxonomy, gateCatalog, scenarioRegistry } of domains.values()) {
   }
 }
 console.log(Object.keys(schema).length, 'Draft 2020-12 schemas compiled;', records.size, 'YAML documents parsed;',
-  criteria.size, 'criteria;', gates.size, 'draft gates;', references.size, 'candidate reference records');
+  catalogs.length, 'authored subdomain catalogs;', criteria.size, 'criteria;', gates.size, 'draft gates;', references.size, 'candidate reference records');
 console.log('YAML by directory:', yamlCounts.join(', '));
 
 // Evaluate only the expression forms exercised by the authored catalogs. Missing facts are unknown.
@@ -306,7 +323,43 @@ const exposedVerifier = {
   'scenario:online-guessing-exposure': true,
   'required-capability:password-authentication': false,
 };
+const accessValidator = { 'responsibility:access-validation': true };
+const bindingGate = {
+  ...accessValidator,
+  'scenario:prohibited-access-reuse': false,
+  'scenario:sender-constraint-obligation': false,
+  'scenario:ambient-cross-site-authority': false,
+};
 const tests = [
+  ['STM-01-C-002', { 'required-capability:security-material-issuance': true, 'implemented-capability:security-material-issuance': false }, true],
+  ['STM-02-C-001', { 'required-capability:security-material-validation': true, 'implemented-capability:security-material-validation': false }, true],
+  ['STM-02-Q-002', { ...accessValidator, 'mechanism:self-contained-token': true }, true],
+  ['STM-02-Q-002', { ...accessValidator, 'mechanism:reference-token': true }, true],
+  ['STM-02-Q-002', { ...accessValidator, 'scenario:validation-dependency': true }, true],
+  ['STM-02-Q-005', { ...accessValidator, 'scenario:finite-access-validity': true, 'implemented-capability:access-renewal': false }, true],
+  ['STM-02-Q-005', { ...accessValidator }, null],
+  ['STM-02-Q-009', { ...accessValidator, 'scenario:validation-dependency': true }, true],
+  ['STM-02-Q-009', { ...accessValidator, 'scenario:validation-dependency': false }, false],
+  ['STM-03-Q-006', { 'responsibility:access-renewal': true, 'scenario:access-assurance-information': true, 'implemented-capability:reauthentication': false }, true],
+  ['STM-04-Q-004', { 'responsibility:access-invalidation': true, 'scenario:targeted-access-invalidation': true }, true],
+  ['STM-04-Q-005', { 'responsibility:access-invalidation': true, 'scenario:access-invalidation-deadline': false }, false],
+  ['STM-04-Q-005', { 'responsibility:access-invalidation': true, 'scenario:access-invalidation-deadline': true }, true],
+  ['STM-04-Q-007', { 'responsibility:access-invalidation': true, 'scenario:distributed-access-invalidation': false }, false],
+  ['STM-05-Q-002', { 'responsibility:access-context-management': true, 'scenario:device-associated-access': true }, true],
+  ['STM-06-Q-011', { ...accessValidator, 'scenario:device-associated-access': true, 'scenario:sender-constraint-obligation': false }, false],
+  ['STM-06-Q-011', { ...accessValidator, 'scenario:sender-constraint-obligation': true }, true],
+  ['STM-06-Q-010', { ...accessValidator, 'scenario:prohibited-access-reuse': false, 'mechanism:bearer-token': true }, false],
+  ['STM-06-Q-010', { ...accessValidator, 'scenario:prohibited-access-reuse': true }, true],
+  ['STM-06-Q-012', { 'scenario:ambient-cross-site-authority': false, 'mechanism:cookie': true }, false],
+  ['STM-06-Q-012', { 'scenario:ambient-cross-site-authority': true }, true],
+  ['GATE-STM-VALIDITY', { ...accessValidator, 'scenario:validation-dependency': true, score: 4 }, true],
+  ['GATE-STM-BOUNDARY', bindingGate, false],
+  ['GATE-STM-BOUNDARY', { ...bindingGate, 'scenario:ambient-cross-site-authority': true }, true],
+  ['GATE-STM-BOUNDARY', { ...bindingGate, 'scenario:sender-constraint-obligation': null }, null],
+  ['GATE-STM-TERMINATION', { 'responsibility:access-validation': true, 'scenario:retained-access-withdrawal': true }, true],
+  ['GATE-STM-TERMINATION', { 'responsibility:access-invalidation': false, 'responsibility:access-termination': false,
+    'responsibility:access-validation': true, 'scenario:retained-access-withdrawal': false }, false],
+  ['GATE-STM-TERMINATION', { 'responsibility:access-termination': true, 'scenario:retained-access-withdrawal': false }, true],
   ['ATH-02-Q-007', { 'implemented-capability:authenticator-revocation': true, 'required-capability:authenticator-revocation': false }, true],
   ['ATH-07-Q-006', { 'implemented-capability:adaptive-authentication': true, 'required-capability:adaptive-authentication': false }, true],
   ['ATH-02-Q-006', finiteVerifier, true],
@@ -433,12 +486,15 @@ for (const criterion of pilot.criteria.filter(item => item.classification.dimens
 
 const validateSuite = ajv.getSchema(schema['test-vector-suite'].$id ?? 'test-vector-suite.schema.json');
 const numericalSuite = parse(read('test-vectors/scoring/standard-assessment.yaml'));
-const evidenceSuite = parse(read('test-vectors/criteria/standard-assessment.yaml'));
-for (const suite of [numericalSuite, evidenceSuite]) {
+const instanceSuite = parse(read('test-vectors/scoring/known-minimum.yaml'));
+const evidenceSuites = ['standard-assessment', 'session-and-token-management'].map(name =>
+  parse(read('test-vectors/criteria/' + name + '.yaml')));
+for (const suite of [numericalSuite, instanceSuite, ...evidenceSuites]) {
   assert(validateSuite(suite), ajv.errorsText(validateSuite.errors));
   assert.equal(new Set(suite.vectors.map(vector => vector.id)).size, suite.vectors.length);
 }
-for (const vector of evidenceSuite.vectors) {
+const evidenceVectors = evidenceSuites.flatMap(suite => suite.vectors);
+for (const vector of evidenceVectors) {
   assert(criteria.has(vector.input.criterion) || gates.has(vector.input.criterion), vector.id);
 }
 
@@ -476,7 +532,9 @@ function applicableLeaves(nodes, included) {
     const weight = relativeWeight(node) / denominator;
     return below
       ? below.map(row => ({ ...row, weight: weight * row.weight, areas: [...(node.areas ?? []), ...row.areas] }))
-      : [{ weight, areas: node.areas ?? [], score: node.score ?? null, critical: node.critical ?? false }];
+      : [{ weight, areas: node.areas ?? [], score: node.score ?? null,
+        critical: node.critical ?? false, verificationComplete: node.verification_complete ?? true,
+        requiredVerificationOutstanding: node.required_verification_outstanding ?? false }];
   });
 }
 
@@ -507,11 +565,12 @@ function reportingResult(input) {
   });
   const qualified = confirmed.weighted >= 90 && confirmed.count >= 80
     && coverageByArea.every(([, coverage]) => coverage >= 0.75)
-    && unresolved === 0 && rows.every(row => !row.critical || row.score !== null) && !materialConflict;
+    && unresolved === 0 && rows.every(row => !row.critical || (row.score !== null && row.verificationComplete))
+    && rows.every(row => !row.requiredVerificationOutstanding) && !materialConflict;
   let status = 'unavailable';
   if (!rows.length && !unresolved) status = 'not-applicable';
   if (confirmed.observed !== null) {
-    status = qualified ? (rows.every(row => row.score !== null) ? 'complete' : 'qualified') : 'provisional';
+    status = qualified ? (rows.every(row => row.score !== null && row.verificationComplete) ? 'complete' : 'qualified') : 'provisional';
   }
 
   let bounds = confirmed.bounds;
@@ -547,7 +606,55 @@ for (const vector of numericalSuite.vectors) {
   assert.deepEqual(result, vector.expected, vector.id);
 }
 console.log(numericalSuite.vectors.length, 'hierarchical numerical reporting vectors executed;',
-  evidenceSuite.vectors.length, 'semantic vectors structurally validated');
+  evidenceVectors.length, 'semantic vectors structurally validated');
 
 
 
+
+// Test-only bounds for independently admissible instance intervals on the 0–4 scale.
+function minimumResult(instances) {
+  const candidates = instances.filter(instance => instance.applicability !== 'not-applicable');
+  const unresolved = candidates.filter(instance => instance.applicability === 'undetermined').length;
+  const confirmed = candidates.filter(instance => instance.applicability === 'applicable');
+  const establishedScore = instance => instance.material_conflict ? null : instance.score ?? null;
+  const lower = Math.min(...candidates.map(instance => establishedScore(instance) ?? instance.lower ?? 0));
+  const upper = Math.min(4, ...confirmed.map(instance => establishedScore(instance) ?? instance.upper ?? 4));
+  return {
+    score: confirmed.length && lower === upper ? lower : null,
+    bounds: candidates.length ? [lower, upper] : null,
+    verification_complete: confirmed.length > 0 && unresolved === 0 &&
+      confirmed.every(instance => instance.verified && establishedScore(instance) !== null),
+    unresolved,
+  };
+}
+
+for (const { id, input, expected } of instanceSuite.vectors) {
+  assert.deepEqual(minimumResult(input.instances), expected, id);
+}
+console.log(instanceSuite.vectors.length, 'known-minimum numerical cases passed');
+
+const knownZero = minimumResult(instanceSuite.vectors[0].input.instances);
+const incompleteCritical = { score: knownZero.score, critical: true,
+  verification_complete: knownZero.verification_complete, required_verification_outstanding: true };
+assert.deepEqual(reportingResult({ hierarchy: [incompleteCritical], gate: 'undetermined' }), {
+  status: 'provisional', observed: 0, weighted: 100, count: 100, bounds: [0, 0],
+  bounds_scope: 'complete-scope', conditional: false, missing_areas: [], gate: 'undetermined',
+});
+
+const partialHierarchy = [
+  { dimension: 'capability', children: [{ score: 4 }] },
+  { dimension: 'quality', children: [incompleteCritical] },
+  { dimension: 'experience', children: [{}, {}, { id: 'unresolved-experience', applicability: 'undetermined' }] },
+];
+const scopedResult = reportingResult({ hierarchy: partialHierarchy, gate: 'undetermined' });
+assert.deepEqual(scopedResult, {
+  status: 'provisional', observed: 43.75, weighted: 80, count: 50, bounds: [35, 55],
+  bounds_scope: 'confirmed-applicable', conditional: true, missing_areas: [], gate: 'undetermined',
+});
+const report = read('assessment/standard-assessment.md');
+const scorecard = report.slice(report.indexOf('## Report'));
+assert.match(scorecard, /^## Report\r?\n\r?\n### Assessment Scorecard/);
+assert(scorecard.includes('**Overall ARS Score: XX.X / 100**'));
+assert(scorecard.includes('**Scoped ARS Score: XX.X / 100**'));
+assert(scorecard.includes('**Scoped ARS Score: ' + scopedResult.observed.toFixed(1) + ' / 100**'));
+console.log('2 additional numerical reporting cases and the worked Scoped ARS Scorecard passed');

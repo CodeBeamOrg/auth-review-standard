@@ -295,7 +295,37 @@ const asynchronousWithdrawal = {
   ...synchronousWithdrawal,
   'scenario:delayed-provisioning-delivery': true,
 };
+const finiteVerifier = {
+  'responsibility:authenticator-verification': true,
+  'scenario:finite-authenticator-validity': true,
+  'required-capability:authenticator-renewal': false,
+  'implemented-capability:authenticator-renewal': false,
+};
+const exposedVerifier = {
+  'responsibility:authenticator-verification': true,
+  'scenario:online-guessing-exposure': true,
+  'required-capability:password-authentication': false,
+};
 const tests = [
+  ['ATH-02-Q-007', { 'implemented-capability:authenticator-revocation': true, 'required-capability:authenticator-revocation': false }, true],
+  ['ATH-07-Q-006', { 'implemented-capability:adaptive-authentication': true, 'required-capability:adaptive-authentication': false }, true],
+  ['ATH-02-Q-006', finiteVerifier, true],
+  ['ATH-02-Q-006', { ...finiteVerifier, 'scenario:finite-authenticator-validity': false, 'required-capability:authenticator-renewal': true }, false],
+  ['ATH-02-Q-006', { ...finiteVerifier, 'scenario:finite-authenticator-validity': null }, null],
+  ['GATE-AUTHENTICATION-LIFECYCLE', finiteVerifier, true],
+  ['ATH-06-Q-001', { ...exposedVerifier, 'required-capability:one-time-code-authentication': true }, true],
+  ['ATH-06-Q-001', { ...exposedVerifier, 'required-capability:one-time-code-authentication': false }, true],
+  ['ATH-06-Q-001', { ...exposedVerifier, 'scenario:online-guessing-exposure': false, 'required-capability:public-key-authentication': true }, false],
+  ['ATH-06-Q-001', { ...exposedVerifier, 'scenario:online-guessing-exposure': null }, null],
+  ['ATH-06-Q-012', { 'implemented-capability:authentication-lockout': true, 'required-capability:authentication-lockout': false }, true],
+  ['ATH-06-Q-012', { 'implemented-capability:authentication-lockout': false, 'required-capability:authentication-lockout': true }, true],
+  ['ATH-06-Q-012', { 'implemented-capability:authentication-lockout': false, 'required-capability:authentication-lockout': false }, false],
+  ['ATH-06-Q-013', { 'implemented-capability:authentication-lockout': true, 'required-capability:authentication-unlock': false }, true],
+  ['ATH-06-Q-013', { 'implemented-capability:authentication-lockout': false, 'required-capability:authentication-lockout': false }, false],
+  ['ATH-06-Q-013', { 'implemented-capability:authentication-lockout': false }, null],
+  ['GATE-AUTHENTICATION-EVIDENCE', { 'responsibility:authentication-abuse-protection': true }, true],
+  ['ATH-06-Q-004', { 'scenario:concurrent-authentication-attempts': true, 'implemented-capability:authentication-attempt-restriction': true, 'required-capability:authentication-attempt-restriction': false }, true],
+
   ['ATH-01-C-001', { 'required-capability:password-authentication': true, 'implemented-capability:password-authentication': false }, true],
   ['ATH-01-C-001', { 'required-capability:password-authentication': false, 'implemented-capability:password-authentication': true }, false],
   ['ATH-01-C-005', { 'required-capability:non-human-authentication': true, 'required-capability:password-authentication': false }, true],
@@ -388,7 +418,7 @@ invalidConfiguration.configuration.aggregation = 'single-instance';
 const validateCriterionSchema = ajv.getSchema(expressionSchema);
 assert(!validateCriterionSchema(invalidConfiguration), 'Reject single-instance aggregation across configurations');
 assert.throws(() => checkExpression({ type: 'conformance-claim', value: 'webauthn-level-2-rp' }, {}, 'ATH'), /Conformance claim registry dependency/);
-assert.throws(() => checkExpression({ type: 'scenario', value: 'concurrent-identity-updates' }, { scenarios: '0.1.0' }, 'ATH'), /Unresolved scenario/);
+assert.throws(() => checkExpression({ type: 'scenario', value: 'concurrent-identity-updates' }, { scenarios: domains.get('ATH').scenarioRegistry.registry_version }, 'ATH'), /Unresolved scenario/);
 const completion = criteria.get('ATH-03-Q-001');
 const completionCatalog = structuredClone(owners.get(completion.id));
 delete completionCatalog.dependencies.criterion_catalogs;

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-ATH-04
 title: Authentication Assurance
 description: >
@@ -23,7 +23,7 @@ dependencies:
     CAP: 0.1.3
     SEC: 0.1.0
     THR: 0.1.0
-  security_gates: 0.1.0
+  security_gates: 0.1.1
 criteria:
   - id: ATH-04-C-001
     revision: 1
@@ -69,7 +69,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: ATH-04-Q-001
-    revision: 1
+    revision: 2
     title: Effective strength policy enforcement
     status: draft
     classification:
@@ -83,7 +83,9 @@ criteria:
       types:
         - ars-methodology
       description: This outcome evaluates the applicable authentication responsibility.
-    requirement: The product must apply the strength requirement selected for the current authentication context.
+    requirement: >-
+      The product must select and enforce authentication strength that meets the independently applicable
+      requirement for the context.
     rationale: Authentication contracts depend on preserving this property across applicable effective paths.
     responsibility:
       description: Evaluate authentication assurance enforcement within the assessed boundary.
@@ -100,20 +102,23 @@ criteria:
       model: binary
       anchors:
         "0": >-
-          A route reports success under the required strength policy when its evidence falls short of
-          that requirement.
+          At least one applicable route uses a strength requirement below the independent obligation or
+          reports success with evidence below the required strength.
         "4": >-
-          Each applicable route reports success under the required strength policy only when the
-          established evidence meets it.
+          Each route selects a strength requirement that meets the independent obligation and issues
+          success under it only with sufficient evidence.
     evidence:
       expected_properties:
         - >-
-          Each applicable route reports success under the required strength policy only when the
-          established evidence meets it.
+          Each route selects a strength requirement that meets the independent obligation and issues
+          success under it only with sufficient evidence.
       minimum_evidence: >-
         Trace policy selection and decisions using evidence below and at the applicable threshold. Assess
         factor independence separately. Corroborate retained enforcement with effective implementation,
-        configuration or equivalent assurance evidence.
+        configuration or equivalent assurance evidence. Establish the independently applicable obligation
+        and confirm that the effective policy meets it for this evaluated property. Trace retained
+        enforcement across material configurations. Use targeted verification only if material
+        uncertainty remains.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -410,7 +415,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-ASSURANCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-04-Q-006
-    revision: 1
+    revision: 2
     title: Fresh authentication enforcement
     status: draft
     classification:
@@ -425,8 +430,8 @@ criteria:
         - ars-methodology
       description: This outcome evaluates the applicable authentication responsibility.
     requirement: >-
-      The product must require authentication evidence meeting the effective freshness requirement when
-      reauthentication is required.
+      The product must require reauthentication evidence that satisfies the independently applicable
+      freshness requirement.
     rationale: Authentication contracts depend on preserving this property across applicable effective paths.
     responsibility:
       description: Evaluate reauthentication within the assessed boundary.
@@ -442,19 +447,22 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": A reauthentication-required outcome can be satisfied by stale evidence.
+        "0": >-
+          At least one applicable reauthentication result can rely on evidence outside the independently
+          applicable freshness condition.
         "4": >-
-          Every applicable reauthentication decision requires evidence within the effective freshness
-          condition.
+          Each applicable reauthentication result requires evidence within the independently applicable
+          freshness condition.
     evidence:
       expected_properties:
         - >-
-          Every applicable reauthentication decision requires evidence within the effective freshness
-          condition.
+          Each applicable reauthentication result requires evidence within the independently applicable
+          freshness condition.
       minimum_evidence: >-
         Trace a fresh result, a stale result and missing timing evidence through the reauthentication
         decision. Corroborate retained enforcement with effective implementation, configuration or
-        equivalent assurance evidence.
+        equivalent assurance evidence. Establish the independent freshness obligation before comparing
+        the effective policy and retained decision.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -651,3 +659,8 @@ criteria:
       gate_conditions:
         - gate_id: GATE-AUTHENTICATION-ASSURANCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+limitations:
+  - >-
+    For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in
+    Standard Assessment. Establish independently applicable obligations before comparing the effective
+    policy and behavior against the evaluated property.

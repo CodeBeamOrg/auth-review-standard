@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-ATH-06
 title: Authentication Protection
 description: >
@@ -23,11 +23,12 @@ dependencies:
     CAP: 0.1.3
     SEC: 0.1.0
     THR: 0.1.0
-  scenarios: 0.1.0
-  security_gates: 0.1.0
+  scenarios: 0.1.1
+  security_gates: 0.1.1
+  references: 0.1.1
 criteria:
   - id: ATH-06-Q-001
-    revision: 1
+    revision: 2
     title: Per-subject guessing protection
     status: draft
     classification:
@@ -42,40 +43,55 @@ criteria:
         - ars-methodology
       description: This outcome evaluates the applicable authentication responsibility.
     requirement: >-
-      The product must enforce the applicable restriction on repeated unsuccessful authentication for the
-      same subject.
-    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+      The product must enforce an effective per-subject bound on repeated unsuccessful attempts using
+      authentication evidence exposed to online guessing.
+    rationale: >-
+      The applicable bound limits guessing against a subject under the assessed evidence type, validity
+      period and interface exposure.
     responsibility:
       description: Evaluate authentication abuse protection within the assessed boundary.
       primary:
         - authentication-abuse-protection
     applicability:
       description: >-
-        Applies for (required-capability password-authentication and scenario online-guessing-exposure).
-        Establish facts against the assessed interface and retained responsibilities.
+        Applies to retained authentication or attempt-protection paths exposed to online guessing of
+        verification evidence, including passwords, OTPs and online-verifiable PINs where scoped.
+        Establish exposure independently of control availability.
       expression:
         all:
-          - type: required-capability
-            value: password-authentication
+          - any:
+              - type: responsibility
+                value: authentication-attempt-processing
+              - type: responsibility
+                value: authentication-abuse-protection
+              - type: responsibility
+                value: authenticator-verification
+              - type: responsibility
+                value: password-verification
           - type: scenario
             value: online-guessing-exposure
     assessment:
       model: binary
       anchors:
         "0": >-
-          An applicable subject can exceed the effective guessing allowance without the required
-          restriction.
+          At least one applicable path lacks the independently required effective bound or permits
+          unsuccessful attempts beyond that bound without the required restriction.
         "4": >-
-          Repeated unsuccessful attempts for each applicable subject trigger the required restriction
-          within its effective allowance.
+          For each applicable path, material configuration and guessable evidence type, unsuccessful
+          attempts scoped to the applicable subject and authenticator boundary are bounded as
+          independently required and trigger the required restriction.
     evidence:
       expected_properties:
         - >-
-          Repeated unsuccessful attempts for each applicable subject trigger the required restriction
-          within its effective allowance.
+          For each applicable path, material configuration and guessable evidence type, unsuccessful
+          attempts scoped to the applicable subject and authenticator boundary are bounded as
+          independently required and trigger the required restriction.
       minimum_evidence: >-
-        Trace the scoped synthetic attempt policy and result accounting for a single subject. Assess
-        cross-subject patterns separately.
+        Establish the relevant independent obligation using the evidence search space, effective
+        validity, available request volume and subject or authenticator scope. Trace effective
+        restrictions against unsuccessful synthetic verification outcomes. Include material routes and
+        reset behavior where these affect the bound. Score compromised-pair traffic, cross-subject
+        guessing and concurrent budget accounting separately.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -91,6 +107,17 @@ criteria:
         - online-guessing-resistance
       threats:
         - online-credential-guessing
+    references:
+      - reference_id: REF-NIST-800-63B-4
+        version: July 2025
+        section: 3.2.2
+        role: RP
+        relationship: partial
+        applicability: >-
+          The normative throttling requirements apply in the publication’s human authentication scope
+          when its authenticator-type requirements call for them. ARS does not import a universal
+          threshold or require lockout.
+        verification_status: unverified
   - id: ATH-06-Q-002
     revision: 1
     title: Compromised-pair traffic protection
@@ -214,7 +241,7 @@ criteria:
       threats:
         - password-spraying
   - id: ATH-06-Q-004
-    revision: 1
+    revision: 2
     title: Concurrent attempt budget enforcement
     status: draft
     classification:
@@ -238,13 +265,15 @@ criteria:
         - authentication-abuse-protection
     applicability:
       description: >-
-        Applies for (required-capability authentication-attempt-restriction and scenario
-        concurrent-authentication-attempts). Establish facts against the assessed interface and retained
-        responsibilities.
+        Applies when a required or implemented attempt restriction covers a budget shared by concurrent
+        requests in the assessed scope.
       expression:
         all:
-          - type: required-capability
-            value: authentication-attempt-restriction
+          - any:
+              - type: required-capability
+                value: authentication-attempt-restriction
+              - type: implemented-capability
+                value: authentication-attempt-restriction
           - type: scenario
             value: concurrent-authentication-attempts
     assessment:
@@ -279,6 +308,163 @@ criteria:
         - authentication-abuse-resistance
       threats:
         - rate-limit-bypass
+  - id: ATH-06-Q-012
+    revision: 1
+    title: Effective authentication lockout
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-lockout-and-unlock
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enforce an applicable lockout across all retained authentication routes covered by
+      its scope.
+    rationale: >-
+      A lockout state must constrain the intended account or authenticator despite alternative entry
+      points.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies where lockout is required or implemented in the assessed scope. Include only the
+        subjects, authenticators and routes within the applicable lockout boundary.
+      expression:
+        any:
+          - type: required-capability
+            value: authentication-lockout
+          - type: implemented-capability
+            value: authentication-lockout
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          Required lockout cannot take effect, or a covered authentication route can succeed while the
+          intended account or authenticator is locked.
+        "4": >-
+          A required lockout can take effect and all covered retained routes prevent successful
+          authentication for the locked account or authenticator while the restriction is active.
+    evidence:
+      expected_properties:
+        - >-
+          A required lockout can take effect and all covered retained routes prevent successful
+          authentication for the locked account or authenticator while the restriction is active.
+      minimum_evidence: >-
+        Identify the authorized scope, inclusive start and permitted end of lockout. Trace the active
+        state into each materially distinct covered route, including alternate and delegated paths.
+        Compare behavior outside the lockout scope to confirm scope is applied correctly. Evaluate
+        attempt counting and restoration authority separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-bypass-resistance
+        - authentication-abuse-resistance
+      threats:
+        - authentication-bypass
+        - account-lockout-abuse
+      criticality_rationale: Ignoring an active lockout can grant authentication during an applicable prohibition.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: >-
+            Apply the independently verified gate outcome only when a covered authentication path grants
+            success during a required active lockout.
+    relationships:
+      related:
+        - ATH-06-Q-001
+        - ATH-06-E-001
+  - id: ATH-06-Q-013
+    revision: 1
+    title: Authorized restoration after lockout
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-lockout-and-unlock
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must restore authentication eligibility from lockout only through the authorized
+      transition for the intended account or authenticator.
+    rationale: >-
+      The authority to clear a lockout can be abused independently of whether active lockout normally
+      blocks authentication.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies where lockout is required or implemented in the assessed scope. Include only the
+        subjects, authenticators and routes within the applicable lockout boundary. Evaluate each
+        supported or required restoration route, including automatic end of a temporary restriction where
+        applicable.
+      expression:
+        any:
+          - type: required-capability
+            value: authentication-lockout
+          - type: implemented-capability
+            value: authentication-lockout
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A lockout can end outside its authorized transition, affect a different target, or fail to end
+          when a required authorized transition is complete.
+        "4": >-
+          A lockout ends only for the intended target after an authorized transition, and every required
+          authorized transition restores eligibility with respect to that lockout.
+    evidence:
+      expected_properties:
+        - >-
+          A lockout ends only for the intended target after an authorized transition, and every required
+          authorized transition restores eligibility with respect to that lockout.
+      minimum_evidence: >-
+        Trace supported and required operator, self-service or automatic transitions to effective
+        eligibility. Compare authorized and unauthorized targets and actors; for temporary lockout
+        inspect immediately before and at expiry, including renewal or extension if supported. Other
+        blocking conditions such as revocation remain independently effective.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-abuse-resistance
+      threats:
+        - account-lockout-abuse
+      criticality_rationale: An unauthorized transition can remove a required authentication restriction.
+    relationships:
+      related:
+        - ATH-06-Q-012
+        - ATH-06-E-001
   - id: ATH-06-E-001
     revision: 1
     title: Lockout resolution workflow
@@ -789,3 +975,8 @@ criteria:
       scope: all-applicable-configurations
       aggregation: minimum-satisfaction
       rationale: A material effective configuration can weaken the scoped authentication guarantee.
+limitations:
+  - >-
+    For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in
+    Standard Assessment. Establish independently applicable obligations before comparing the effective
+    policy and behavior against the evaluated property.

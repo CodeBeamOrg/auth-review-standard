@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-ATH-01
 title: Authentication Methods
 description: >
@@ -25,7 +25,7 @@ dependencies:
     SEC: 0.1.0
     THR: 0.1.0
   conformance_claims: 0.1.0
-  security_gates: 0.1.0
+  security_gates: 0.1.1
   references: 0.1.0
 criteria:
   - id: ATH-01-C-001
@@ -1086,3 +1086,8 @@ criteria:
       gate_conditions:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+limitations:
+  - >-
+    For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in
+    Standard Assessment. Establish independently applicable obligations before comparing the effective
+    policy and behavior against the evaluated property.

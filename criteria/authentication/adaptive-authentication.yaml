@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-ATH-07
 title: Adaptive Authentication
 description: >
@@ -23,8 +23,8 @@ dependencies:
     CAP: 0.1.3
     SEC: 0.1.0
     THR: 0.1.0
-  scenarios: 0.1.0
-  security_gates: 0.1.0
+  scenarios: 0.1.1
+  security_gates: 0.1.1
 criteria:
   - id: ATH-07-Q-001
     revision: 1
@@ -292,7 +292,7 @@ criteria:
       threats:
         - unauthorized-disclosure
   - id: ATH-07-Q-005
-    revision: 1
+    revision: 2
     title: Risk decision correctness
     status: draft
     classification:
@@ -307,8 +307,8 @@ criteria:
         - ars-methodology
       description: This outcome evaluates the applicable authentication responsibility.
     requirement: >-
-      The product must produce the risk decision dictated by the effective policy for the supplied
-      trusted and uncertain signal state.
+      The product must produce the risk decision required for the supplied trusted or uncertain inputs
+      under a policy that meets the independent assessment obligation.
     rationale: Authentication contracts depend on preserving this property across applicable effective paths.
     responsibility:
       description: Evaluate authentication risk evaluation within the assessed boundary.
@@ -324,15 +324,24 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": An applicable input state produces a decision inconsistent with the effective policy.
-        "4": All examined material input states produce the decision specified by the effective policy.
+        "0": >-
+          For at least one applicable input state, the policy mandates a decision contrary to the
+          independent obligation or the evaluated decision differs from the required decision.
+        "4": >-
+          For each material applicable input state, the policy meets the independent obligation and the
+          evaluated decision follows that policy.
     evidence:
       expected_properties:
-        - All examined material input states produce the decision specified by the effective policy.
+        - >-
+          For each material applicable input state, the policy meets the independent obligation and the
+          evaluated decision follows that policy.
       minimum_evidence: >-
         Trace policy boundaries and missing or conflicting signal cases to the resulting decision. Assess
         enforcement separately. Corroborate retained enforcement with effective implementation,
-        configuration or equivalent assurance evidence.
+        configuration or equivalent assurance evidence. Establish the independently applicable obligation
+        and confirm that the effective policy meets it for this evaluated property. Trace retained
+        enforcement across material configurations. Use targeted verification only if material
+        uncertainty remains.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -454,7 +463,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: ATH-07-Q-006
-    revision: 1
+    revision: 2
     title: Adaptive response enforcement
     status: draft
     classification:
@@ -476,11 +485,14 @@ criteria:
         - authentication-adaptation
     applicability:
       description: >-
-        Applies for required-capability adaptive-authentication. Establish facts against the assessed
-        interface and retained responsibilities.
+        Applies where adaptive authentication is required or implemented, including retained enforcement
+        of delegated decisions.
       expression:
-        type: required-capability
-        value: adaptive-authentication
+        any:
+          - type: required-capability
+            value: adaptive-authentication
+          - type: implemented-capability
+            value: adaptive-authentication
     assessment:
       model: binary
       anchors:
@@ -519,7 +531,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-ADAPTIVE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-07-Q-007
-    revision: 1
+    revision: 2
     title: External risk provider failure handling
     status: draft
     classification:
@@ -534,8 +546,8 @@ criteria:
         - ars-methodology
       description: This outcome evaluates the applicable authentication responsibility.
     requirement: >-
-      The product must apply the configured security policy when a required external risk signal is
-      unavailable.
+      The product must apply the prescribed fallback or refusal when a required external risk input is
+      unavailable, preserving independently applicable security requirements.
     rationale: Authentication contracts depend on preserving this property across applicable effective paths.
     responsibility:
       description: Evaluate authentication risk evaluation within the assessed boundary.
@@ -555,20 +567,24 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": The provider's unavailable outcome can silently lead to a weaker result than policy permits.
+        "0": >-
+          An applicable unavailable-provider result can produce a fallback or refusal contrary to the
+          independent obligation or the effective fallback policy.
         "4": >-
-          Every applicable unavailable outcome receives the prescribed fallback or refusal, including the
-          retained decision boundary.
+          Every applicable unavailable-provider outcome receives the prescribed fallback or refusal and
+          preserves independently applicable security requirements.
     evidence:
       expected_properties:
         - >-
-          Every applicable unavailable outcome receives the prescribed fallback or refusal, including the
-          retained decision boundary.
+          Every applicable unavailable-provider outcome receives the prescribed fallback or refusal and
+          preserves independently applicable security requirements.
       minimum_evidence: >-
         Trace representative timeout and unavailable responses through the integration and effective
         policy. Evidence may come from scoped external assurances plus retained implementation analysis.
         Corroborate retained enforcement with effective implementation, configuration or equivalent
-        assurance evidence.
+        assurance evidence. Establish the independently applicable obligation and confirm that the
+        effective policy meets it for this evaluated property. Trace retained enforcement across material
+        configurations. Use targeted verification only if material uncertainty remains.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -590,3 +606,8 @@ criteria:
       gate_conditions:
         - gate_id: GATE-AUTHENTICATION-ADAPTIVE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+limitations:
+  - >-
+    For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in
+    Standard Assessment. Establish independently applicable obligations before comparing the effective
+    policy and behavior against the evaluated property.

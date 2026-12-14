@@ -10,6 +10,27 @@
 6. Calculate Observed Scores, coverage, uncertainty bounds, and qualification for the declared scope, evaluated domains and subdomains, dimensions, and evaluated Product Assessment areas under the [scoring methodology](../standard/scoring.md). Reconcile the counts to the candidate inventory. Evaluate [Security Gates](../standard/security-gates.md) independently, including retained integration guarantees and unresolved verification obligations.
 7. Report the result for the declared scope using the structure below. Record enough evidence references, methods, scope facts, and calculation inputs for another reviewer to reproduce the assessment.
 
+## Authentication policy evidence
+
+Establish the independently applicable security obligation for the assessed property before evaluating the
+effective policy. Use the applicable ARS requirement, scoped threat model or scenario, independently
+specified operating or deployment requirements, and applicable standards obligations or verified
+conformance scope. Record the source, applicability and allowed discretion in the fact worksheet.
+A product document can establish what the product implements or undertakes. It cannot by itself
+establish that its selected policy satisfies an independent requirement.
+
+Evaluate the effective policy against that obligation, then trace enforcement of the policy in the
+relevant paths and material configurations. A proven policy shortfall is a deficiency for the affected
+criterion, even when enforcement follows the configured policy. When the obligation or effective behavior
+cannot be established from available evidence, leave satisfaction unassigned unless an anchor can
+otherwise be supported. Apply these checks within each criterion's existing outcome and anchors.
+They do not establish a separate scored requirement.
+
+For example, determine the appropriate bounds for an online guessing exposure from the scoped evidence
+type and threat model. NIST SP 800-63B-4 section 3.2.2 specifies normative throttling requirements
+where invoked by its authenticator types. Consider them within that publication's scope. ARS does not
+prescribe one universal attempt threshold or require lockout in all products.
+
 ## Report
 
 Start with the numerical results and the Security Gate outcomes. Show every calculable Observed Score with its result scope, status, coverage, and bounds. A Provisional result remains in the summary even if its scope is sparse or conditional. If a higher-level score is Unavailable, give the reason and include the available lower-level results in the same summary.

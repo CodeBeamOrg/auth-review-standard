@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-ATH-05
 title: Account Recovery
 description: >
@@ -23,8 +23,8 @@ dependencies:
     CAP: 0.1.3
     SEC: 0.1.0
     THR: 0.1.0
-  scenarios: 0.1.0
-  security_gates: 0.1.0
+  scenarios: 0.1.1
+  security_gates: 0.1.1
   criterion_catalogs:
     CAT-IDN-04: 0.1.2
 criteria:
@@ -181,7 +181,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: ATH-05-Q-002
-    revision: 1
+    revision: 2
     title: Recovery assurance for MFA accounts
     status: draft
     classification:
@@ -196,8 +196,8 @@ criteria:
         - ars-methodology
       description: This outcome evaluates the applicable authentication responsibility.
     requirement: >-
-      The product must enforce the recovery policy applicable to an account protected by multiple
-      factors.
+      The product must enforce independently applicable recovery assurance requirements for accounts
+      protected by multiple factors.
     rationale: Authentication contracts depend on preserving this property across applicable effective paths.
     responsibility:
       description: Evaluate authentication recovery within the assessed boundary.
@@ -217,19 +217,23 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": A recovered account grants control despite unsatisfied MFA-account recovery requirements.
+        "0": >-
+          At least one route grants recovered control without independently required recovery assurance
+          for the MFA account.
         "4": >-
-          Every retained route to recovered control meets the effective recovery requirements for that
-          MFA account.
+          All routes to recovered control establish independently required recovery assurance for the MFA
+          account.
     evidence:
       expected_properties:
         - >-
-          Every retained route to recovered control meets the effective recovery requirements for that
-          MFA account.
+          All routes to recovered control establish independently required recovery assurance for the MFA
+          account.
       minimum_evidence: >-
         Trace recovery approvals and factor loss against the effective recovery policy, including an
         incomplete outcome. Corroborate retained enforcement with effective implementation, configuration
-        or equivalent assurance evidence.
+        or equivalent assurance evidence. Establish the independently applicable obligation and confirm
+        that the effective policy meets it for this evaluated property. Trace retained enforcement across
+        material configurations. Use targeted verification only if material uncertainty remains.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -621,3 +625,8 @@ criteria:
       gate_conditions:
         - gate_id: GATE-AUTHENTICATION-RECOVERY
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+limitations:
+  - >-
+    For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in
+    Standard Assessment. Establish independently applicable obligations before comparing the effective
+    policy and behavior against the evaluated property.

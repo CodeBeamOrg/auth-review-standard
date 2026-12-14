@@ -11,9 +11,9 @@ Authoring base `16db1dec381bb42b2e55d53ca9363e7b5c0f2f5c18621f5d2fab2c0b97aded07
 | [ATH.03 Authentication Flows](authentication-flows.yaml) | 10 | 11 | 2 / 7 / 2 | 4 / 5 / 2 / 0 | 9 / 2 / 0 | 7 | 7 |
 | [ATH.04 Authentication Assurance](authentication-assurance.yaml) | 9 | 10 | 2 / 8 / 0 | 1 / 5 / 4 / 0 | 10 / 0 / 0 | 8 | 8 |
 | [ATH.05 Account Recovery](account-recovery.yaml) | 8 | 10 | 2 / 7 / 1 | 2 / 7 / 1 / 0 | 9 / 1 / 0 | 6 | 6 |
-| [ATH.06 Authentication Protection](authentication-protection.yaml) | 12 | 12 | 0 / 11 / 1 | 2 / 6 / 4 / 0 | 11 / 1 / 0 | 10 | 3 |
+| [ATH.06 Authentication Protection](authentication-protection.yaml) | 12 | 14 | 0 / 13 / 1 | 2 / 8 / 4 / 0 | 13 / 1 / 0 | 12 | 5 |
 | [ATH.07 Adaptive Authentication](adaptive-authentication.yaml) | 8 | 9 | 1 / 7 / 1 | 0 / 5 / 4 / 0 | 8 / 1 / 0 | 7 | 6 |
-| **Authentication** | **66** | 84 | 18 / 57 / 9 | 21 / 46 / 17 / 0 | 75 / 9 / 0 | 55 | 46 |
+| **Authentication** | **66** | 86 | 18 / 59 / 9 | 21 / 48 / 17 / 0 | 77 / 9 / 0 | 57 | 48 |
 
 ## Topic coverage
 
@@ -98,7 +98,7 @@ All 66 taxonomy topics have direct coverage. Relationships identify boundary dec
 | `credential-stuffing-protection` | `ATH-06-Q-002` | `ATH-06-Q-002` | — |
 | `password-spraying-protection` | `ATH-06-Q-003` | `ATH-06-Q-003` | — |
 | `authentication-rate-limiting` | `ATH-06-Q-004` | `ATH-06-Q-004` | — |
-| `authentication-lockout-and-unlock` | `ATH-06-E-001` | — | — |
+| `authentication-lockout-and-unlock` | `ATH-06-E-001`, `ATH-06-Q-012`, `ATH-06-Q-013` | `ATH-06-Q-012`, `ATH-06-Q-013` | `ATH-06-Q-012`, `ATH-06-Q-013` |
 | `account-enumeration-protection` | `ATH-06-Q-005` | `ATH-06-Q-005` | — |
 | `compromised-credential-detection` | `ATH-06-Q-006` | `ATH-06-Q-006` | — |
 | `automated-abuse-and-bot-protection` | `ATH-06-Q-007` | `ATH-06-Q-007` | — |
@@ -124,7 +124,7 @@ All 66 taxonomy topics have direct coverage. Relationships identify boundary dec
 
 | Draft gate | Related criteria |
 | --- | --- |
-| `GATE-AUTHENTICATION-EVIDENCE` | `ATH-01-Q-001`, `ATH-01-Q-002`, `ATH-01-Q-003`, `ATH-01-Q-004`, `ATH-01-Q-005`, `ATH-01-Q-006`, `ATH-01-Q-007`, `ATH-01-Q-008`, `ATH-03-Q-001`, `ATH-03-Q-002`, `ATH-03-Q-003`, `ATH-03-Q-004`, `ATH-03-Q-006`, `ATH-03-Q-007`, `ATH-06-Q-008`, `ATH-06-Q-009`, `ATH-01-Q-009` |
+| `GATE-AUTHENTICATION-EVIDENCE` | `ATH-01-Q-001`, `ATH-01-Q-002`, `ATH-01-Q-003`, `ATH-01-Q-004`, `ATH-01-Q-005`, `ATH-01-Q-006`, `ATH-01-Q-007`, `ATH-01-Q-008`, `ATH-03-Q-001`, `ATH-03-Q-002`, `ATH-03-Q-003`, `ATH-03-Q-004`, `ATH-03-Q-006`, `ATH-03-Q-007`, `ATH-06-Q-008`, `ATH-06-Q-009`, `ATH-01-Q-009`, `ATH-06-Q-012` |
 | `GATE-AUTHENTICATION-LIFECYCLE` | `ATH-02-Q-001`, `ATH-02-Q-002`, `ATH-02-Q-005`, `ATH-02-Q-006`, `ATH-02-Q-007`, `ATH-02-Q-008` |
 | `GATE-AUTHENTICATION-ASSURANCE` | `ATH-03-Q-005`, `ATH-04-Q-001`, `ATH-04-Q-002`, `ATH-04-Q-003`, `ATH-04-Q-004`, `ATH-04-Q-005`, `ATH-04-Q-006`, `ATH-04-Q-007`, `ATH-04-Q-008` |
 | `GATE-AUTHENTICATION-RECOVERY` | `ATH-05-Q-001`, `ATH-05-Q-002`, `ATH-05-Q-003`, `ATH-05-Q-004`, `ATH-05-Q-005`, `ATH-05-Q-007` |
@@ -132,6 +132,25 @@ All 66 taxonomy topics have direct coverage. Relationships identify boundary dec
 | `GATE-AUTHENTICATION-ADAPTIVE` | `ATH-07-Q-001`, `ATH-07-Q-002`, `ATH-07-Q-003`, `ATH-07-Q-005`, `ATH-07-Q-006`, `ATH-07-Q-007` |
 
 Gate applicability follows retained responsibilities and does not depend on advanced scenario activation, implementation success or satisfaction. Flow completion covers acceptance of insufficient transaction evidence. Assurance covers relied-upon strength or freshness that the evidence fails to establish. Lifecycle and recovery gates trace authority changes in their own paths. Disclosure covers a secret crossing a prohibited boundary regardless of whether an authentication result has been issued. Adaptive enforcement covers an unmet required response after a risk decision. Each gate requires its own boundary and verified prohibited outcome. An integrated finding can inform multiple gates when each definition is independently established. Established Identity gates retain their existing outcomes.
+
+## Focused applicability and anchor review
+
+- Expiration enforcement applies to finite-lifetime authenticators within retained verification responsibility.
+  Renewal is a distinct optional operation. The lifecycle gate also covers continued acceptance after expiry.
+- Per-subject guessing protection applies to exposed verification evidence, including OTPs and online-verifiable
+  PINs. Proof-of-possession paths without relevant guessing exposure are outside that scenario. Credential
+  stuffing, password spraying and concurrent attempt-budget enforcement retain distinct outcomes.
+- Lockout enforcement and authorized restoration are separate Quality outcomes. They apply where lockout is
+  required or implemented. Active-state enforcement covers alternative routes within the lockout boundary.
+  Restoration tests applicable operator, claimant and time-based transitions. The existing Experience criterion
+  covers task guidance. An actual prohibited success during required lockout falls within the evidence gate.
+- Assurance, fallback, recovery, password storage and adaptive controls establish the independent obligation
+  before comparing policy adequacy and effective enforcement. Scorers record the two findings against the
+  same criterion outcome. Missing evidence remains unassigned; proven policy shortfalls can establish failure.
+- The consistency review also corrected applicability for implemented revocation, concurrent attempt
+  restrictions and adaptive response enforcement. The review targeted demonstrable anchor gaps and did not
+  add intermediate score levels. Gate applicability is independent of renewal and advanced
+  operating scenarios.
 
 ## Scoring boundaries and shared evidence
 
@@ -153,7 +172,8 @@ Gate applicability follows retained responsibilities and does not depend on adva
 
 - NIST SP 800-63B-4 is a Final July 2025 publication. Section 3.1.1.2 contains scoped normative password-verifier requirements. Its Candidate mapping informs ATH-02-Q-003's storage outcome within the applicable human authentication scope. [NIST publication](https://pages.nist.gov/800-63-4/sp800-63b.html)
 - Web Authentication Level 2 is a W3C Recommendation dated 8 April 2021. Section 7.2 specifies assertion verification, including origin and relying-party scope. Its Candidate mapping informs ATH-01-Q-006. The Draft claim record resolves formal Level 2 relying-party claims and identifies the external conformance surface. The criterion itself covers part of that surface. [W3C Recommendation](https://www.w3.org/TR/2021/REC-webauthn-2-20210408/)
-- Both mappings are unverified pending formal ARS mapping review. Publication identity, version, status and sections were checked against publisher sources. Errata, supersession and licensing reviews remain open. Additional external publications may be evaluated when a scoped claim requires them.
+- NIST SP 800-63B-4 section 3.2.2 informs ATH-06-Q-001 within the applicable verifier and authenticator-type scope, and section 4.5 informs ATH-02-Q-006 for expiring authenticators. The mappings retain the publication’s scoped requirements without adopting universal thresholds. [NIST publication](https://pages.nist.gov/800-63-4/sp800-63b.html)
+- All four mappings are unverified pending formal ARS mapping review. Publication identity, version, status and sections were checked against publisher sources. Errata, supersession and licensing reviews remain open. Additional external publications may be evaluated when a scoped claim requires them.
 
 ## Semantic walkthroughs
 

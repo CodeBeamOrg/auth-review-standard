@@ -1,4 +1,4 @@
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 standard_version: 0.1.0
 catalog_id: GATE-CATALOG-ATH
 title: Authentication Security Gates
@@ -11,13 +11,14 @@ dependencies:
     THR: 0.1.0
 gates:
   - id: GATE-AUTHENTICATION-EVIDENCE
-    revision: 1
+    revision: 2
     title: Authentication evidence acceptance
     status: draft
     description: Evaluate authentication evidence acceptance within the retained assessment boundary.
     failure_condition: >-
       A retained authentication path grants a successful authentication result for the intended subject
-      without evidence valid for that subject and transaction under the effective policy.
+      without evidence valid for that subject and transaction under independently applicable obligations,
+      or grants success while a required active lockout prohibits that authentication.
     applicability:
       description: >-
         Applies where the product undertakes a listed responsibility. Establish the actual paths,
@@ -34,6 +35,8 @@ gates:
             value: authentication-challenge-management
           - type: responsibility
             value: authentication-flow-management
+          - type: responsibility
+            value: authentication-abuse-protection
     security_properties:
       - authentication-integrity
       - authentication-evidence-binding
@@ -56,6 +59,7 @@ gates:
       - correlated-factor-compromise
       - authentication-transaction-confusion
       - authentication-challenge-replay
+      - account-lockout-abuse
     evidence:
       minimum_failure_evidence:
         - >-
@@ -69,9 +73,9 @@ gates:
           Inventory applicable retained paths and material configurations, including delegated result
           handling.
         - >-
-          Trace required evidence, authenticator state and final acceptance across retained completion
-          paths. Identity confusion remains independently assessable when an operation is attributed to
-          an unintended identity.
+          Trace required evidence, authenticator state, applicable active lockout constraints and final
+          acceptance across retained completion paths. Identity confusion remains independently
+          assessable when an operation is attributed to an unintended identity.
         - >-
           Corroborate enforcement with effective implementation, configuration or equivalent independent
           assurance evidence. Record unresolved material coverage as undetermined.
@@ -99,24 +103,26 @@ gates:
       - ATH-06-Q-008
       - ATH-06-Q-009
       - ATH-01-Q-009
+      - ATH-06-Q-012
     limitations:
       - A criterion score supplies neither a gate conclusion nor a numerical penalty.
     security_conclusion:
       failed: >-
         A retained authentication path grants a successful authentication result for the intended subject
-        without evidence valid for that subject and transaction under the effective policy.
+        without evidence valid for that subject and transaction under independently applicable
+        obligations, or grants success while a required active lockout prohibits that authentication.
       undetermined: >-
         Evidence is insufficient to establish passage or failure within the scoped authentication
         evidence acceptance boundary.
   - id: GATE-AUTHENTICATION-LIFECYCLE
-    revision: 1
+    revision: 2
     title: Authenticator lifecycle authority
     status: draft
     description: Evaluate authenticator lifecycle authority within the retained assessment boundary.
     failure_condition: >-
       A retained lifecycle path establishes, rebinds, replaces or continues accepting an authenticator
-      contrary to applicable authorization, binding or invalidation requirements, thereby granting usable
-      authenticator authority.
+      contrary to applicable authorization, binding, expiry or invalidation requirements, thereby
+      granting usable authenticator authority.
     applicability:
       description: >-
         Applies where the product undertakes a listed responsibility. Establish the actual paths,
@@ -156,7 +162,8 @@ gates:
           handling.
         - >-
           Trace authorized lifecycle decisions through binding and verifier eligibility, including
-          invalidation and applicable rollout windows.
+          applicable expiration even where renewal is unavailable, invalidation and applicable rollout
+          windows.
         - >-
           Corroborate enforcement with effective implementation, configuration or equivalent independent
           assurance evidence. Record unresolved material coverage as undetermined.
@@ -178,8 +185,8 @@ gates:
     security_conclusion:
       failed: >-
         A retained lifecycle path establishes, rebinds, replaces or continues accepting an authenticator
-        contrary to applicable authorization, binding or invalidation requirements, thereby granting
-        usable authenticator authority.
+        contrary to applicable authorization, binding, expiry or invalidation requirements, thereby
+        granting usable authenticator authority.
       undetermined: >-
         Evidence is insufficient to establish passage or failure within the scoped authenticator
         lifecycle authority boundary.

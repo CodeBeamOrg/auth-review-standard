@@ -1,4 +1,4 @@
-registry_version: 0.1.0
+registry_version: 0.1.1
 standard_version: 0.1.0
 status: draft
 scenarios:
@@ -35,14 +35,16 @@ scenarios:
     scope: The product retains private keys or shared authentication secrets under its control.
     required_outcome: Constrain secret read and use to the applicable protected boundary.
   - id: online-guessing-exposure
-    revision: 1
+    revision: 2
     status: draft
     family: interactive-human-authentication
     title: online guessing exposure
     scope: >-
-      The threat model includes online guessing against a subject through an applicable password
-      interface.
-    required_outcome: Enforce the scoped per-subject guessing allowance.
+      The independent threat model includes repeated online submission of candidate evidence against an
+      applicable verification interface for a subject. This can include passwords, OTPs or
+      online-verifiable PINs. Establish practical exposure from the evidence and interface, regardless of
+      the method name or presence of a control. Exclude paths with no relevant online guessing exposure.
+    required_outcome: Enforce the independently applicable per-subject guessing allowance for each exposed evidence type.
   - id: compromised-pair-traffic
     revision: 1
     status: draft
@@ -130,3 +132,14 @@ scenarios:
       The assessed recovery policy requires restrictions to existing authentication material after
       recovery.
     required_outcome: Enforce the resulting credential restrictions at applicable verification points.
+  - id: finite-authenticator-validity
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: Finite authenticator validity
+    scope: >-
+      The assessed verifier relies on an authenticator with a finite validity period established by the
+      scoped trust contract, credential properties or independent obligation. Renewal need not be
+      supported. This scenario concerns authenticator lifetime rather than the validity window of
+      individual evidence or established sessions.
+    required_outcome: Reject authentication with the authenticator once its authorized validity period expires.

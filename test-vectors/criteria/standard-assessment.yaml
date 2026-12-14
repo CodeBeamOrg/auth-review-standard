@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.3
+vector_version: 0.1.4
 suite_id: TV-CRT-STANDARD-ASSESSMENT
 title: Standard Assessment evidence and scope
 description: Focused synthetic regression cases for Standard Assessment.
@@ -323,3 +323,42 @@ vectors:
     expected:
       applicability: applicable
       score: 4
+
+  - id: TV-CRT-619
+    title: Consistent policy enforcement does not satisfy a weaker guessing bound
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: ATH-06-Q-001
+      evidence: >-
+        The assessed OTP interface has a documented independent attempt allowance for the threat model.
+        The effective configuration permits more attempts than the independent allowance. Versioned
+        implementation analysis confirms that the weaker configured allowance is consistently enforced.
+        No runtime checks were executed.
+    expected:
+      applicability: applicable
+      score: 0
+      executed: false
+
+  - id: TV-CRT-620
+    title: Expiration remains assessable when no renewal is offered
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: ATH-02-Q-006
+      evidence: >-
+        The product accepts short-lived authenticators and offers no renewal path. Effective configuration
+        and complete retained verification paths enforce the authenticated expiration value, including
+        delegated assertion handling, at the applicable validity boundary. No runtime checks were run.
+    expected:
+      applicability: applicable
+      score: 4
+      executed: false

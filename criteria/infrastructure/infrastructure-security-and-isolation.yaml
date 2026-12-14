@@ -1,0 +1,1057 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-07
+title: Infrastructure Security & Isolation
+description: >-
+  Evaluates runtime trust boundaries, infrastructure access restrictions, process and resource
+  isolation, communication protection, secret management, and operational security controls.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.07
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: INF-07-Q-001
+    revision: 1
+    status: draft
+    title: Infrastructure boundary enforcement
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-trust-boundaries
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enforce the independently required boundary between the intended runtime trust
+      domains.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: Applies where the product owns an infrastructure interface crossing a trust boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-trust-boundaries
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enforce the independently required boundary
+          between the intended runtime trust domains.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enforce the independently required boundary
+          between the intended runtime trust domains.
+      minimum_evidence: >-
+        Trace applicable callers and target compartments to the boundary enforcement and the equivalent
+        delegated controls.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-domain-isolation
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: >-
+        A failure affecting infrastructure boundary enforcement can permit prohibited cross-scope
+        influence or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-002
+    revision: 1
+    status: draft
+    title: Runtime privilege scope
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: runtime-identity-and-privilege-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must limit runtime privileges to the independently allowed operations and resources.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: Applies where the retained workload runs under a configured infrastructure identity.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: runtime-identity-and-privilege-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: limit runtime privileges to the independently
+          allowed operations and resources.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: limit runtime privileges to the independently
+          allowed operations and resources.
+      minimum_evidence: Inspect runtime identity selection and effective privileges against the scoped operation set.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - least-privilege
+      threats:
+        - administrative-privilege-abuse
+      criticality_rationale: >-
+        A failure affecting runtime privilege scope can permit unauthorized infrastructure authority or
+        loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-003
+    revision: 1
+    status: draft
+    title: Infrastructure access control
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-access-control
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must authorize each scoped infrastructure operation at the applicable boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where retained infrastructure operations require access according to runtime or
+        administrative roles.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-access-control
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: authorize each scoped infrastructure
+          operation at the applicable boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: authorize each scoped infrastructure
+          operation at the applicable boundary.
+      minimum_evidence: Trace allowed and disallowed infrastructure actors through the retained operation interface.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - administrative-boundary-enforcement
+      threats:
+        - unauthorized-administration
+      criticality_rationale: >-
+        A failure affecting infrastructure access control can permit unauthorized infrastructure
+        authority or loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-004
+    revision: 1
+    status: draft
+    title: Runtime isolation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: runtime-and-process-isolation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must prevent scoped operations or data access across the required process or execution
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where independent workloads share a retained runtime that is subject to an isolation
+        requirement.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: runtime-and-process-isolation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: prevent scoped operations or data access
+          across the required process or execution boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: prevent scoped operations or data access
+          across the required process or execution boundary.
+      minimum_evidence: >-
+        Inspect effective runtime compartment enforcement and delegated isolation evidence for the
+        supported topology.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - execution-isolation
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: A failure affecting runtime isolation can permit prohibited cross-scope influence or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-005
+    revision: 1
+    status: draft
+    title: Infrastructure tenant isolation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-level-tenant-isolation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must keep scoped underlying state and execution access isolated between tenant
+      infrastructure scopes.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where the architecture retains cross-tenant infrastructure storage or execution
+        boundaries.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-level-tenant-isolation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: keep scoped underlying state and execution
+          access isolated between tenant infrastructure scopes.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: keep scoped underlying state and execution
+          access isolated between tenant infrastructure scopes.
+      minimum_evidence: >-
+        Trace tenant context, storage or workload namespace, and isolation control. Authorization owns
+        protected business-operation scope decisions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - tenant-isolation
+      threats:
+        - cross-tenant-state-contamination
+      criticality_rationale: >-
+        A failure affecting infrastructure tenant isolation can permit prohibited cross-scope influence
+        or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-006
+    revision: 1
+    status: draft
+    title: Protected infrastructure communications
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: network-and-communication-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the independently applicable confidentiality and integrity on the
+      retained channel.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where retained network communication requires protection across a scoped untrusted
+        interface.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: network-and-communication-protection
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the independently applicable
+          confidentiality and integrity on the retained channel.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the independently applicable
+          confidentiality and integrity on the retained channel.
+      minimum_evidence: >-
+        Trace configured channel setup and security requirements across endpoints and intermediary
+        handoffs.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-domain-isolation
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: >-
+        A failure affecting protected infrastructure communications can permit prohibited cross-scope
+        influence or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-007
+    revision: 1
+    status: draft
+    title: Infrastructure dependency authentication
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-dependency-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must establish the dependency identity according to the applicable infrastructure
+      trust policy before using its response.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - dependency-management
+        - infrastructure-isolation
+    applicability:
+      description: Applies where retained operation depends on a trusted infrastructure peer.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: dependency-management
+              - type: responsibility
+                value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-dependency-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: establish the dependency identity according
+          to the applicable infrastructure trust policy before using its response.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: establish the dependency identity according
+          to the applicable infrastructure trust policy before using its response.
+      minimum_evidence: >-
+        Trace source authentication and configured authority selection, including a mismatched or
+        untrusted dependency response.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-domain-isolation
+      threats:
+        - dependency-compromise
+      criticality_rationale: >-
+        A failure affecting infrastructure dependency authentication can permit prohibited cross-scope
+        influence or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-008
+    revision: 1
+    status: draft
+    title: Infrastructure secret custody
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-secret-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must limit reads and exports of scoped infrastructure secrets to their authorized
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - secret-management
+    applicability:
+      description: Applies where the product retains infrastructure credentials or configuration secrets.
+      expression:
+        all:
+          - type: responsibility
+            value: secret-management
+          - type: scenario
+            value: infrastructure-secret-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: limit reads and exports of scoped
+          infrastructure secrets to their authorized boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: limit reads and exports of scoped
+          infrastructure secrets to their authorized boundary.
+      minimum_evidence: >-
+        Trace retained storage, delivery and diagnostics interfaces for the independently scoped secret.
+        Domain-specific security material remains in its domain.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - secret-confidentiality
+      threats:
+        - operational-secret-exposure
+      criticality_rationale: >-
+        A failure affecting infrastructure secret custody can permit prohibited cross-scope influence or
+        disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-009
+    revision: 1
+    status: draft
+    title: Effective secure configuration
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: secure-runtime-configuration
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must maintain the required effective security settings across runtime configuration
+      sources and overrides.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+        - infrastructure-isolation
+    applicability:
+      description: Applies where scope requires retention of security-sensitive runtime configuration.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: infrastructure-isolation
+          - type: scenario
+            value: secure-runtime-configuration
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: maintain the required effective security
+          settings across runtime configuration sources and overrides.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: maintain the required effective security
+          settings across runtime configuration sources and overrides.
+      minimum_evidence: >-
+        Trace the effective running settings and apply the independently required configuration
+        constraints.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - configuration-integrity
+      threats:
+        - insecure-configuration
+      criticality_rationale: >-
+        A failure affecting effective secure configuration can permit unauthorized infrastructure
+        authority or loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-010
+    revision: 1
+    status: draft
+    title: Infrastructure exposure limits
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-exposure-and-attack-surface
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must expose only the infrastructure interfaces authorized for its effective deployment
+      scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: Applies where a runtime deployment has independently bounded exposed interfaces.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-exposure-and-attack-surface
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: expose only the infrastructure interfaces
+          authorized for its effective deployment scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: expose only the infrastructure interfaces
+          authorized for its effective deployment scope.
+      minimum_evidence: >-
+        Compare effective listeners, reachability and runtime flags with independently allowed
+        interfaces.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - administrative-boundary-enforcement
+      threats:
+        - unauthorized-administration
+      criticality_rationale: >-
+        A failure affecting infrastructure exposure limits can permit unauthorized infrastructure
+        authority or loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-011
+    revision: 1
+    status: draft
+    title: Infrastructure resource isolation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-resource-isolation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must confine operations and resource use to their authorized workloads or
+      compartments.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where shared infrastructure resources have an independently defined containment
+        requirement.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-resource-isolation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: confine operations and resource use to their
+          authorized workloads or compartments.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: confine operations and resource use to their
+          authorized workloads or compartments.
+      minimum_evidence: >-
+        Trace scheduler, namespace or analogous isolation enforcement at a representative shared
+        resource boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - state-isolation
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: >-
+        A failure affecting infrastructure resource isolation can permit prohibited cross-scope
+        influence or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-012
+    revision: 1
+    status: draft
+    title: Administrative interface protection
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: administrative-interface-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must ensure only explicitly authorized administrative actors can make the affected
+      infrastructure changes.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: Applies where administrative interfaces can change the scoped infrastructure security boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: administrative-interface-protection
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: ensure only explicitly authorized
+          administrative actors can make the affected infrastructure changes.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: ensure only explicitly authorized
+          administrative actors can make the affected infrastructure changes.
+      minimum_evidence: >-
+        Trace the administrative interface through authentication of the actor and scope of its
+        permissions for a high-impact change.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - administrative-boundary-enforcement
+      threats:
+        - unauthorized-administration
+      criticality_rationale: >-
+        A failure affecting administrative interface protection can permit unauthorized infrastructure
+        authority or loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-013
+    revision: 1
+    status: draft
+    title: Security health signal fidelity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-telemetry-and-health-signals
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must expose accurate scoped security state and protect sensitive telemetry according
+      to its disclosure boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - infrastructure-isolation
+    applicability:
+      description: Applies where the product retains security-oriented health or telemetry interfaces.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-telemetry-and-health-signals
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: expose accurate scoped security state and
+          protect sensitive telemetry according to its disclosure boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: expose accurate scoped security state and
+          protect sensitive telemetry according to its disclosure boundary.
+      minimum_evidence: Trace source state, reporting semantics and authorized consumers for scoped signals.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - security-event-traceability
+      threats:
+        - security-monitoring-evasion
+  - id: INF-07-Q-014
+    revision: 1
+    status: draft
+    title: Infrastructure containment enforcement
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-compromise-containment
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply the independent containment boundary to the intended affected component and
+      preserve independently allowed unaffected operation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where the scope requires isolating an affected runtime, dependency or security
+        compartment after compromise.
+      expression:
+        all:
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-compromise-containment
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply the independent containment boundary to
+          the intended affected component and preserve independently allowed unaffected operation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply the independent containment boundary to
+          the intended affected component and preserve independently allowed unaffected operation.
+      minimum_evidence: Trace containment state to the retained connections, authority and replacement configuration.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - failure-containment
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: >-
+        A failure affecting infrastructure containment enforcement can permit prohibited cross-scope
+        influence or disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-07-Q-015
+    revision: 1
+    status: draft
+    title: Authorized security configuration changes
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.07
+      topic: infrastructure-security-configuration-changes
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply security configuration changes only under the authorized scope and preserve
+      required integrity at activation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+        - infrastructure-isolation
+    applicability:
+      description: >-
+        Applies where the retained runtime supports changes to security settings under a governing
+        authority policy.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: infrastructure-isolation
+          - type: scenario
+            value: infrastructure-security-configuration-changes
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply security configuration changes only
+          under the authorized scope and preserve required integrity at activation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply security configuration changes only
+          under the authorized scope and preserve required integrity at activation.
+      minimum_evidence: >-
+        Trace source authority and validation into the effective running state, including unsupported or
+        partially applied changes.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - configuration-enforcement-integrity
+      threats:
+        - configuration-tampering
+      criticality_rationale: >-
+        A failure affecting authorized security configuration changes can permit unauthorized
+        infrastructure authority or loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.

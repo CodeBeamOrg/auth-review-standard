@@ -53,7 +53,7 @@ A hypothetical adapter does not establish an effective supported integration.
 
 ### Assessment Scorecard
 
-Every report MUST begin with an Assessment Scorecard before detailed findings or methodology. Use **Overall ARS Score: XX.X / 100** for a full assessment and **Scoped ARS Score: XX.X / 100** for a partial assessment. State the evaluated release, domains and scope exclusions with the headline. Use Unavailable when no mathematically valid score exists and Not Applicable only for a resolved empty applicable inventory. Display aggregate scores to one decimal place and retain full precision in calculation inputs and aggregation.
+Every report MUST begin with an Assessment Scorecard before detailed findings or methodology. Use **Overall ARS Score: XX.X / 100** for a full assessment, **Technical Assessment Score: XX.X / 100** for a six-domain technical-only assessment, and **Scoped ARS Score: XX.X / 100** for other partial assessments. State the evaluated release, domains and scope exclusions with the headline. Use Unavailable when no mathematically valid score exists and Not Applicable only for a resolved empty applicable inventory. Display aggregate scores to one decimal place and retain full precision in calculation inputs and aggregation.
 
 Show every valid Observed Score, including Provisional scores, with its qualification, conditional applicability, counts, weighted and count-based verification coverage, critical verification coverage, applicability resolution, uncertainty bounds and independent Security Gate status. Include available lower-level results when a parent result is Unavailable. Calculate each score using normative effective weights and weighted contributions. Do not average domain scores as equally weighted observations.
 
@@ -78,6 +78,26 @@ Authorization for the declared product version and inventory. Its Assessment Sco
 Assessment as outside this scope. Apply the existing hierarchical weighting within the scope.
 Include each of the four evaluated domain rows and the three dimension rows, even where their
 results are Unavailable or Not Applicable under the applicable scoring rules.
+
+### Six-domain Technical Assessment scope
+
+Report the aggregate of all six technical domains under the existing Technical Score rules. The
+Assessment Scorecard leads with **Technical Assessment Score: XX.X / 100** and identifies Product
+Assessment as outside scope. List Identity, Authentication, Session & Token Management,
+Authorization, Protocols & Federation, and Infrastructure as individual domain rows. Include
+Capability, Quality, and Experience, scored and applicable counts, weighted, count-based, and critical
+verification coverage, qualification, applicability resolution, uncertainty bounds, and independent
+Security Gate status. Preserve precision in calculation and display aggregate scores to one decimal
+place. Use the effective weighted contributions under the normative hierarchy when verification is
+incomplete. An established minimum contributes once at the criterion weight even if instance
+verification is incomplete. Report unresolved applicability and unassigned results with the scope
+and interpretation of the resulting score. Use the Overall ARS Score heading for the full assessment
+that includes Product Assessment under its normative weighting.
+
+For the synthetic six-domain numerical fixture, the headline is **Technical Assessment Score: 72.7 / 100**.
+Its status is Provisional with conditional applicability. Six of seven confirmed applicable criteria
+are scored, weighted verification coverage is 91.7%, and count-based verification coverage is
+85.7%. Critical coverage is 0 of 1, and applicability is resolved for 7 of 8 candidates. Conditional bounds are 66.7–75.0, and the independent gate remains Failed.
 
 ### Worked scorecard
 

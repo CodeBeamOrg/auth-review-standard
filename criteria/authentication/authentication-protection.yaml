@@ -25,7 +25,7 @@ dependencies:
     THR: 0.1.0
   scenarios: 0.1.1
   security_gates: 0.1.1
-  references: 0.1.1
+  references: 0.1.2
 criteria:
   - id: ATH-06-Q-001
     revision: 2

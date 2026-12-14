@@ -36,7 +36,7 @@ for (const file of fs.readdirSync(path.join(root, 'schemas'))) {
 for (const [key, definition] of Object.entries(schema)) ajv.getSchema(definition.$id ?? key + '.schema.json');
 const records = new Map();
 const yamlCounts = [];
-const domainFiles = ['identity', 'authentication', 'session-and-token-management', 'authorization', 'protocols-and-federation'];
+const domainFiles = ['identity', 'authentication', 'session-and-token-management', 'authorization', 'protocols-and-federation', 'infrastructure'];
 const criterionDirs = domainFiles.map(name => 'criteria/' + name);
 for (const directory of [...criterionDirs, 'vocabulary', 'taxonomy', 'references', 'security-gates', 'scenarios', 'conformance-claims']) {
   const files = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'));
@@ -238,10 +238,10 @@ for (const catalog of catalogs) {
   assert.deepEqual(new Set(catalog.criteria.map(c => c.classification.topic)), topics, 'Topic coverage: ' + subdomain.id);
 }
 assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Auth Review Standard subdomain coverage');
-assert.equal(subdomains.size, 32, 'Authored technical subdomains');
+assert.equal(subdomains.size, 39, 'Authored technical subdomains');
 assert.equal([...subdomains.values()].reduce((total, subdomain) => total + subdomain.topics.length, 0),
-  333, 'Authored technical taxonomy topics');
-const topicInventories = new Map(['session-and-token-management', 'authorization', 'protocols-and-federation'].map(name =>
+  436, 'Authored technical taxonomy topics');
+const topicInventories = new Map(['session-and-token-management', 'authorization', 'protocols-and-federation', 'infrastructure'].map(name =>
   [records.get('taxonomy/' + name + '.yaml').domain, read('criteria/' + name + '/coverage.md')]));
 for (const catalog of catalogs.filter(item => topicInventories.has(item.classification.domain))) {
   const subdomain = subdomains.get(catalog.classification.subdomain);
@@ -253,7 +253,7 @@ for (const catalog of catalogs.filter(item => topicInventories.has(item.classifi
     const expectedIds = catalog.criteria.filter(criterion => criterion.classification.topic === topic.key)
       .map(criterion => criterion.id);
     const criterionCell = inventoryRows[0].split('|')[2];
-    assert.deepEqual(criterionCell.match(/(?:STM|AZN|PFD)-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
+    assert.deepEqual(criterionCell.match(/(?:STM|AZN|PFD|INF)-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
   }
   for (const criterion of catalog.criteria) {
     assert.equal(criterion.configuration?.aggregation, 'minimum-satisfaction', criterion.id);
@@ -353,7 +353,30 @@ const relyingParty = { 'responsibility:federation-relying-party': true, 'respons
 const providerOnly = { 'responsibility:federation-relying-party': false, 'responsibility:federation-identity-provider': true };
 const standardClaim = 'conformance-claim:oidc-core-errata2-code-flow-rp';
 const oidcProfile = 'scenario:specification-requirement-conformance';
+const deployedRuntime = { 'responsibility:deployment-management': true };
+const storeOwner = { 'responsibility:persistent-state-management': true };
+const distOwner = { 'responsibility:distributed-state-management': true };
+const keyOwner = { 'responsibility:cryptographic-key-lifecycle-management': true };
 const tests = [
+  ['INF-01-Q-003', { ...deployedRuntime, 'scenario:deployment-configuration-validation': true, delivery: 'self-hosted' }, true],
+  ['INF-01-Q-003', { 'responsibility:deployment-management': false, 'scenario:deployment-configuration-validation': true, delivery: 'embedded-library' }, false],
+  ['INF-01-Q-003', deployedRuntime, null],
+  ['INF-02-C-001', { 'required-capability:persistent-state-storage': true, 'implemented-capability:persistent-state-storage': false }, true],
+  ['INF-02-C-001', { 'required-capability:persistent-state-storage': false, delivery: 'stateless' }, false],
+  ['INF-02-Q-001', { ...storeOwner, 'scenario:security-state-representation': true, provider: 'external' }, true],
+  ['INF-03-C-001', { 'required-capability:multi-instance-operation': true }, true],
+  ['INF-03-C-001', { 'required-capability:multi-instance-operation': false, delivery: 'single-instance' }, false],
+  ['INF-03-Q-010', { ...distOwner, 'scenario:network-partition-and-partial-failure-handling': true }, true],
+  ['INF-04-C-001', { 'required-capability:horizontal-scaling': true, 'scenario:request-processing-capacity': false }, true],
+  ['INF-04-Q-001', { ...deployedRuntime, 'scenario:request-processing-capacity': true }, true],
+  ['INF-04-Q-001', { ...deployedRuntime, 'scenario:request-processing-capacity': false, 'required-capability:horizontal-scaling': true }, false],
+  ['INF-06-Q-009', { ...keyOwner, 'scenario:key-expiration-and-retirement': true }, true],
+  ['INF-06-Q-016', { ...keyOwner, 'scenario:post-quantum-cryptographic-readiness': false }, false],
+  ['INF-06-Q-016', { ...keyOwner, 'scenario:post-quantum-cryptographic-readiness': true }, true],
+  ['INF-06-Q-016', keyOwner, null],
+  ['GATE-INF-STATE', { ...storeOwner, score: 4 }, true],
+  ['GATE-INF-KEYS', { ...keyOwner, score: null }, true],
+
   ['PFD-02-Q-001', { ...providerOnly, 'scenario:identity-assertion-issuance': true }, true],
   ['PFD-02-Q-001', { ...relyingParty, 'scenario:identity-assertion-issuance': true }, false],
   ['PFD-02-Q-002', { ...relyingParty, 'scenario:identity-assertion-validation': true, protocol: 'proprietary' }, true],
@@ -559,7 +582,7 @@ for (const criterion of pilot.criteria.filter(item => item.classification.dimens
 const validateSuite = ajv.getSchema(schema['test-vector-suite'].$id ?? 'test-vector-suite.schema.json');
 const numericalSuite = parse(read('test-vectors/scoring/standard-assessment.yaml'));
 const instanceSuite = parse(read('test-vectors/scoring/known-minimum.yaml'));
-const evidenceSuites = ['standard-assessment', 'session-and-token-management', 'authorization', 'protocols-and-federation'].map(name =>
+const evidenceSuites = ['standard-assessment', 'session-and-token-management', 'authorization', 'protocols-and-federation', 'infrastructure'].map(name =>
   parse(read('test-vectors/criteria/' + name + '.yaml')));
 for (const suite of [numericalSuite, instanceSuite, ...evidenceSuites]) {
   assert(validateSuite(suite), ajv.errorsText(validateSuite.errors));
@@ -748,3 +771,16 @@ for (const [score, anchor] of Object.entries(diagnosticSteps.anchors)) {
   assert(anchor.includes('completes ' + score + ' of these four'));
 }
 console.log('Core Technical Assessment scope and two partial-satisfaction anchor sets passed');
+
+const fullTechnicalFixture = numericalSuite.vectors.find(vector => vector.id === 'TV-SCR-622');
+const technicalScore = reportingResult(fullTechnicalFixture.input);
+assert.equal(fullTechnicalFixture.input.hierarchy.length, 6);
+assert(report.includes('**Technical Assessment Score: ' + technicalScore.observed.toFixed(1) + ' / 100**'));
+assert.equal(technicalScore.status, 'provisional');
+assert.equal(technicalScore.gate, 'failed');
+const keyTask = criteria.get('INF-06-E-001').assessment;
+assert.equal(keyTask.model, 'ordinal');
+for (const [score, anchor] of Object.entries(keyTask.anchors)) {
+  assert(anchor.includes('completes ' + score + ' of the four specified actions'));
+}
+console.log('Six-domain Technical Assessment scorecard and key transition anchors passed');

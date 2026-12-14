@@ -1,0 +1,808 @@
+registry_version: 0.1.0
+standard_version: 0.1.0
+status: draft
+scenarios:
+  - id: supported-execution-environments
+    revision: 1
+    status: draft
+    title: Execution environment delivery
+    family: single-instance-operation
+    scope: Applies where the declared scope requires operation in specific runtime environments.
+    required_outcome: >-
+      Provide supported execution of the scoped product workload in each independently required
+      environment.
+  - id: hosting-and-deployment-models
+    revision: 1
+    status: draft
+    title: Hosted or embedded delivery
+    family: single-instance-operation
+    scope: Applies where a scoped execution model is independently required of the product.
+    required_outcome: Deliver the independently required hosting or embedding model for the scoped workload.
+  - id: deployment-topology-support
+    revision: 1
+    status: draft
+    title: Topology support
+    family: single-instance-operation
+    scope: Applies where the scope requires a particular arrangement of deployed components.
+    required_outcome: Provide supported configuration and execution paths for the required component topology.
+  - id: infrastructure-dependency-integration
+    revision: 1
+    status: draft
+    title: External dependency integration
+    family: single-instance-operation
+    scope: Applies where a required deployment uses operator-supplied or managed infrastructure.
+    required_outcome: >-
+      Integrate with the supported dependency under its versioned contract and enforce retained
+      assumptions at the handoff.
+  - id: environment-specific-configuration
+    revision: 1
+    status: draft
+    title: Environment configuration precedence
+    family: single-instance-operation
+    scope: Applies where deployment configuration can vary by environment.
+    required_outcome: >-
+      Select the independently applicable effective values using the supported precedence and
+      environment boundaries.
+  - id: deployment-configuration-validation
+    revision: 1
+    status: draft
+    title: Deployment configuration admission
+    family: single-instance-operation
+    scope: Applies where the product retains validation of security-sensitive deployment configuration.
+    required_outcome: >-
+      Reject configuration that would violate an applicable startup or runtime security boundary before
+      the product assumes the configuration is safe.
+  - id: deployment-initialization-and-bootstrap
+    revision: 1
+    status: draft
+    title: Bootstrap authority
+    family: single-instance-operation
+    scope: Applies where a deployment bootstrap can establish initial security-relevant authority.
+    required_outcome: >-
+      Allow bootstrap to establish initial authority only under the independent initiation and scope
+      constraints.
+  - id: runtime-startup-and-shutdown
+    revision: 1
+    status: draft
+    title: Startup and shutdown state
+    family: single-instance-operation
+    scope: Applies where a deployed runtime owns initialization or shutdown of service resources.
+    required_outcome: Expose the service only in its required ready state and honor the scoped shutdown contract.
+  - id: deployment-automation
+    revision: 1
+    status: draft
+    title: Deploy a supported release
+    family: single-instance-operation
+    scope: Applies where an operator deploys the workload through supported interfaces or automation.
+    required_outcome: >-
+      Enable the operator to apply the supported release and determine the effective deployment result
+      reproducibly.
+  - id: infrastructure-portability
+    revision: 1
+    status: draft
+    title: Portability contract
+    family: single-instance-operation
+    scope: >-
+      Applies where the scope requires moving workload between named supported infrastructure
+      environments.
+    required_outcome: Provide the supported configuration and migration interface needed for the required move.
+  - id: deployment-upgrade-and-compatibility
+    revision: 1
+    status: draft
+    title: Upgrade compatibility
+    family: single-instance-operation
+    scope: Applies where a supported upgrade must preserve execution and security assumptions.
+    required_outcome: Preserve the scoped compatibility guarantees through each applicable upgrade transition.
+  - id: runtime-dependency-compatibility
+    revision: 1
+    status: draft
+    title: Runtime dependency compatibility
+    family: single-instance-operation
+    scope: Applies where the product relies on versioned runtime components.
+    required_outcome: >-
+      Operate with the required dependency versions under the documented compatibility and rejection
+      rules.
+  - id: security-state-representation
+    revision: 1
+    status: draft
+    title: Security state representation
+    family: single-instance-operation
+    scope: Applies where retained infrastructure stores security-relevant state.
+    required_outcome: Represent each required security state distinction without ambiguous or lossy encoding.
+  - id: data-integrity-and-constraints
+    revision: 1
+    status: draft
+    title: Storage boundary constraints
+    family: single-instance-operation
+    scope: Applies where the retained storage boundary owns integrity constraints on security-relevant state.
+    required_outcome: Preserve the independently required constraints at the authoritative write boundary.
+  - id: atomic-state-modification
+    revision: 1
+    status: draft
+    title: Atomic security state change
+    family: single-instance-operation
+    scope: Applies where the storage obligation requires an indivisible state update.
+    required_outcome: Commit every required part of the scoped state update atomically or keep the prior state.
+  - id: transaction-and-operation-boundaries
+    revision: 1
+    status: draft
+    title: Transaction lifecycle semantics
+    family: single-instance-operation
+    scope: >-
+      Applies where the product provides or consumes a transaction boundary across infrastructure
+      operations.
+    required_outcome: Preserve the declared begin, commit and abort boundary across the scoped operations.
+  - id: concurrent-state-modification
+    revision: 1
+    status: draft
+    title: Concurrent storage changes
+    family: single-instance-operation
+    scope: Applies where retained concurrent operations can modify the same state.
+    required_outcome: Preserve the independently required state invariant across overlapping writes.
+  - id: state-consistency-guarantees
+    revision: 1
+    status: draft
+    title: Storage consistency contract
+    family: single-instance-operation
+    scope: >-
+      Applies where separate readers or writers rely on an independently scoped consistency property of
+      the state store.
+    required_outcome: Meet the specified visibility and ordering guarantees for the scoped data.
+  - id: data-durability
+    revision: 1
+    status: draft
+    title: Durable acknowledgment
+    family: single-instance-operation
+    scope: >-
+      Applies where the retained storage contract promises survival of acknowledged state across a
+      defined failure.
+    required_outcome: Acknowledge writes only under the scoped durability guarantee.
+  - id: cache-and-derived-state-management
+    revision: 1
+    status: draft
+    title: Derived state validity
+    family: single-instance-operation
+    scope: Applies where a cache or derived store participates in an applicable correctness boundary.
+    required_outcome: >-
+      Maintain derived data within the independently allowed validity window and scope of its
+      authoritative source.
+  - id: data-confidentiality-at-rest
+    revision: 1
+    status: draft
+    title: Storage confidentiality
+    family: single-instance-operation
+    scope: Applies where security-relevant stored data is subject to a defined confidentiality boundary.
+    required_outcome: >-
+      Restrict storage reads and recovery of protected contents according to the applicable disclosure
+      obligations.
+  - id: data-retention-and-physical-disposal
+    revision: 1
+    status: draft
+    title: State disposal
+    family: single-instance-operation
+    scope: >-
+      Applies where the applicable storage policy specifies retention or disposal requirements for the
+      retained state.
+    required_outcome: >-
+      Apply the independently required retention and physical disposal semantics to the scoped stored
+      copies.
+  - id: storage-schema-and-data-migration
+    revision: 1
+    status: draft
+    title: Storage migration integrity
+    family: single-instance-operation
+    scope: Applies where the product migrates security-relevant state across schema or storage versions.
+    required_outcome: Preserve the independently required state meaning and constraints across migration.
+  - id: storage-failure-and-conflict-handling
+    revision: 1
+    status: draft
+    title: Storage failure classification
+    family: single-instance-operation
+    scope: Applies where a retained storage interaction can fail or conflict.
+    required_outcome: Preserve the intended storage commitment semantics during storage failure or conflict.
+  - id: storage-access-isolation
+    revision: 1
+    status: draft
+    title: Independent storage access
+    family: single-instance-operation
+    scope: Applies where a retained store serves independently isolated domains or tenants.
+    required_outcome: Prevent scoped storage operations from crossing the applicable storage isolation boundary.
+  - id: distributed-operation-coordination
+    revision: 1
+    status: draft
+    title: Distributed coordination authority
+    family: distributed-access-management
+    scope: Applies where an independently scoped operation requires a single owner or coordinated authority.
+    required_outcome: Enforce the independently applicable coordination and ownership contract across nodes.
+  - id: distributed-concurrency-control
+    revision: 1
+    status: draft
+    title: Cross-node concurrency
+    family: distributed-access-management
+    scope: Applies where simultaneous activity on multiple nodes can change shared security state.
+    required_outcome: Preserve the required state invariant for materially overlapping cross-node operations.
+  - id: inter-component-communication
+    revision: 1
+    status: draft
+    title: Inter-component communication
+    family: distributed-access-management
+    scope: Applies where a scoped component boundary accepts messages from other infrastructure components.
+    required_outcome: >-
+      Bind the consumed messages to the intended component and destination under their applicable
+      communication contract.
+  - id: event-publication-and-consumption
+    revision: 1
+    status: draft
+    title: Distributed event interfaces
+    family: distributed-access-management
+    scope: Applies where a scoped workload requires retained event emission and consumption.
+    required_outcome: Provide the required supported event interfaces for the scoped producing and consuming components.
+  - id: message-delivery-semantics
+    revision: 1
+    status: draft
+    title: Message delivery semantics
+    family: distributed-access-management
+    scope: >-
+      Applies where the retained transport or consumer promises a defined delivery or acknowledgment
+      guarantee.
+    required_outcome: Preserve the declared message delivery semantics for the scoped failure and recovery conditions.
+  - id: duplicate-operation-handling
+    revision: 1
+    status: draft
+    title: Idempotent operation effects
+    family: distributed-access-management
+    scope: >-
+      Applies where the retained distributed operation can be retried or redelivered and requires
+      duplicate tolerance.
+    required_outcome: Preserve the scoped once-per-operation effect under permitted duplicate delivery.
+  - id: operation-ordering-and-causality
+    revision: 1
+    status: draft
+    title: Ordering and causality
+    family: distributed-access-management
+    scope: >-
+      Applies where the state or messaging contract independently requires operations to respect a
+      causality or order relation.
+    required_outcome: Maintain the required operation order for the scoped destinations.
+  - id: state-replication-and-propagation
+    revision: 1
+    status: draft
+    title: Replication bound
+    family: distributed-access-management
+    scope: >-
+      Applies where retained replicated state has an independently specified visibility or propagation
+      bound.
+    required_outcome: Make committed state available to the required replica scopes within the applicable bound.
+  - id: distributed-cache-consistency
+    revision: 1
+    status: draft
+    title: Distributed cache context
+    family: distributed-access-management
+    scope: Applies where the distributed cache participates in a retained state correctness boundary.
+    required_outcome: Preserve independent cache identity and applicable freshness across relevant instances.
+  - id: clock-synchronization-and-time-consistency
+    revision: 1
+    status: draft
+    title: Time infrastructure consistency
+    family: distributed-access-management
+    scope: Applies where distributed correctness depends on a bounded infrastructure clock relation.
+    required_outcome: Preserve the applicable clock tolerance for the scoped coordination and timing consumers.
+  - id: network-partition-and-partial-failure-handling
+    revision: 1
+    status: draft
+    title: Partition consistency
+    family: distributed-access-management
+    scope: >-
+      Applies where the scoped distributed design can experience partial connectivity while enforcing a
+      state invariant.
+    required_outcome: >-
+      Preserve the required security invariant during a partition and rejoin at the retained
+      infrastructure boundary.
+  - id: geographic-and-regional-distribution
+    revision: 1
+    status: draft
+    title: Regional placement constraints
+    family: distributed-access-management
+    scope: >-
+      Applies where the supported deployment spans regions with independently applicable placement
+      constraints.
+    required_outcome: Preserve the scoped placement and data movement conditions across the required regions.
+  - id: request-processing-capacity
+    revision: 1
+    status: draft
+    title: Request throughput
+    family: high-throughput-operation
+    scope: Applies where the scoped workload has an independently applicable request capacity target.
+    required_outcome: Meet the scoped throughput target with required security checks active.
+  - id: concurrent-operation-capacity
+    revision: 1
+    status: draft
+    title: Concurrent operation capacity
+    family: high-throughput-operation
+    scope: Applies where the scoped workload specifies permitted load at a defined concurrency.
+    required_outcome: Meet the applicable operation capacity across the specified workload concurrency.
+  - id: identity-and-security-state-capacity
+    revision: 1
+    status: draft
+    title: Security state capacity
+    family: high-throughput-operation
+    scope: Applies where the scope requires supporting a quantified volume of identity or security state.
+    required_outcome: Maintain the required operation availability and state integrity at the scoped state volume.
+  - id: end-to-end-operation-latency
+    revision: 1
+    status: draft
+    title: End-to-end latency
+    family: high-throughput-operation
+    scope: Applies where the scoped use case has an independently defined end-to-end latency objective.
+    required_outcome: >-
+      Meet the defined latency target across the measured operation boundary under the required
+      workload.
+  - id: tail-latency-and-performance-stability
+    revision: 1
+    status: draft
+    title: Tail latency
+    family: high-throughput-operation
+    scope: >-
+      Applies where the applicable workload specifies a percentile or comparable latency stability
+      target.
+    required_outcome: Meet the scoped tail or stability target under the specified workload and window.
+  - id: sustained-workload-handling
+    revision: 1
+    status: draft
+    title: Sustained workload operation
+    family: high-throughput-operation
+    scope: Applies where the scope specifies a duration and sustained workload guarantee.
+    required_outcome: >-
+      Maintain the applicable capacity over the required duration without loss of required workload
+      semantics.
+  - id: burst-workload-handling
+    revision: 1
+    status: draft
+    title: Burst workload behavior
+    family: high-throughput-operation
+    scope: Applies where a scoped service must admit or reject a defined transient load burst.
+    required_outcome: Handle the scoped burst according to the applicable acceptance and recovery guarantees.
+  - id: vertical-scaling
+    revision: 1
+    status: draft
+    title: Vertical resource configuration
+    family: high-throughput-operation
+    scope: Applies where the scope requires changing resources within an instance to support a workload.
+    required_outcome: >-
+      Provide supported configuration or deployment that lets the instance use the required resource
+      budget.
+  - id: resource-utilization-and-efficiency
+    revision: 1
+    status: draft
+    title: Runtime resource budget
+    family: high-throughput-operation
+    scope: Applies where a scoped workload has an independently specified runtime resource budget.
+    required_outcome: Operate within the budget with the required checks active.
+  - id: storage-and-communication-efficiency
+    revision: 1
+    status: draft
+    title: Storage and communication budget
+    family: high-throughput-operation
+    scope: Applies where a scoped operation has a defined storage or communication budget.
+    required_outcome: Preserve independently specified storage and transfer bounds for representative operation inputs.
+  - id: capacity-management-and-backpressure
+    revision: 1
+    status: draft
+    title: Capacity feedback and overload
+    family: high-throughput-operation
+    scope: Applies where the scope requires bounded admission, queue or backpressure behavior.
+    required_outcome: Enforce the scoped admission and queue bounds and expose the resulting overload disposition.
+  - id: resource-exhaustion-resistance
+    revision: 1
+    status: draft
+    title: Resource exhaustion containment
+    family: high-throughput-operation
+    scope: >-
+      Applies where the scoped workload shares a security-relevant infrastructure resource under
+      pressure.
+    required_outcome: Limit retained resource consumption to the independently required exhaustion boundary.
+  - id: performance-isolation-and-fairness
+    revision: 1
+    status: draft
+    title: Performance isolation
+    family: high-throughput-operation
+    scope: >-
+      Applies where independent workloads share resources under a scoped fairness or isolation
+      guarantee.
+    required_outcome: Preserve the applicable performance allocation under the independently specified contention.
+  - id: service-availability
+    revision: 1
+    status: draft
+    title: Measured availability
+    family: disaster-recovery
+    scope: Applies where the retained service has an independently applicable availability objective.
+    required_outcome: Meet the availability objective using its defined population, window and outage semantics.
+  - id: infrastructure-redundancy
+    revision: 1
+    status: draft
+    title: Required redundancy delivery
+    family: disaster-recovery
+    scope: Applies where the scoped service requires redundant infrastructure for a defined failure class.
+    required_outcome: Provide supported redundant capacity across the required failure boundaries.
+  - id: failure-detection
+    revision: 1
+    status: draft
+    title: Failure detection accuracy
+    family: disaster-recovery
+    scope: Applies where the scope requires detecting an infrastructure failure within a defined setting.
+    required_outcome: Distinguish representative applicable failures and expose the defined health state.
+  - id: dependency-failure-handling
+    revision: 1
+    status: draft
+    title: Safe dependency failure
+    family: disaster-recovery
+    scope: >-
+      Applies where a retained infrastructure dependency can leave required protective evidence or state
+      unavailable.
+    required_outcome: >-
+      Preserve independently required security restrictions when dependency failure leaves the product
+      without required guarantees.
+  - id: fault-isolation
+    revision: 1
+    status: draft
+    title: Fault containment boundary
+    family: disaster-recovery
+    scope: Applies where the retained architecture promises isolation between failures or fault domains.
+    required_outcome: Contain the effects of the scoped failure within the independently permitted fault domain.
+  - id: failover-and-service-continuity
+    revision: 1
+    status: draft
+    title: Failover security continuity
+    family: disaster-recovery
+    scope: Applies where a supported failover path carries security-sensitive operations.
+    required_outcome: >-
+      Preserve the independently required security invariants while transferring operations to the
+      replacement path.
+  - id: graceful-degradation
+    revision: 1
+    status: draft
+    title: Permitted service degradation
+    family: disaster-recovery
+    scope: Applies where a retained degraded operating mode is supported.
+    required_outcome: Remain within the independently allowed operations and safeguards of that degraded mode.
+  - id: retry-and-recovery-coordination
+    revision: 1
+    status: draft
+    title: Retry and recovery coordination
+    family: disaster-recovery
+    scope: Applies where retained operations can retry after failure or uncertain completion.
+    required_outcome: Retry within applicable safety and coordination limits for the scoped operation.
+  - id: disaster-recovery
+    revision: 1
+    status: draft
+    title: Disaster recovery path
+    family: disaster-recovery
+    scope: >-
+      Applies where a declared deployment scope requires restoration after loss of a defined failure
+      domain.
+    required_outcome: >-
+      Provide the supported recovery dependencies and restoration path required by the scoped disaster
+      scenario.
+  - id: recovery-time-objectives
+    revision: 1
+    status: draft
+    title: Recovery time achievement
+    family: disaster-recovery
+    scope: Applies where the scoped recovery scenario has an independent time objective.
+    required_outcome: Restore the required functionality within the applicable recovery time objective.
+  - id: recovery-point-objectives
+    revision: 1
+    status: draft
+    title: Recovery point achievement
+    family: disaster-recovery
+    scope: Applies where the scoped recovery scenario has a quantified allowable state loss.
+    required_outcome: Restore the required state within the independently applicable recovery point bound.
+  - id: security-state-reconciliation
+    revision: 1
+    status: draft
+    title: Security state reconciliation
+    family: disaster-recovery
+    scope: >-
+      Applies where recovery can join or compare states across different security versions or
+      authorities.
+    required_outcome: >-
+      Reconcile state using independently applicable authority ordering without reintroducing superseded
+      security state.
+  - id: recovery-time-security-guarantees
+    revision: 1
+    status: draft
+    title: Recovery-time protective controls
+    family: disaster-recovery
+    scope: Applies where a product exposes an operation while recovery is ongoing.
+    required_outcome: Maintain the required security controls on operations exposed during recovery.
+  - id: recovery-verification
+    revision: 1
+    status: draft
+    title: Verify recoverability
+    family: disaster-recovery
+    scope: Applies where an operator or assurance reviewer must confirm a scoped recovery outcome.
+    required_outcome: >-
+      Enable the actor to identify the restored state, validate its recovery checks and interpret the
+      verification result.
+  - id: cryptographic-inventory
+    revision: 1
+    status: draft
+    title: Cryptographic inventory accuracy
+    family: cryptographic-migration
+    scope: Applies where the retained cryptographic operations have an independently required inventory.
+    required_outcome: >-
+      Record applicable algorithms, uses, key references and scope in an inventory aligned with the
+      effective deployment.
+  - id: cryptographic-key-generation
+    revision: 1
+    status: draft
+    title: Appropriate key generation
+    family: cryptographic-migration
+    scope: Applies where the product owns or integrates required generation for cryptographic keys.
+    required_outcome: >-
+      Generate keys using mechanisms and parameters appropriate to the independently scoped
+      cryptographic operation.
+  - id: entropy-and-randomness-infrastructure
+    revision: 1
+    status: draft
+    title: Randomness infrastructure
+    family: cryptographic-migration
+    scope: >-
+      Applies where the retained cryptographic operation depends on randomness of an independently
+      required quality.
+    required_outcome: >-
+      Use a suitable randomness source and handle unavailable randomness without substituting an
+      inadequate result.
+  - id: cryptographic-key-storage
+    revision: 1
+    status: draft
+    title: Cryptographic key storage
+    family: cryptographic-migration
+    scope: Applies where the product retains custody of sensitive key material.
+    required_outcome: Keep sensitive key material in its independently authorized storage and export boundary.
+  - id: key-access-and-usage-control
+    revision: 1
+    status: draft
+    title: Authorized cryptographic key use
+    family: cryptographic-migration
+    scope: Applies where a retained component grants access to a cryptographic operation on protected keys.
+    required_outcome: Allow access and use only under the actor, operation and scope restrictions applicable to the key.
+  - id: key-distribution-and-synchronization
+    revision: 1
+    status: draft
+    title: Authorized key distribution
+    family: cryptographic-migration
+    scope: >-
+      Applies where the product distributes or synchronizes cryptographic material to independently
+      scoped components.
+    required_outcome: >-
+      Deliver each key only to the intended recipient with applicable provenance and confidentiality
+      protection.
+  - id: key-identification-and-version-management
+    revision: 1
+    status: draft
+    title: Key version association
+    family: cryptographic-migration
+    scope: Applies where consuming operations distinguish keys by identifier, version or equivalent context.
+    required_outcome: Resolve the intended eligible key and version without ambiguity between scopes and purposes.
+  - id: key-rotation-and-rollover
+    revision: 1
+    status: draft
+    title: Safe rollover
+    family: cryptographic-migration
+    scope: Applies where key rollover is required or supported with cryptographic continuity constraints.
+    required_outcome: >-
+      Move cryptographic operations to the intended replacement key while preserving independently
+      allowed overlap semantics.
+  - id: key-expiration-and-retirement
+    revision: 1
+    status: draft
+    title: Key usage periods
+    family: cryptographic-migration
+    scope: Applies where key lifecycle includes independently scoped expiration or retirement restrictions.
+    required_outcome: Prevent use of an expired or retired key for operations outside its permitted usage period.
+  - id: key-revocation-and-compromise-response
+    revision: 1
+    status: draft
+    title: Key revocation and compromise response
+    family: cryptographic-migration
+    scope: Applies where a key can require revocation or compromise containment under a retained duty.
+    required_outcome: Stop prohibited key use within the applicable revocation or compromise guarantee.
+  - id: key-backup-and-recovery
+    revision: 1
+    status: draft
+    title: Recover protected keys
+    family: cryptographic-migration
+    scope: Applies where the retained lifecycle includes backup or restoration of sensitive keys.
+    required_outcome: >-
+      Restore only protected keys permitted under the applicable recovery authorization and status
+      rules.
+  - id: key-destruction-and-sanitization
+    revision: 1
+    status: draft
+    title: Key disposal
+    family: cryptographic-migration
+    scope: Applies where the retained key custody contract includes destruction or sanitization.
+    required_outcome: Remove recoverable key material according to the applicable disposal scope and boundary.
+  - id: protected-cryptographic-execution
+    revision: 1
+    status: draft
+    title: Protected cryptographic execution
+    family: cryptographic-migration
+    scope: >-
+      Applies where the scope requires confinement of keys or cryptographic intermediate data to a
+      defined execution boundary.
+    required_outcome: >-
+      Perform the retained cryptographic operation without exposing protected key material beyond the
+      allowed execution boundary.
+  - id: cryptographic-purpose-and-scope-separation
+    revision: 1
+    status: draft
+    title: Key purpose separation
+    family: cryptographic-migration
+    scope: >-
+      Applies where independently scoped cryptographic purposes must use separate material or eligible
+      usage boundaries.
+    required_outcome: >-
+      Prevent material assigned to one cryptographic purpose from being used in another prohibited
+      purpose or scope.
+  - id: certificate-lifecycle-management
+    revision: 1
+    status: draft
+    title: Certificate lifecycle integrity
+    family: cryptographic-migration
+    scope: >-
+      Applies where the retained infrastructure issues, provisions or replaces certificates under
+      independent lifecycle requirements.
+    required_outcome: Install and maintain certificates under the required issuer, name, key and validity associations.
+  - id: post-quantum-cryptographic-readiness
+    revision: 1
+    status: draft
+    title: Scoped post-quantum readiness
+    family: cryptographic-migration
+    scope: >-
+      Applies where an independent migration obligation or supported deployment scenario calls for a
+      specified post-quantum transition.
+    required_outcome: >-
+      Demonstrate readiness for the required transition in the specified operation, including supported
+      profiles and compatible dependencies.
+  - id: key-rotation-and-rollover-actor-task
+    revision: 1
+    status: draft
+    title: Operate a scoped key transition
+    family: cryptographic-migration
+    scope: Applies where an operator performs a supported key transition with a retained lifecycle component.
+    required_outcome: >-
+      Enable the operator to locate the affected key, determine usage, initiate the transition and
+      confirm the effective status.
+  - id: infrastructure-trust-boundaries
+    revision: 1
+    status: draft
+    title: Infrastructure boundary enforcement
+    family: security-sensitive-administration
+    scope: Applies where the product owns an infrastructure interface crossing a trust boundary.
+    required_outcome: Enforce the independently required boundary between the intended runtime trust domains.
+  - id: runtime-identity-and-privilege-management
+    revision: 1
+    status: draft
+    title: Runtime privilege scope
+    family: security-sensitive-administration
+    scope: Applies where the retained workload runs under a configured infrastructure identity.
+    required_outcome: Limit runtime privileges to the independently allowed operations and resources.
+  - id: infrastructure-access-control
+    revision: 1
+    status: draft
+    title: Infrastructure access control
+    family: security-sensitive-administration
+    scope: >-
+      Applies where retained infrastructure operations require access according to runtime or
+      administrative roles.
+    required_outcome: Authorize each scoped infrastructure operation at the applicable boundary.
+  - id: runtime-and-process-isolation
+    revision: 1
+    status: draft
+    title: Runtime isolation
+    family: security-sensitive-administration
+    scope: >-
+      Applies where independent workloads share a retained runtime that is subject to an isolation
+      requirement.
+    required_outcome: Prevent scoped operations or data access across the required process or execution boundary.
+  - id: infrastructure-level-tenant-isolation
+    revision: 1
+    status: draft
+    title: Infrastructure tenant isolation
+    family: security-sensitive-administration
+    scope: >-
+      Applies where the architecture retains cross-tenant infrastructure storage or execution
+      boundaries.
+    required_outcome: Keep scoped underlying state and execution access isolated between tenant infrastructure scopes.
+  - id: network-and-communication-protection
+    revision: 1
+    status: draft
+    title: Protected infrastructure communications
+    family: security-sensitive-administration
+    scope: >-
+      Applies where retained network communication requires protection across a scoped untrusted
+      interface.
+    required_outcome: Preserve the independently applicable confidentiality and integrity on the retained channel.
+  - id: infrastructure-dependency-authentication
+    revision: 1
+    status: draft
+    title: Infrastructure dependency authentication
+    family: security-sensitive-administration
+    scope: Applies where retained operation depends on a trusted infrastructure peer.
+    required_outcome: >-
+      Establish the dependency identity according to the applicable infrastructure trust policy before
+      using its response.
+  - id: infrastructure-secret-management
+    revision: 1
+    status: draft
+    title: Infrastructure secret custody
+    family: security-sensitive-administration
+    scope: Applies where the product retains infrastructure credentials or configuration secrets.
+    required_outcome: Limit reads and exports of scoped infrastructure secrets to their authorized boundary.
+  - id: secure-runtime-configuration
+    revision: 1
+    status: draft
+    title: Effective secure configuration
+    family: security-sensitive-administration
+    scope: Applies where scope requires retention of security-sensitive runtime configuration.
+    required_outcome: >-
+      Maintain the required effective security settings across runtime configuration sources and
+      overrides.
+  - id: infrastructure-exposure-and-attack-surface
+    revision: 1
+    status: draft
+    title: Infrastructure exposure limits
+    family: security-sensitive-administration
+    scope: Applies where a runtime deployment has independently bounded exposed interfaces.
+    required_outcome: Expose only the infrastructure interfaces authorized for its effective deployment scope.
+  - id: infrastructure-resource-isolation
+    revision: 1
+    status: draft
+    title: Infrastructure resource isolation
+    family: security-sensitive-administration
+    scope: >-
+      Applies where shared infrastructure resources have an independently defined containment
+      requirement.
+    required_outcome: Confine operations and resource use to their authorized workloads or compartments.
+  - id: administrative-interface-protection
+    revision: 1
+    status: draft
+    title: Administrative interface protection
+    family: security-sensitive-administration
+    scope: Applies where administrative interfaces can change the scoped infrastructure security boundary.
+    required_outcome: >-
+      Ensure only explicitly authorized administrative actors can make the affected infrastructure
+      changes.
+  - id: infrastructure-telemetry-and-health-signals
+    revision: 1
+    status: draft
+    title: Security health signal fidelity
+    family: security-sensitive-administration
+    scope: Applies where the product retains security-oriented health or telemetry interfaces.
+    required_outcome: >-
+      Expose accurate scoped security state and protect sensitive telemetry according to its disclosure
+      boundary.
+  - id: infrastructure-compromise-containment
+    revision: 1
+    status: draft
+    title: Infrastructure containment enforcement
+    family: security-sensitive-administration
+    scope: >-
+      Applies where the scope requires isolating an affected runtime, dependency or security compartment
+      after compromise.
+    required_outcome: >-
+      Apply the independent containment boundary to the intended affected component and preserve
+      independently allowed unaffected operation.
+  - id: infrastructure-security-configuration-changes
+    revision: 1
+    status: draft
+    title: Authorized security configuration changes
+    family: security-sensitive-administration
+    scope: >-
+      Applies where the retained runtime supports changes to security settings under a governing
+      authority policy.
+    required_outcome: >-
+      Apply security configuration changes only under the authorized scope and preserve required
+      integrity at activation.

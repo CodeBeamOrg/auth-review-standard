@@ -1,0 +1,888 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-04
+title: Scalability & Performance
+description: >-
+  Evaluates processing capacity, latency, resource efficiency, scaling behavior, workload management,
+  and resistance to applicable resource exhaustion.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.04
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+criteria:
+  - id: INF-04-Q-001
+    revision: 1
+    status: draft
+    title: Request throughput
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: request-processing-capacity
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must meet the scoped throughput target with required security checks active.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scoped workload has an independently applicable request capacity target.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: request-processing-capacity
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the scoped throughput target with
+          required security checks active.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the scoped throughput target with
+          required security checks active.
+      minimum_evidence: >-
+        Inspect benchmark or equivalent measurements with request mix, errors, offered rate and
+        effective configuration.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-002
+    revision: 1
+    status: draft
+    title: Concurrent operation capacity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: concurrent-operation-capacity
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must meet the applicable operation capacity across the specified workload concurrency.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scoped workload specifies permitted load at a defined concurrency.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: concurrent-operation-capacity
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the applicable operation capacity across
+          the specified workload concurrency.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the applicable operation capacity across
+          the specified workload concurrency.
+      minimum_evidence: >-
+        Inspect relevant concurrent workload evidence including independent execution paths and
+        contention. Record request outcomes and scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-003
+    revision: 1
+    status: draft
+    title: Security state capacity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: identity-and-security-state-capacity
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must maintain the required operation availability and state integrity at the scoped
+      state volume.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scope requires supporting a quantified volume of identity or security state.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: identity-and-security-state-capacity
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: maintain the required operation availability
+          and state integrity at the scoped state volume.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: maintain the required operation availability
+          and state integrity at the scoped state volume.
+      minimum_evidence: >-
+        Inspect measured or equivalent capacity evidence using representative record sizes and storage
+        constraints.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-004
+    revision: 1
+    status: draft
+    title: End-to-end latency
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: end-to-end-operation-latency
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must meet the defined latency target across the measured operation boundary under the
+      required workload.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scoped use case has an independently defined end-to-end latency objective.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: end-to-end-operation-latency
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the defined latency target across the
+          measured operation boundary under the required workload.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the defined latency target across the
+          measured operation boundary under the required workload.
+      minimum_evidence: >-
+        Inspect measurements with the timed boundary, workload and configured dependencies, including
+        failure observations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-005
+    revision: 1
+    status: draft
+    title: Tail latency
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: tail-latency-and-performance-stability
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must meet the scoped tail or stability target under the specified workload and window.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: >-
+        Applies where the applicable workload specifies a percentile or comparable latency stability
+        target.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: tail-latency-and-performance-stability
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the scoped tail or stability target
+          under the specified workload and window.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the scoped tail or stability target
+          under the specified workload and window.
+      minimum_evidence: >-
+        Inspect relevant distribution and sampling evidence rather than an average or isolated
+        successful request.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-006
+    revision: 1
+    status: draft
+    title: Sustained workload operation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: sustained-workload-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must maintain the applicable capacity over the required duration without loss of
+      required workload semantics.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scope specifies a duration and sustained workload guarantee.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: sustained-workload-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: maintain the applicable capacity over the
+          required duration without loss of required workload semantics.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: maintain the applicable capacity over the
+          required duration without loss of required workload semantics.
+      minimum_evidence: >-
+        Inspect an existing load record showing duration, run conditions and rejected or failed
+        operations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-007
+    revision: 1
+    status: draft
+    title: Burst workload behavior
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: burst-workload-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must handle the scoped burst according to the applicable acceptance and recovery
+      guarantees.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where a scoped service must admit or reject a defined transient load burst.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: burst-workload-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: handle the scoped burst according to the
+          applicable acceptance and recovery guarantees.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: handle the scoped burst according to the
+          applicable acceptance and recovery guarantees.
+      minimum_evidence: >-
+        Inspect workload profile and rate, queue, rejected requests and recovery evidence around a
+        representative burst.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-C-001
+    revision: 1
+    status: draft
+    title: Horizontal workload expansion
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: horizontal-scaling
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide a supported mechanism for adding effective capacity-bearing instances.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: >-
+        Applies when horizontal scaling is independently required in this scope, including when absent.
+        Applies where the product is independently required to expand supported work across instances.
+      expression:
+        type: required-capability
+        value: horizontal-scaling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported mechanism for adding
+          effective capacity-bearing instances.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported mechanism for adding
+          effective capacity-bearing instances.
+      minimum_evidence: >-
+        Trace configuration, state wiring and load assignment to added instances. Measured capacity is
+        assessed under the relevant workload criterion.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-C-002
+    revision: 1
+    status: draft
+    title: Vertical resource configuration
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: vertical-scaling
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide supported configuration or deployment that lets the instance use the
+      required resource budget.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scope requires changing resources within an instance to support a workload.
+      expression:
+        type: scenario
+        value: vertical-scaling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide supported configuration or deployment
+          that lets the instance use the required resource budget.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide supported configuration or deployment
+          that lets the instance use the required resource budget.
+      minimum_evidence: Trace how configured resources reach the runtime and identify applicable host constraints.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-008
+    revision: 1
+    status: draft
+    title: Runtime resource budget
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: resource-utilization-and-efficiency
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must operate within the budget with the required checks active.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where a scoped workload has an independently specified runtime resource budget.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: resource-utilization-and-efficiency
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: operate within the budget with the required
+          checks active.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: operate within the budget with the required
+          checks active.
+      minimum_evidence: >-
+        Inspect scoped measurements or an evidence-backed deterministic bound for memory, compute or
+        other applicable resource use.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-009
+    revision: 1
+    status: draft
+    title: Storage and communication budget
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: storage-and-communication-efficiency
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve independently specified storage and transfer bounds for representative
+      operation inputs.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where a scoped operation has a defined storage or communication budget.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: storage-and-communication-efficiency
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve independently specified storage and
+          transfer bounds for representative operation inputs.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve independently specified storage and
+          transfer bounds for representative operation inputs.
+      minimum_evidence: Inspect measured bytes or a sound bound justified by the actual data shape and operation path.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-010
+    revision: 1
+    status: draft
+    title: Capacity feedback and overload
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: capacity-management-and-backpressure
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enforce the scoped admission and queue bounds and expose the resulting overload
+      disposition.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: Applies where the scope requires bounded admission, queue or backpressure behavior.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: capacity-management-and-backpressure
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enforce the scoped admission and queue bounds
+          and expose the resulting overload disposition.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enforce the scoped admission and queue bounds
+          and expose the resulting overload disposition.
+      minimum_evidence: >-
+        Trace saturation at the retained admission boundary and inspect the accepted and rejected
+        outcomes.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-04-Q-011
+    revision: 1
+    status: draft
+    title: Resource exhaustion containment
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: resource-exhaustion-resistance
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must limit retained resource consumption to the independently required exhaustion
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: >-
+        Applies where the scoped workload shares a security-relevant infrastructure resource under
+        pressure.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: resource-exhaustion-resistance
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: limit retained resource consumption to the
+          independently required exhaustion boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: limit retained resource consumption to the
+          independently required exhaustion boundary.
+      minimum_evidence: >-
+        Trace quotas, timeouts or equivalent bounds per affected workload and inspect the effective
+        overload path.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - resource-exhaustion-resistance
+      threats:
+        - resource-exhaustion
+  - id: INF-04-Q-012
+    revision: 1
+    status: draft
+    title: Performance isolation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.04
+      topic: performance-isolation-and-fairness
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the applicable performance allocation under the independently specified
+      contention.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - operational-diagnostics
+        - deployment-management
+        - service-availability-management
+    applicability:
+      description: >-
+        Applies where independent workloads share resources under a scoped fairness or isolation
+        guarantee.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: operational-diagnostics
+              - type: responsibility
+                value: deployment-management
+              - type: responsibility
+                value: service-availability-management
+          - type: scenario
+            value: performance-isolation-and-fairness
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the applicable performance
+          allocation under the independently specified contention.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the applicable performance
+          allocation under the independently specified contention.
+      minimum_evidence: Inspect two representative competing workloads or equivalent scoped isolation evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

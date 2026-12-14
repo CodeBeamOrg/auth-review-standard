@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-IDN-03
 title: Identity Proofing
 description: >
@@ -23,11 +23,11 @@ dependencies:
     CAP: 0.1.2
     SEC: 0.1.0
     THR: 0.1.0
-  security_gates: 0.1.2
+  security_gates: 0.1.3
   references: 0.1.0
   scenarios: 0.1.0
   criterion_catalogs:
-    CAT-IDN-02: 0.1.0
+    CAT-IDN-02: 0.1.1
 criteria:
   - id: IDN-03-Q-001
     revision: 1
@@ -566,7 +566,7 @@ criteria:
       threats:
         - identity-proofing-fraud
   - id: IDN-03-E-001
-    revision: 1
+    revision: 2
     title: Proofing redress workflow
     status: draft
     classification:
@@ -601,10 +601,10 @@ criteria:
     assessment:
       model: ternary
       anchors:
-        "0": The applicant cannot identify a usable redress route for the outcome.
+        "0": The workflow lacks a discoverable redress route for the unresolved outcome.
         "2": >-
-          The route is discoverable, but the applicant cannot determine the required next action or later
-          disposition.
+          The route is discoverable, but the workflow omits the required next action or a way to follow
+          the submitted request to a disposition or handoff.
         "4": >-
           The applicant can identify the route, determine the required next action and follow the request
           to a disposition or handoff.

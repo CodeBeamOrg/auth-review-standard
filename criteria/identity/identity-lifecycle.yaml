@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-IDN-02
 title: Identity Lifecycle
 description: |
@@ -22,7 +22,7 @@ dependencies:
     CAP: 0.1.2
     SEC: 0.1.0
     THR: 0.1.0
-  security_gates: 0.1.2
+  security_gates: 0.1.3
   scenarios: 0.1.0
 criteria:
   - id: IDN-02-C-001
@@ -653,7 +653,7 @@ criteria:
       threats:
         - unauthorized-disclosure
   - id: IDN-02-E-001
-    revision: 1
+    revision: 2
     title: Disposition workflow clarity
     status: draft
     classification:
@@ -694,8 +694,8 @@ criteria:
       anchors:
         "0": The operator cannot establish the target and disposition effect before committing.
         "2": >-
-          The operator can establish the target and effect before committing, but must infer the next
-          action after an incomplete request.
+          The operator can establish the target and effect before committing, but the workflow omits the
+          status or appropriate next action after an incomplete request.
         "4": >-
           The operator can establish the target and effect before committing and identify the disposition
           status and appropriate next action after an incomplete request.
@@ -716,7 +716,7 @@ criteria:
           A structured walkthrough supports the task outcome and leaves observed actor behavior
           unverified.
   - id: IDN-02-C-004
-    revision: 1
+    revision: 2
     title: Restore a recoverable identity
     status: draft
     classification:
@@ -746,7 +746,7 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": The product cannot restore identities from any required recoverable state.
+        "0": Restoration is unavailable for at least one required recoverable state.
         "4": An intended actor can restore identities from each required recoverable state.
     evidence:
       expected_properties:
@@ -867,7 +867,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: IDN-02-Q-008
-    revision: 1
+    revision: 2
     title: Lifecycle automation recovery
     status: draft
     classification:
@@ -901,11 +901,12 @@ criteria:
       anchors:
         "0": Repetition or interruption can produce a forbidden state or a false success.
         "2": >-
-          The effective state remains valid, but a stalled transition requires manual reconstruction from
-          underlying records.
+          Repetition or interruption preserves valid state and avoids false success, but at least one
+          applicable case lacks reliable continuation or an explicit handoff identifying the outstanding
+          work.
         "4": >-
-          An interrupted or repeated transition preserves the valid state and has a reliable continuation
-          or explicit handoff that identifies the outstanding work.
+          Repetition or interruption preserves valid state, avoids false success and provides reliable
+          continuation or an explicit handoff identifying the outstanding work.
     evidence:
       expected_properties:
         - >-

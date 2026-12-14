@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-IDN-05
 title: Identity Organization
 description: |
@@ -22,7 +22,7 @@ dependencies:
     CAP: 0.1.2
     SEC: 0.1.0
     THR: 0.1.0
-  security_gates: 0.1.2
+  security_gates: 0.1.3
   scenarios: 0.1.0
 criteria:
   - id: IDN-05-C-001
@@ -69,7 +69,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: IDN-05-C-002
-    revision: 1
+    revision: 2
     title: Organization structures
     status: draft
     classification:
@@ -99,7 +99,9 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": The product cannot represent the required organization structures.
+        "0": >-
+          At least one required organization structure or relationship cannot be established and
+          retrieved.
         "4": >-
           The product can establish and retrieve each required organization structure and its
           relationships.
@@ -238,7 +240,7 @@ criteria:
             Use the independently verified prohibited outcome and scope defined in
             GATE-IDENTITY-ORGANIZATION.
   - id: IDN-05-E-001
-    revision: 1
+    revision: 2
     title: Membership administration workflow
     status: draft
     classification:
@@ -278,8 +280,8 @@ criteria:
           The administrator cannot reliably identify the member and target group in the management
           workflow.
         "2": >-
-          The member and group are identifiable, but the administrator must infer where a managed
-          membership can be changed.
+          The member and group are identifiable, but the workflow omits the controlling source or the
+          route for changing at least one applicable membership.
         "4": >-
           The workflow identifies both endpoints and indicates the controlling source and actionable route
           for changing the membership.

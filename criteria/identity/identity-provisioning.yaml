@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-IDN-06
 title: Identity Provisioning
 description: |
@@ -22,15 +22,15 @@ dependencies:
     CAP: 0.1.2
     SEC: 0.1.0
     THR: 0.1.0
-  security_gates: 0.1.2
+  security_gates: 0.1.3
   references: 0.1.1
   scenarios: 0.1.0
   criterion_catalogs:
-    CAT-IDN-02: 0.1.0
-    CAT-IDN-04: 0.1.0
+    CAT-IDN-02: 0.1.1
+    CAT-IDN-04: 0.1.1
 criteria:
   - id: IDN-06-C-001
-    revision: 1
+    revision: 2
     title: External directory integration
     status: draft
     classification:
@@ -62,7 +62,9 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": No supported integration completes the required exchange.
+        "0": >-
+          At least one required directory exchange lacks a supported counterpart that completes the
+          exchange and exposes records for the intended provisioning use.
         "4": >-
           Each required directory exchange completes with a supported counterpart and exposes records for
           the intended provisioning use.
@@ -312,7 +314,7 @@ criteria:
             Use the independently verified prohibited outcome and scope defined in
             GATE-IDENTITY-PROVISIONING.
   - id: IDN-06-Q-003
-    revision: 1
+    revision: 2
     title: Synchronization convergence
     status: draft
     classification:
@@ -345,11 +347,11 @@ criteria:
       model: ternary
       anchors:
         "0": >-
-          Ordinary accepted changes leave a material destination value inconsistent after the declared
-          convergence window.
+          At least one ordinary uncontested change leaves a material destination value inconsistent after
+          the declared convergence window.
         "2": >-
-          Uncontested changes converge within the window, but applicable conflicting updates or replay can
-          leave persistent divergence.
+          Uncontested changes converge within the window, but at least one applicable conflict or replay
+          fails to converge within that window according to the declared authority rules.
         "4": >-
           Uncontested changes and applicable conflicts or replay converge within the window according to
           the declared authority rules.
@@ -370,7 +372,7 @@ criteria:
       aggregation: minimum-satisfaction
       rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
   - id: IDN-06-Q-004
-    revision: 1
+    revision: 2
     title: Mapping integrity
     status: draft
     classification:
@@ -400,7 +402,9 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": A retained mapping silently writes a materially different meaning or applies an invalid value.
+        "0": >-
+          At least one retained mapping changes the declared attribute meaning or handles unmapped or
+          invalid input contrary to the effective contract.
         "4": >-
           Configured mappings preserve the declared meaning and handle unmapped or invalid input according
           to the effective contract.
@@ -431,7 +435,7 @@ criteria:
       threats:
         - unauthorized-modification
   - id: IDN-06-Q-005
-    revision: 1
+    revision: 2
     title: Recoverable drift correction
     status: draft
     classification:
@@ -463,10 +467,13 @@ criteria:
     assessment:
       model: ternary
       anchors:
-        "0": Reconciliation misses material drift or applies correction in the wrong direction.
+        "0": >-
+          At least one material discrepancy is missed, lacks a correct proposed correction or is corrected
+          against the designated authority.
         "2": >-
-          Reconciliation detects material drift and identifies a correct action, but interruption can
-          leave the correction outcome indeterminate.
+          Reconciliation detects material drift and identifies correct actions, but at least one
+          applicable correction is neither applied nor handed off, or its outcome after interruption or
+          retry is indeterminate.
         "4": >-
           Reconciliation applies or hands off the correct action and exposes a determinate outcome after
           interruption or retry.
@@ -487,7 +494,7 @@ criteria:
       aggregation: minimum-satisfaction
       rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
   - id: IDN-06-E-001
-    revision: 1
+    revision: 2
     title: Reconciliation operator workflow
     status: draft
     classification:
@@ -523,19 +530,20 @@ criteria:
     assessment:
       model: ordinal
       anchors:
-        "0": The operator cannot identify which record or source should control the discrepancy.
+        "0": The operator cannot identify the record or its authoritative source.
         "1": >-
-          The operator can identify the record and source, but cannot determine the proposed correction
-          before acting.
+          The operator can identify the record and authoritative source, but cannot preview the proposed
+          correction before acting.
         "2": >-
-          The operator can identify the source and preview the correction, but must infer whether it
-          completed.
+          The operator can identify the record and authoritative source and preview the correction, but
+          cannot determine the result of a successful correction.
         "3": >-
-          The operator can also determine completion for a successful correction, but lacks actionable
-          feedback for an unresolved item.
+          The operator can identify the record and authoritative source, preview the correction and
+          determine a successful result, but cannot determine the outcome or choose the next action for at
+          least one unresolved item.
         "4": >-
-          The operator can identify the source, preview the correction, determine its outcome and choose
-          the next action for unresolved items.
+          The operator can identify the record and authoritative source, preview the correction, determine
+          the outcome and choose the next action for unresolved items.
     evidence:
       expected_properties:
         - >-
@@ -553,7 +561,7 @@ criteria:
           A structured walkthrough supports the task outcome and leaves observed actor behavior
           unverified.
   - id: IDN-06-Q-006
-    revision: 1
+    revision: 2
     title: Bulk outcome accounting
     status: draft
     classification:
@@ -587,8 +595,8 @@ criteria:
       model: binary
       anchors:
         "0": >-
-          The result reports an uncommitted item as committed, or leaves committed and uncommitted items
-          indistinguishable.
+          At least one requested item has an inaccurate reported outcome or lacks a determinable outcome
+          after completion or partial processing.
         "4": >-
           All item outcomes are accurately determinable, including rejection of an entire atomic batch or
           partial completion of a non-atomic batch.

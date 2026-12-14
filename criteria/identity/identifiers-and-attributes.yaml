@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.0
+catalog_version: 0.1.1
 catalog_id: CAT-IDN-04
 title: Identifiers & Attributes
 description: |
@@ -22,13 +22,13 @@ dependencies:
     CAP: 0.1.2
     SEC: 0.1.0
     THR: 0.1.0
-  security_gates: 0.1.2
+  security_gates: 0.1.3
   scenarios: 0.1.0
   criterion_catalogs:
-    CAT-IDN-01: 0.1.2
+    CAT-IDN-01: 0.1.3
 criteria:
   - id: IDN-04-C-001
-    revision: 1
+    revision: 2
     title: Multiple identifier types
     status: draft
     classification:
@@ -58,7 +58,9 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": The product cannot maintain the required type combinations for an identity.
+        "0": >-
+          At least one required identifier type combination cannot be represented and consumed for its
+          intended use.
         "4": Each required type combination can be represented and consumed for its intended use.
     evidence:
       expected_properties:
@@ -71,7 +73,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: IDN-04-E-001
-    revision: 1
+    revision: 2
     title: Identifier lookup diagnostics
     status: draft
     classification:
@@ -108,7 +110,9 @@ criteria:
       model: ternary
       anchors:
         "0": The integrator cannot reliably select the expected type and namespace before lookup.
-        "2": The lookup input is clear, but the integrator must infer the response to an unsuccessful lookup.
+        "2": >-
+          The integrator can select the expected type and namespace, but the contract leaves the safe next
+          action unclear for at least one material failure class.
         "4": >-
           The integration contract explains the input and enables an authorized integrator to choose a
           safe next action for each material failure class.
@@ -132,7 +136,7 @@ criteria:
       related:
         - IDN-01-Q-006
   - id: IDN-04-Q-007
-    revision: 1
+    revision: 2
     title: Noncanonical alias lookup
     status: draft
     classification:
@@ -170,8 +174,8 @@ criteria:
       model: binary
       anchors:
         "0": >-
-          An ambiguous, absent or out-of-scope match can produce a usable identity, or a unique in-scope
-          alias is resolved to the wrong subject.
+          A unique in-scope alias fails to resolve to the intended identity, or an ambiguous, absent or
+          out-of-scope match produces a usable identity.
         "4": >-
           A unique in-scope alias resolves to the intended identity. An ambiguous, absent or out-of-scope
           match produces no usable identity.
@@ -209,7 +213,7 @@ criteria:
             Use the independently verified prohibited outcome and scope defined in
             GATE-IDENTITY-CONFUSION.
   - id: IDN-04-C-002
-    revision: 1
+    revision: 2
     title: Identifier change
     status: draft
     classification:
@@ -241,7 +245,9 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": The required identifier change is unavailable or requires creating a replacement identity.
+        "0": >-
+          At least one required identifier change is unavailable or fails to preserve the intended
+          identity association.
         "4": >-
           The change is available for each required identifier class and leaves the intended identity
           associated with the resulting identifier.
@@ -631,7 +637,7 @@ criteria:
       threats:
         - identifier-substitution
   - id: IDN-04-C-004
-    revision: 1
+    revision: 2
     title: Extensible profile schema
     status: draft
     classification:
@@ -663,7 +669,9 @@ criteria:
     assessment:
       model: binary
       anchors:
-        "0": Required extensions cannot be declared or consumed through their intended attribute interface.
+        "0": >-
+          At least one required extension cannot be declared or consumed with its configured type and
+          constraints.
         "4": Each required extension can be declared and consumed with its configured type and constraints.
     evidence:
       expected_properties:

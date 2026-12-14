@@ -102,6 +102,19 @@ Each listed topic has direct coverage. The related criteria link evidence and bo
 
 Identity Boundary Integrity covers wrong-subject attribution, including managed aliases. Identity Linking Integrity continues to govern associations between representations of a subject. The four added gates cover unauthorized lifecycle participation, proofing status, organization membership or partition outcomes, and invalid destination provisioning state. Ordinary correctness defects and critical findings outside those definitions remain independently reportable. A gate conclusion requires evidence of the specific prohibited outcome or its absence across material paths.
 
+The provisioning gate applies to required synchronous and asynchronous workflows when the product undertakes
+provisioning or deprovisioning. Delayed delivery activates the advanced ordering criterion IDN-06-Q-002.
+The review of the other five gates found no comparable scenario restriction. Gate passage and failure still
+depend on separate evidence of the prohibited outcome.
+
+## Satisfaction anchor review
+
+Review of all 58 newly authored criteria identified 17 anchor revisions. The changes clarify missing support
+for required variants, align failure anchors with observable outcomes, and make the existing intermediate
+levels distinguishable. In particular, restoration scores zero when any required recoverable state is
+unsupported. Partial satisfaction requires evidence of the stated partial outcome. Insufficient evidence
+leaves satisfaction unassigned. The 73-criterion inventory and the assessment model distribution are unchanged.
+
 ## Scoring boundaries
 
 | Related areas | Scoring decision |

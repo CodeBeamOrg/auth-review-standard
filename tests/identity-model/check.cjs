@@ -209,7 +209,7 @@ for (const catalog of catalogs) {
 }
 assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Identity subdomain coverage');
 assert.equal(gateCatalog.standard_version, taxonomy.standard_version);
-assert.equal(gateCatalog.dependencies.scenarios, scenarioRegistry.registry_version);
+if (gateCatalog.dependencies.scenarios) assert.equal(gateCatalog.dependencies.scenarios, scenarioRegistry.registry_version);
 for (const [category, version] of Object.entries(gateCatalog.dependencies.vocabulary)) {
   assert.equal(vocab.get(category)?.version, version, category);
 }
@@ -252,7 +252,45 @@ function evaluate(node, facts) {
   if (node.all) return results.includes(false) ? false : results.includes(null) ? null : true;
   return results.includes(true) ? true : results.includes(null) ? null : false;
 }
+const synchronousWithdrawal = {
+  'responsibility:identity-provisioning': false,
+  'responsibility:identity-deprovisioning': true,
+  'required-capability:identity-provisioning': false,
+  'required-capability:identity-deprovisioning': true,
+  'scenario:delayed-provisioning-delivery': false,
+};
+const asynchronousWithdrawal = {
+  ...synchronousWithdrawal,
+  'scenario:delayed-provisioning-delivery': true,
+};
 const tests = [
+  ['GATE-IDENTITY-PROVISIONING', synchronousWithdrawal, true],
+  ['GATE-IDENTITY-PROVISIONING', asynchronousWithdrawal, true],
+  ['GATE-IDENTITY-PROVISIONING', {
+    ...synchronousWithdrawal,
+    'responsibility:identity-provisioning': true,
+    'responsibility:identity-deprovisioning': false,
+    'required-capability:identity-provisioning': true,
+    'required-capability:identity-deprovisioning': false,
+  }, true],
+  ['GATE-IDENTITY-PROVISIONING', {
+    ...synchronousWithdrawal,
+    'responsibility:identity-deprovisioning': false,
+  }, false],
+  ['GATE-IDENTITY-PROVISIONING', {
+    ...synchronousWithdrawal,
+    'responsibility:identity-deprovisioning': null,
+  }, null],
+  ['GATE-IDENTITY-PROVISIONING', {
+    ...synchronousWithdrawal,
+    'required-capability:identity-deprovisioning': null,
+  }, null],
+  ['GATE-IDENTITY-PROVISIONING', {
+    ...synchronousWithdrawal,
+    'required-capability:identity-deprovisioning': false,
+  }, false],
+  ['IDN-06-Q-002', synchronousWithdrawal, false],
+  ['IDN-06-Q-002', asynchronousWithdrawal, true],
   ['IDN-06-C-001', { 'required-capability:external-directory-integration': true, 'implemented-capability:external-directory-integration': false }, true],
   ['IDN-06-C-001', { 'required-capability:external-directory-integration': false, 'implemented-capability:external-directory-integration': true }, false],
   ['IDN-02-Q-004', { 'required-capability:identity-update': true, 'scenario:concurrent-identity-updates': true }, true],

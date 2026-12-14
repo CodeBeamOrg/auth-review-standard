@@ -1,4 +1,4 @@
-catalog_version: "0.1.2"
+catalog_version: "0.1.3"
 standard_version: "0.1.0"
 
 catalog_id: GATE-CATALOG-IDN
@@ -13,7 +13,6 @@ description: >
 status: draft
 
 dependencies:
-  scenarios: "0.1.0"
   vocabulary:
     RSP: "0.1.1"
     CAP: "0.1.2"
@@ -468,7 +467,7 @@ gates:
         Evidence does not establish passage or failure across the applicable organizational identity
         boundary boundary.
   - id: GATE-IDENTITY-PROVISIONING
-    revision: 1
+    revision: 2
     title: Provisioning Authority and Withdrawal
     status: draft
     description: >-
@@ -480,8 +479,9 @@ gates:
       causing unauthorized destination identity state or participation.
     applicability:
       description: >-
-        Applies to the relevant in-scope identity provisioning or identity deprovisioning paths, including
-        retained checks at delegation boundaries.
+        Applies where the product undertakes identity provisioning or deprovisioning and either
+        capability is required. Include synchronous and asynchronous paths and retained checks at
+        delegation boundaries.
       expression:
         all:
           - any:
@@ -492,11 +492,8 @@ gates:
           - any:
               - type: required-capability
                 value: identity-provisioning
-              - all:
-                  - type: required-capability
-                    value: identity-deprovisioning
-                  - type: scenario
-                    value: delayed-provisioning-delivery
+              - type: required-capability
+                value: identity-deprovisioning
     security_properties:
       - provisioning-integrity
       - deprovisioning-effectiveness

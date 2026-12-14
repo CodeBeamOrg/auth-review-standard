@@ -1,4 +1,4 @@
-catalog_version: "0.1.3"
+catalog_version: "0.1.4"
 standard_version: "0.1.0"
 
 catalog_id: GATE-CATALOG-IDN
@@ -15,7 +15,7 @@ status: draft
 dependencies:
   vocabulary:
     RSP: "0.1.1"
-    CAP: "0.1.2"
+    CAP: "0.1.3"
     SEC: "0.1.0"
     THR: "0.1.0"
 

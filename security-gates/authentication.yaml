@@ -1,0 +1,466 @@
+catalog_version: 0.1.1
+standard_version: 0.1.0
+catalog_id: GATE-CATALOG-ATH
+title: Authentication Security Gates
+description: Prohibited security outcomes at retained Authentication boundaries.
+status: draft
+dependencies:
+  vocabulary:
+    RSP: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+gates:
+  - id: GATE-AUTHENTICATION-EVIDENCE
+    revision: 2
+    title: Authentication evidence acceptance
+    status: draft
+    description: Evaluate authentication evidence acceptance within the retained assessment boundary.
+    failure_condition: >-
+      A retained authentication path grants a successful authentication result for the intended subject
+      without evidence valid for that subject and transaction under independently applicable obligations,
+      or grants success while a required active lockout prohibits that authentication.
+    applicability:
+      description: >-
+        Applies where the product undertakes a listed responsibility. Establish the actual paths,
+        obligations and retained controls for the prohibited outcome.
+      expression:
+        any:
+          - type: responsibility
+            value: authenticator-verification
+          - type: responsibility
+            value: password-verification
+          - type: responsibility
+            value: authentication-attempt-processing
+          - type: responsibility
+            value: authentication-challenge-management
+          - type: responsibility
+            value: authentication-flow-management
+          - type: responsibility
+            value: authentication-abuse-protection
+    security_properties:
+      - authentication-integrity
+      - authentication-evidence-binding
+      - challenge-response-binding
+      - proof-of-possession-assurance
+      - verifier-impersonation-resistance
+      - authentication-bypass-resistance
+      - factor-independence
+      - authentication-flow-integrity
+      - transaction-binding
+      - single-use-enforcement
+      - request-context-integrity
+    threats:
+      - authentication-bypass
+      - authentication-challenge-substitution
+      - verifier-impersonation
+      - authenticator-binding-confusion
+      - authentication-factor-bypass
+      - authentication-flow-bypass
+      - correlated-factor-compromise
+      - authentication-transaction-confusion
+      - authentication-challenge-replay
+      - account-lockout-abuse
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Establish the retained responsibility, applicable security obligation and effective
+          configuration.
+        - >-
+          Establish a reachable violation of the prohibited outcome and the affected identity or trust
+          boundary.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained paths and material configurations, including delegated result
+          handling.
+        - >-
+          Trace required evidence, authenticator state, applicable active lockout constraints and final
+          acceptance across retained completion paths. Identity confusion remains independently
+          assessable when an operation is attributed to an unintended identity.
+        - >-
+          Corroborate enforcement with effective implementation, configuration or equivalent independent
+          assurance evidence. Record unresolved material coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - >-
+          Positive and negative verification using authorized synthetic evidence when material behavior
+          remains unresolved.
+        - Independent assurance scoped to the effective product and integration.
+    related_criteria:
+      - ATH-01-Q-001
+      - ATH-01-Q-002
+      - ATH-01-Q-003
+      - ATH-01-Q-004
+      - ATH-01-Q-005
+      - ATH-01-Q-006
+      - ATH-01-Q-007
+      - ATH-01-Q-008
+      - ATH-03-Q-001
+      - ATH-03-Q-002
+      - ATH-03-Q-003
+      - ATH-03-Q-004
+      - ATH-03-Q-006
+      - ATH-03-Q-007
+      - ATH-06-Q-008
+      - ATH-06-Q-009
+      - ATH-01-Q-009
+      - ATH-06-Q-012
+    limitations:
+      - A criterion score supplies neither a gate conclusion nor a numerical penalty.
+    security_conclusion:
+      failed: >-
+        A retained authentication path grants a successful authentication result for the intended subject
+        without evidence valid for that subject and transaction under independently applicable
+        obligations, or grants success while a required active lockout prohibits that authentication.
+      undetermined: >-
+        Evidence is insufficient to establish passage or failure within the scoped authentication
+        evidence acceptance boundary.
+  - id: GATE-AUTHENTICATION-LIFECYCLE
+    revision: 2
+    title: Authenticator lifecycle authority
+    status: draft
+    description: Evaluate authenticator lifecycle authority within the retained assessment boundary.
+    failure_condition: >-
+      A retained lifecycle path establishes, rebinds, replaces or continues accepting an authenticator
+      contrary to applicable authorization, binding, expiry or invalidation requirements, thereby
+      granting usable authenticator authority.
+    applicability:
+      description: >-
+        Applies where the product undertakes a listed responsibility. Establish the actual paths,
+        obligations and retained controls for the prohibited outcome.
+      expression:
+        any:
+          - type: responsibility
+            value: authenticator-enrollment
+          - type: responsibility
+            value: authenticator-management
+          - type: responsibility
+            value: authenticator-invalidation
+          - type: responsibility
+            value: authenticator-verification
+    security_properties:
+      - authenticator-lifecycle-integrity
+      - authenticator-binding-integrity
+      - expiration-enforcement
+      - authenticator-revocation-effectiveness
+    threats:
+      - unauthorized-authenticator-enrollment
+      - authenticator-binding-confusion
+      - unauthorized-authenticator-replacement
+      - authentication-bypass
+      - revoked-authenticator-use
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Establish the retained responsibility, applicable security obligation and effective
+          configuration.
+        - >-
+          Establish a reachable violation of the prohibited outcome and the affected identity or trust
+          boundary.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained paths and material configurations, including delegated result
+          handling.
+        - >-
+          Trace authorized lifecycle decisions through binding and verifier eligibility, including
+          applicable expiration even where renewal is unavailable, invalidation and applicable rollout
+          windows.
+        - >-
+          Corroborate enforcement with effective implementation, configuration or equivalent independent
+          assurance evidence. Record unresolved material coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - >-
+          Positive and negative verification using authorized synthetic evidence when material behavior
+          remains unresolved.
+        - Independent assurance scoped to the effective product and integration.
+    related_criteria:
+      - ATH-02-Q-001
+      - ATH-02-Q-002
+      - ATH-02-Q-005
+      - ATH-02-Q-006
+      - ATH-02-Q-007
+      - ATH-02-Q-008
+    limitations:
+      - A criterion score supplies neither a gate conclusion nor a numerical penalty.
+    security_conclusion:
+      failed: >-
+        A retained lifecycle path establishes, rebinds, replaces or continues accepting an authenticator
+        contrary to applicable authorization, binding, expiry or invalidation requirements, thereby
+        granting usable authenticator authority.
+      undetermined: >-
+        Evidence is insufficient to establish passage or failure within the scoped authenticator
+        lifecycle authority boundary.
+  - id: GATE-AUTHENTICATION-ASSURANCE
+    revision: 1
+    title: Authentication assurance integrity
+    status: draft
+    description: Evaluate authentication assurance integrity within the retained assessment boundary.
+    failure_condition: >-
+      A retained authentication path credits assurance or authentication strength that its evidence did
+      not establish under the effective policy, and the result can be relied upon as satisfying that
+      stronger requirement.
+    applicability:
+      description: >-
+        Applies where the product undertakes a listed responsibility. Establish the actual paths,
+        obligations and retained controls for the prohibited outcome.
+      expression:
+        any:
+          - type: responsibility
+            value: authentication-assurance-evaluation
+          - type: responsibility
+            value: authentication-assurance-enforcement
+          - type: responsibility
+            value: authentication-flow-management
+          - type: responsibility
+            value: reauthentication
+          - type: responsibility
+            value: authenticator-verification
+    security_properties:
+      - assurance-downgrade-resistance
+      - authentication-assurance-integrity
+      - phishing-resistance
+      - authentication-evidence-binding
+      - authentication-freshness
+      - transaction-binding
+    threats:
+      - authentication-assurance-downgrade
+      - authentication-assurance-misrepresentation
+      - verifier-impersonation
+      - authentication-fatigue
+      - authentication-transaction-confusion
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Establish the retained responsibility, applicable security obligation and effective
+          configuration.
+        - >-
+          Establish a reachable violation of the prohibited outcome and the affected identity or trust
+          boundary.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained paths and material configurations, including delegated result
+          handling.
+        - >-
+          Trace assurance evidence, policy selection and the relied-upon result across fallback,
+          reauthentication and step-up.
+        - >-
+          Corroborate enforcement with effective implementation, configuration or equivalent independent
+          assurance evidence. Record unresolved material coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - >-
+          Positive and negative verification using authorized synthetic evidence when material behavior
+          remains unresolved.
+        - Independent assurance scoped to the effective product and integration.
+    related_criteria:
+      - ATH-03-Q-005
+      - ATH-04-Q-001
+      - ATH-04-Q-002
+      - ATH-04-Q-003
+      - ATH-04-Q-004
+      - ATH-04-Q-005
+      - ATH-04-Q-006
+      - ATH-04-Q-007
+      - ATH-04-Q-008
+    limitations:
+      - A criterion score supplies neither a gate conclusion nor a numerical penalty.
+    security_conclusion:
+      failed: >-
+        A retained authentication path credits assurance or authentication strength that its evidence did
+        not establish under the effective policy, and the result can be relied upon as satisfying that
+        stronger requirement.
+      undetermined: >-
+        Evidence is insufficient to establish passage or failure within the scoped authentication
+        assurance integrity boundary.
+  - id: GATE-AUTHENTICATION-RECOVERY
+    revision: 1
+    title: Account recovery authority
+    status: draft
+    description: Evaluate account recovery authority within the retained assessment boundary.
+    failure_condition: >-
+      A retained recovery path grants account or authenticator control contrary to applicable recovery
+      authorization, evidence or binding requirements.
+    applicability:
+      description: >-
+        Applies where the product undertakes a listed responsibility. Establish the actual paths,
+        obligations and retained controls for the prohibited outcome.
+      expression:
+        type: responsibility
+        value: authentication-recovery
+    security_properties:
+      - single-use-enforcement
+      - authentication-recovery-integrity
+    threats:
+      - recovery-material-replay
+      - recovery-assurance-downgrade
+      - recovery-channel-compromise
+      - unauthorized-credential-reset
+      - authentication-recovery-bypass
+      - revoked-authenticator-use
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Establish the retained responsibility, applicable security obligation and effective
+          configuration.
+        - >-
+          Establish a reachable violation of the prohibited outcome and the affected identity or trust
+          boundary.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained paths and material configurations, including delegated result
+          handling.
+        - >-
+          Trace recovery authority and evidence to the effective control change, including delegated
+          approval and affected credential restrictions.
+        - >-
+          Corroborate enforcement with effective implementation, configuration or equivalent independent
+          assurance evidence. Record unresolved material coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - >-
+          Positive and negative verification using authorized synthetic evidence when material behavior
+          remains unresolved.
+        - Independent assurance scoped to the effective product and integration.
+    related_criteria:
+      - ATH-05-Q-001
+      - ATH-05-Q-002
+      - ATH-05-Q-003
+      - ATH-05-Q-004
+      - ATH-05-Q-005
+      - ATH-05-Q-007
+    limitations:
+      - A criterion score supplies neither a gate conclusion nor a numerical penalty.
+    security_conclusion:
+      failed: >-
+        A retained recovery path grants account or authenticator control contrary to applicable recovery
+        authorization, evidence or binding requirements.
+      undetermined: >-
+        Evidence is insufficient to establish passage or failure within the scoped account recovery
+        authority boundary.
+  - id: GATE-AUTHENTICATION-DISCLOSURE
+    revision: 1
+    title: Authentication secret boundary
+    status: draft
+    description: Evaluate authentication secret boundary within the retained assessment boundary.
+    failure_condition: >-
+      Retained handling discloses material usable for authentication to a recipient outside its
+      applicable secret trust boundary.
+    applicability:
+      description: >-
+        Applies where the product undertakes a listed responsibility. Establish the actual paths,
+        obligations and retained controls for the prohibited outcome.
+      expression:
+        any:
+          - type: responsibility
+            value: authentication-attempt-processing
+          - type: responsibility
+            value: authenticator-management
+          - type: responsibility
+            value: password-verification-material-storage
+          - type: responsibility
+            value: authentication-recovery
+    security_properties:
+      - authenticator-secret-confidentiality
+    threats:
+      - credential-theft
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Establish the retained responsibility, applicable security obligation and effective
+          configuration.
+        - >-
+          Establish a reachable violation of the prohibited outcome and the affected identity or trust
+          boundary.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained paths and material configurations, including delegated result
+          handling.
+        - >-
+          Trace retained handling of in-scope secrets across outputs, diagnostic interfaces and storage
+          access. Evaluate usability and authorized recipients.
+        - >-
+          Corroborate enforcement with effective implementation, configuration or equivalent independent
+          assurance evidence. Record unresolved material coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - >-
+          Positive and negative verification using authorized synthetic evidence when material behavior
+          remains unresolved.
+        - Independent assurance scoped to the effective product and integration.
+    related_criteria:
+      - ATH-02-Q-004
+      - ATH-06-Q-010
+    limitations:
+      - A criterion score supplies neither a gate conclusion nor a numerical penalty.
+    security_conclusion:
+      failed: >-
+        Retained handling discloses material usable for authentication to a recipient outside its
+        applicable secret trust boundary.
+      undetermined: >-
+        Evidence is insufficient to establish passage or failure within the scoped authentication secret
+        boundary boundary.
+  - id: GATE-AUTHENTICATION-ADAPTIVE
+    revision: 1
+    title: Adaptive authentication enforcement
+    status: draft
+    description: Evaluate adaptive authentication enforcement within the retained assessment boundary.
+    failure_condition: >-
+      A retained adaptive path grants authentication success despite a required risk-based response being
+      unmet under the effective policy.
+    applicability:
+      description: >-
+        Applies where the product undertakes a listed responsibility. Establish the actual paths,
+        obligations and retained controls for the prohibited outcome.
+      expression:
+        any:
+          - type: responsibility
+            value: authentication-risk-evaluation
+          - type: responsibility
+            value: authentication-adaptation
+    security_properties:
+      - risk-signal-integrity
+      - device-binding-integrity
+      - adaptive-decision-integrity
+    threats:
+      - risk-signal-manipulation
+      - adaptive-authentication-evasion
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Establish the retained responsibility, applicable security obligation and effective
+          configuration.
+        - >-
+          Establish a reachable violation of the prohibited outcome and the affected identity or trust
+          boundary.
+      minimum_passage_evidence:
+        - >-
+          Inventory applicable retained paths and material configurations, including delegated result
+          handling.
+        - >-
+          Trace trusted and uncertain inputs through policy selection to the effective completion
+          decision and evaluate the authorized fallback when applicable.
+        - >-
+          Corroborate enforcement with effective implementation, configuration or equivalent independent
+          assurance evidence. Record unresolved material coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - >-
+          Positive and negative verification using authorized synthetic evidence when material behavior
+          remains unresolved.
+        - Independent assurance scoped to the effective product and integration.
+    related_criteria:
+      - ATH-07-Q-001
+      - ATH-07-Q-002
+      - ATH-07-Q-003
+      - ATH-07-Q-005
+      - ATH-07-Q-006
+      - ATH-07-Q-007
+    limitations:
+      - A criterion score supplies neither a gate conclusion nor a numerical penalty.
+    security_conclusion:
+      failed: >-
+        A retained adaptive path grants authentication success despite a required risk-based response
+        being unmet under the effective policy.
+      undetermined: >-
+        Evidence is insufficient to establish passage or failure within the scoped adaptive
+        authentication enforcement boundary.

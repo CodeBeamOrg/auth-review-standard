@@ -1,0 +1,632 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.1
+catalog_id: CAT-ATH-05
+title: Account Recovery
+description: >
+  Evaluates mechanisms through which legitimate subjects regain access after losing authentication
+  material or becoming unable to satisfy existing authentication requirements.
+status: draft
+classification:
+  assessment_type: technical
+  domain: ATH
+  subdomain: ATH.05
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.1
+  security_gates: 0.1.1
+  criterion_catalogs:
+    CAT-IDN-04: 0.1.2
+criteria:
+  - id: ATH-05-C-001
+    revision: 1
+    title: Password reset recovery availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: password-recovery-and-reset
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must provide the required recovery path to establish a replacement password.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for required-capability password-reset. Establish facts against the assessed interface
+        and retained responsibilities.
+      expression:
+        type: required-capability
+        value: password-reset
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required recovery path cannot establish a replacement password.
+        "4": Each required recovery path can establish a replacement password for its intended account.
+    evidence:
+      expected_properties:
+        - Each required recovery path can establish a replacement password for its intended account.
+      minimum_evidence: Trace initiation, eligible completion and resulting replacement credential.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-05-Q-001
+    revision: 1
+    title: Recovery credential consumption
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: recovery-codes-and-recovery-credentials
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must apply the defined validity and consumption policy to recovery credentials.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for required-capability recovery-material-issuance. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: recovery-material-issuance
+    assessment:
+      model: binary
+      anchors:
+        "0": A recovery credential can be accepted outside its validity or reuse policy.
+        "4": >-
+          Every recovery credential acceptance enforces its validity and reuse policy, including
+          overlapping attempts where material.
+    evidence:
+      expected_properties:
+        - >-
+          Every recovery credential acceptance enforces its validity and reuse policy, including
+          overlapping attempts where material.
+      minimum_evidence: >-
+        Trace eligible and expired material through acceptance and consumption. Include concurrent
+        validation if the same credential can reach both paths. Corroborate retained enforcement with
+        effective implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - single-use-enforcement
+      threats:
+        - recovery-material-replay
+      criticality_rationale: Failure on an applicable effective path can compromise the account recovery authority boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-RECOVERY
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-05-C-002
+    revision: 1
+    title: Lost authenticator recovery availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: lost-authenticator-recovery
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must provide the recovery route required when a subject loses the scoped authenticator.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for (required-capability account-recovery and scenario lost-authenticator). Establish
+        facts against the assessed interface and retained responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: account-recovery
+          - type: scenario
+            value: lost-authenticator
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required loss scenario has no supported route to regain applicable authenticator
+          control.
+        "4": Each required loss scenario has a supported route to regain applicable authenticator control.
+    evidence:
+      expected_properties:
+        - Each required loss scenario has a supported route to regain applicable authenticator control.
+      minimum_evidence: >-
+        Walk through a scoped loss case to an eligible replacement or restoration of authenticator
+        control.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-05-Q-002
+    revision: 2
+    title: Recovery assurance for MFA accounts
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: multi-factor-authentication-recovery
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enforce independently applicable recovery assurance requirements for accounts
+      protected by multiple factors.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for (required-capability account-recovery and required-capability
+        multi-factor-authentication). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: account-recovery
+          - type: required-capability
+            value: multi-factor-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one route grants recovered control without independently required recovery assurance
+          for the MFA account.
+        "4": >-
+          All routes to recovered control establish independently required recovery assurance for the MFA
+          account.
+    evidence:
+      expected_properties:
+        - >-
+          All routes to recovered control establish independently required recovery assurance for the MFA
+          account.
+      minimum_evidence: >-
+        Trace recovery approvals and factor loss against the effective recovery policy, including an
+        incomplete outcome. Corroborate retained enforcement with effective implementation, configuration
+        or equivalent assurance evidence. Establish the independently applicable obligation and confirm
+        that the effective policy meets it for this evaluated property. Trace retained enforcement across
+        material configurations. Use targeted verification only if material uncertainty remains.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-recovery-integrity
+      threats:
+        - recovery-assurance-downgrade
+      criticality_rationale: Failure on an applicable effective path can compromise the account recovery authority boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-RECOVERY
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-05-Q-003
+    revision: 1
+    title: Recovery destination change authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: recovery-contact-and-channel-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must require applicable authorization before changing where recovery is delivered.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for required-capability recovery-channel-management. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: recovery-channel-management
+    assessment:
+      model: binary
+      anchors:
+        "0": Recovery may use a newly selected destination before its change requirements are satisfied.
+        "4": >-
+          Every applicable destination becomes eligible only after the authorized change conditions are
+          met.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable destination becomes eligible only after the authorized change conditions are
+          met.
+      minimum_evidence: >-
+        Trace change initiation, validation and eligibility timing, including an incomplete or denied
+        change. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-recovery-integrity
+      threats:
+        - recovery-channel-compromise
+      criticality_rationale: Failure on an applicable effective path can compromise the account recovery authority boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-RECOVERY
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+    relationships:
+      related:
+        - IDN-04-Q-005
+      cross_domains:
+        - IDN
+  - id: ATH-05-Q-004
+    revision: 1
+    title: Assisted recovery authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: assisted-and-administrative-recovery
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must restrict assisted recovery decisions to the intended operator authority and
+      applicable account scope.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for required-capability assisted-account-recovery. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: assisted-account-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": An operator outside the required authority can approve an effective recovery.
+        "4": Every assisted recovery route enforces operator authority and its scope before approval.
+    evidence:
+      expected_properties:
+        - Every assisted recovery route enforces operator authority and its scope before approval.
+      minimum_evidence: >-
+        Trace operator scope and separation of duties where required through the final assisted recovery
+        decision. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-recovery-integrity
+      threats:
+        - unauthorized-credential-reset
+      criticality_rationale: Failure on an applicable effective path can compromise the account recovery authority boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-RECOVERY
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-05-Q-005
+    revision: 1
+    title: Recovery evidence verification
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: recovery-verification-and-assurance
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must bind accepted recovery evidence to the intended account and verify the applicable
+      recovery prerequisites before granting control.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for responsibility authentication-recovery. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: responsibility
+        value: authentication-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": A recovery grants control with missing, unacceptable or wrong-account evidence.
+        "4": >-
+          Every retained recovery route verifies the applicable evidence and its association before
+          granting control.
+    evidence:
+      expected_properties:
+        - >-
+          Every retained recovery route verifies the applicable evidence and its association before
+          granting control.
+      minimum_evidence: >-
+        Trace eligible, missing and wrong-account synthetic recovery results, including results from
+        delegated components. Corroborate retained enforcement with effective implementation,
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-recovery-integrity
+      threats:
+        - authentication-recovery-bypass
+      criticality_rationale: Failure on an applicable effective path can compromise the account recovery authority boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-RECOVERY
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-05-E-001
+    revision: 1
+    title: Recovery progress and redress
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: recovery-verification-and-assurance
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enable the intended claimant to identify the next recovery action and find an
+      applicable redress route when recovery cannot proceed.
+    rationale: An intended actor must be able to interpret and act on the information available during this task.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for required-capability account-recovery. Establish facts against the assessed interface
+        and retained responsibilities.
+      expression:
+        type: required-capability
+        value: account-recovery
+    assessment:
+      model: ternary
+      anchors:
+        "0": The claimant cannot determine the next required action on an applicable recovery route.
+        "2": >-
+          The next action is discoverable, but the claimant cannot identify the disposition or applicable
+          redress path after an unsuccessful attempt.
+        "4": >-
+          The claimant can determine the next action and interpret an unsuccessful disposition with its
+          applicable redress route.
+    evidence:
+      expected_properties:
+        - >-
+          The claimant can determine the next action and interpret an unsuccessful disposition with its
+          applicable redress route.
+      minimum_evidence: >-
+        Walk through initiation and an inconclusive or rejected outcome, including the supported
+        accessible path where in scope.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          Workflow inspection establishes available task outcomes. Record observed user behavior only
+          when independently observed.
+  - id: ATH-05-Q-006
+    revision: 1
+    title: Recovery event notification
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: recovery-notifications-and-post-recovery-controls
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must send recovery notifications for required events to the contact authorized under
+      the effective notification policy.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for required-capability recovery-notifications. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: recovery-notifications
+    assessment:
+      model: binary
+      anchors:
+        "0": A required event fails to trigger its notification or directs it to an unauthorized contact.
+        "4": >-
+          Each required event triggers its notification to the authorized contact within the effective
+          delivery condition.
+    evidence:
+      expected_properties:
+        - >-
+          Each required event triggers its notification to the authorized contact within the effective
+          delivery condition.
+      minimum_evidence: >-
+        Trace recovery result, contact selection and the retained notification handoff. Assess
+        established session invalidation separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+  - id: ATH-05-Q-007
+    revision: 1
+    title: Post-recovery credential restrictions
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.05
+      topic: recovery-notifications-and-post-recovery-controls
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the recovery policy's resulting restrictions to affected authentication
+      material.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication recovery within the assessed boundary.
+      primary:
+        - authentication-recovery
+    applicability:
+      description: >-
+        Applies for (required-capability account-recovery and scenario
+        post-recovery-authenticator-controls). Establish facts against the assessed interface and
+        retained responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: account-recovery
+          - type: scenario
+            value: post-recovery-authenticator-controls
+    assessment:
+      model: binary
+      anchors:
+        "0": An affected authenticator remains usable contrary to the applicable post-recovery restriction.
+        "4": >-
+          Affected authenticators follow all effective post-recovery restrictions after the defined
+          transition.
+    evidence:
+      expected_properties:
+        - >-
+          Affected authenticators follow all effective post-recovery restrictions after the defined
+          transition.
+      minimum_evidence: >-
+        Trace the policy-selected authenticator set and restriction from recovery completion to effective
+        verifier eligibility. Existing sessions are assessed separately. Corroborate retained enforcement
+        with effective implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-recovery-integrity
+      threats:
+        - revoked-authenticator-use
+      criticality_rationale: Failure on an applicable effective path can compromise the account recovery authority boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-RECOVERY
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+limitations:
+  - >-
+    For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in
+    Standard Assessment. Establish independently applicable obligations before comparing the effective
+    policy and behavior against the evaluated property.

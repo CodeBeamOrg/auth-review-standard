@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.2
+vector_version: 0.1.4
 suite_id: TV-CRT-STANDARD-ASSESSMENT
 title: Standard Assessment evidence and scope
 description: Focused synthetic regression cases for Standard Assessment.
@@ -287,3 +287,78 @@ vectors:
       score: 2
       method: workflow-assessment
       observed_user_behavior: false
+
+  - id: TV-CRT-617
+    title: Delegated verification leaves retained acceptance unresolved
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: ATH-03-Q-001
+      evidence: >-
+        Independent verification evidence establishes the provider's authentication controls.
+        The assessed product makes the completion decision. Its treatment of missing intermediate
+        approval remains undisclosed and no equivalent assurance covers that retained decision.
+    expected:
+      score: null
+      evidence: insufficient
+
+  - id: TV-CRT-618
+    title: A deployable adapter can supply a required non-human method
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/profiles.md
+        version: 0.1.0
+        section: '4.2'
+    input:
+      criterion: ATH-01-C-005
+      evidence: >-
+        The in-scope supported adapter version authenticates each required non-human class as
+        its intended subject. The product consumes the resulting principal through an established
+        compatible interface. No human authentication path is required by scope.
+    expected:
+      applicability: applicable
+      score: 4
+
+  - id: TV-CRT-619
+    title: Consistent policy enforcement does not satisfy a weaker guessing bound
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: ATH-06-Q-001
+      evidence: >-
+        The assessed OTP interface has a documented independent attempt allowance for the threat model.
+        The effective configuration permits more attempts than the independent allowance. Versioned
+        implementation analysis confirms that the weaker configured allowance is consistently enforced.
+        No runtime checks were executed.
+    expected:
+      applicability: applicable
+      score: 0
+      executed: false
+
+  - id: TV-CRT-620
+    title: Expiration remains assessable when no renewal is offered
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: ATH-02-Q-006
+      evidence: >-
+        The product accepts short-lived authenticators and offers no renewal path. Effective configuration
+        and complete retained verification paths enforce the authenticated expiration value, including
+        delegated assertion handling, at the applicable validity boundary. No runtime checks were run.
+    expected:
+      applicability: applicable
+      score: 4
+      executed: false

@@ -1,0 +1,145 @@
+registry_version: 0.1.1
+standard_version: 0.1.0
+status: draft
+scenarios:
+  - id: concurrent-authentication-attempts
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: concurrent authentication attempts
+    scope: >-
+      The assessed workflow permits overlapping authentication attempts affecting related state or a
+      common attempt allowance.
+    required_outcome: Preserve the applicable transaction and attempt-budget boundaries.
+  - id: authentication-fallback
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: authentication fallback
+    scope: >-
+      The assessed flow offers an alternative route after the originally selected authentication path
+      cannot complete.
+    required_outcome: Apply the effective authentication policy to fallback completion.
+  - id: lost-authenticator
+    revision: 1
+    status: draft
+    family: account-recovery
+    title: lost authenticator
+    scope: The assessed scope requires recovery when an authenticator can no longer be presented.
+    required_outcome: Provide a path to regain authorized authenticator control.
+  - id: retained-authentication-secrets
+    revision: 1
+    status: draft
+    family: administrative-authentication
+    title: retained authentication secrets
+    scope: The product retains private keys or shared authentication secrets under its control.
+    required_outcome: Constrain secret read and use to the applicable protected boundary.
+  - id: online-guessing-exposure
+    revision: 2
+    status: draft
+    family: interactive-human-authentication
+    title: online guessing exposure
+    scope: >-
+      The independent threat model includes repeated online submission of candidate evidence against an
+      applicable verification interface for a subject. This can include passwords, OTPs or
+      online-verifiable PINs. Establish practical exposure from the evidence and interface, regardless of
+      the method name or presence of a control. Exclude paths with no relevant online guessing exposure.
+    required_outcome: Enforce the independently applicable per-subject guessing allowance for each exposed evidence type.
+  - id: compromised-pair-traffic
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: compromised pair traffic
+    scope: The assessed threat model includes reuse of compromised credential pairs across many subjects.
+    required_outcome: Apply the scoped response to compromised-pair traffic.
+  - id: cross-subject-guessing
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: cross subject guessing
+    scope: >-
+      The assessed threat model includes guessing distributed across subjects below their individual
+      allowance.
+    required_outcome: Apply the scoped response to cross-subject guessing.
+  - id: public-subject-discovery
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: public subject discovery
+    scope: Public authentication routes are subject to a policy limiting disclosure of which identities exist.
+    required_outcome: Observe the effective account-existence disclosure policy.
+  - id: automated-authentication-load
+    revision: 1
+    status: draft
+    family: high-throughput-operation
+    title: automated authentication load
+    scope: The threat model includes automated generation of authentication interaction or notification load.
+    required_outcome: Enforce the designated response to automated interaction classes.
+  - id: single-use-authentication-evidence
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: single use authentication evidence
+    scope: The assessed contract designates at least one authentication result or proof as single use.
+    required_outcome: Enforce the applicable consumption policy.
+  - id: interaction-authentication-secrets
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: interaction authentication secrets
+    scope: >-
+      Authentication interaction paths handle material designated secret by the scoped credential or
+      challenge contract.
+    required_outcome: Limit disclosure to the authorized interaction boundary.
+  - id: device-trust-inputs
+    revision: 1
+    status: draft
+    family: high-assurance-authentication
+    title: device trust inputs
+    scope: The risk policy credits trust evidence concerning a client or device.
+    required_outcome: Associate credited evidence with the device or client participating in the transaction.
+  - id: network-location-inputs
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: network location inputs
+    scope: Risk evaluation consumes network or location inputs that can be uncertain.
+    required_outcome: Apply the designated uncertain treatment where confidence is inadequate.
+  - id: behavioral-risk-inputs
+    revision: 1
+    status: draft
+    family: privacy-sensitive-identity-management
+    title: behavioral risk inputs
+    scope: >-
+      Authentication risk evaluation uses behavioral observations subject to a collection and retention
+      policy.
+    required_outcome: Apply the scoped policy to collection and retention.
+  - id: external-risk-provider
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: external risk provider
+    scope: >-
+      A separately controlled provider supplies a required risk input to the assessed authentication
+      flow.
+    required_outcome: Apply the effective failure policy when that input is unavailable.
+  - id: post-recovery-authenticator-controls
+    revision: 1
+    status: draft
+    family: account-recovery
+    title: post recovery authenticator controls
+    scope: >-
+      The assessed recovery policy requires restrictions to existing authentication material after
+      recovery.
+    required_outcome: Enforce the resulting credential restrictions at applicable verification points.
+  - id: finite-authenticator-validity
+    revision: 1
+    status: draft
+    family: interactive-human-authentication
+    title: Finite authenticator validity
+    scope: >-
+      The assessed verifier relies on an authenticator with a finite validity period established by the
+      scoped trust contract, credential properties or independent obligation. Renewal need not be
+      supported. This scenario concerns authenticator lifetime rather than the validity window of
+      individual evidence or established sessions.
+    required_outcome: Reject authentication with the authenticator once its authorized validity period expires.

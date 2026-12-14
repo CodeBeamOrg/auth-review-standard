@@ -1,0 +1,16 @@
+registry_version: 0.1.0
+standard_version: 0.1.0
+status: draft
+claims:
+  - id: webauthn-level-2-rp
+    revision: 1
+    status: draft
+    reference_id: REF-W3C-WEBAUTHN-2
+    version: Level 2
+    role: relying-party
+    scope: >-
+      An explicit product claim of WebAuthn Level 2 relying-party conformance for the evaluated product
+      and configuration.
+    sections:
+      - "2.3"
+      - "7.2"

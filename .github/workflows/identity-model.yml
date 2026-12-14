@@ -1,4 +1,4 @@
-name: Identity domain validation
+name: Identity and Authentication catalog validation
 
 on:
   pull_request:

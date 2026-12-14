@@ -6,6 +6,8 @@
 | Domain Group | Core |
 | Status | Draft |
 
+See the [Draft catalog coverage inventory](../criteria/authentication/coverage.md) for criteria, boundaries and calibration findings.
+
 ## 1. Purpose
 
 The Authentication domain evaluates a product's capabilities, implementation quality, and experience related to establishing confidence in the claimed identity of a subject.

@@ -632,6 +632,26 @@ For IDN.02 through IDN.06, establish the required outcomes and responsibilities 
 
 For new Identity scenario predicates, record the workflow or independent obligation that makes the condition relevant, using the definition in [the Draft Identity scenario registry](../scenarios/identity.yaml). For delegated work, map the responsible component and the product's retained checks at each boundary. A native function and a compatible, maintained integration can establish the same outcome when the delivery path is in scope and the evidence establishes it. A contract or independent obligation can establish a required capability before a supported delivery path is found.
 
+For Authentication, establish these facts before evaluating criterion outcomes. Document individual method,
+actor, subject, authority, entry-point, policy and configuration scopes in the fact worksheet.
+
+| Subdomain | Scope discovery |
+| --- | --- |
+| ATH.01 Methods | Map required and implemented methods independently for each supported or selected subject class. Confirm the verification and result-consumption responsibilities. A passkey or workload scope does not imply a password requirement. A compatible, maintained provider integration can deliver a required method if the delivery path and retained checks are evidenced. |
+| ATH.02 Lifecycle | Identify which component enrolls, binds, protects, renews, replaces or invalidates each authenticator class. Record whether retained material is secret, who can use it, and where subsequent verifier eligibility is decided. Establish finite validity separately from renewal using the applicable contract or independent obligation. Look for retained verification of delegated status. |
+| ATH.03 Flows | Identify required factor combinations, supported intermediate states and alternative paths. Record whether concurrent or cross-device interactions are in scope. |
+| ATH.04 Assurance | Record the strength, freshness and intent requirements for the evaluated interaction, including the source of each requirement. Record formally claimed roles and versions independently of implementation or assessment outcome. Product-specific levels do not establish an external assurance level. |
+| ATH.05 Recovery | Identify account types and loss scenarios, supported claimant and assisted routes, proof and destination requirements, and retained credential restrictions after recovery. |
+| ATH.06 Protection | Record exposed authentication interfaces, applicable threat models, allowed responses and effective policy. A commercial control name is insufficient to establish an outcome or applicability exclusion. Determine online guessing exposure from the effective verification interface and evidence, including online-verifiable OTPs and PINs. Record lockout as required or implemented, including the intended scope and authorized transitions. |
+| ATH.07 Adaptation | Identify each trusted producer and consumer of risk evidence, signal classes, applicable uncertainty handling, effective policy and ownership of the resulting completion decision. |
+
+Use the [Authentication scenario registry](../scenarios/authentication.yaml) for concrete scoped requirements.
+Use the [Draft Authentication conformance claim registry](../conformance-claims/authentication.yaml) for
+the registered WebAuthn Level 2 relying-party claim. Evidence of a claim establishes the scope predicate.
+A conformance conclusion still requires verification of the claim's applicable external requirements.
+Products can retain verification or enforcement responsibilities even where an external provider
+performs authentication or supplies risk evidence.
+
 ### 7.8. Implemented Capability Conditions
 
 Implemented capability conditions determine whether a relevant implementation is present.

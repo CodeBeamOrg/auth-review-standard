@@ -1,0 +1,892 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-03
+title: Distributed Infrastructure
+description: >-
+  Evaluates operation across multiple instances, components, locations, and applicable distributed state
+  boundaries.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.03
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: INF-03-C-001
+    revision: 1
+    status: draft
+    title: Multi-instance operating capability
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: multi-instance-operation
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide supported operation of the scoped workload across the required multiple
+      instances.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies when multi instance operation is independently required in this scope, including when
+        absent. Applies where the scoped product must support concurrent execution at multiple
+        instances.
+      expression:
+        type: required-capability
+        value: multi-instance-operation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide supported operation of the scoped
+          workload across the required multiple instances.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide supported operation of the scoped
+          workload across the required multiple instances.
+      minimum_evidence: >-
+        Walk component roles and shared dependency contracts. Confirm deployment topology from effective
+        implementation or supported integration evidence.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-03-C-002
+    revision: 1
+    status: draft
+    title: Shared state integration
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: shared-and-distributed-state
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide a supported state access path shared across the required instances.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies when shared state operation is independently required in this scope, including when
+        absent. Applies where independently deployed instances need authoritative shared state.
+      expression:
+        type: required-capability
+        value: shared-state-operation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported state access path shared
+          across the required instances.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported state access path shared
+          across the required instances.
+      minimum_evidence: >-
+        Trace data authority, effective backend integration and available scoped access across instance
+        boundaries.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-03-Q-001
+    revision: 1
+    status: draft
+    title: Distributed coordination authority
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: distributed-operation-coordination
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enforce the independently applicable coordination and ownership contract across
+      nodes.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where an independently scoped operation requires a single owner or coordinated
+        authority.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: distributed-operation-coordination
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enforce the independently applicable
+          coordination and ownership contract across nodes.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enforce the independently applicable
+          coordination and ownership contract across nodes.
+      minimum_evidence: >-
+        Trace eligible ownership, renewal or transfer and loss of authority under the scoped ordering
+        assumptions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - coordination-integrity
+      threats:
+        - stale-coordination-ownership
+      criticality_rationale: >-
+        A failure affecting distributed coordination authority can permit a prohibited effect from
+        corrupted or stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-Q-002
+    revision: 1
+    status: draft
+    title: Cross-node concurrency
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: distributed-concurrency-control
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the required state invariant for materially overlapping cross-node
+      operations.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+        - concurrency-management
+    applicability:
+      description: Applies where simultaneous activity on multiple nodes can change shared security state.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: distributed-state-management
+              - type: responsibility
+                value: concurrency-management
+          - type: scenario
+            value: distributed-concurrency-control
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the required state invariant for
+          materially overlapping cross-node operations.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the required state invariant for
+          materially overlapping cross-node operations.
+      minimum_evidence: >-
+        Inspect the authoritative coordination or write conflict path for representative competing
+        outcomes.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - concurrency-safety
+      threats:
+        - distributed-state-divergence
+      criticality_rationale: >-
+        A failure affecting cross-node concurrency can permit a prohibited effect from corrupted or
+        stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-Q-003
+    revision: 1
+    status: draft
+    title: Inter-component communication
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: inter-component-communication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must bind the consumed messages to the intended component and destination under their
+      applicable communication contract.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: Applies where a scoped component boundary accepts messages from other infrastructure components.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: inter-component-communication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: bind the consumed messages to the intended
+          component and destination under their applicable communication contract.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: bind the consumed messages to the intended
+          component and destination under their applicable communication contract.
+      minimum_evidence: >-
+        Trace configured component identity, routing and message admission. General channel protection
+        is assessed separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-domain-isolation
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: >-
+        A failure affecting inter-component communication can permit prohibited cross-scope influence or
+        disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-C-003
+    revision: 1
+    status: draft
+    title: Distributed event interfaces
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: event-publication-and-consumption
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide the required supported event interfaces for the scoped producing and
+      consuming components.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: Applies where a scoped workload requires retained event emission and consumption.
+      expression:
+        type: scenario
+        value: event-publication-and-consumption
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide the required supported event
+          interfaces for the scoped producing and consuming components.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide the required supported event
+          interfaces for the scoped producing and consuming components.
+      minimum_evidence: >-
+        Inspect the published and consumed contract and trace a representative event across the
+        infrastructure integration.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-03-Q-004
+    revision: 1
+    status: draft
+    title: Message delivery semantics
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: message-delivery-semantics
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the declared message delivery semantics for the scoped failure and
+      recovery conditions.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where the retained transport or consumer promises a defined delivery or acknowledgment
+        guarantee.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: message-delivery-semantics
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the declared message delivery
+          semantics for the scoped failure and recovery conditions.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the declared message delivery
+          semantics for the scoped failure and recovery conditions.
+      minimum_evidence: Trace acknowledgment, durability and retry in the effective transport and application adapter.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-03-Q-005
+    revision: 1
+    status: draft
+    title: Idempotent operation effects
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: duplicate-operation-handling
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must preserve the scoped once-per-operation effect under permitted duplicate delivery.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where the retained distributed operation can be retried or redelivered and requires
+        duplicate tolerance.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: duplicate-operation-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the scoped once-per-operation effect
+          under permitted duplicate delivery.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the scoped once-per-operation effect
+          under permitted duplicate delivery.
+      minimum_evidence: Trace identity, concurrent admission and retry or recovery boundaries for equivalent operations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - duplicate-operation-safety
+      threats:
+        - duplicate-operation-execution
+      criticality_rationale: >-
+        A failure affecting idempotent operation effects can permit a prohibited effect from corrupted
+        or stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-Q-006
+    revision: 1
+    status: draft
+    title: Ordering and causality
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: operation-ordering-and-causality
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must maintain the required operation order for the scoped destinations.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where the state or messaging contract independently requires operations to respect a
+        causality or order relation.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: operation-ordering-and-causality
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: maintain the required operation order for the
+          scoped destinations.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: maintain the required operation order for the
+          scoped destinations.
+      minimum_evidence: Trace causally dependent operations across asynchronous arrival and commitment.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-03-Q-007
+    revision: 1
+    status: draft
+    title: Replication bound
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: state-replication-and-propagation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must make committed state available to the required replica scopes within the
+      applicable bound.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where retained replicated state has an independently specified visibility or propagation
+        bound.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: state-replication-and-propagation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: make committed state available to the
+          required replica scopes within the applicable bound.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: make committed state available to the
+          required replica scopes within the applicable bound.
+      minimum_evidence: >-
+        Trace propagation architecture and scoped bound evidence. Use measured evidence if the bound
+        cannot otherwise be established.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - distributed-state-integrity
+      threats:
+        - replication-lag-abuse
+      criticality_rationale: >-
+        A failure affecting replication bound can permit a prohibited effect from corrupted or stale
+        security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-Q-008
+    revision: 1
+    status: draft
+    title: Distributed cache context
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: distributed-cache-consistency
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve independent cache identity and applicable freshness across relevant
+      instances.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: Applies where the distributed cache participates in a retained state correctness boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: distributed-cache-consistency
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve independent cache identity and
+          applicable freshness across relevant instances.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve independent cache identity and
+          applicable freshness across relevant instances.
+      minimum_evidence: Trace key scoping and updates or invalidation across instances and consistency classes.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cache-consistency
+      threats:
+        - stale-state-use
+      criticality_rationale: >-
+        A failure affecting distributed cache context can permit a prohibited effect from corrupted or
+        stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-Q-009
+    revision: 1
+    status: draft
+    title: Time infrastructure consistency
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: clock-synchronization-and-time-consistency
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the applicable clock tolerance for the scoped coordination and timing
+      consumers.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: Applies where distributed correctness depends on a bounded infrastructure clock relation.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: clock-synchronization-and-time-consistency
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the applicable clock tolerance for
+          the scoped coordination and timing consumers.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the applicable clock tolerance for
+          the scoped coordination and timing consumers.
+      minimum_evidence: Trace the assumed source and permitted drift through operations and time failure behavior.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - state-consistency
+      threats:
+        - clock-inconsistency
+  - id: INF-03-Q-010
+    revision: 1
+    status: draft
+    title: Partition consistency
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: network-partition-and-partial-failure-handling
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the required security invariant during a partition and rejoin at the
+      retained infrastructure boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where the scoped distributed design can experience partial connectivity while enforcing
+        a state invariant.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: network-partition-and-partial-failure-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the required security invariant
+          during a partition and rejoin at the retained infrastructure boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the required security invariant
+          during a partition and rejoin at the retained infrastructure boundary.
+      minimum_evidence: >-
+        Trace operations during disconnection and recovery using coordination guarantees or scoped
+        records.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - network-partition-safety
+      threats:
+        - split-brain
+      criticality_rationale: >-
+        A failure affecting partition consistency can permit a prohibited effect from corrupted or stale
+        security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-03-Q-011
+    revision: 1
+    status: draft
+    title: Regional placement constraints
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.03
+      topic: geographic-and-regional-distribution
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the scoped placement and data movement conditions across the required
+      regions.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - distributed-state-management
+    applicability:
+      description: >-
+        Applies where the supported deployment spans regions with independently applicable placement
+        constraints.
+      expression:
+        all:
+          - type: responsibility
+            value: distributed-state-management
+          - type: scenario
+            value: geographic-and-regional-distribution
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the scoped placement and data
+          movement conditions across the required regions.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the scoped placement and data
+          movement conditions across the required regions.
+      minimum_evidence: Trace workload and state routing, replica placement and the region selected after changes.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

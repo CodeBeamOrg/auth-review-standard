@@ -1,0 +1,408 @@
+catalog_version: 0.1.0
+standard_version: 0.1.0
+catalog_id: GATE-CATALOG-INF
+title: Infrastructure Security Gates
+description: Prohibited security outcomes at retained infrastructure boundaries.
+status: draft
+dependencies:
+  vocabulary:
+    RSP: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+gates:
+  - id: GATE-INF-ADMIN
+    revision: 1
+    status: draft
+    title: Infrastructure security configuration and administration
+    description: >-
+      Assess underlying deployment and administration. Authorization owns access to business actions and
+      application-level permission decisions.
+    failure_condition: >-
+      A retained infrastructure deployment or administration boundary allows unauthorized privileged
+      changes, initialization or effective configuration that violates independently required
+      protections, exposing protected runtime or administration authority.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: deployment-management
+          - type: responsibility
+            value: infrastructure-isolation
+    security_properties:
+      - configuration-enforcement-integrity
+      - administrative-boundary-enforcement
+      - security-continuity-during-upgrade
+      - least-privilege
+      - configuration-integrity
+    threats:
+      - insecure-configuration
+      - unauthorized-administration
+      - insecure-upgrade-transition
+      - administrative-privilege-abuse
+      - configuration-tampering
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace effective activation, privilege scope, bootstrap and material configuration inputs to
+          the retained runtime result. Cover administrative deployment and delegated control points.
+        - >-
+          Assess underlying deployment and administration. Authorization owns access to business actions
+          and application-level permission decisions.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - INF-01-Q-003
+      - INF-01-Q-004
+      - INF-01-Q-006
+      - INF-07-Q-002
+      - INF-07-Q-003
+      - INF-07-Q-009
+      - INF-07-Q-010
+      - INF-07-Q-012
+      - INF-07-Q-015
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about infrastructure security configuration and administration
+        for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-INF-STATE
+    revision: 1
+    status: draft
+    title: Security state infrastructure integrity
+    description: >-
+      Assess the state infrastructure guarantee. The domain consuming the state owns its
+      operation-specific restrictions.
+    failure_condition: >-
+      A retained storage or distributed component loses, corrupts, duplicates or exposes prohibited
+      stale security state in violation of its scoped guarantee, allowing a prohibited security effect.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: persistent-state-management
+          - type: responsibility
+            value: transaction-management
+          - type: responsibility
+            value: concurrency-management
+          - type: responsibility
+            value: state-consistency-management
+          - type: responsibility
+            value: volatile-state-management
+          - type: responsibility
+            value: distributed-state-management
+    security_properties:
+      - security-invariant-preservation
+      - atomicity
+      - concurrency-safety
+      - state-consistency
+      - security-state-durability
+      - cache-consistency
+      - partial-failure-safety
+      - coordination-integrity
+      - duplicate-operation-safety
+      - distributed-state-integrity
+      - network-partition-safety
+    threats:
+      - security-invariant-violation
+      - non-atomic-security-transition
+      - lost-update
+      - stale-state-use
+      - security-state-loss
+      - partial-operation-failure
+      - stale-coordination-ownership
+      - distributed-state-divergence
+      - duplicate-operation-execution
+      - replication-lag-abuse
+      - split-brain
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace independently applicable write, ordering, durability and placement invariants through
+          supported stores, retries and material adverse conditions.
+        - >-
+          Assess the state infrastructure guarantee. The domain consuming the state owns its
+          operation-specific restrictions.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - INF-02-Q-002
+      - INF-02-Q-003
+      - INF-02-Q-005
+      - INF-02-Q-006
+      - INF-02-Q-007
+      - INF-02-Q-008
+      - INF-02-Q-011
+      - INF-02-Q-012
+      - INF-03-Q-001
+      - INF-03-Q-002
+      - INF-03-Q-005
+      - INF-03-Q-007
+      - INF-03-Q-008
+      - INF-03-Q-010
+    security_conclusion:
+      failed: Restrict favorable conclusions about security state infrastructure integrity for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-INF-ISOLATION
+    revision: 1
+    status: draft
+    title: Infrastructure trust and isolation
+    description: >-
+      Assess execution, communications or infrastructure custody. Identity organization and AZN tenant
+      permissions remain in their respective domains.
+    failure_condition: >-
+      A retained runtime, communication, storage or dependency boundary permits unauthorized cross-scope
+      access, secret disclosure or infrastructure influence with the applicable isolation or trust
+      controls violated.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: persistent-state-management
+          - type: responsibility
+            value: secret-management
+          - type: responsibility
+            value: infrastructure-isolation
+          - type: responsibility
+            value: distributed-state-management
+          - type: responsibility
+            value: dependency-management
+    security_properties:
+      - secret-confidentiality
+      - state-isolation
+      - security-domain-isolation
+      - execution-isolation
+      - tenant-isolation
+      - failure-containment
+    threats:
+      - unauthorized-disclosure
+      - infrastructure-isolation-bypass
+      - cross-tenant-state-contamination
+      - dependency-compromise
+      - operational-secret-exposure
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace independent compartments, retained credentials and trust enforcement, including
+          delegated infrastructure and effective isolation configuration.
+        - >-
+          Assess execution, communications or infrastructure custody. Identity organization and AZN
+          tenant permissions remain in their respective domains.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - INF-02-Q-009
+      - INF-02-Q-013
+      - INF-03-Q-003
+      - INF-07-Q-001
+      - INF-07-Q-004
+      - INF-07-Q-005
+      - INF-07-Q-006
+      - INF-07-Q-007
+      - INF-07-Q-008
+      - INF-07-Q-011
+      - INF-07-Q-014
+    security_conclusion:
+      failed: Restrict favorable conclusions about infrastructure trust and isolation for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-INF-RECOVERY
+    revision: 1
+    status: draft
+    title: Security preservation through infrastructure failure and recovery
+    description: >-
+      Assess concrete security outcomes. Availability or performance shortfalls without a prohibited
+      security outcome do not establish gate failure.
+    failure_condition: >-
+      A retained failure, degradation or recovery path permits prohibited access or restores superseded
+      security authority by violating a required protective invariant.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: service-availability-management
+          - type: responsibility
+            value: dependency-management
+          - type: responsibility
+            value: recovery-management
+    security_properties:
+      - dependency-failure-safety
+      - failover-security-continuity
+      - fail-secure-behavior
+      - security-state-reconciliation-integrity
+      - revocation-preservation-during-recovery
+    threats:
+      - fail-open-behavior
+      - unsafe-failover
+      - recovery-state-conflict
+      - revoked-state-resurrection
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace effective failure control, readiness, state authority and recovery transitions,
+          including delegated recovery state and unresolved partial failures.
+        - >-
+          Assess concrete security outcomes. Availability or performance shortfalls without a prohibited
+          security outcome do not establish gate failure.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - INF-05-Q-003
+      - INF-05-Q-005
+      - INF-05-Q-006
+      - INF-05-Q-010
+      - INF-05-Q-011
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about security preservation through infrastructure failure and
+        recovery for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-INF-KEYS
+    revision: 1
+    status: draft
+    title: Cryptographic infrastructure trust and custody
+    description: >-
+      Assess general cryptographic infrastructure. Domain-specific use of authentication evidence,
+      access material, and federation assertions is evaluated at the relevant domain boundary.
+    failure_condition: >-
+      A retained cryptographic infrastructure path allows unauthorized key access or use, relies on
+      untrusted material, or continues prohibited key use following required retirement or compromise,
+      violating a scoped protection guarantee.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: cryptographic-key-generation
+          - type: responsibility
+            value: cryptographic-key-storage
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: responsibility
+            value: cryptographic-key-distribution
+          - type: responsibility
+            value: recovery-management
+    security_properties:
+      - cryptographic-strength
+      - cryptographic-randomness
+      - key-confidentiality
+      - key-usage-restriction
+      - key-authenticity
+      - key-integrity
+      - key-rotation-safety
+      - key-lifecycle-integrity
+      - key-revocation-effectiveness
+      - key-separation
+    threats:
+      - cryptographic-key-compromise
+      - randomness-compromise
+      - unauthorized-key-use
+      - key-substitution
+      - key-confusion
+      - key-rotation-failure
+      - revoked-key-use
+      - backup-compromise
+      - cryptographic-cross-purpose-use
+      - certificate-trust-bypass
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace applicable generation and custody, effective key selection and authorization, and
+          independently required lifecycle rules through material operations and provider boundaries.
+        - >-
+          Assess general cryptographic infrastructure. Domain-specific use of authentication evidence,
+          access material, and federation assertions is evaluated at the relevant domain boundary.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - INF-06-Q-002
+      - INF-06-Q-003
+      - INF-06-Q-004
+      - INF-06-Q-005
+      - INF-06-Q-006
+      - INF-06-Q-007
+      - INF-06-Q-008
+      - INF-06-Q-009
+      - INF-06-Q-010
+      - INF-06-Q-011
+      - INF-06-Q-012
+      - INF-06-Q-013
+      - INF-06-Q-014
+      - INF-06-Q-015
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about cryptographic infrastructure trust and custody for affected
+        scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.

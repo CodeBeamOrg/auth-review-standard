@@ -1,0 +1,911 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-05
+title: Availability & Recovery
+description: >-
+  Evaluates operational availability, failure detection, redundancy, continuity, backup, restoration,
+  and preservation of security guarantees during recovery.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.05
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: INF-05-Q-001
+    revision: 1
+    status: draft
+    title: Measured availability
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: service-availability
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must meet the availability objective using its defined population, window and outage
+      semantics.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where the retained service has an independently applicable availability objective.
+      expression:
+        all:
+          - type: responsibility
+            value: service-availability-management
+          - type: scenario
+            value: service-availability
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the availability objective using its
+          defined population, window and outage semantics.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the availability objective using its
+          defined population, window and outage semantics.
+      minimum_evidence: >-
+        Inspect monitoring or equivalent operational evidence for the exact service boundary, interval
+        and exclusions. Availability architecture alone supplies no measurement.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-C-001
+    revision: 1
+    status: draft
+    title: Required redundancy delivery
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: infrastructure-redundancy
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide supported redundant capacity across the required failure boundaries.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where the scoped service requires redundant infrastructure for a defined failure class.
+      expression:
+        type: scenario
+        value: infrastructure-redundancy
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide supported redundant capacity across
+          the required failure boundaries.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide supported redundant capacity across
+          the required failure boundaries.
+      minimum_evidence: >-
+        Trace configuration and component independence in the supported topology. Evaluate actual
+        failover behavior separately.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-Q-002
+    revision: 1
+    status: draft
+    title: Failure detection accuracy
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: failure-detection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must distinguish representative applicable failures and expose the defined health
+      state.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where the scope requires detecting an infrastructure failure within a defined setting.
+      expression:
+        all:
+          - type: responsibility
+            value: service-availability-management
+          - type: scenario
+            value: failure-detection
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: distinguish representative applicable
+          failures and expose the defined health state.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: distinguish representative applicable
+          failures and expose the defined health state.
+      minimum_evidence: Trace effective checks and thresholds with a scoped failure and unrelated healthy conditions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-Q-003
+    revision: 1
+    status: draft
+    title: Safe dependency failure
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: dependency-failure-handling
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve independently required security restrictions when dependency failure
+      leaves the product without required guarantees.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+        - dependency-management
+    applicability:
+      description: >-
+        Applies where a retained infrastructure dependency can leave required protective evidence or
+        state unavailable.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: service-availability-management
+              - type: responsibility
+                value: dependency-management
+          - type: scenario
+            value: dependency-failure-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve independently required security
+          restrictions when dependency failure leaves the product without required guarantees.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve independently required security
+          restrictions when dependency failure leaves the product without required guarantees.
+      minimum_evidence: >-
+        Trace dependency errors to the retained operation and verify handling of missing required state
+        or evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - dependency-failure-safety
+      threats:
+        - fail-open-behavior
+      criticality_rationale: >-
+        A failure affecting safe dependency failure can permit restoration of revoked authority or
+        prohibited access during failure.
+      gate_conditions:
+        - gate_id: GATE-INF-RECOVERY
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-05-Q-004
+    revision: 1
+    status: draft
+    title: Fault containment boundary
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: fault-isolation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must contain the effects of the scoped failure within the independently permitted
+      fault domain.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where the retained architecture promises isolation between failures or fault domains.
+      expression:
+        all:
+          - type: responsibility
+            value: service-availability-management
+          - type: scenario
+            value: fault-isolation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: contain the effects of the scoped failure
+          within the independently permitted fault domain.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: contain the effects of the scoped failure
+          within the independently permitted fault domain.
+      minimum_evidence: Trace failure propagation and independence of shared dependencies for the required scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-Q-005
+    revision: 1
+    status: draft
+    title: Failover security continuity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: failover-and-service-continuity
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the independently required security invariants while transferring
+      operations to the replacement path.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where a supported failover path carries security-sensitive operations.
+      expression:
+        all:
+          - type: responsibility
+            value: service-availability-management
+          - type: scenario
+            value: failover-and-service-continuity
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the independently required security
+          invariants while transferring operations to the replacement path.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the independently required security
+          invariants while transferring operations to the replacement path.
+      minimum_evidence: Trace failover selection, state authority and protective checks at the new boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - failover-security-continuity
+      threats:
+        - unsafe-failover
+      criticality_rationale: >-
+        A failure affecting failover security continuity can permit restoration of revoked authority or
+        prohibited access during failure.
+      gate_conditions:
+        - gate_id: GATE-INF-RECOVERY
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-05-Q-006
+    revision: 1
+    status: draft
+    title: Permitted service degradation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: graceful-degradation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must remain within the independently allowed operations and safeguards of that
+      degraded mode.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where a retained degraded operating mode is supported.
+      expression:
+        all:
+          - type: responsibility
+            value: service-availability-management
+          - type: scenario
+            value: graceful-degradation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: remain within the independently allowed
+          operations and safeguards of that degraded mode.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: remain within the independently allowed
+          operations and safeguards of that degraded mode.
+      minimum_evidence: Trace mode selection and applicable changes to operation availability and guarantees.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - fail-secure-behavior
+      threats:
+        - fail-open-behavior
+      criticality_rationale: >-
+        A failure affecting permitted service degradation can permit restoration of revoked authority or
+        prohibited access during failure.
+      gate_conditions:
+        - gate_id: GATE-INF-RECOVERY
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-05-Q-007
+    revision: 1
+    status: draft
+    title: Retry and recovery coordination
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: retry-and-recovery-coordination
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must retry within applicable safety and coordination limits for the scoped operation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - service-availability-management
+    applicability:
+      description: Applies where retained operations can retry after failure or uncertain completion.
+      expression:
+        all:
+          - type: responsibility
+            value: service-availability-management
+          - type: scenario
+            value: retry-and-recovery-coordination
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: retry within applicable safety and
+          coordination limits for the scoped operation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: retry within applicable safety and
+          coordination limits for the scoped operation.
+      minimum_evidence: >-
+        Trace retry ownership and limits under an interruption or timeout. Assess duplicate state
+        effects at their owned state boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - retry-safety
+      threats:
+        - unsafe-retry
+  - id: INF-05-C-002
+    revision: 1
+    status: draft
+    title: Backup and restore integration
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: backup-and-restore-integration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide supported backup and restore integration for the required state scope.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: >-
+        Applies when state restoration is independently required in this scope, including when absent.
+        Applies where the scope requires a supported backup and restoration path.
+      expression:
+        type: required-capability
+        value: state-restoration
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide supported backup and restore
+          integration for the required state scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide supported backup and restore
+          integration for the required state scope.
+      minimum_evidence: >-
+        Trace an available export and import or delegated backup contract, its supported versions and
+        required state selectors.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-C-003
+    revision: 1
+    status: draft
+    title: Disaster recovery path
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: disaster-recovery
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide the supported recovery dependencies and restoration path required by the
+      scoped disaster scenario.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: >-
+        Applies where a declared deployment scope requires restoration after loss of a defined failure
+        domain.
+      expression:
+        type: scenario
+        value: disaster-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide the supported recovery dependencies
+          and restoration path required by the scoped disaster scenario.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide the supported recovery dependencies
+          and restoration path required by the scoped disaster scenario.
+      minimum_evidence: >-
+        Trace clean recovery dependencies and restoration boundaries through the supported plan. Measure
+        the objectives separately.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-Q-008
+    revision: 1
+    status: draft
+    title: Recovery time achievement
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: recovery-time-objectives
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must restore the required functionality within the applicable recovery time objective.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: Applies where the scoped recovery scenario has an independent time objective.
+      expression:
+        all:
+          - type: responsibility
+            value: recovery-management
+          - type: scenario
+            value: recovery-time-objectives
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: restore the required functionality within the
+          applicable recovery time objective.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: restore the required functionality within the
+          applicable recovery time objective.
+      minimum_evidence: >-
+        Inspect representative elapsed-time records and exact recovery scope, assumptions and
+        limitations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-Q-009
+    revision: 1
+    status: draft
+    title: Recovery point achievement
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: recovery-point-objectives
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must restore the required state within the independently applicable recovery point
+      bound.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: Applies where the scoped recovery scenario has a quantified allowable state loss.
+      expression:
+        all:
+          - type: responsibility
+            value: recovery-management
+          - type: scenario
+            value: recovery-point-objectives
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: restore the required state within the
+          independently applicable recovery point bound.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: restore the required state within the
+          independently applicable recovery point bound.
+      minimum_evidence: >-
+        Compare the recovered state point to authoritative writes around the recovery cutoff in scoped
+        records or equivalent evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - performance-measurement
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-05-Q-010
+    revision: 1
+    status: draft
+    title: Security state reconciliation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: security-state-reconciliation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must reconcile state using independently applicable authority ordering without
+      reintroducing superseded security state.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: >-
+        Applies where recovery can join or compare states across different security versions or
+        authorities.
+      expression:
+        all:
+          - type: responsibility
+            value: recovery-management
+          - type: scenario
+            value: security-state-reconciliation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: reconcile state using independently
+          applicable authority ordering without reintroducing superseded security state.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: reconcile state using independently
+          applicable authority ordering without reintroducing superseded security state.
+      minimum_evidence: >-
+        Trace conflicting revisions after restoration and the authoritative winner at the infrastructure
+        boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-state-reconciliation-integrity
+      threats:
+        - recovery-state-conflict
+      criticality_rationale: >-
+        A failure affecting security state reconciliation can permit restoration of revoked authority or
+        prohibited access during failure.
+      gate_conditions:
+        - gate_id: GATE-INF-RECOVERY
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-05-Q-011
+    revision: 1
+    status: draft
+    title: Recovery-time protective controls
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: recovery-time-security-guarantees
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must maintain the required security controls on operations exposed during recovery.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: Applies where a product exposes an operation while recovery is ongoing.
+      expression:
+        all:
+          - type: responsibility
+            value: recovery-management
+          - type: scenario
+            value: recovery-time-security-guarantees
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: maintain the required security controls on
+          operations exposed during recovery.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: maintain the required security controls on
+          operations exposed during recovery.
+      minimum_evidence: >-
+        Trace recovery state and service exposure, including the scope of allowed operation before
+        protective state is ready.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - revocation-preservation-during-recovery
+      threats:
+        - revoked-state-resurrection
+      criticality_rationale: >-
+        A failure affecting recovery-time protective controls can permit restoration of revoked
+        authority or prohibited access during failure.
+      gate_conditions:
+        - gate_id: GATE-INF-RECOVERY
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-05-E-001
+    revision: 1
+    status: draft
+    title: Verify recoverability
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.05
+      topic: recovery-verification
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the actor to identify the restored state, validate its recovery checks and
+      interpret the verification result.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - recovery-management
+    applicability:
+      description: Applies where an operator or assurance reviewer must confirm a scoped recovery outcome.
+      expression:
+        type: scenario
+        value: recovery-verification
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enable the actor to identify the restored
+          state, validate its recovery checks and interpret the verification result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enable the actor to identify the restored
+          state, validate its recovery checks and interpret the verification result.
+      minimum_evidence: >-
+        Walk supported results and recovery diagnostics using relevant prior records or a structured
+        supported exercise.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

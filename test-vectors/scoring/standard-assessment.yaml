@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.2
+vector_version: 0.1.3
 suite_id: TV-SCR-STANDARD-ASSESSMENT
 title: Standard Assessment numerical reporting
 description: >-
@@ -652,3 +652,40 @@ vectors:
       conditional: true
       missing_areas: []
       gate: undetermined
+
+  - id: TV-SCR-622
+    title: Six-domain Technical Assessment remains publishable with a known zero and sparse infrastructure evidence
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: '13'
+      - document: assessment/standard-assessment.md
+        version: 0.1.0
+        section: Six-domain Technical Assessment scope
+    input:
+      gate: failed
+      hierarchy:
+        - id: identity
+          children: [{score: 4}]
+        - id: authentication
+          children: [{score: 4}]
+        - id: session-and-token-management
+          children: [{score: 2}]
+        - id: authorization
+          children: [{score: 0, critical: true, verification_complete: false, required_verification_outstanding: true}]
+        - id: protocols-and-federation
+          children: [{score: 4}]
+        - id: infrastructure
+          children: [{score: 4}, {score: null}, {id: deployment-facts, applicability: undetermined}]
+    expected:
+      status: provisional
+      observed: 72.727272727
+      weighted: 91.666666667
+      count: 85.714285714
+      bounds: [66.666666667, 75]
+      bounds_scope: confirmed-applicable
+      conditional: true
+      missing_areas: []
+      gate: failed

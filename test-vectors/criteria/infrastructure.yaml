@@ -1,0 +1,71 @@
+schema_version: 0.1.0
+vector_version: 0.1.0
+suite_id: TV-CRT-INFRASTRUCTURE
+title: Infrastructure responsibility and evidence scope
+description: Synthetic cases with structural validation and independent human review.
+status: draft
+dependencies: {standard: 0.1.0}
+vectors:
+  - id: TV-CRT-951
+    title: Embedded library does not own an unrelated host
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/applicability.md, version: 0.1.0, section: '7.7'}]
+    input:
+      criterion: INF-01-Q-003
+      evidence: The application operator owns its own hosting settings. The library has no retained host validation duty and exposes a supported versioned integration contract.
+    expected: {host_validation: not-applicable, retained_integration: separately-assessed}
+  - id: TV-CRT-952
+    title: Delegated storage still requires a correct retained contract
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: INF-02-Q-003
+      evidence: The provider supports transactions. An effective application adapter commits only part of the independently required atomic boundary before a documented failure can interrupt the rest.
+    expected: {score: 0, executed: false}
+  - id: TV-CRT-953
+    title: Architectural scaling evidence establishes capability without a capacity benchmark
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: INF-04-C-001
+      evidence: Effective configuration, topology and implementation establish adding independent capacity-bearing worker instances. The study contains no measurements for the independently scoped throughput objective.
+    expected: {capability_score: 4, measured_throughput_score: null, executed: false}
+  - id: TV-CRT-954
+    title: Recovery evidence must match the operating objective
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: INF-05-Q-008
+      evidence: A supported restore integration exists. Its retained measured objective is independently applicable, but there are no elapsed-time records or equivalent evidence.
+    expected: {score: null}
+  - id: TV-CRT-955
+    title: A computable known minimum leaves critical verification incomplete
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/scoring.md, version: 0.1.0, section: Configuration and Evaluation Instance Aggregation}]
+    input:
+      criterion: INF-06-Q-009
+      evidence: One confirmed configuration permits independently prohibited use after key retirement. Another materially distinct configuration is unexamined.
+    expected: {score: 0, instance_verification_complete: false}
+  - id: TV-CRT-956
+    title: Emerging cryptographic readiness is scoped
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/applicability.md, version: 0.1.0, section: '7.7'}]
+    input:
+      criterion: INF-06-Q-016
+      evidence: A product supports changing cryptographic providers. No independently applicable post-quantum scenario or obligation has been established in this resolved scope.
+    expected: {post_quantum_readiness: not-applicable, agility: independently-assessed}
+  - id: TV-CRT-957
+    title: An outage alone does not establish a recovery gate failure
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/security-gates.md, version: 0.1.0, section: Security Gate Evaluation}]
+    input:
+      criterion: GATE-INF-RECOVERY
+      evidence: A scoped recovery lasted beyond the availability target. The supplied timing record has no evidence of unauthorized access or restoration of superseded authority.
+    expected: {availability_deficiency: established, security_gate_failure: unproven}

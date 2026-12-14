@@ -1,0 +1,717 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-01
+title: Deployment & Hosting
+description: >-
+  Evaluates supported execution environments, deployment models, infrastructure integration, runtime
+  configuration, and deployment lifecycle.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.01
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: INF-01-C-001
+    revision: 1
+    status: draft
+    title: Execution environment delivery
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: supported-execution-environments
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide supported execution of the scoped product workload in each independently
+      required environment.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where the declared scope requires operation in specific runtime environments.
+      expression:
+        type: scenario
+        value: supported-execution-environments
+    assessment:
+      model: ternary
+      anchors:
+        "0": >-
+          The product delivers none of the independently required scoped operations or integration
+          cases.
+        "2": >-
+          The product delivers at least one independently required case and lacks at least one other
+          required case.
+        "4": >-
+          The required outcome holds for all scoped cases: provide supported execution of the scoped
+          product workload in each independently required environment.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide supported execution of the scoped
+          product workload in each independently required environment.
+      minimum_evidence: >-
+        Walk the runtime contract, version compatibility and entry point for each required environment.
+        Confirm the implementation or supported host binding.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-C-002
+    revision: 1
+    status: draft
+    title: Hosted or embedded delivery
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: hosting-and-deployment-models
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must deliver the independently required hosting or embedding model for the scoped
+      workload.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where a scoped execution model is independently required of the product.
+      expression:
+        type: scenario
+        value: hosting-and-deployment-models
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: deliver the independently required hosting or
+          embedding model for the scoped workload.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: deliver the independently required hosting or
+          embedding model for the scoped workload.
+      minimum_evidence: Follow the versioned packaging and startup or host integration path to a working contract.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-C-003
+    revision: 1
+    status: draft
+    title: Topology support
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: deployment-topology-support
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide supported configuration and execution paths for the required component
+      topology.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where the scope requires a particular arrangement of deployed components.
+      expression:
+        type: scenario
+        value: deployment-topology-support
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide supported configuration and execution
+          paths for the required component topology.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide supported configuration and execution
+          paths for the required component topology.
+      minimum_evidence: >-
+        Trace deployment wiring, dependencies and effective supported node roles. Assess capacity
+        separately.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-Q-001
+    revision: 1
+    status: draft
+    title: External dependency integration
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: infrastructure-dependency-integration
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must integrate with the supported dependency under its versioned contract and enforce
+      retained assumptions at the handoff.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where a required deployment uses operator-supplied or managed infrastructure.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: infrastructure-dependency-integration
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: integrate with the supported dependency under
+          its versioned contract and enforce retained assumptions at the handoff.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: integrate with the supported dependency under
+          its versioned contract and enforce retained assumptions at the handoff.
+      minimum_evidence: >-
+        Trace connection, provider selection and compatibility evidence for the effective integration.
+        Distinguish supported from hypothetical integrations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-Q-002
+    revision: 1
+    status: draft
+    title: Environment configuration precedence
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: environment-specific-configuration
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must select the independently applicable effective values using the supported
+      precedence and environment boundaries.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where deployment configuration can vary by environment.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: environment-specific-configuration
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: select the independently applicable effective
+          values using the supported precedence and environment boundaries.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: select the independently applicable effective
+          values using the supported precedence and environment boundaries.
+      minimum_evidence: >-
+        Trace one material conflicting override through the effective selection. Confirm environment
+        scoping.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-Q-003
+    revision: 1
+    status: draft
+    title: Deployment configuration admission
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: deployment-configuration-validation
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must reject configuration that would violate an applicable startup or runtime security
+      boundary before the product assumes the configuration is safe.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where the product retains validation of security-sensitive deployment configuration.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: deployment-configuration-validation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: reject configuration that would violate an
+          applicable startup or runtime security boundary before the product assumes the configuration
+          is safe.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: reject configuration that would violate an
+          applicable startup or runtime security boundary before the product assumes the configuration
+          is safe.
+      minimum_evidence: Trace incompatible or unsafe effective settings through admission and subsequent operation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - configuration-enforcement-integrity
+      threats:
+        - insecure-configuration
+      criticality_rationale: >-
+        A failure affecting deployment configuration admission can permit unauthorized infrastructure
+        authority or loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-01-Q-004
+    revision: 1
+    status: draft
+    title: Bootstrap authority
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: deployment-initialization-and-bootstrap
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must allow bootstrap to establish initial authority only under the independent
+      initiation and scope constraints.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where a deployment bootstrap can establish initial security-relevant authority.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: deployment-initialization-and-bootstrap
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: allow bootstrap to establish initial
+          authority only under the independent initiation and scope constraints.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: allow bootstrap to establish initial
+          authority only under the independent initiation and scope constraints.
+      minimum_evidence: >-
+        Trace the bootstrap authority and durable initialization state including retry and already
+        initialized conditions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - administrative-boundary-enforcement
+      threats:
+        - unauthorized-administration
+      criticality_rationale: >-
+        A failure affecting bootstrap authority can permit unauthorized infrastructure authority or loss
+        of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-01-Q-005
+    revision: 1
+    status: draft
+    title: Startup and shutdown state
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: runtime-startup-and-shutdown
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must expose the service only in its required ready state and honor the scoped shutdown
+      contract.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where a deployed runtime owns initialization or shutdown of service resources.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: runtime-startup-and-shutdown
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: expose the service only in its required ready
+          state and honor the scoped shutdown contract.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: expose the service only in its required ready
+          state and honor the scoped shutdown contract.
+      minimum_evidence: >-
+        Inspect component readiness prerequisites and the orderly release or handling of outstanding
+        work.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-E-001
+    revision: 1
+    status: draft
+    title: Deploy a supported release
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: deployment-automation
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the operator to apply the supported release and determine the effective
+      deployment result reproducibly.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where an operator deploys the workload through supported interfaces or automation.
+      expression:
+        type: scenario
+        value: deployment-automation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enable the operator to apply the supported
+          release and determine the effective deployment result reproducibly.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enable the operator to apply the supported
+          release and determine the effective deployment result reproducibly.
+      minimum_evidence: >-
+        Walk the supported steps with version and dependency selection and inspect the success or
+        failure feedback.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-C-004
+    revision: 1
+    status: draft
+    title: Portability contract
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: infrastructure-portability
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide the supported configuration and migration interface needed for the
+      required move.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: >-
+        Applies where the scope requires moving workload between named supported infrastructure
+        environments.
+      expression:
+        type: scenario
+        value: infrastructure-portability
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide the supported configuration and
+          migration interface needed for the required move.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide the supported configuration and
+          migration interface needed for the required move.
+      minimum_evidence: >-
+        Trace the portable inputs and environment-specific dependencies across both target contract
+        surfaces.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-01-Q-006
+    revision: 1
+    status: draft
+    title: Upgrade compatibility
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: deployment-upgrade-and-compatibility
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the scoped compatibility guarantees through each applicable upgrade
+      transition.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where a supported upgrade must preserve execution and security assumptions.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: deployment-upgrade-and-compatibility
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the scoped compatibility guarantees
+          through each applicable upgrade transition.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the scoped compatibility guarantees
+          through each applicable upgrade transition.
+      minimum_evidence: >-
+        Trace old and new runtime combinations, cutover constraints and failure handling using
+        version-aligned evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-continuity-during-upgrade
+      threats:
+        - insecure-upgrade-transition
+      criticality_rationale: >-
+        A failure affecting upgrade compatibility can permit unauthorized infrastructure authority or
+        loss of a required runtime control.
+      gate_conditions:
+        - gate_id: GATE-INF-ADMIN
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-01-Q-007
+    revision: 1
+    status: draft
+    title: Runtime dependency compatibility
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.01
+      topic: runtime-dependency-compatibility
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must operate with the required dependency versions under the documented compatibility
+      and rejection rules.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - deployment-management
+    applicability:
+      description: Applies where the product relies on versioned runtime components.
+      expression:
+        all:
+          - type: responsibility
+            value: deployment-management
+          - type: scenario
+            value: runtime-dependency-compatibility
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: operate with the required dependency versions
+          under the documented compatibility and rejection rules.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: operate with the required dependency versions
+          under the documented compatibility and rejection rules.
+      minimum_evidence: >-
+        Inspect resolver constraints and scoped compatibility evidence for permitted and unsupported
+        versions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

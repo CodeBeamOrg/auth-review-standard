@@ -1,0 +1,1311 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-06
+title: Cryptographic Infrastructure
+description: >-
+  Evaluates infrastructure responsibilities associated with cryptographic material, randomness, key
+  lifecycle, protected execution, cryptographic agility, and migration.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.06
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+  references: 0.1.2
+criteria:
+  - id: INF-06-Q-001
+    revision: 1
+    status: draft
+    title: Cryptographic inventory accuracy
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: cryptographic-inventory
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must record applicable algorithms, uses, key references and scope in an inventory
+      aligned with the effective deployment.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: Applies where the retained cryptographic operations have an independently required inventory.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: cryptographic-inventory
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: record applicable algorithms, uses, key
+          references and scope in an inventory aligned with the effective deployment.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: record applicable algorithms, uses, key
+          references and scope in an inventory aligned with the effective deployment.
+      minimum_evidence: >-
+        Trace representative active cryptographic paths into the inventory and compare recorded
+        ownership and operational purpose.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-06-Q-002
+    revision: 1
+    status: draft
+    title: Appropriate key generation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: cryptographic-key-generation
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must generate keys using mechanisms and parameters appropriate to the independently
+      scoped cryptographic operation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-generation
+    applicability:
+      description: Applies where the product owns or integrates required generation for cryptographic keys.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-generation
+          - type: scenario
+            value: cryptographic-key-generation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: generate keys using mechanisms and parameters
+          appropriate to the independently scoped cryptographic operation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: generate keys using mechanisms and parameters
+          appropriate to the independently scoped cryptographic operation.
+      minimum_evidence: >-
+        Trace the active generation interface, selected algorithm and parameter eligibility for the
+        actual usage.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cryptographic-strength
+      threats:
+        - cryptographic-key-compromise
+      criticality_rationale: >-
+        A failure affecting appropriate key generation can permit unauthorized key use or loss of a
+        required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-003
+    revision: 1
+    status: draft
+    title: Randomness infrastructure
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: entropy-and-randomness-infrastructure
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must use a suitable randomness source and handle unavailable randomness without
+      substituting an inadequate result.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-generation
+    applicability:
+      description: >-
+        Applies where the retained cryptographic operation depends on randomness of an independently
+        required quality.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-generation
+          - type: scenario
+            value: entropy-and-randomness-infrastructure
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: use a suitable randomness source and handle
+          unavailable randomness without substituting an inadequate result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: use a suitable randomness source and handle
+          unavailable randomness without substituting an inadequate result.
+      minimum_evidence: >-
+        Trace the effective provider and failure handling for relevant cryptographic randomness
+        consumers.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cryptographic-randomness
+      threats:
+        - randomness-compromise
+      criticality_rationale: >-
+        A failure affecting randomness infrastructure can permit unauthorized key use or loss of a
+        required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-004
+    revision: 1
+    status: draft
+    title: Cryptographic key storage
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: cryptographic-key-storage
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must keep sensitive key material in its independently authorized storage and export
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-storage
+    applicability:
+      description: Applies where the product retains custody of sensitive key material.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-storage
+          - type: scenario
+            value: cryptographic-key-storage
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: keep sensitive key material in its
+          independently authorized storage and export boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: keep sensitive key material in its
+          independently authorized storage and export boundary.
+      minimum_evidence: Trace storage, reads, snapshots and permitted export for the affected key type.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-confidentiality
+      threats:
+        - cryptographic-key-compromise
+      criticality_rationale: >-
+        A failure affecting cryptographic key storage can permit unauthorized key use or loss of a
+        required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-005
+    revision: 1
+    status: draft
+    title: Authorized cryptographic key use
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-access-and-usage-control
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must allow access and use only under the actor, operation and scope restrictions
+      applicable to the key.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-storage
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: Applies where a retained component grants access to a cryptographic operation on protected keys.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: cryptographic-key-storage
+              - type: responsibility
+                value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: key-access-and-usage-control
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: allow access and use only under the actor,
+          operation and scope restrictions applicable to the key.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: allow access and use only under the actor,
+          operation and scope restrictions applicable to the key.
+      minimum_evidence: >-
+        Trace authorization in the retained key service and any provider adapter, including distinct
+        roles or usage policies.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-usage-restriction
+      threats:
+        - unauthorized-key-use
+      criticality_rationale: >-
+        A failure affecting authorized cryptographic key use can permit unauthorized key use or loss of
+        a required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-006
+    revision: 1
+    status: draft
+    title: Authorized key distribution
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-distribution-and-synchronization
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must deliver each key only to the intended recipient with applicable provenance and
+      confidentiality protection.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-distribution
+    applicability:
+      description: >-
+        Applies where the product distributes or synchronizes cryptographic material to independently
+        scoped components.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-distribution
+          - type: scenario
+            value: key-distribution-and-synchronization
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: deliver each key only to the intended
+          recipient with applicable provenance and confidentiality protection.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: deliver each key only to the intended
+          recipient with applicable provenance and confidentiality protection.
+      minimum_evidence: >-
+        Trace source authority, authenticated recipient, and admitted key form at the retained
+        distribution boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-authenticity
+      threats:
+        - key-substitution
+      criticality_rationale: >-
+        A failure affecting authorized key distribution can permit unauthorized key use or loss of a
+        required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-007
+    revision: 1
+    status: draft
+    title: Key version association
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-identification-and-version-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must resolve the intended eligible key and version without ambiguity between scopes
+      and purposes.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies where consuming operations distinguish keys by identifier, version or equivalent
+        context.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: key-identification-and-version-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: resolve the intended eligible key and version
+          without ambiguity between scopes and purposes.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: resolve the intended eligible key and version
+          without ambiguity between scopes and purposes.
+      minimum_evidence: Trace identifier and version selection through active and incompatible key alternatives.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-integrity
+      threats:
+        - key-confusion
+      criticality_rationale: >-
+        A failure affecting key version association can permit unauthorized key use or loss of a
+        required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-008
+    revision: 1
+    status: draft
+    title: Safe rollover
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-rotation-and-rollover
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must move cryptographic operations to the intended replacement key while preserving
+      independently allowed overlap semantics.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: Applies where key rollover is required or supported with cryptographic continuity constraints.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: key-rotation-and-rollover
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: move cryptographic operations to the intended
+          replacement key while preserving independently allowed overlap semantics.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: move cryptographic operations to the intended
+          replacement key while preserving independently allowed overlap semantics.
+      minimum_evidence: >-
+        Trace publication, selecting the new key, scoped overlap and rollback. Access material-specific
+        consumer handling is in STM.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-rotation-safety
+      threats:
+        - key-rotation-failure
+      criticality_rationale: >-
+        A failure affecting safe rollover can permit unauthorized key use or loss of a required
+        cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-009
+    revision: 1
+    status: draft
+    title: Key usage periods
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-expiration-and-retirement
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must prevent use of an expired or retired key for operations outside its permitted
+      usage period.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: Applies where key lifecycle includes independently scoped expiration or retirement restrictions.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: key-expiration-and-retirement
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: prevent use of an expired or retired key for
+          operations outside its permitted usage period.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: prevent use of an expired or retired key for
+          operations outside its permitted usage period.
+      minimum_evidence: >-
+        Trace active and historical-use eligibility to effective key selection, including applicable
+        originator and recipient distinctions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-lifecycle-integrity
+      threats:
+        - revoked-key-use
+      criticality_rationale: >-
+        A failure affecting key usage periods can permit unauthorized key use or loss of a required
+        cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+    references:
+      - reference_id: REF-NIST-800-57-PT1-R5
+        version: Part 1 Revision 5
+        section: "5.3"
+        role: RP
+        relationship: contextual
+        applicability: >-
+          Relevant where the scoped cryptographic policy invokes the publication or an independently
+          established cryptoperiod.
+        verification_status: unverified
+        interpretation: >-
+          Provides cryptoperiod factors and distinctions between use periods. Set independently
+          applicable periods by scope.
+  - id: INF-06-Q-010
+    revision: 1
+    status: draft
+    title: Key revocation and compromise response
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-revocation-and-compromise-response
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must stop prohibited key use within the applicable revocation or compromise guarantee.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: Applies where a key can require revocation or compromise containment under a retained duty.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: key-revocation-and-compromise-response
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: stop prohibited key use within the applicable
+          revocation or compromise guarantee.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: stop prohibited key use within the applicable
+          revocation or compromise guarantee.
+      minimum_evidence: >-
+        Trace the authoritative key status and continued use through active interfaces, including stale
+        state where relevant.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-revocation-effectiveness
+      threats:
+        - revoked-key-use
+      criticality_rationale: >-
+        A failure affecting key revocation and compromise response can permit unauthorized key use or
+        loss of a required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-011
+    revision: 1
+    status: draft
+    title: Recover protected keys
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-backup-and-recovery
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must restore only protected keys permitted under the applicable recovery authorization
+      and status rules.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+        - recovery-management
+    applicability:
+      description: Applies where the retained lifecycle includes backup or restoration of sensitive keys.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: cryptographic-key-lifecycle-management
+              - type: responsibility
+                value: recovery-management
+          - type: scenario
+            value: key-backup-and-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: restore only protected keys permitted under
+          the applicable recovery authorization and status rules.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: restore only protected keys permitted under
+          the applicable recovery authorization and status rules.
+      minimum_evidence: Trace backup access, restore authority and eligibility at the restored key boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-lifecycle-integrity
+      threats:
+        - backup-compromise
+      criticality_rationale: >-
+        A failure affecting recover protected keys can permit unauthorized key use or loss of a required
+        cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-012
+    revision: 1
+    status: draft
+    title: Key disposal
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-destruction-and-sanitization
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must remove recoverable key material according to the applicable disposal scope and
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-storage
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: Applies where the retained key custody contract includes destruction or sanitization.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: cryptographic-key-storage
+              - type: responsibility
+                value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: key-destruction-and-sanitization
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: remove recoverable key material according to
+          the applicable disposal scope and boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: remove recoverable key material according to
+          the applicable disposal scope and boundary.
+      minimum_evidence: >-
+        Trace retained copies and sanitization evidence, including deletion of wrapping material if it
+        is the claimed disposal method.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-confidentiality
+      threats:
+        - cryptographic-key-compromise
+      criticality_rationale: >-
+        A failure affecting key disposal can permit unauthorized key use or loss of a required
+        cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-C-001
+    revision: 1
+    status: draft
+    title: External key management support
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: external-key-management-integration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide a supported key integration implementing the independently required key
+      operations for the intended provider configuration.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies when external key management is independently required in this scope, including when
+        absent. Applies where the scoped product must use an external key management or custody
+        provider.
+      expression:
+        type: required-capability
+        value: external-key-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported key integration
+          implementing the independently required key operations for the intended provider
+          configuration.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported key integration
+          implementing the independently required key operations for the intended provider
+          configuration.
+      minimum_evidence: >-
+        Walk a compatible provider integration under the applicable operation contract. Separately
+        assess retained key selection and authority.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-06-Q-013
+    revision: 1
+    status: draft
+    title: Protected cryptographic execution
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: protected-cryptographic-execution
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must perform the retained cryptographic operation without exposing protected key
+      material beyond the allowed execution boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-storage
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies where the scope requires confinement of keys or cryptographic intermediate data to a
+        defined execution boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: cryptographic-key-storage
+              - type: responsibility
+                value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: protected-cryptographic-execution
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: perform the retained cryptographic operation
+          without exposing protected key material beyond the allowed execution boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: perform the retained cryptographic operation
+          without exposing protected key material beyond the allowed execution boundary.
+      minimum_evidence: >-
+        Trace active execution and data custody across the required hardware, isolated software or
+        provider boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-confidentiality
+      threats:
+        - cryptographic-key-compromise
+      criticality_rationale: >-
+        A failure affecting protected cryptographic execution can permit unauthorized key use or loss of
+        a required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-014
+    revision: 1
+    status: draft
+    title: Key purpose separation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: cryptographic-purpose-and-scope-separation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must prevent material assigned to one cryptographic purpose from being used in another
+      prohibited purpose or scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies where independently scoped cryptographic purposes must use separate material or eligible
+        usage boundaries.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: cryptographic-purpose-and-scope-separation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: prevent material assigned to one
+          cryptographic purpose from being used in another prohibited purpose or scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: prevent material assigned to one
+          cryptographic purpose from being used in another prohibited purpose or scope.
+      minimum_evidence: Trace product key assignment and effective cryptographic usage constraints per purpose.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-separation
+      threats:
+        - cryptographic-cross-purpose-use
+      criticality_rationale: >-
+        A failure affecting key purpose separation can permit unauthorized key use or loss of a required
+        cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-Q-015
+    revision: 1
+    status: draft
+    title: Certificate lifecycle integrity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: certificate-lifecycle-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must install and maintain certificates under the required issuer, name, key and
+      validity associations.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies where the retained infrastructure issues, provisions or replaces certificates under
+        independent lifecycle requirements.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: certificate-lifecycle-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: install and maintain certificates under the
+          required issuer, name, key and validity associations.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: install and maintain certificates under the
+          required issuer, name, key and validity associations.
+      minimum_evidence: >-
+        Trace issuance or provisioning, replacement, and effective credential selection with scoped
+        trust validation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - key-lifecycle-integrity
+      threats:
+        - certificate-trust-bypass
+      criticality_rationale: >-
+        A failure affecting certificate lifecycle integrity can permit unauthorized key use or loss of a
+        required cryptographic trust boundary.
+      gate_conditions:
+        - gate_id: GATE-INF-KEYS
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-06-C-002
+    revision: 1
+    status: draft
+    title: Cryptographic migration path
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: cryptographic-agility-and-migration
+      dimension: capability
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide a supported transition for the required usages with controllable
+      selection and documented compatibility boundaries.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies when cryptographic agility is independently required in this scope, including when
+        absent. Applies where the scope requires migration between independently scoped algorithms,
+        providers or key formats.
+      expression:
+        type: required-capability
+        value: cryptographic-agility
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported transition for the
+          required usages with controllable selection and documented compatibility boundaries.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported transition for the
+          required usages with controllable selection and documented compatibility boundaries.
+      minimum_evidence: >-
+        Trace old and new usage paths and the supported cutover workflow. Evaluate actual algorithm
+        security separately.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-06-Q-016
+    revision: 1
+    status: draft
+    title: Scoped post-quantum readiness
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: post-quantum-cryptographic-readiness
+      dimension: quality
+    maturity: emerging
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must demonstrate readiness for the required transition in the specified operation,
+      including supported profiles and compatible dependencies.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies where an independent migration obligation or supported deployment scenario calls for a
+        specified post-quantum transition.
+      expression:
+        all:
+          - type: responsibility
+            value: cryptographic-key-lifecycle-management
+          - type: scenario
+            value: post-quantum-cryptographic-readiness
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: demonstrate readiness for the required
+          transition in the specified operation, including supported profiles and compatible
+          dependencies.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: demonstrate readiness for the required
+          transition in the specified operation, including supported profiles and compatible
+          dependencies.
+      minimum_evidence: >-
+        Trace the migration path and verify availability and enforceability of required mechanisms for
+        the actual scope. If ML-KEM is specified, examine the applicable parameter and integration
+        requirements from FIPS 203 §7. No generic agility claim proves resistance.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - quantum-attack-resistance
+      threats:
+        - quantum-cryptanalytic-attack
+    references:
+      - reference_id: REF-NIST-FIPS203
+        version: FIPS 203 (August 2024)
+        section: "7"
+        role: RP
+        relationship: contextual
+        applicability: Relevant to assessed migration plans or operations that independently specify ML-KEM.
+        verification_status: unverified
+        interpretation: >-
+          Defines the scoped ML-KEM key encapsulation requirements. Readiness is neither universal
+          deployment nor certification.
+  - id: INF-06-E-001
+    revision: 1
+    status: draft
+    title: Operate a scoped key transition
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.06
+      topic: key-rotation-and-rollover
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the operator to locate the affected key, determine usage, initiate the
+      transition and confirm the effective status.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - cryptographic-key-lifecycle-management
+    applicability:
+      description: >-
+        Applies where an operator performs a supported key transition with a retained lifecycle
+        component.
+      expression:
+        type: scenario
+        value: key-rotation-and-rollover-actor-task
+    assessment:
+      model: ordinal
+      anchors:
+        "0": The actor independently completes 0 of the four specified actions in the task.
+        "1": The actor independently completes 1 of the four specified actions in the task.
+        "2": The actor independently completes 2 of the four specified actions in the task.
+        "3": The actor independently completes 3 of the four specified actions in the task.
+        "4": The actor independently completes 4 of the four specified actions in the task.
+    evidence:
+      expected_properties:
+        - The actor independently completes 4 of the four specified actions in the task.
+      minimum_evidence: >-
+        Walk four actions through supported surfaces: locate the affected key, determine its usage,
+        initiate the authorized transition, and confirm the effective final status.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

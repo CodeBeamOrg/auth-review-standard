@@ -1,0 +1,997 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-INF-02
+title: Data & State Infrastructure
+description: >-
+  Evaluates infrastructure responsibilities associated with data representation, persistence, integrity,
+  atomicity, consistency, durability, confidentiality, and storage lifecycle.
+status: draft
+classification:
+  assessment_type: technical
+  domain: INF
+  subdomain: INF.02
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: INF-02-C-001
+    revision: 1
+    status: draft
+    title: Persistence availability
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: data-persistence-models
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide an effective durable state path for the required records.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: >-
+        Applies when persistent state storage is independently required in this scope, including when
+        absent. Applies where the product is independently required to retain the scoped state across
+        its runtime lifecycle.
+      expression:
+        type: required-capability
+        value: persistent-state-storage
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide an effective durable state path for
+          the required records.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide an effective durable state path for
+          the required records.
+      minimum_evidence: >-
+        Trace representative writes into the supported persistent state contract and retrieval across
+        the required lifecycle boundary.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-02-C-002
+    revision: 1
+    status: draft
+    title: Storage provider support
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: storage-provider-integration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide a supported adapter for the required storage responsibilities.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: >-
+        Applies when replaceable state storage is independently required in this scope, including when
+        absent. Applies where a replaceable storage integration is required.
+      expression:
+        type: required-capability
+        value: replaceable-state-storage
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported adapter for the required
+          storage responsibilities.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported adapter for the required
+          storage responsibilities.
+      minimum_evidence: >-
+        Trace a supported storage adapter and compatible provider through configuration, write and read
+        interfaces.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-02-Q-001
+    revision: 1
+    status: draft
+    title: Security state representation
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: security-state-representation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must represent each required security state distinction without ambiguous or lossy
+      encoding.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: Applies where retained infrastructure stores security-relevant state.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: security-state-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: represent each required security state
+          distinction without ambiguous or lossy encoding.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: represent each required security state
+          distinction without ambiguous or lossy encoding.
+      minimum_evidence: Trace stored state variants and their decoding through the supported storage contract.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - security-invariant-preservation
+      threats:
+        - security-invariant-violation
+  - id: INF-02-Q-002
+    revision: 1
+    status: draft
+    title: Storage boundary constraints
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: data-integrity-and-constraints
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the independently required constraints at the authoritative write
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: >-
+        Applies where the retained storage boundary owns integrity constraints on security-relevant
+        state.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: data-integrity-and-constraints
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the independently required
+          constraints at the authoritative write boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the independently required
+          constraints at the authoritative write boundary.
+      minimum_evidence: >-
+        Inspect enforcement for allowed and disallowed state representations, including independently
+        relevant bulk paths.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-invariant-preservation
+      threats:
+        - security-invariant-violation
+      criticality_rationale: >-
+        A failure affecting storage boundary constraints can permit a prohibited effect from corrupted
+        or stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-003
+    revision: 1
+    status: draft
+    title: Atomic security state change
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: atomic-state-modification
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must commit every required part of the scoped state update atomically or keep the
+      prior state.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - transaction-management
+    applicability:
+      description: Applies where the storage obligation requires an indivisible state update.
+      expression:
+        all:
+          - type: responsibility
+            value: transaction-management
+          - type: scenario
+            value: atomic-state-modification
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: commit every required part of the scoped
+          state update atomically or keep the prior state.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: commit every required part of the scoped
+          state update atomically or keep the prior state.
+      minimum_evidence: >-
+        Trace storage write grouping, failure semantics and adapter guarantees for the effective
+        backend.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - atomicity
+      threats:
+        - non-atomic-security-transition
+      criticality_rationale: >-
+        A failure affecting atomic security state change can permit a prohibited effect from corrupted
+        or stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-004
+    revision: 1
+    status: draft
+    title: Transaction lifecycle semantics
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: transaction-and-operation-boundaries
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the declared begin, commit and abort boundary across the scoped
+      operations.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: >-
+        Applies where the product provides or consumes a transaction boundary across infrastructure
+        operations.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: transaction-and-operation-boundaries
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the declared begin, commit and abort
+          boundary across the scoped operations.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the declared begin, commit and abort
+          boundary across the scoped operations.
+      minimum_evidence: >-
+        Trace changes to the transaction context, commit visibility and the outcome of abort. Separate
+        domain-specific operation rules.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-02-Q-005
+    revision: 1
+    status: draft
+    title: Concurrent storage changes
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: concurrent-state-modification
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must preserve the independently required state invariant across overlapping writes.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - concurrency-management
+    applicability:
+      description: Applies where retained concurrent operations can modify the same state.
+      expression:
+        all:
+          - type: responsibility
+            value: concurrency-management
+          - type: scenario
+            value: concurrent-state-modification
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the independently required state
+          invariant across overlapping writes.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the independently required state
+          invariant across overlapping writes.
+      minimum_evidence: >-
+        Trace authoritative version or synchronization rules for representative material orders,
+        including one conflicting update.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - concurrency-safety
+      threats:
+        - lost-update
+      criticality_rationale: >-
+        A failure affecting concurrent storage changes can permit a prohibited effect from corrupted or
+        stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-006
+    revision: 1
+    status: draft
+    title: Storage consistency contract
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: state-consistency-guarantees
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must meet the specified visibility and ordering guarantees for the scoped data.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - state-consistency-management
+    applicability:
+      description: >-
+        Applies where separate readers or writers rely on an independently scoped consistency property
+        of the state store.
+      expression:
+        all:
+          - type: responsibility
+            value: state-consistency-management
+          - type: scenario
+            value: state-consistency-guarantees
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the specified visibility and ordering
+          guarantees for the scoped data.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the specified visibility and ordering
+          guarantees for the scoped data.
+      minimum_evidence: >-
+        Trace representative write and dependent read against the effective provider contract and
+        configuration.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - state-consistency
+      threats:
+        - stale-state-use
+      criticality_rationale: >-
+        A failure affecting storage consistency contract can permit a prohibited effect from corrupted
+        or stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-007
+    revision: 1
+    status: draft
+    title: Durable acknowledgment
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: data-durability
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must acknowledge writes only under the scoped durability guarantee.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: >-
+        Applies where the retained storage contract promises survival of acknowledged state across a
+        defined failure.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: data-durability
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: acknowledge writes only under the scoped
+          durability guarantee.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: acknowledge writes only under the scoped
+          durability guarantee.
+      minimum_evidence: >-
+        Trace write acknowledgments to the configured persistence path and corroborate failure
+        assumptions with effective provider evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-state-durability
+      threats:
+        - security-state-loss
+      criticality_rationale: >-
+        A failure affecting durable acknowledgment can permit a prohibited effect from corrupted or
+        stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-008
+    revision: 1
+    status: draft
+    title: Derived state validity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: cache-and-derived-state-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must maintain derived data within the independently allowed validity window and scope
+      of its authoritative source.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+        - volatile-state-management
+    applicability:
+      description: Applies where a cache or derived store participates in an applicable correctness boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: persistent-state-management
+              - type: responsibility
+                value: volatile-state-management
+          - type: scenario
+            value: cache-and-derived-state-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: maintain derived data within the
+          independently allowed validity window and scope of its authoritative source.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: maintain derived data within the
+          independently allowed validity window and scope of its authoritative source.
+      minimum_evidence: >-
+        Trace creation, refresh or invalidation to a consumer decision. Review domain-specific effects
+        separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cache-consistency
+      threats:
+        - stale-state-use
+      criticality_rationale: >-
+        A failure affecting derived state validity can permit a prohibited effect from corrupted or
+        stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-009
+    revision: 1
+    status: draft
+    title: Storage confidentiality
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: data-confidentiality-at-rest
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must restrict storage reads and recovery of protected contents according to the
+      applicable disclosure obligations.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+        - secret-management
+    applicability:
+      description: Applies where security-relevant stored data is subject to a defined confidentiality boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: persistent-state-management
+              - type: responsibility
+                value: secret-management
+          - type: scenario
+            value: data-confidentiality-at-rest
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: restrict storage reads and recovery of
+          protected contents according to the applicable disclosure obligations.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: restrict storage reads and recovery of
+          protected contents according to the applicable disclosure obligations.
+      minimum_evidence: >-
+        Trace the persisted form, effective access and key boundaries for active copies and included
+        backups.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - secret-confidentiality
+      threats:
+        - unauthorized-disclosure
+      criticality_rationale: >-
+        A failure affecting storage confidentiality can permit prohibited cross-scope influence or
+        disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-010
+    revision: 1
+    status: draft
+    title: State disposal
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: data-retention-and-physical-disposal
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply the independently required retention and physical disposal semantics to the
+      scoped stored copies.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: >-
+        Applies where the applicable storage policy specifies retention or disposal requirements for the
+        retained state.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: data-retention-and-physical-disposal
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply the independently required retention
+          and physical disposal semantics to the scoped stored copies.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply the independently required retention
+          and physical disposal semantics to the scoped stored copies.
+      minimum_evidence: >-
+        Trace retention and removal across the relevant storage locations, including backup retention
+        where required.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: INF-02-Q-011
+    revision: 1
+    status: draft
+    title: Storage migration integrity
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: storage-schema-and-data-migration
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the independently required state meaning and constraints across
+      migration.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: Applies where the product migrates security-relevant state across schema or storage versions.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: storage-schema-and-data-migration
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the independently required state
+          meaning and constraints across migration.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the independently required state
+          meaning and constraints across migration.
+      minimum_evidence: Trace before/after state including interrupted or incompatible migration where material.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-invariant-preservation
+      threats:
+        - security-state-loss
+      criticality_rationale: >-
+        A failure affecting storage migration integrity can permit a prohibited effect from corrupted or
+        stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-012
+    revision: 1
+    status: draft
+    title: Storage failure classification
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: storage-failure-and-conflict-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the intended storage commitment semantics during storage failure or
+      conflict.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+    applicability:
+      description: Applies where a retained storage interaction can fail or conflict.
+      expression:
+        all:
+          - type: responsibility
+            value: persistent-state-management
+          - type: scenario
+            value: storage-failure-and-conflict-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the intended storage commitment
+          semantics during storage failure or conflict.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the intended storage commitment
+          semantics during storage failure or conflict.
+      minimum_evidence: >-
+        Trace failure, timeout and conflict classification through the write acknowledgment or rollback
+        boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - partial-failure-safety
+      threats:
+        - partial-operation-failure
+      criticality_rationale: >-
+        A failure affecting storage failure classification can permit a prohibited effect from corrupted
+        or stale security state.
+      gate_conditions:
+        - gate_id: GATE-INF-STATE
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: INF-02-Q-013
+    revision: 1
+    status: draft
+    title: Independent storage access
+    classification:
+      assessment_type: technical
+      domain: INF
+      subdomain: INF.02
+      topic: storage-access-isolation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must prevent scoped storage operations from crossing the applicable storage isolation
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - persistent-state-management
+        - infrastructure-isolation
+    applicability:
+      description: Applies where a retained store serves independently isolated domains or tenants.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: persistent-state-management
+              - type: responsibility
+                value: infrastructure-isolation
+          - type: scenario
+            value: storage-access-isolation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: prevent scoped storage operations from
+          crossing the applicable storage isolation boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: prevent scoped storage operations from
+          crossing the applicable storage isolation boundary.
+      minimum_evidence: >-
+        Trace namespace and principals through the storage access interface, including a distinct tenant
+        or workload scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - state-isolation
+      threats:
+        - infrastructure-isolation-bypass
+      criticality_rationale: >-
+        A failure affecting independent storage access can permit prohibited cross-scope influence or
+        disclosure.
+      gate_conditions:
+        - gate_id: GATE-INF-ISOLATION
+          condition: Establish the prohibited security effect and gate scope independently.

@@ -6,6 +6,8 @@
 | Domain Group | Extended |
 | Status | Draft |
 
+See the [Draft catalogs and coverage inventory](../criteria/infrastructure/coverage.md), [scenario registry](../scenarios/infrastructure.yaml), and [Security Gates](../security-gates/infrastructure.yaml).
+
 ## 1. Purpose
 
 The Infrastructure domain evaluates a product's capabilities, implementation quality, and experience related to the environments, resources, infrastructure components, and operational mechanisms required to provide secure, reliable, and sustainable authentication and identity services.

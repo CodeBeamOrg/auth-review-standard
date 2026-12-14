@@ -784,3 +784,104 @@ for (const [score, anchor] of Object.entries(keyTask.anchors)) {
   assert(anchor.includes('completes ' + score + ' of the four specified actions'));
 }
 console.log('Six-domain Technical Assessment scorecard and key transition anchors passed');
+
+// Exercise the portable handoff with the existing numerical evaluator.
+const modular = JSON.parse(read('assessment/examples/modular-assessment.json'));
+const validateModular = ajv.getSchema('modular-assessment.schema.json');
+
+function mergeRecords(target, incoming) {
+  for (const record of incoming ?? []) {
+    if (target.has(record.id)) assert.deepEqual(target.get(record.id), record, 'conflicting record');
+    else target.set(record.id, record);
+  }
+}
+
+function consolidate(bundle) {
+  assert(validateModular(bundle), ajv.errorsText(validateModular.errors));
+  const { context, checkpoints } = bundle;
+  const current = new Map();
+  const outcomes = new Map();
+  const evidence = new Map();
+  const facts = new Map();
+  mergeRecords(evidence, context.evidence);
+  mergeRecords(facts, context.facts);
+  for (const checkpoint of checkpoints) {
+    const { domain } = checkpoint;
+    assert.equal(checkpoint.context, context.id, 'incompatible context');
+    assert(Object.hasOwn(context.candidates, domain), 'out-of-scope domain');
+    if (current.has(domain)) {
+      assert.deepEqual(checkpoint, current.get(domain), 'conflicting checkpoint');
+      continue;
+    }
+    current.set(domain, checkpoint);
+    mergeRecords(evidence, checkpoint.evidence);
+    mergeRecords(facts, checkpoint.facts);
+    for (const outcome of checkpoint.outcomes) {
+      assert(context.candidates[domain].includes(outcome.criterion), 'out-of-scope criterion');
+      assert(!outcomes.has(outcome.criterion), 'duplicate outcome');
+      outcomes.set(outcome.criterion, outcome);
+    }
+  }
+  for (const record of [...outcomes.values(), ...facts.values()]) {
+    for (const id of record.evidence ?? []) assert(evidence.has(id), 'missing evidence');
+    for (const id of record.facts ?? []) assert(facts.has(id), 'missing fact');
+  }
+
+  const candidates = Object.values(context.candidates).flat();
+  assert.equal(new Set(candidates).size, candidates.length, 'duplicate candidate');
+  return Object.keys(context.candidates).sort().map(domain => ({
+    id: domain,
+    children: [...context.candidates[domain]].sort().map(id => ({
+      id,
+      weight: id === 'DEMO-ENFORCE' ? 2 : 1,
+      applicability: outcomes.get(id)?.applicability ?? 'undetermined',
+      score: outcomes.get(id)?.score ?? null,
+    })),
+  }));
+}
+
+const modularHierarchy = consolidate(modular);
+const modularReport = hierarchy => reportingResult({ hierarchy });
+const consolidated = modularReport(modularHierarchy);
+assert.equal(consolidated.observed, 71.428571429);
+assert.equal(consolidated.weighted, 87.5);
+assert.equal(consolidated.count, 75);
+assert.deepEqual(consolidated.bounds, [62.5, 75]);
+assert.equal(consolidated.status, 'provisional');
+assert.equal(consolidated.conditional, true);
+const [, authorization] = modular.checkpoints;
+assert.deepEqual(consolidate({ ...modular, checkpoints: [...modular.checkpoints].reverse() }), modularHierarchy);
+assert.deepEqual(consolidate({ ...modular, checkpoints: [...modular.checkpoints, authorization] }), modularHierarchy);
+
+const interrupted = structuredClone(modular);
+const checkpoint = interrupted.checkpoints[1];
+const [write, enforcement, audit] = checkpoint.outcomes.splice(0);
+checkpoint.outcomes.push(write);
+assert.equal(modularReport(consolidate(interrupted)).observed, 100);
+checkpoint.outcomes.push(enforcement, audit);
+assert.deepEqual(consolidate(JSON.parse(JSON.stringify(interrupted))), modularHierarchy);
+const missing = consolidate({ ...modular, checkpoints: modular.checkpoints.slice(0, 1) });
+assert.equal(modularReport(missing).conditional, true);
+assert.equal(modularReport([missing[0]]).status, 'unavailable');
+assert.equal(modularReport(consolidate({ ...modular, checkpoints: [] })).observed, null);
+assert.equal(modularReport([[...modularHierarchy[1].children].find(row =>
+  row.applicability === 'not-applicable')]).status, 'not-applicable');
+assert.equal(modularReport([modularHierarchy[0].children.find(row =>
+  row.id === 'DEMO-AUDIT')]).weighted, 0);
+assert.equal(modularReport([modularHierarchy[0].children.find(row =>
+  row.id === 'DEMO-ENFORCE')]).observed, 0);
+
+function rejectsModular(change, expected) {
+  const changed = structuredClone(modular);
+  change(changed);
+  assert.throws(() => consolidate(changed), expected);
+}
+rejectsModular(bundle => { bundle.checkpoints[0].context = 'other-revision'; }, /incompatible context/);
+rejectsModular(bundle => { bundle.checkpoints.push({ ...authorization, status: 'submitted' }); }, /conflicting checkpoint/);
+rejectsModular(bundle => {
+  bundle.checkpoints[0].outcomes.push({ ...bundle.checkpoints[0].outcomes[0], score: 2 });
+}, /duplicate outcome/);
+rejectsModular(bundle => { bundle.checkpoints[0].outcomes[0].evidence = ['missing']; }, /missing evidence/);
+rejectsModular(bundle => { bundle.checkpoints[0].facts = [{ ...bundle.context.facts[0], state: 'present' }]; }, /conflicting record/);
+rejectsModular(bundle => { bundle.checkpoints[0].outcomes[1].score = 4; }, /equal to one of the allowed values/);
+console.log('Modular checkpoint, replay, conflict and partial reporting cases passed');

@@ -520,6 +520,12 @@ The evidence record must preserve the relationship between the original evidence
 
 ### 5.2. Required Evidence Information
 
+Use a stable evidence identifier, evidence type, reproducible source reference, and factual
+observation. Include additional information from the table where it is material to scope,
+reproduction, or sufficiency. Inherit unambiguous information from the assessment context.
+Criterion outcomes may carry the links to evidence. See the
+[modular workflow](../assessment/modular-technical-assessment.md).
+
 An evidence record must contain sufficient information to establish its origin, scope, relevance, and limitations.
 
 The record should include:

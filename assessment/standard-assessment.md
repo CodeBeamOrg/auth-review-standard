@@ -2,6 +2,10 @@
 
 ## Workflow
 
+Use the [modular technical assessment procedure](modular-technical-assessment.md) to share
+discovery, run domain work independently, resume investigation, and consolidate results.
+It applies the workflow below and the same evidence and scoring requirements.
+
 1. Identify the product, exact version or service release, edition, ARS revision, and result scope. A product, service, documentation, or repository URL can start discovery. Identify excluded editions and any deliberately selected scenarios or configurations.
 2. Locate relevant repositories, packages, modules, integrations, and external services. Record component versions, compatibility, functional availability, prerequisites and maintenance or support evidence. Allocate product, component, developer, operator, and provider responsibilities and identify trust crossings. See [Product and Component Boundaries](../standard/profiles.md#42-product-and-component-boundaries).
 3. Record profiles, supported and required scenarios, conformance claims, and applicability facts once per relevant scope and configuration, with evidence. Reference those facts from each applicable decision. Use the [domain scope and capability mapping](../standard/applicability.md#77-required-capability-conditions). Assess each declared expression against true, false, or unknown facts. Retain factual exclusions and unresolved facts in the record.

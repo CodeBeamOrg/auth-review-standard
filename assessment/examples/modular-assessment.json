@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "context": {
+    "id": "synthetic-context-v1",
+    "standardRevision": "synthetic-catalog-v1",
+    "product": {
+      "name": "Synthetic access service",
+      "release": "1",
+      "revision": "synthetic-release-1"
+    },
+    "scope": "Identity lookup and authorization of document writes. Other responsibilities are outside this illustrative inventory.",
+    "profiles": [
+      "service"
+    ],
+    "modes": [
+      "local"
+    ],
+    "discovery": "A service looks up subjects and applies a local policy before writes. The release includes no optional bulk interface. The behavior of external clients remains open.",
+    "candidates": {
+      "IDN": [
+        "DEMO-LOOKUP",
+        "DEMO-BULK-QUALITY",
+        "DEMO-REMOTE-EXPERIENCE"
+      ],
+      "AZN": [
+        "DEMO-WRITE",
+        "DEMO-ENFORCE",
+        "DEMO-AUDIT"
+      ]
+    },
+    "evidence": [
+      {
+        "id": "shared:flow",
+        "type": "EVD.04",
+        "source": "synthetic:release-1/flow",
+        "observation": "The write flow looks up a known subject and accepts a local decision. A protected write proceeds without enforcing a denial."
+      },
+      {
+        "id": "shared:surface",
+        "type": "EVD.03",
+        "source": "synthetic:release-1/contract",
+        "observation": "The public contract and complete route inventory expose individual lookup only."
+      }
+    ],
+    "facts": [
+      {
+        "id": "local:bulk",
+        "state": "absent",
+        "evidence": [
+          "shared:surface"
+        ]
+      },
+      {
+        "id": "local:remote-client",
+        "state": "unknown"
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "context": "synthetic-context-v1",
+      "domain": "IDN",
+      "status": "submitted",
+      "outcomes": [
+        {
+          "criterion": "DEMO-LOOKUP",
+          "applicability": "applicable",
+          "score": 4,
+          "evidence": [
+            "shared:flow"
+          ]
+        },
+        {
+          "criterion": "DEMO-BULK-QUALITY",
+          "applicability": "not-applicable",
+          "facts": [
+            "local:bulk"
+          ],
+          "reason": "This illustrative quality requirement applies only to a supported bulk interface."
+        },
+        {
+          "criterion": "DEMO-REMOTE-EXPERIENCE",
+          "applicability": "undetermined",
+          "facts": [
+            "local:remote-client"
+          ],
+          "reason": "Support for remote client diagnostics is unknown in scope."
+        }
+      ]
+    },
+    {
+      "context": "synthetic-context-v1",
+      "domain": "AZN",
+      "status": "partial",
+      "pending": [
+        "Verify audit behavior for local writes."
+      ],
+      "outcomes": [
+        {
+          "criterion": "DEMO-WRITE",
+          "applicability": "applicable",
+          "score": 4,
+          "evidence": [
+            "shared:flow"
+          ]
+        },
+        {
+          "criterion": "DEMO-ENFORCE",
+          "applicability": "applicable",
+          "score": 0,
+          "evidence": [
+            "shared:flow"
+          ],
+          "reason": "Enforcement is a retained duty of the write service. A denial permits the protected write."
+        },
+        {
+          "criterion": "DEMO-AUDIT",
+          "applicability": "applicable",
+          "reason": "Writes are in scope. No adequate evidence establishes the audit anchor."
+        }
+      ]
+    }
+  ]
+}

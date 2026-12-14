@@ -627,6 +627,12 @@ Critical security requirements must remain visible even where their contribution
 
 ## 10. Observed Score
 
+For modular assessments, consolidate the complete declared candidate manifest before
+calculation. Keep omitted criterion and domain outcomes as unassessed with unresolved
+applicability until explicit records resolve them. Apply the existing conditional calculation
+to confirmed applicable criteria, including known applicable criteria with no assigned score.
+See [consolidation](../assessment/modular-technical-assessment.md#5-consolidate-and-report).
+
 ### 10.1. Definition
 
 The Observed Score represents the weighted result of applicable criteria for which a score has been sufficiently established.

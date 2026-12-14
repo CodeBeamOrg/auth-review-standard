@@ -6,6 +6,8 @@
 | Domain Group | Core |
 | Status | Draft |
 
+See the [Draft criterion catalogs and coverage inventory](../criteria/authorization/coverage.md), [scope scenarios](../scenarios/authorization.yaml), and [Security Gates](../security-gates/authorization.yaml).
+
 ## 1. Purpose
 
 The Authorization domain evaluates a product's capabilities, implementation quality, and experience related to determining, managing, enforcing, and continuously evaluating access rights.

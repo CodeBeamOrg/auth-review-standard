@@ -36,7 +36,7 @@ for (const file of fs.readdirSync(path.join(root, 'schemas'))) {
 for (const [key, definition] of Object.entries(schema)) ajv.getSchema(definition.$id ?? key + '.schema.json');
 const records = new Map();
 const yamlCounts = [];
-const domainFiles = ['identity', 'authentication', 'session-and-token-management'];
+const domainFiles = ['identity', 'authentication', 'session-and-token-management', 'authorization'];
 const criterionDirs = domainFiles.map(name => 'criteria/' + name);
 for (const directory of [...criterionDirs, 'vocabulary', 'taxonomy', 'references', 'security-gates', 'scenarios', 'conformance-claims']) {
   const files = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'));
@@ -238,9 +238,14 @@ for (const catalog of catalogs) {
   assert.deepEqual(new Set(catalog.criteria.map(c => c.classification.topic)), topics, 'Topic coverage: ' + subdomain.id);
 }
 assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Auth Review Standard subdomain coverage');
-const inventory = read('criteria/session-and-token-management/coverage.md');
-for (const catalog of catalogs.filter(item => item.classification.domain === 'STM')) {
+assert.equal(subdomains.size, 25, 'Four core domain subdomains');
+assert.equal([...subdomains.values()].reduce((total, subdomain) => total + subdomain.topics.length, 0),
+  247, 'Four core domain taxonomy topics');
+const topicInventories = new Map(['session-and-token-management', 'authorization'].map(name =>
+  [records.get('taxonomy/' + name + '.yaml').domain, read('criteria/' + name + '/coverage.md')]));
+for (const catalog of catalogs.filter(item => topicInventories.has(item.classification.domain))) {
   const subdomain = subdomains.get(catalog.classification.subdomain);
+  const inventory = topicInventories.get(catalog.classification.domain);
   assert(inventory.includes('## ' + subdomain.id + ' ' + subdomain.title), subdomain.id);
   for (const topic of subdomain.topics) {
     const inventoryRows = inventory.split(/\r?\n/).filter(line => line.startsWith('| ' + topic.key + ' |'));
@@ -248,7 +253,7 @@ for (const catalog of catalogs.filter(item => item.classification.domain === 'ST
     const expectedIds = catalog.criteria.filter(criterion => criterion.classification.topic === topic.key)
       .map(criterion => criterion.id);
     const criterionCell = inventoryRows[0].split('|')[2];
-    assert.deepEqual(criterionCell.match(/STM-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
+    assert.deepEqual(criterionCell.match(/(?:STM|AZN)-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
   }
   for (const criterion of catalog.criteria) {
     assert.equal(criterion.configuration?.aggregation, 'minimum-satisfaction', criterion.id);
@@ -330,7 +335,57 @@ const bindingGate = {
   'scenario:sender-constraint-obligation': false,
   'scenario:ambient-cross-site-authority': false,
 };
+const decisionOnly = {
+  'responsibility:authorization-decision': true,
+  'responsibility:delegated-authorization-provider': false,
+  'responsibility:authorization-enforcement': false,
+  'responsibility:resource-access-control': false,
+  'responsibility:protected-resource-operation': false,
+  'responsibility:delegated-authorization-consumer': false,
+  'responsibility:privileged-access-management': false,
+};
+const enforcementOnly = {
+  ...decisionOnly,
+  'responsibility:authorization-decision': false,
+  'responsibility:authorization-enforcement': true,
+};
 const tests = [
+  ['AZN-01-Q-001', { ...decisionOnly, subject: 'anonymous' }, true],
+  ['AZN-01-Q-001', { ...decisionOnly, subject: 'authenticated' }, true],
+  ['AZN-01-C-002', { 'scenario:permission-grouping': true, 'implemented-capability:role-based-access-control': false }, true],
+  ['AZN-01-C-002', { 'scenario:permission-grouping': false }, false],
+  ['AZN-02-C-001', { 'required-capability:authorization-policy-management': true, policy: 'code-defined' }, true],
+  ['AZN-02-C-001', { 'required-capability:authorization-policy-management': true, policy: 'externally-managed' }, true],
+  ['AZN-02-C-001', { 'required-capability:authorization-policy-management': true, 'implemented-capability:authorization-policy-management': false }, true],
+  ['AZN-02-C-003', { 'required-capability:entitlement-revocation': true, 'implemented-capability:entitlement-revocation': false }, true],
+  ['AZN-03-C-003', { 'required-capability:delegated-authorization-consumption': true, 'implemented-capability:delegated-authorization-consumption': false }, true],
+  ['AZN-03-Q-002', { ...decisionOnly, 'implemented-capability:role-based-access-control': true }, true],
+  ['AZN-03-Q-002', { ...decisionOnly, 'implemented-capability:attribute-based-access-control': true }, true],
+  ['AZN-03-Q-002', enforcementOnly, false],
+  ['AZN-03-Q-004', decisionOnly, false],
+  ['AZN-03-Q-004', enforcementOnly, true],
+  ['AZN-03-Q-005', { ...decisionOnly, 'responsibility:delegated-authorization-consumer': true, 'scenario:external-decision': true }, true],
+  ['AZN-03-Q-005', { ...enforcementOnly, 'scenario:external-decision': false }, false],
+  ['AZN-03-Q-007', { ...enforcementOnly, 'scenario:operation-restriction': true, 'scenario:object-restriction': false }, true],
+  ['AZN-03-Q-008', { ...enforcementOnly, 'scenario:operation-restriction': true, 'scenario:object-restriction': false }, false],
+  ['AZN-03-Q-008', { ...decisionOnly, 'scenario:object-restriction': true }, true],
+  ['AZN-03-Q-012', { ...enforcementOnly, 'scenario:tenant-boundary': true, 'implemented-capability:role-based-access-control': false }, true],
+  ['AZN-03-Q-012', { ...enforcementOnly, 'scenario:tenant-boundary': false }, false],
+  ['AZN-03-Q-012', enforcementOnly, null],
+  ['AZN-04-Q-010', { ...decisionOnly, 'scenario:chained-authority': true }, true],
+  ['AZN-04-Q-010', { ...decisionOnly, 'scenario:chained-authority': false }, false],
+  ['AZN-05-Q-008', { ...enforcementOnly, 'scenario:conditional-result': true }, true],
+  ['AZN-05-Q-008', { ...decisionOnly, 'scenario:conditional-result': true }, false],
+  ['AZN-06-Q-001', { ...decisionOnly, 'scenario:policy-authority-change': true, 'scenario:event-authority-change': false }, true],
+  ['AZN-06-Q-004', { ...decisionOnly, 'scenario:policy-authority-change': true, 'scenario:event-authority-change': false }, false],
+  ['AZN-06-Q-005', { ...enforcementOnly, 'scenario:decision-age': true }, true],
+  ['AZN-06-Q-006', { ...enforcementOnly, 'scenario:cached-decisions': false, 'scenario:decision-age': true }, false],
+  ['GATE-AZN-DECISION', { ...decisionOnly, score: 4, 'implemented-capability:authorization-policy-management': false }, true],
+  ['GATE-AZN-DECISION', enforcementOnly, false],
+  ['GATE-AZN-ENFORCEMENT', decisionOnly, false],
+  ['GATE-AZN-ENFORCEMENT', { ...enforcementOnly, score: null, 'implemented-capability:role-based-access-control': false }, true],
+  ['GATE-AZN-WITHDRAWAL', { ...enforcementOnly, 'scenario:policy-authority-change': true, 'scenario:event-authority-change': false }, true],
+  ['GATE-AZN-DELEGATION', { ...decisionOnly, 'scenario:chained-authority': true }, true],
   ['STM-01-C-002', { 'required-capability:security-material-issuance': true, 'implemented-capability:security-material-issuance': false }, true],
   ['STM-02-C-001', { 'required-capability:security-material-validation': true, 'implemented-capability:security-material-validation': false }, true],
   ['STM-02-Q-002', { ...accessValidator, 'mechanism:self-contained-token': true }, true],
@@ -487,7 +542,7 @@ for (const criterion of pilot.criteria.filter(item => item.classification.dimens
 const validateSuite = ajv.getSchema(schema['test-vector-suite'].$id ?? 'test-vector-suite.schema.json');
 const numericalSuite = parse(read('test-vectors/scoring/standard-assessment.yaml'));
 const instanceSuite = parse(read('test-vectors/scoring/known-minimum.yaml'));
-const evidenceSuites = ['standard-assessment', 'session-and-token-management'].map(name =>
+const evidenceSuites = ['standard-assessment', 'session-and-token-management', 'authorization'].map(name =>
   parse(read('test-vectors/criteria/' + name + '.yaml')));
 for (const suite of [numericalSuite, instanceSuite, ...evidenceSuites]) {
   assert(validateSuite(suite), ajv.errorsText(validateSuite.errors));
@@ -658,3 +713,21 @@ assert(scorecard.includes('**Overall ARS Score: XX.X / 100**'));
 assert(scorecard.includes('**Scoped ARS Score: XX.X / 100**'));
 assert(scorecard.includes('**Scoped ARS Score: ' + scopedResult.observed.toFixed(1) + ' / 100**'));
 console.log('2 additional numerical reporting cases and the worked Scoped ARS Scorecard passed');
+
+const coreScorecard = report.slice(report.indexOf('### Core Technical Assessment scope'),
+  report.indexOf('### Worked scorecard')).replace(/\s+/g, ' ');
+assert(coreScorecard.includes('**Scoped ARS Score: XX.X / 100**'));
+for (const label of ['Identity', 'Authentication', 'Session & Token Management', 'Authorization',
+  'Protocols & Federation', 'Infrastructure', 'Product Assessment']) assert(coreScorecard.includes(label), label);
+
+const policyOperations = criteria.get('AZN-02-C-001').assessment;
+assert.equal(policyOperations.model, 'ternary');
+assert.match(policyOperations.anchors[0], /none of the independently required/);
+assert.match(policyOperations.anchors[2], /at least one required lifecycle operation and lacks at least one other/);
+assert.match(policyOperations.anchors[4], /every required lifecycle operation/);
+const diagnosticSteps = criteria.get('AZN-03-E-001').assessment;
+assert.equal(diagnosticSteps.model, 'ordinal');
+for (const [score, anchor] of Object.entries(diagnosticSteps.anchors)) {
+  assert(anchor.includes('completes ' + score + ' of these four'));
+}
+console.log('Core Technical Assessment scope and two partial-satisfaction anchor sets passed');

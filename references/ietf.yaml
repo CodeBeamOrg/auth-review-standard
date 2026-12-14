@@ -1,4 +1,4 @@
-registry_version: "0.1.2"
+registry_version: "0.1.3"
 
 publisher: IETF
 
@@ -132,6 +132,32 @@ references:
       - >-
         Apply publication-specific requirements only within their scope. Equivalent ARS outcomes can use
         other mechanisms.
+    verification:
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false
+
+  - id: REF-IETF-RFC8693
+    publication_id: RFC 8693
+    title: OAuth 2.0 Token Exchange
+    version: RFC 8693
+    published: 2020-01
+    publication_status: Proposed Standard
+    canonical_url: https://www.rfc-editor.org/info/rfc8693
+    version_url: https://www.rfc-editor.org/rfc/rfc8693
+    reference_roles:
+      - RP
+    ars_adoption_status: Candidate
+    domains:
+      - AZN
+    limitations:
+      - >-
+        The token exchange protocol applies within its own scope. ARS delegation and impersonation
+        outcomes may be delivered by equivalent mechanisms.
     verification:
       identity_verified: true
       publication_status_verified: true

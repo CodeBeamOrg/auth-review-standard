@@ -1,0 +1,988 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-AZN-04
+title: Delegation & Privileged Access
+description: >-
+  Evaluates mechanisms through which access rights are delegated, elevated, restricted, or exercised on
+  behalf of another subject.
+status: draft
+classification:
+  assessment_type: technical
+  domain: AZN
+  subdomain: AZN.04
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+  references: 0.1.3
+criteria:
+  - id: AZN-04-C-001
+    revision: 1
+    status: draft
+    title: Supported delegation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegated-access
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must provide a supported means to establish and exercise delegated authority for the
+      required actor and target classes.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+    applicability:
+      description: >-
+        Apply when the scoped capability delegated authority is independently required, including when
+        unsupported.
+      expression:
+        type: required-capability
+        value: delegated-authority
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product provides a supported means to establish and exercise delegated authority for the
+          required actor and target classes across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product provides a supported means to establish and exercise delegated authority for the
+          required actor and target classes across the applicable cases.
+      minimum_evidence: >-
+        Follow the supported grant and use contract for a scoped delegate. Locate the components
+        responsible for the grant and exercise paths.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-04-Q-001
+    revision: 1
+    status: draft
+    title: Delegation authority
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegated-access
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must allow delegation only from an actor permitted to delegate the granted authority to
+      the intended recipient.
+    rationale: The delegate can acquire authority from an unauthorized source.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+    applicability:
+      description: Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+      expression:
+        type: responsibility
+        value: delegation-management
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product allows delegation only from an actor permitted to delegate the granted authority to
+          the intended recipient across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product allows delegation only from an actor permitted to delegate the granted authority to
+          the intended recipient across the applicable cases.
+      minimum_evidence: Trace who can delegate and how the recipient is verified on the retained grant path.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - delegation-integrity
+      threats:
+        - delegation-abuse
+      criticality_rationale: The delegate can acquire authority from an unauthorized source.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-002
+    revision: 1
+    status: draft
+    title: Delegation scope preservation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegation-scope-and-constraints
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must limit effective delegated authority to the independently allowed resources,
+      operations and restrictions for the grant.
+    rationale: Lost delegation restrictions can authorize effects the grant does not permit.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        retained path grants or exercises authority on behalf of another subject or grantor.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegation-management
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: delegated-operation
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product limits effective delegated authority to the independently allowed resources,
+          operations and restrictions for the grant across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product limits effective delegated authority to the independently allowed resources,
+          operations and restrictions for the grant across the applicable cases.
+      minimum_evidence: >-
+        Compare the granted scope and a requested operation to the governing constraints, including a
+        request beyond the delegated scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - delegation-integrity
+      threats:
+        - excessive-privilege
+      criticality_rationale: Lost delegation restrictions can authorize effects the grant does not permit.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-003
+    revision: 1
+    status: draft
+    title: End of delegated authority
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegation-lifetime-and-termination
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must stop granting or recognizing the delegated permission once its applicable expiry or
+      withdrawal guarantee takes effect.
+    rationale: Continued delegated exercise after its authority ends is a material security violation.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        Delegated authority has independently scoped expiry or early withdrawal requirements at a retained
+        boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegation-management
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: delegation-end
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product stops granting or recognizing the delegated permission once its applicable expiry or
+          withdrawal guarantee takes effect across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product stops granting or recognizing the delegated permission once its applicable expiry or
+          withdrawal guarantee takes effect across the applicable cases.
+      minimum_evidence: >-
+        Trace the delegated grant state and clock to the authority decision at the applicable cutoff.
+        Inspect stale representations only where material.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-revocation-effectiveness
+      threats:
+        - authorization-revocation-bypass
+      criticality_rationale: Continued delegated exercise after its authority ends is a material security violation.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-004
+    revision: 1
+    status: draft
+    title: Actor and represented subject distinction
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: acting-on-behalf-of-another-subject
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must carry the acting principal and represented subject according to their independently
+      defined authority semantics.
+    rationale: Conflated actor and represented subject can bypass the conditions governing delegation.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scoped interface acts on behalf of a represented subject while retaining a distinct acting
+        principal.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegation-management
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: on-behalf
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product carries the acting principal and represented subject according to their
+          independently defined authority semantics across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product carries the acting principal and represented subject according to their
+          independently defined authority semantics across the applicable cases.
+      minimum_evidence: >-
+        Trace both associations from a supported request through the authority calculation and compare a
+        distinct actor and represented subject.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - delegation-integrity
+      threats:
+        - unauthorized-impersonation
+      criticality_rationale: Conflated actor and represented subject can bypass the conditions governing delegation.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+    references:
+      - reference_id: REF-IETF-RFC8693
+        version: RFC 8693
+        section: "1.1"
+        role: RP
+        relationship: contextual
+        applicability: Relevant to a scope that uses OAuth token exchange.
+        verification_status: unverified
+        interpretation: >-
+          Illustrates a scoped distinction between delegation and impersonation. Protocol conformance is
+          evaluated separately.
+  - id: AZN-04-Q-005
+    revision: 1
+    status: draft
+    title: Authorized subject substitution
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: impersonation-and-subject-substitution
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must recognize a substituted subject only under an explicit authority for the acting
+      principal, intended subject and operation scope.
+    rationale: Uncontrolled substitution allows protected actions using another subject's identity.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scoped interface admits or must admit authorized substitution of the effective subject.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegation-management
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: subject-substitution
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product recognizes a substituted subject only under an explicit authority for the acting
+          principal, intended subject and operation scope across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product recognizes a substituted subject only under an explicit authority for the acting
+          principal, intended subject and operation scope across the applicable cases.
+      minimum_evidence: Trace the substitution decision and the response to absent or out-of-scope substitution authority.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - delegation-integrity
+      threats:
+        - unauthorized-impersonation
+      criticality_rationale: Uncontrolled substitution allows protected actions using another subject's identity.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-006
+    revision: 1
+    status: draft
+    title: Privileged operation restrictions
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: privileged-access-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: The product must require the specific authority applicable to the protected privileged operation.
+    rationale: Ordinary access can otherwise reach a separately protected administrative operation.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - privileged-access-management
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The retained scope contains an independently restricted privileged operation.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: privileged-access-management
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: privileged-operation
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product requires the specific authority applicable to the protected privileged operation
+          across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product requires the specific authority applicable to the protected privileged operation
+          across the applicable cases.
+      minimum_evidence: >-
+        Trace the required permission to the actual privileged effect, including limits on scope and
+        purpose where independently defined.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - least-privilege
+      threats:
+        - vertical-privilege-escalation
+      criticality_rationale: Ordinary access can otherwise reach a separately protected administrative operation.
+      gate_conditions:
+        - gate_id: GATE-AZN-ENFORCEMENT
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-007
+    revision: 1
+    status: draft
+    title: Temporary privilege deadline
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: temporary-and-just-in-time-privileges
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must prevent exercise of a temporary privilege outside its permitted time or task
+      window.
+    rationale: Temporary privilege can otherwise persist beyond its authorized exposure.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - privileged-access-management
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. An
+        independently applicable privileged grant is limited to a time window or task lifetime.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: privileged-access-management
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: temporary-authority
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product prevents exercise of a temporary privilege outside its permitted time or task window
+          across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product prevents exercise of a temporary privilege outside its permitted time or task window
+          across the applicable cases.
+      minimum_evidence: >-
+        Trace activation and the deadline or task completion to the decision, including continued access
+        after the boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - privilege-elevation-integrity
+      threats:
+        - excessive-privilege
+      criticality_rationale: Temporary privilege can otherwise persist beyond its authorized exposure.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-008
+    revision: 1
+    status: draft
+    title: Elevation approval binding
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: privilege-elevation-and-approval
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must activate elevation only on approval valid for the actor, scope and specific
+      elevation request.
+    rationale: Invalid approval can create otherwise prohibited elevated authority.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - privileged-access-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scoped elevation policy independently requires approval or other authoritative elevation
+        authorization.
+      expression:
+        all:
+          - type: responsibility
+            value: privileged-access-management
+          - type: scenario
+            value: elevation-approval
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product activates elevation only on approval valid for the actor, scope and specific
+          elevation request across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product activates elevation only on approval valid for the actor, scope and specific
+          elevation request across the applicable cases.
+      minimum_evidence: >-
+        Trace approval validation through activation, including misplaced, expired or absent approval
+        where applicable.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - privilege-elevation-integrity
+      threats:
+        - privilege-escalation
+      criticality_rationale: Invalid approval can create otherwise prohibited elevated authority.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-009
+    revision: 1
+    status: draft
+    title: Emergency authority bounds
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: emergency-access
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must grant emergency authority only under its independently specified eligibility and
+      scope rules.
+    rationale: Emergency delegation can otherwise bypass independently scoped privileged controls.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - privileged-access-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scope requires or provides emergency access outside the ordinary privileged workflow.
+      expression:
+        all:
+          - type: responsibility
+            value: privileged-access-management
+          - type: scenario
+            value: emergency-authority
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product grants emergency authority only under its independently specified eligibility and
+          scope rules across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product grants emergency authority only under its independently specified eligibility and
+          scope rules across the applicable cases.
+      minimum_evidence: >-
+        Trace emergency eligibility and requested scope to the granted authority and compare an ordinary
+        actor without eligibility.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - privilege-elevation-integrity
+      threats:
+        - administrative-privilege-abuse
+      criticality_rationale: Emergency delegation can otherwise bypass independently scoped privileged controls.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-010
+    revision: 1
+    status: draft
+    title: Delegation chain constraints
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegation-chain-and-authority-preservation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must derive effective chained authority within the allowed amplification and attenuation
+      semantics for all applicable upstream grants.
+    rationale: A permitted intermediate hop can otherwise amplify authority beyond its source.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        delegated authority can be delegated onward or derived across multiple grants.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegation-management
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: chained-authority
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product derives effective chained authority within the allowed amplification and attenuation
+          semantics for all applicable upstream grants across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product derives effective chained authority within the allowed amplification and attenuation
+          semantics for all applicable upstream grants across the applicable cases.
+      minimum_evidence: >-
+        Trace a multi-hop grant and its enforceable restrictions, including an onward request exceeding a
+        relevant upstream bound.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - delegation-integrity
+      threats:
+        - delegation-abuse
+      criticality_rationale: A permitted intermediate hop can otherwise amplify authority beyond its source.
+      gate_conditions:
+        - gate_id: GATE-AZN-DELEGATION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-04-Q-011
+    revision: 1
+    status: draft
+    title: Privileged action attribution
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegated-and-privileged-action-accountability
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must attribute each scoped effect to the acting principal and the authority used,
+      including the represented subject where relevant.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+        - privileged-access-management
+        - authorization-enforcement
+    applicability:
+      description: >-
+        An independently scoped accountability obligation covers delegated or privileged effects at a
+        retained interface.
+      expression:
+        type: scenario
+        value: delegated-action-history
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product attributes each scoped effect to the acting principal and the authority used,
+          including the represented subject where relevant across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product attributes each scoped effect to the acting principal and the authority used,
+          including the represented subject where relevant across the applicable cases.
+      minimum_evidence: >-
+        Trace an effect to its record and compare authority, acting principal and represented subject with
+        the action inputs.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-04-E-001
+    revision: 1
+    status: draft
+    title: Manage scoped delegation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.04
+      topic: delegation-scope-and-constraints
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable the actor to determine the grantee and scope and verify the effective result
+      of a grant change through the supported workflow.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - delegation-management
+    applicability:
+      description: An authorized actor manages scoped delegated grants through supported product surfaces.
+      expression:
+        type: scenario
+        value: delegation-management-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables the actor to determine the grantee and scope and verify the effective result
+          of a grant change through the supported workflow across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables the actor to determine the grantee and scope and verify the effective result
+          of a grant change through the supported workflow across the applicable cases.
+      minimum_evidence: Walk a representative grant change and interpret the scope and outcome shown to the actor.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.

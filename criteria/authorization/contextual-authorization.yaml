@@ -1,0 +1,821 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-AZN-05
+title: Contextual Authorization
+description: >-
+  Evaluates the ability to incorporate contextual information and changing conditions into authorization
+  decisions.
+status: draft
+classification:
+  assessment_type: technical
+  domain: AZN
+  subdomain: AZN.05
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: AZN-05-Q-001
+    revision: 1
+    status: draft
+    title: Subject context association
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: subject-context
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must apply subject context to a permission decision only for the principal to whom the
+      context belongs.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        scoped authorization rule depends on independently established context for the acting or
+        represented subject.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: subject-context-rule
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product applies subject context to a permission decision only for the principal to whom the
+          context belongs across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product applies subject context to a permission decision only for the principal to whom the
+          context belongs across the applicable cases.
+      minimum_evidence: >-
+        Trace subject context from its authoritative association to rule evaluation, including context for
+        a different subject.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-context-manipulation
+  - id: AZN-05-Q-002
+    revision: 1
+    status: draft
+    title: Resource context association
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: resource-context
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must use contextual resource facts corresponding to the actual target and applicable
+      scope of the permission decision.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        scoped authorization rule depends on contextual properties of its target resource.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: resource-context-rule
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product uses contextual resource facts corresponding to the actual target and applicable
+          scope of the permission decision across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product uses contextual resource facts corresponding to the actual target and applicable
+          scope of the permission decision across the applicable cases.
+      minimum_evidence: >-
+        Trace resource context resolution and decision inputs for two distinct targets with different
+        context.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-05-Q-003
+    revision: 1
+    status: draft
+    title: Transaction context integrity
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: action-and-transaction-context
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must apply action or transaction context corresponding to the specific operation under
+      decision.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. An
+        authorization rule depends on properties of the operation or transaction beyond its operation
+        class.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: transaction-context-rule
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product applies action or transaction context corresponding to the specific operation under
+          decision across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product applies action or transaction context corresponding to the specific operation under
+          decision across the applicable cases.
+      minimum_evidence: >-
+        Trace scoped transaction parameters to the decision inputs, including differing values for
+        otherwise equivalent operations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-context-manipulation
+  - id: AZN-05-Q-004
+    revision: 1
+    status: draft
+    title: Environmental condition evaluation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: environmental-and-temporal-conditions
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must apply the independently applicable environmental or temporal restriction with its
+      defined source and boundary semantics.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        scoped permission rule depends on environmental or temporal conditions.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: environmental-context-rule
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product applies the independently applicable environmental or temporal restriction with its
+          defined source and boundary semantics across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product applies the independently applicable environmental or temporal restriction with its
+          defined source and boundary semantics across the applicable cases.
+      minimum_evidence: >-
+        Trace the required environmental condition or time comparison at a boundary and verify its
+        interpretation of unavailable data.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-context-manipulation
+  - id: AZN-05-Q-005
+    revision: 1
+    status: draft
+    title: Device security evidence
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: device-and-client-security-context
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must require security evidence of the strength and association prescribed by the
+      applicable device or client policy.
+    rationale: A bare device label can otherwise satisfy a protected assurance requirement.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        scoped permission decision depends on independently required device or client security evidence.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: device-security-rule
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product requires security evidence of the strength and association prescribed by the
+          applicable device or client policy across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product requires security evidence of the strength and association prescribed by the
+          applicable device or client policy across the applicable cases.
+      minimum_evidence: >-
+        Trace the claimed device or client property to its source and decision. Compare an identifier
+        alone with the independently required evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-context-manipulation
+      criticality_rationale: A bare device label can otherwise satisfy a protected assurance requirement.
+      gate_conditions:
+        - gate_id: GATE-AZN-DECISION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-05-Q-006
+    revision: 1
+    status: draft
+    title: Authorization assurance threshold
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: authentication-assurance-requirements
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must allow a protected permission dependent on authentication assurance only when
+      authoritative assurance and freshness meet the applicable threshold.
+    rationale: >-
+      An authorization rule can otherwise grant sensitive access below its required authentication
+      assurance.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        Independent authorization policy requires a specified authentication assurance level or
+        authentication freshness.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: decision-assurance
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product allows a protected permission dependent on authentication assurance only when
+          authoritative assurance and freshness meet the applicable threshold across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product allows a protected permission dependent on authentication assurance only when
+          authoritative assurance and freshness meet the applicable threshold across the applicable cases.
+      minimum_evidence: >-
+        Trace the decision with the required result and with weaker, absent or stale assurance. ARS
+        Authentication assesses production of that evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-bypass
+      criticality_rationale: >-
+        An authorization rule can otherwise grant sensitive access below its required authentication
+        assurance.
+      gate_conditions:
+        - gate_id: GATE-AZN-DECISION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-05-Q-007
+    revision: 1
+    status: draft
+    title: Risk restriction evaluation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: risk-based-authorization
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must apply the independently required permission restriction for the assessed risk
+      condition.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The applicable authorization policy changes permitted operations according to defined risk
+        evidence.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: authorization-risk
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product applies the independently required permission restriction for the assessed risk
+          condition across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product applies the independently required permission restriction for the assessed risk
+          condition across the applicable cases.
+      minimum_evidence: >-
+        Trace the authoritative scoped risk input to the effective policy and outcome for conditions on
+        opposite sides of the restriction.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-context-manipulation
+  - id: AZN-05-C-001
+    revision: 1
+    status: draft
+    title: Contextual rule capability
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: conditional-access-policies
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must provide a supported method to express and evaluate independently required
+      contextual permission conditions.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+        - authorization-decision
+    applicability:
+      description: >-
+        Apply when the scoped capability contextual authorization is independently required, including
+        when unsupported.
+      expression:
+        type: required-capability
+        value: contextual-authorization
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product provides a supported method to express and evaluate independently required
+          contextual permission conditions across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product provides a supported method to express and evaluate independently required
+          contextual permission conditions across the applicable cases.
+      minimum_evidence: Follow a scoped condition through supported policy configuration or code to a decision interface.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-05-Q-008
+    revision: 1
+    status: draft
+    title: Conditional decision enforcement
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: conditional-and-restricted-access-outcomes
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must keep the effect within its permitted constraints and withhold it when a mandatory
+      condition cannot be satisfied.
+    rationale: Ignoring attached restrictions can turn the result into a broader permit.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. An
+        independently applicable decision can permit an effect only subject to a restriction or
+        prerequisite.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: conditional-result
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product keeps the effect within its permitted constraints and withhold it when a mandatory
+          condition cannot be satisfied across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product keeps the effect within its permitted constraints and withhold it when a mandatory
+          condition cannot be satisfied across the applicable cases.
+      minimum_evidence: >-
+        Trace a conditional decision through the retained effect boundary with the condition met and with
+        it unsatisfied.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-enforcement-completeness
+      threats:
+        - authorization-bypass
+      criticality_rationale: Ignoring attached restrictions can turn the result into a broader permit.
+      gate_conditions:
+        - gate_id: GATE-AZN-ENFORCEMENT
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-05-E-001
+    revision: 1
+    status: draft
+    title: Interpret conditional permission
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: conditional-and-restricted-access-outcomes
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable the actor to identify the restriction and determine the permitted next
+      action from the condition and outcome shown.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - authorization-enforcement
+    applicability:
+      description: >-
+        An actor consumes a conditional permission or a restricted outcome through a supported integration
+        or workflow.
+      expression:
+        type: scenario
+        value: conditional-outcome-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables the actor to identify the restriction and determine the permitted next
+          action from the condition and outcome shown across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables the actor to identify the restriction and determine the permitted next
+          action from the condition and outcome shown across the applicable cases.
+      minimum_evidence: >-
+        Walk a representative condition and inspect the distinction between complying with the condition
+        and proceeding without it.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-05-Q-009
+    revision: 1
+    status: draft
+    title: Context signal admissibility
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: context-signal-integrity-and-extensibility
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must use a signal to establish permission only when its source, freshness and
+      association meet the evidence contract for that signal.
+    rationale: Untrusted or stale signal data can otherwise meet a mandatory context prerequisite.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        permission boundary relies on a context signal from a separate or extensible producer.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+          - type: scenario
+            value: external-context
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product uses a signal to establish permission only when its source, freshness and
+          association meet the evidence contract for that signal across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product uses a signal to establish permission only when its source, freshness and
+          association meet the evidence contract for that signal across the applicable cases.
+      minimum_evidence: >-
+        Trace producer selection and acceptance with missing, conflicting or stale context as
+        independently relevant.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - authorization-context-manipulation
+      criticality_rationale: Untrusted or stale signal data can otherwise meet a mandatory context prerequisite.
+      gate_conditions:
+        - gate_id: GATE-AZN-DECISION
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-05-C-002
+    revision: 1
+    status: draft
+    title: Supported context integration
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.05
+      topic: context-signal-integrity-and-extensibility
+      dimension: capability
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: The product must provide a supported contract for integrating the required context source.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-context-management
+    applicability:
+      description: An independently required or supported scenario adds context through an integration boundary.
+      expression:
+        type: scenario
+        value: context-integration
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product provides a supported contract for integrating the required context source across the
+          applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product provides a supported contract for integrating the required context source across the
+          applicable cases.
+      minimum_evidence: Trace a supported provider connection and show how its signal reaches the defined decision input.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.

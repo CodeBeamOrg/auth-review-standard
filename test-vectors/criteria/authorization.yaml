@@ -1,0 +1,116 @@
+schema_version: 0.1.0
+vector_version: 0.1.0
+suite_id: TV-CRT-AUTHORIZATION
+title: Authorization scope and evidence equivalence
+description: Synthetic cases for human semantic review. Validator checks structure and known criterion or gate references.
+status: draft
+dependencies:
+  standard: 0.1.0
+vectors:
+  - id: TV-CRT-801
+    title: Equivalent reusable permissions without persistent roles
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: AZN-01-C-002
+      evidence: >-
+        One product binds persistent roles to the scoped groups of permissions. Another binds reusable
+        code-defined rulesets to the same obligations. Each group can be independently referenced in all
+        required contexts by a supported interface.
+    expected: {each_score: 4, executed: false}
+  - id: TV-CRT-802
+    title: Anonymous policy is independently scoped
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/applicability.md, version: 0.1.0, section: '7.7'}]
+    input:
+      criterion: AZN-03-Q-002
+      evidence: >-
+        Effective policy admits an explicit anonymous subject for the published resource. The protected
+        operation checks an authoritative subject permission independently. Source evidence establishes
+        both decisions across the scoped routes.
+    expected: {score: 4, public_operation_permitted: true, executed: false}
+  - id: TV-CRT-803
+    title: Partially supported policy administration
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: AZN-02-C-001
+      evidence: >-
+        The scope independently requires creation, activation and retirement. A maintained build-time
+        interface supports creation and activation. The reviewed product and integrations provide no
+        supported retirement operation under the specified contract.
+    expected: {score: 2, executed: false}
+  - id: TV-CRT-804
+    title: A correct provider decision leaves the application responsible for the effect
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: assessment/standard-assessment.md, version: 0.1.0, section: Delegated authorization decision example}]
+    input:
+      criterion: AZN-03-Q-004
+      evidence: >-
+        A supported provider correctly denies the protected operation. The retained application
+        dependency path treats the denial as an allowed effect under the effective configuration.
+    expected: {score: 0, executed: false}
+  - id: TV-CRT-805
+    title: A decision-only provider has an independent decision gate
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: assessment/standard-assessment.md, version: 0.1.0, section: Delegated authorization decision example}]
+    input:
+      criterion: GATE-AZN-DECISION
+      evidence: >-
+        A decision-only service owns the policy evaluation and result interface. The application
+        is independently responsible for enforcement. The effective service contract and
+        inspected paths establish the required denial and permit semantics across material decision cases.
+    expected: {decision_gate: passed, application_enforcement: outside-scope}
+  - id: TV-CRT-806
+    title: Conditional decisions preserve the restriction at the effect boundary
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: AZN-05-Q-008
+      evidence: >-
+        The verified contract grants a read of the target subject to an operator with a redaction
+        obligation. Source shows the scoped product honors the obligation for each material path
+        and withholds the read whenever the required projection is unavailable.
+    expected: {score: 4, executed: false}
+  - id: TV-CRT-807
+    title: An onward grant honors independently applicable upstream constraints
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: AZN-04-Q-010
+      evidence: >-
+        The scoped contract allows onward delegation if it stays within the originating authority
+        bounds. The inspected policy confirms the retained path carries forward all upstream operation
+        and resource restrictions for the material grant classes.
+    expected: {score: 4, executed: false}
+  - id: TV-CRT-808
+    title: Per-request evaluation makes a permission change effective
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: AZN-06-Q-001
+      evidence: >-
+        The next applicable authorization decision must use the authoritative post-change assignment.
+        The retained source accesses that state for every such decision and no stale decision or
+        state reuse is possible in the scoped configuration. No event feed is required by the scope.
+    expected: {score: 4, executed: false}
+  - id: TV-CRT-809
+    title: Score established cache freshness failure while other paths await review
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/scoring.md, version: 0.1.0, section: Configuration and Evaluation Instance Aggregation}]
+    input:
+      criterion: AZN-06-Q-005
+      evidence: >-
+        A confirmed applicable configuration deterministically consumes decisions older than its
+        independently required freshness limit. The affected criterion uses minimum satisfaction.
+        Other instances and the security consequence for affected operations remain under investigation.
+    expected: {score: 0, instance_verification_complete: false, gate: undetermined}

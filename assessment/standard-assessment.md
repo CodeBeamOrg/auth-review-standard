@@ -35,6 +35,20 @@ prescribe one universal attempt threshold or require lockout in all products.
 
 A resource server ships and supports a remote validation adapter. Its stated compatibility and integration evidence show that a particular provider returns decisions for the intended recipient. Trace the server's retained duties in the effective adapter configuration, including trust in the reply, binding to the submitted material and rejection when required evidence is missing. Credit the working supported path where evidence is sufficient. Assess the delegated provider guarantee only to the extent supported by evidence of the actual provider version and configuration. An extension point with no supported compatible implementation provides evidence for extensibility alone. Record the provider's boundary, gaps and gate implications.
 
+## Delegated authorization decision example
+
+An application calls a supported, versioned decision provider before a protected document update.
+The provider evaluates a policy for a subject, target document, operation and applicable context.
+Inspect its decision contract, supported configurations and version-specific integration evidence
+before relying on its decision result. Record the provider's duty separately from the application's.
+
+The application owns trusted decision origin, request association, decision age under the scoped
+policy, and final enforcement. Trace an applicable permit with a write restriction to the actual
+effect, and trace a prohibition or unavailable result to the documented behavior. A restriction
+can be satisfied by writing only the permitted properties. A provider that produces decisions
+without owning the effect is assessed for its decisions, not application-level enforcement.
+A hypothetical adapter does not establish an effective supported integration.
+
 ## Report
 
 ### Assessment Scorecard
@@ -55,6 +69,15 @@ Show every valid Observed Score, including Provisional scores, with its qualific
 - **Security Gates.** Place each gate's outcome, scope, and relevant security conclusion restrictions with the summary. Keep Failed and Undetermined outcomes visible irrespective of score or qualification.
 - **Material deficiencies and gaps.** Identify confirmed deficiencies with evidence, then list unresolved questions and missing evidence. Distinguish inspected behavior, inspected test artifacts, actual executions, and deployed observations.
 - **Scope and reproducibility.** Record assessed version, ARS revision, criterion inventory, material instances, component versions and delivery models, exclusions, and responsibility and trust boundaries. Attach the shared fact worksheet, evidence references, criterion records, and calculation inputs.
+
+### Core Technical Assessment scope
+
+A Core Technical Assessment covers Identity, Authentication, Session & Token Management, and
+Authorization for the declared product version and inventory. Its Assessment Scorecard uses
+**Scoped ARS Score: XX.X / 100** and identifies Protocols & Federation, Infrastructure and Product
+Assessment as outside this scope. Apply the existing hierarchical weighting within the scope.
+Include each of the four evaluated domain rows and the three dimension rows, even where their
+results are Unavailable or Not Applicable under the applicable scoring rules.
 
 ### Worked scorecard
 

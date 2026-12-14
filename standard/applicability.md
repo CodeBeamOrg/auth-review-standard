@@ -665,6 +665,24 @@ performs authentication or supplies risk evidence.
 
 Resolve the concrete [Draft scenarios](../scenarios/session-and-token-management.yaml) against required outcomes, implemented behavior and retained responsibilities. An independently applicable scenario can be true with its required control missing. Record unsupported required capability separately from unproven behavior of an implemented mechanism. An external dependency leaves retained acceptance and handling in scope. An unavailable responsibility fact remains unknown. Determine browser threat applicability from client request behavior and automatically attached authority. Distinguish an identity or device label from proof of possession.
 
+### Authorization scope and fact mapping
+
+| Boundary | Establish independently |
+|---|---|
+| Model | Which subjects, resources, operations, permission conditions and scopes must be expressible. Record anonymous and non-human subjects where admitted. |
+| Policy and grants | Which actors and supported paths own design, publication, assignment, removal and accountability, including code-controlled or externally managed policy. |
+| Decision | Who computes a decision, authoritative inputs, effective policy, applicable outcome semantics and consumer contract. |
+| Decision consumption and enforcement | Who validates a delegated result and its association and timeliness, selects the final operation, preserves applicable conditions, and controls the protected effect. |
+| Delegation and context | The acting and represented subjects, authority source, allowed delegation scope, independent context requirements and applicable exceptions. |
+| Continuing authority | The authoritative changes, affected operations and locations, effective enforcement deadline, and the responsibilities for cached or ongoing access. |
+
+Use the [Draft Authorization scenarios](../scenarios/authorization.yaml) to resolve scenario facts.
+Record missing required capability and unknown facts explicitly. Treat assigned duties as retained
+where the scoped product is responsible for them, including when the necessary mechanism is missing.
+Evaluate decision-only and enforcement-only roles according to their actual allocated responsibilities.
+An effective policy can establish what the product enforces. Compare it with independently applicable
+obligations before awarding satisfaction.
+
 ### 7.8. Implemented Capability Conditions
 
 Implemented capability conditions determine whether a relevant implementation is present.

@@ -1,0 +1,1078 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-AZN-02
+title: Policy & Entitlement Management
+description: >-
+  Evaluates the creation, modification, assignment, removal, governance, and maintenance of access rules
+  and entitlements.
+status: draft
+classification:
+  assessment_type: technical
+  domain: AZN
+  subdomain: AZN.02
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: AZN-02-C-001
+    revision: 1
+    status: draft
+    title: Policy operations
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-definition-and-management
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must provide the policy lifecycle operations independently required for the scoped
+      system.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Apply when the scoped capability authorization policy management is independently required,
+        including when unsupported.
+      expression:
+        type: required-capability
+        value: authorization-policy-management
+    assessment:
+      model: ternary
+      anchors:
+        "0": The product supports none of the independently required lifecycle operations.
+        "2": >-
+          The product supports at least one required lifecycle operation and lacks at least one other
+          required operation.
+        "4": The product supports every required lifecycle operation through a supported workflow.
+    evidence:
+      expected_properties:
+        - The product supports every required lifecycle operation through a supported workflow.
+      minimum_evidence: >-
+        Inspect the supported authoring or administration flow for each required operation. Build-time and
+        provider-backed paths qualify with integration evidence.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-C-002
+    revision: 1
+    status: draft
+    title: Entitlement assignment capability
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: permission-and-entitlement-assignment
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: The product must make a supported assignment operation available for each required entitlement kind.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+    applicability:
+      description: >-
+        Apply when the scoped capability entitlement assignment is independently required, including when
+        unsupported.
+      expression:
+        type: required-capability
+        value: entitlement-assignment
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product makes a supported assignment operation available for each required entitlement kind
+          across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product makes a supported assignment operation available for each required entitlement kind
+          across the applicable cases.
+      minimum_evidence: >-
+        Trace each required assignment interface to an authoritative grant record or equivalent effective
+        policy change.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-Q-001
+    revision: 1
+    status: draft
+    title: Grant authority enforcement
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: permission-and-entitlement-assignment
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must accept an assignment only within the granting actor's authority over the intended
+      target, entitlement and scope.
+    rationale: A grant outside the administrator's delegated authority creates usable unintended permission.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+    applicability:
+      description: Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+      expression:
+        type: responsibility
+        value: entitlement-management
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product accepts an assignment only within the granting actor's authority over the intended
+          target, entitlement and scope across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product accepts an assignment only within the granting actor's authority over the intended
+          target, entitlement and scope across the applicable cases.
+      minimum_evidence: >-
+        Trace a permitted and a prohibited grant through the authority and target checks to the
+        authoritative assignment boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - entitlement-integrity
+      threats:
+        - unauthorized-entitlement-assignment
+      criticality_rationale: A grant outside the administrator's delegated authority creates usable unintended permission.
+      gate_conditions:
+        - gate_id: GATE-AZN-POLICY
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-02-C-003
+    revision: 1
+    status: draft
+    title: Entitlement removal capability
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: permission-and-entitlement-removal
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: The product must provide a supported way to withdraw each required entitlement assignment.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+    applicability:
+      description: >-
+        Apply when the scoped capability entitlement revocation is independently required, including when
+        unsupported.
+      expression:
+        type: required-capability
+        value: entitlement-revocation
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product provides a supported way to withdraw each required entitlement assignment across the
+          applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product provides a supported way to withdraw each required entitlement assignment across the
+          applicable cases.
+      minimum_evidence: >-
+        Trace a required removal through the authoritative policy or grant store. Effective downstream
+        withdrawal is covered in AZN.06.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-Q-002
+    revision: 1
+    status: draft
+    title: Removal target integrity
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: permission-and-entitlement-removal
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must remove the specified assignment only within the initiating actor's authority and
+      preserve independent assignments.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scope requires or provides removal of assigned entitlements.
+      expression:
+        all:
+          - type: responsibility
+            value: entitlement-management
+          - type: scenario
+            value: scoped-removal
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product removes the specified assignment only within the initiating actor's authority and
+          preserve independent assignments across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product removes the specified assignment only within the initiating actor's authority and
+          preserve independent assignments across the applicable cases.
+      minimum_evidence: >-
+        Trace a scoped removal to the authoritative write, including similar subjects, unrelated grants
+        and overlapping scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - entitlement-integrity
+      threats:
+        - unauthorized-modification
+  - id: AZN-02-Q-003
+    revision: 1
+    status: draft
+    title: Permission group reference integrity
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: role-and-permission-group-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must preserve the specified meaning of references to groups through supported group
+      changes.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        Permission grouping is required or provided with creation, change or deletion operations.
+      expression:
+        all:
+          - type: responsibility
+            value: authorization-policy-management
+          - type: scenario
+            value: group-lifecycle
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product preserves the specified meaning of references to groups through supported group
+          changes across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product preserves the specified meaning of references to groups through supported group
+          changes across the applicable cases.
+      minimum_evidence: >-
+        Trace member updates and group removal with existing references. Check the defined outcome for
+        invalid references.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-C-004
+    revision: 1
+    status: draft
+    title: Policy unit reuse
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-composition-and-reuse
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must make reusable policy units available in the required contexts with their intended
+      parameter and reference semantics.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: The scope requires sharing a rule or policy unit across distinct policy contexts.
+      expression:
+        type: scenario
+        value: policy-reuse
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product makes reusable policy units available in the required contexts with their intended
+          parameter and reference semantics across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product makes reusable policy units available in the required contexts with their intended
+          parameter and reference semantics across the applicable cases.
+      minimum_evidence: Inspect a shared policy unit in two scoped uses and trace how each reference resolves.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-Q-004
+    revision: 1
+    status: draft
+    title: Effective policy precedence
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-conflict-and-precedence-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must apply the independently defined precedence or rejection rule when assembling the
+      effective policy.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        Multiple policies can govern a common scope and need an established ordering or conflict response.
+      expression:
+        all:
+          - type: responsibility
+            value: authorization-policy-management
+          - type: scenario
+            value: policy-precedence
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product applies the independently defined precedence or rejection rule when assembling the
+          effective policy across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product applies the independently defined precedence or rejection rule when assembling the
+          effective policy across the applicable cases.
+      minimum_evidence: >-
+        Trace conflicting policies through source selection, precedence and publication; inspect the
+        resulting effective policy before decision evaluation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - policy-integrity
+      threats:
+        - policy-conflict-abuse
+  - id: AZN-02-Q-005
+    revision: 1
+    status: draft
+    title: Invalid policy admission
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-validation-and-consistency
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must prevent a definition that violates the applicable policy contract from becoming
+      effective under an unintended interpretation.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The product receives or is required to validate policy definitions from independent inputs.
+      expression:
+        all:
+          - type: responsibility
+            value: authorization-policy-management
+          - type: scenario
+            value: validated-policy-input
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product prevents a definition that violates the applicable policy contract from becoming
+          effective under an unintended interpretation across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product prevents a definition that violates the applicable policy contract from becoming
+          effective under an unintended interpretation across the applicable cases.
+      minimum_evidence: >-
+        Trace an invalid syntax, reference or schema class relevant to the effective policy interface
+        through validation and activation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - policy-integrity
+      threats:
+        - policy-evaluation-confusion
+  - id: AZN-02-Q-006
+    revision: 1
+    status: draft
+    title: Effective policy version
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-change-and-version-management
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must activate the intended policy version within the publication boundary and preserve
+      its required atomicity.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scope requires a specific activation or version guarantee when publishing policy changes.
+      expression:
+        all:
+          - type: responsibility
+            value: authorization-policy-management
+          - type: scenario
+            value: versioned-policy-change
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product activates the intended policy version within the publication boundary and preserve
+          its required atomicity across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product activates the intended policy version within the publication boundary and preserve
+          its required atomicity across the applicable cases.
+      minimum_evidence: >-
+        Trace publish and rejects of incompatible versions; inspect concurrent publication only when part
+        of the guarantee.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - policy-integrity
+      threats:
+        - unauthorized-policy-modification
+  - id: AZN-02-Q-007
+    revision: 1
+    status: draft
+    title: Inspection result accuracy
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: effective-permission-inspection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must report authority consistent with the independently defined inspection scope and
+      effective assignments, including relevant inherited and conditional results.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The product presents or must present effective permission information for a scoped subject.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: entitlement-management
+              - type: responsibility
+                value: authorization-policy-management
+          - type: scenario
+            value: permission-inspection
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product reports authority consistent with the independently defined inspection scope and
+          effective assignments, including relevant inherited and conditional results across the
+          applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product reports authority consistent with the independently defined inspection scope and
+          effective assignments, including relevant inherited and conditional results across the
+          applicable cases.
+      minimum_evidence: >-
+        Compare inspected results for direct, inherited and constrained authority against the effective
+        state and record any limits to the view.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-E-001
+    revision: 1
+    status: draft
+    title: Trace effective permission origin
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: effective-permission-inspection
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable a reviewer to identify the grant or policy responsible for an effective
+      permission and determine the scope shown.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+        - authorization-policy-management
+    applicability:
+      description: >-
+        An authorized reviewer needs to determine the source of an effective permission through supported
+        product surfaces.
+      expression:
+        type: scenario
+        value: permission-inspection-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables a reviewer to identify the grant or policy responsible for an effective
+          permission and determine the scope shown across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables a reviewer to identify the grant or policy responsible for an effective
+          permission and determine the scope shown across the applicable cases.
+      minimum_evidence: >-
+        Walk a permission investigation for an inherited or otherwise indirect result and record what the
+        reviewer can establish.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-C-005
+    revision: 1
+    status: draft
+    title: Access review workflow
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: access-review-and-certification
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must provide the required reviewer an actionable inventory and a supported path to
+      record review decisions.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        The scoped governance process requires a reviewer to attest whether specific subject entitlements
+        should remain assigned.
+      expression:
+        type: scenario
+        value: attestation-required
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product provides the required reviewer an actionable inventory and a supported path to
+          record review decisions across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product provides the required reviewer an actionable inventory and a supported path to
+          record review decisions across the applicable cases.
+      minimum_evidence: >-
+        Trace a review item from assignment inventory to a durable reviewer decision. Assess effective
+        withdrawal independently.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-Q-008
+    revision: 1
+    status: draft
+    title: Separation constraint enforcement
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: separation-of-duties
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must prevent the prohibited effective authority combination at the retained grant or
+      activation boundary.
+    rationale: An admitted conflicting grant can defeat the independently required separation constraint.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+        - authorization-policy-management
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        Independent policy prohibits a defined combination of grants or responsibilities under the
+        product's retained administration duty.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: entitlement-management
+              - type: responsibility
+                value: authorization-policy-management
+          - type: scenario
+            value: duty-separation
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product prevents the prohibited effective authority combination at the retained grant or
+          activation boundary across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product prevents the prohibited effective authority combination at the retained grant or
+          activation boundary across the applicable cases.
+      minimum_evidence: >-
+        Trace a conflicting grant, including derived authority where relevant, to the enforced admission
+        decision.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - least-privilege
+      threats:
+        - excessive-privilege
+      criticality_rationale: An admitted conflicting grant can defeat the independently required separation constraint.
+      gate_conditions:
+        - gate_id: GATE-AZN-POLICY
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-02-Q-009
+    revision: 1
+    status: draft
+    title: Policy administration authority
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-administration-and-governance
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must allow policy changes only by actors or components authorized for the affected
+      policy scope.
+    rationale: An unauthorized control-plane change can alter permissions for affected subjects and resources.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+      expression:
+        type: responsibility
+        value: authorization-policy-management
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product allows policy changes only by actors or components authorized for the affected
+          policy scope across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product allows policy changes only by actors or components authorized for the affected
+          policy scope across the applicable cases.
+      minimum_evidence: >-
+        Trace the retained change boundary including source deployment, administrative interfaces and
+        delegated control as applicable.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - policy-integrity
+      threats:
+        - unauthorized-policy-modification
+      criticality_rationale: An unauthorized control-plane change can alter permissions for affected subjects and resources.
+      gate_conditions:
+        - gate_id: GATE-AZN-POLICY
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-02-Q-010
+    revision: 1
+    status: draft
+    title: Attributable authority changes
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-and-entitlement-change-history
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must record each scoped change with the responsible actor or producer, affected scope
+      and change identity.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: >-
+        A retained authorization administration workflow requires accountable policy or entitlement change
+        history.
+      expression:
+        type: scenario
+        value: authority-history
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product records each scoped change with the responsible actor or producer, affected scope
+          and change identity across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product records each scoped change with the responsible actor or producer, affected scope
+          and change identity across the applicable cases.
+      minimum_evidence: >-
+        Trace an accepted policy or grant change from action to its history record and verify actor,
+        target and change association.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-E-002
+    revision: 1
+    status: draft
+    title: Confirm active policy
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: policy-definition-and-management
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable an operator to determine which effective rule or revision governs a
+      representative operation after a supported change.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-policy-management
+    applicability:
+      description: An authorized operator configures or deploys scoped policy through supported product surfaces.
+      expression:
+        type: scenario
+        value: policy-configuration-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables an operator to determine which effective rule or revision governs a
+          representative operation after a supported change across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables an operator to determine which effective rule or revision governs a
+          representative operation after a supported change across the applicable cases.
+      minimum_evidence: Walk through the change and identification of effective policy, including relevant overrides.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-02-E-003
+    revision: 1
+    status: draft
+    title: Confirm entitlement changes
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.02
+      topic: permission-and-entitlement-removal
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable the administrator to identify the target, submit a grant and removal, and
+      confirm the authoritative result of each.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - entitlement-management
+    applicability:
+      description: An administrator must assign and remove an entitlement through supported product interfaces.
+      expression:
+        type: scenario
+        value: entitlement-control-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables the administrator to identify the target, submit a grant and removal, and
+          confirm the authoritative result of each across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables the administrator to identify the target, submit a grant and removal, and
+          confirm the authoritative result of each across the applicable cases.
+      minimum_evidence: >-
+        Walk a grant and its removal with two distinguishable subjects. Inspect the authoritative result
+        communicated by the interface.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.

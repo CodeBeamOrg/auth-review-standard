@@ -1,0 +1,679 @@
+registry_version: 0.1.0
+standard_version: 0.1.0
+status: draft
+scenarios:
+  - id: express-authority
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Express authority
+    scope: >-
+      The scoped product must represent distinguishable effective permissions for a subject, including
+      direct or derived authority.
+    required_outcome: >-
+      Represent each required distinction between an allowed and a prohibited subject-resource-operation
+      combination.
+  - id: permission-grouping
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Permission grouping
+    scope: >-
+      The scoped policy requires reuse of a named or otherwise independently identifiable set of authority
+      rules across assignments or policies.
+    required_outcome: Make the required authority set referenceable across the scoped assignments or policies.
+  - id: attribute-rule
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Attribute rule
+    scope: >-
+      The scope requires an access rule dependent on attributes of the subject, operation, resource or
+      environment.
+    required_outcome: Express the required comparisons over the scoped authoritative attributes.
+  - id: relationship-rule
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Relationship rule
+    scope: The scope requires an access rule based on a defined relationship between entities.
+    required_outcome: Represent the relationship distinctions needed by the scoped access rules.
+  - id: owner-discretion
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Owner discretion
+    scope: Ownership is represented or required as a basis for exercising or granting authority.
+    required_outcome: Limit owner-derived authority to the actions and grants permitted by the independent ownership rule.
+  - id: mandatory-classification
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Mandatory classification
+    scope: The scope establishes a classification-based restriction that discretionary authority cannot waive.
+    required_outcome: >-
+      Preserve mandatory classification restrictions in the presence of otherwise sufficient discretionary
+      authority.
+  - id: inherited-authority
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Inherited authority
+    scope: Authority derives or must derive from hierarchy or transitive relationships.
+    required_outcome: Derive only the authority allowed by the applicable direction, scope and traversal semantics.
+  - id: authority-granularity
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Authority granularity
+    scope: >-
+      The scope requires independently controlling different resources or operations within the same
+      broader class.
+    required_outcome: Represent the specified resource and operation boundaries at the granularity the scope requires.
+  - id: rule-combination
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Rule combination
+    scope: Multiple independently relevant rules can apply to the same decision.
+    required_outcome: >-
+      Combine applicable rules using the declared decision algebra without losing restrictions that the
+      algebra preserves.
+  - id: model-extension
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Model extension
+    scope: A required or supported integration scenario extends how access requirements can be represented.
+    required_outcome: Provide a supported boundary for representing the required new rule form.
+  - id: rule-authoring-task
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Rule authoring task
+    scope: >-
+      A policy author must encode a requirement that combines two authority conditions through supported
+      product surfaces.
+    required_outcome: >-
+      Enable the policy author to encode the required combination and distinguish the resulting rule from
+      a broader alternative.
+  - id: scoped-removal
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Scoped removal
+    scope: The scope requires or provides removal of assigned entitlements.
+    required_outcome: >-
+      Remove the specified assignment only within the initiating actor's authority and preserve
+      independent assignments.
+  - id: group-lifecycle
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Group lifecycle
+    scope: Permission grouping is required or provided with creation, change or deletion operations.
+    required_outcome: Preserve the specified meaning of references to groups through supported group changes.
+  - id: policy-reuse
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Policy reuse
+    scope: The scope requires sharing a rule or policy unit across distinct policy contexts.
+    required_outcome: >-
+      Make reusable policy units available in the required contexts with their intended parameter and
+      reference semantics.
+  - id: policy-precedence
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Policy precedence
+    scope: Multiple policies can govern a common scope and need an established ordering or conflict response.
+    required_outcome: Apply the independently defined precedence or rejection rule when assembling the effective policy.
+  - id: validated-policy-input
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Validated policy input
+    scope: The product receives or is required to validate policy definitions from independent inputs.
+    required_outcome: >-
+      Prevent a definition that violates the applicable policy contract from becoming effective under an
+      unintended interpretation.
+  - id: versioned-policy-change
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Versioned policy change
+    scope: The scope requires a specific activation or version guarantee when publishing policy changes.
+    required_outcome: >-
+      Activate the intended policy version within the publication boundary and preserve its required
+      atomicity.
+  - id: permission-inspection
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Permission inspection
+    scope: The product presents or must present effective permission information for a scoped subject.
+    required_outcome: >-
+      Report authority consistent with the independently defined inspection scope and effective
+      assignments, including relevant inherited and conditional results.
+  - id: permission-inspection-task
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Permission inspection task
+    scope: >-
+      An authorized reviewer needs to determine the source of an effective permission through supported
+      product surfaces.
+    required_outcome: >-
+      Enable a reviewer to identify the grant or policy responsible for an effective permission and
+      determine the scope shown.
+  - id: attestation-required
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Attestation required
+    scope: >-
+      The scoped governance process requires a reviewer to attest whether specific subject entitlements
+      should remain assigned.
+    required_outcome: >-
+      Provide the required reviewer an actionable inventory and a supported path to record review
+      decisions.
+  - id: duty-separation
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Duty separation
+    scope: >-
+      Independent policy prohibits a defined combination of grants or responsibilities under the product's
+      retained administration duty.
+    required_outcome: Prevent the prohibited effective authority combination at the retained grant or activation boundary.
+  - id: authority-history
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Authority history
+    scope: >-
+      A retained authorization administration workflow requires accountable policy or entitlement change
+      history.
+    required_outcome: >-
+      Record each scoped change with the responsible actor or producer, affected scope and change
+      identity.
+  - id: policy-configuration-task
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Policy configuration task
+    scope: An authorized operator configures or deploys scoped policy through supported product surfaces.
+    required_outcome: >-
+      Enable an operator to determine which effective rule or revision governs a representative operation
+      after a supported change.
+  - id: entitlement-control-task
+    revision: 1
+    status: draft
+    family: security-sensitive-administration
+    title: Entitlement control task
+    scope: An administrator must assign and remove an entitlement through supported product interfaces.
+    required_outcome: >-
+      Enable the administrator to identify the target, submit a grant and removal, and confirm the
+      authoritative result of each.
+  - id: external-decision
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: External decision
+    scope: >-
+      A retained authorization boundary relies on decisions from an independently deployed or owned
+      provider.
+    required_outcome: >-
+      Use an external decision only from a trusted source and only for the request to which the decision
+      applies.
+  - id: protected-operations
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Protected operations
+    scope: >-
+      A retained boundary serves one or more operations that require authority under an independently
+      established protection policy.
+    required_outcome: Mediate each applicable protected effect through the required enforcement boundary.
+  - id: operation-restriction
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Operation restriction
+    scope: Authority differs between operations exposed within the same boundary.
+    required_outcome: >-
+      Apply the independent operation restriction to the actual operation even if the principal may
+      perform another operation on the same resource.
+  - id: object-restriction
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Object restriction
+    scope: Authority for the same operation differs between individual resources or resource scopes.
+    required_outcome: Apply authority for the targeted resource without extending permission from another resource.
+  - id: property-restriction
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Property restriction
+    scope: >-
+      Some exposed properties or fields of an otherwise accessible resource have different access
+      restrictions.
+    required_outcome: Restrict each scoped property read or mutation according to its independent authority condition.
+  - id: collection-restriction
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Collection restriction
+    scope: >-
+      A retained list, search or aggregate operation can expose results whose membership is subject to
+      authority.
+    required_outcome: >-
+      Constrain observable collection or query results to the membership and derived information permitted
+      by scope.
+  - id: subject-isolation
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Subject isolation
+    scope: >-
+      Resources or state under one subject are independently protected from another subject within the
+      relevant authority boundary.
+    required_outcome: Prevent authority held by one subject from carrying over to the other subject's protected scope.
+  - id: tenant-boundary
+    revision: 1
+    status: draft
+    family: multi-tenant-operation
+    title: Tenant boundary
+    scope: >-
+      The scoped system retains a tenant authorization boundary that restricts cross-tenant operation or
+      administration.
+    required_outcome: >-
+      Apply authority only to the verified tenant and target scope, except for explicitly authorized
+      cross-tenant operations.
+  - id: indirect-effects
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Indirect effects
+    scope: >-
+      A protected effect can be reached through a compound operation, delegated internal call or deferred
+      execution.
+    required_outcome: >-
+      Preserve the required authority when a mediated request produces subordinate or deferred protected
+      effects.
+  - id: mutable-decision-inputs
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Mutable decision inputs
+    scope: >-
+      A required decision input or target binding can change between decision and commitment of the
+      protected effect.
+    required_outcome: >-
+      Commit only an effect still covered by the decision under the independently applicable concurrency
+      rules.
+  - id: decision-dependency
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Decision dependency
+    scope: >-
+      A retained decision or enforcement path relies on a dependency that can leave required authority
+      evidence unavailable.
+    required_outcome: >-
+      Withhold a permit or protected effect when a dependency failure leaves required authority evidence
+      unavailable.
+  - id: decision-accountability
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Decision accountability
+    scope: >-
+      The scoped product retains a requirement to associate a protected decision with the inputs and
+      effective policy that produced it.
+    required_outcome: >-
+      Associate the decision record with its applicable subject, target, action and policy source without
+      exposing data outside the required accountability scope.
+  - id: decision-diagnostics-task
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Decision diagnostics task
+    scope: An authorized integrator troubleshoots a denied operation through supported product surfaces.
+    required_outcome: >-
+      Enable the integrator to locate the denied decision, confirm the targeted operation, determine the
+      applicable reason category, and identify the appropriate next step.
+  - id: decision-budget
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Decision budget
+    scope: An independently scoped workload establishes a decision latency or resource budget.
+    required_outcome: Meet the scoped decision budget with all required checks in operation.
+  - id: decision-integration-task
+    revision: 1
+    status: draft
+    family: fine-grained-resource-authorization
+    title: Decision integration task
+    scope: An integrator connects a decision producer or consumer to a supported enforcement interface.
+    required_outcome: >-
+      Enable the integrator to route permitted, prohibited and unavailable outcomes to their specified
+      handling using supported product surfaces.
+  - id: delegated-operation
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Delegated operation
+    scope: A retained path grants or exercises authority on behalf of another subject or grantor.
+    required_outcome: >-
+      Limit effective delegated authority to the independently allowed resources, operations and
+      restrictions for the grant.
+  - id: delegation-end
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Delegation end
+    scope: >-
+      Delegated authority has independently scoped expiry or early withdrawal requirements at a retained
+      boundary.
+    required_outcome: >-
+      Stop granting or recognizing the delegated permission once its applicable expiry or withdrawal
+      guarantee takes effect.
+  - id: on-behalf
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: On behalf
+    scope: >-
+      The scoped interface acts on behalf of a represented subject while retaining a distinct acting
+      principal.
+    required_outcome: >-
+      Carry the acting principal and represented subject according to their independently defined
+      authority semantics.
+  - id: subject-substitution
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Subject substitution
+    scope: The scoped interface admits or must admit authorized substitution of the effective subject.
+    required_outcome: >-
+      Recognize a substituted subject only under an explicit authority for the acting principal, intended
+      subject and operation scope.
+  - id: privileged-operation
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Privileged operation
+    scope: The retained scope contains an independently restricted privileged operation.
+    required_outcome: Require the specific authority applicable to the protected privileged operation.
+  - id: temporary-authority
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Temporary authority
+    scope: An independently applicable privileged grant is limited to a time window or task lifetime.
+    required_outcome: Prevent exercise of a temporary privilege outside its permitted time or task window.
+  - id: elevation-approval
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Elevation approval
+    scope: >-
+      The scoped elevation policy independently requires approval or other authoritative elevation
+      authorization.
+    required_outcome: Activate elevation only on approval valid for the actor, scope and specific elevation request.
+  - id: emergency-authority
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Emergency authority
+    scope: The scope requires or provides emergency access outside the ordinary privileged workflow.
+    required_outcome: Grant emergency authority only under its independently specified eligibility and scope rules.
+  - id: chained-authority
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Chained authority
+    scope: A delegated authority can be delegated onward or derived across multiple grants.
+    required_outcome: >-
+      Derive effective chained authority within the allowed amplification and attenuation semantics for
+      all applicable upstream grants.
+  - id: delegated-action-history
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Delegated action history
+    scope: >-
+      An independently scoped accountability obligation covers delegated or privileged effects at a
+      retained interface.
+    required_outcome: >-
+      Attribute each scoped effect to the acting principal and the authority used, including the
+      represented subject where relevant.
+  - id: delegation-management-task
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Delegation management task
+    scope: An authorized actor manages scoped delegated grants through supported product surfaces.
+    required_outcome: >-
+      Enable the actor to determine the grantee and scope and verify the effective result of a grant
+      change through the supported workflow.
+  - id: subject-context-rule
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Subject context rule
+    scope: >-
+      A scoped authorization rule depends on independently established context for the acting or
+      represented subject.
+    required_outcome: Apply subject context to a permission decision only for the principal to whom the context belongs.
+  - id: resource-context-rule
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Resource context rule
+    scope: A scoped authorization rule depends on contextual properties of its target resource.
+    required_outcome: >-
+      Use contextual resource facts corresponding to the actual target and applicable scope of the
+      permission decision.
+  - id: transaction-context-rule
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Transaction context rule
+    scope: >-
+      An authorization rule depends on properties of the operation or transaction beyond its operation
+      class.
+    required_outcome: Apply action or transaction context corresponding to the specific operation under decision.
+  - id: environmental-context-rule
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Environmental context rule
+    scope: A scoped permission rule depends on environmental or temporal conditions.
+    required_outcome: >-
+      Apply the independently applicable environmental or temporal restriction with its defined source and
+      boundary semantics.
+  - id: device-security-rule
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Device security rule
+    scope: A scoped permission decision depends on independently required device or client security evidence.
+    required_outcome: >-
+      Require security evidence of the strength and association prescribed by the applicable device or
+      client policy.
+  - id: decision-assurance
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Decision assurance
+    scope: >-
+      Independent authorization policy requires a specified authentication assurance level or
+      authentication freshness.
+    required_outcome: >-
+      Allow a protected permission dependent on authentication assurance only when authoritative assurance
+      and freshness meet the applicable threshold.
+  - id: authorization-risk
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Authorization risk
+    scope: The applicable authorization policy changes permitted operations according to defined risk evidence.
+    required_outcome: Apply the independently required permission restriction for the assessed risk condition.
+  - id: conditional-result
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Conditional result
+    scope: >-
+      An independently applicable decision can permit an effect only subject to a restriction or
+      prerequisite.
+    required_outcome: >-
+      Keep the effect within its permitted constraints and withhold it when a mandatory condition cannot
+      be satisfied.
+  - id: conditional-outcome-task
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Conditional outcome task
+    scope: >-
+      An actor consumes a conditional permission or a restricted outcome through a supported integration
+      or workflow.
+    required_outcome: >-
+      Enable the actor to identify the restriction and determine the permitted next action from the
+      condition and outcome shown.
+  - id: external-context
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: External context
+    scope: A permission boundary relies on a context signal from a separate or extensible producer.
+    required_outcome: >-
+      Use a signal to establish permission only when its source, freshness and association meet the
+      evidence contract for that signal.
+  - id: context-integration
+    revision: 1
+    status: draft
+    family: zero-trust-access
+    title: Context integration
+    scope: An independently required or supported scenario adds context through an integration boundary.
+    required_outcome: Provide a supported contract for integrating the required context source.
+  - id: policy-authority-change
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Policy authority change
+    scope: >-
+      An applicable change to effective policy or entitlement must affect a retained later or ongoing
+      permission decision.
+    required_outcome: Evaluate the changed effective authority under the independently applicable recognition guarantee.
+  - id: entity-authority-change
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Entity authority change
+    scope: A change in authoritative subject or resource state must change permissions in the retained scope.
+    required_outcome: >-
+      Evaluate the applicable authority change using the updated state for the affected subject or
+      resource.
+  - id: context-authority-change
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Context authority change
+    scope: A security context change independently requires a retained update to a permission decision.
+    required_outcome: >-
+      Reevaluate the affected permission using the updated context according to the applicable response
+      rules.
+  - id: event-authority-change
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Event authority change
+    scope: The scope specifies trusted security events as inputs to retained permission reevaluation.
+    required_outcome: >-
+      Dispatch reevaluation to the affected authorization scope only for security events accepted under
+      the applicable event contract.
+  - id: decision-age
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Decision age
+    scope: >-
+      The scope imposes an independently applicable freshness bound on authorization decisions or their
+      evidence at a retained decision or enforcement boundary.
+    required_outcome: Prevent use of an authorization decision past its effective freshness allowance.
+  - id: cached-decisions
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Cached decisions
+    scope: >-
+      The retained path reuses decisions and the effective policy requires invalidating their reuse
+      following a relevant change.
+    required_outcome: >-
+      Stop reusing the affected cached decision according to the required invalidation semantics while
+      preserving its context isolation.
+  - id: authority-attenuation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Authority attenuation
+    scope: >-
+      An independently required authority change narrows the permissions for ongoing access at a retained
+      effect boundary.
+    required_outcome: >-
+      Enforce the narrowed authority while preserving independently permitted operations that remain in
+      scope.
+  - id: ongoing-protected-effect
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Ongoing protected effect
+    scope: >-
+      An ongoing operation or persistent connection must honor a permission change under a retained
+      control obligation.
+    required_outcome: >-
+      Restrict or stop the affected ongoing protected effect within the independently applicable control
+      guarantee.
+  - id: distributed-authority-update
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Distributed authority update
+    scope: Multiple deciding or enforcing components must honor an independently bounded authority change.
+    required_outcome: >-
+      Make the updated permission effective across responsible components within the applicable
+      propagation bound.
+  - id: authority-recovery
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Authority recovery
+    scope: >-
+      A retained reevaluation or state recovery path can fail or restart while authority updates are
+      pending or effective.
+    required_outcome: Preserve the effective authority restrictions through reevaluation failure, retry and recovery.
+  - id: decision-freshness-task
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Decision freshness task
+    scope: >-
+      An authorized operator or integrator troubleshoots stale or superseded authorization decisions using
+      supported product surfaces.
+    required_outcome: >-
+      Enable the actor to identify the relevant decision version or age and determine the supported next
+      action after a scoped authority change.
+  - id: authority-change-task
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Authority change task
+    scope: >-
+      An operator needs to determine when a policy or entitlement change becomes effective through
+      supported product surfaces.
+    required_outcome: Enable the operator to determine the affected scope and whether the change is effective or pending.

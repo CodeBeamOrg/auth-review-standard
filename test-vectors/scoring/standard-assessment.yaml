@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.1
+vector_version: 0.1.2
 suite_id: TV-SCR-STANDARD-ASSESSMENT
 title: Standard Assessment numerical reporting
 description: >-
@@ -599,5 +599,56 @@ vectors:
         - 62.5
       bounds_scope: complete-scope
       conditional: false
+      missing_areas: []
+      gate: undetermined
+
+  - id: TV-SCR-621
+    title: Scoped core assessment preserves known zero and unassigned applicable weight
+    kind: standard-assessment-report
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: 6.2–6.5, Observed Score and Coverage Calculations
+      - document: assessment/standard-assessment.md
+        version: 0.1.0
+        section: Core Technical Assessment scope
+    input:
+      gate: undetermined
+      hierarchy:
+        - id: identity
+          children:
+            - {dimension: capability, children: [{score: 4}]}
+            - {dimension: quality, children: [{score: 4}]}
+            - {dimension: experience, children: [{score: 0}]}
+        - id: authentication
+          children:
+            - {dimension: capability, children: [{score: 4}]}
+            - {dimension: quality, children: [{score: 2}]}
+            - {dimension: experience, children: [{score: 4}]}
+        - id: session-and-token-management
+          children:
+            - {dimension: capability, children: [{score: 4}]}
+            - {dimension: quality, children: [{score: 0}]}
+            - {dimension: experience, children: [{score: null}]}
+        - id: authorization
+          children:
+            - {dimension: capability, children: [{score: 2}]}
+            - dimension: quality
+              children:
+                - {score: 0, critical: true, verification_complete: false, required_verification_outstanding: true}
+                - {score: null}
+            - dimension: experience
+              children:
+                - {score: 4}
+                - {id: unresolved-context, applicability: undetermined}
+    expected:
+      status: provisional
+      observed: 64.335664336
+      weighted: 89.375
+      count: 84.615384615
+      bounds: [57.5, 68.125]
+      bounds_scope: confirmed-applicable
+      conditional: true
       missing_areas: []
       gate: undetermined

@@ -1,0 +1,446 @@
+catalog_version: 0.1.0
+standard_version: 0.1.0
+catalog_id: GATE-CATALOG-AZN
+title: Authorization Security Gates
+description: Prohibited outcomes at retained authorization boundaries.
+status: draft
+dependencies:
+  vocabulary:
+    RSP: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+gates:
+  - id: GATE-AZN-POLICY
+    revision: 1
+    status: draft
+    title: Authorized policy and entitlement changes
+    description: >-
+      Include retained code-controlled and external administration work. Trace scoped write and activation
+      responsibilities across the supported integration.
+    failure_condition: >-
+      A retained administration path allows an unauthorized policy change, privilege grant or removal, or
+      activates a policy or grant that violates an independently applicable administration constraint,
+      compromising the integrity of effective authority.
+    applicability:
+      description: >-
+        Establish the allocated duty and applicable scope, including wholly or partly delegated paths and
+        missing required controls.
+      expression:
+        any:
+          - type: responsibility
+            value: authorization-policy-management
+          - type: responsibility
+            value: entitlement-management
+    security_properties:
+      - entitlement-integrity
+      - least-privilege
+      - policy-integrity
+    threats:
+      - unauthorized-entitlement-assignment
+      - excessive-privilege
+      - unauthorized-policy-modification
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the applicable authority rule, affected scope and product duty at the retained
+          boundary.
+        - >-
+          Establish the effective prohibited result and security consequence through inspected behavior,
+          scoped assurance or equivalent evidence.
+      minimum_passage_evidence:
+        - >-
+          Inventory material paths, independent obligations, effective configurations and delegated
+          dependencies for the gate.
+        - >-
+          Trace authority, target scope, constraint admission and authoritative change evidence for
+          applicable writes and publications.
+        - >-
+          Include retained code-controlled and external administration work. Trace scoped write and
+          activation responsibilities across the supported integration.
+        - Resolve material contradictions and record an Undetermined status for material gaps.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Scoped integration evidence, independent assurance or targeted verification where needed.
+    related_criteria:
+      - AZN-02-Q-001
+      - AZN-02-Q-008
+      - AZN-02-Q-009
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about authorized policy and entitlement changes for the affected
+        scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence remains unresolved.
+  - id: GATE-AZN-DECISION
+    revision: 1
+    status: draft
+    title: Correct protected authorization decisions
+    description: >-
+      A decision-only producer owns its decision contract and provenance. Application enforcement is
+      outside that responsibility unless retained.
+    failure_condition: >-
+      A retained decision producer returns an effective permit for a protected request that fails an
+      independently applicable authority, subject, resource, tenant, action or context requirement.
+    applicability:
+      description: >-
+        Establish the allocated duty and applicable scope, including wholly or partly delegated paths and
+        missing required controls.
+      expression:
+        any:
+          - type: responsibility
+            value: authorization-decision
+          - type: responsibility
+            value: delegated-authorization-provider
+    security_properties:
+      - authorization-decision-integrity
+      - resource-boundary-enforcement
+      - policy-integrity
+      - identity-isolation
+      - tenant-isolation
+      - vertical-privilege-escalation-resistance
+      - contextual-decision-integrity
+    threats:
+      - authorization-bypass
+      - policy-conflict-abuse
+      - unauthorized-access
+      - policy-evaluation-confusion
+      - broken-function-level-authorization
+      - broken-object-level-authorization
+      - horizontal-privilege-escalation
+      - cross-tenant-access
+      - vertical-privilege-escalation
+      - authorization-context-manipulation
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the applicable authority rule, affected scope and product duty at the retained
+          boundary.
+        - >-
+          Establish the effective prohibited result and security consequence through inspected behavior,
+          scoped assurance or equivalent evidence.
+      minimum_passage_evidence:
+        - >-
+          Inventory material paths, independent obligations, effective configurations and delegated
+          dependencies for the gate.
+        - >-
+          Trace authoritative decision inputs, scoped policy and decision semantics for applicable
+          material decision paths. Cover denied and conditional outcomes where relevant.
+        - >-
+          A decision-only producer owns its decision contract and provenance. Application enforcement is
+          outside that responsibility unless retained.
+        - Resolve material contradictions and record an Undetermined status for material gaps.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Scoped integration evidence, independent assurance or targeted verification where needed.
+    related_criteria:
+      - AZN-01-Q-001
+      - AZN-01-Q-002
+      - AZN-01-Q-004
+      - AZN-03-Q-002
+      - AZN-03-Q-003
+      - AZN-03-Q-007
+      - AZN-03-Q-008
+      - AZN-03-Q-011
+      - AZN-03-Q-012
+      - AZN-03-Q-013
+      - AZN-03-Q-016
+      - AZN-05-Q-005
+      - AZN-05-Q-006
+      - AZN-05-Q-009
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about correct protected authorization decisions for the affected
+        scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence remains unresolved.
+  - id: GATE-AZN-ENFORCEMENT
+    revision: 1
+    status: draft
+    title: Enforcement of protected operation restrictions
+    description: >-
+      Trace trusted origin, decision request association and result interpretation through retained effect
+      enforcement, including a delegated decision path.
+    failure_condition: >-
+      A retained enforcement or decision-consumption path permits a protected effect outside the authority
+      established for that effect by ignoring, misbinding or bypassing an independently applicable
+      decision requirement.
+    applicability:
+      description: >-
+        Establish the allocated duty and applicable scope, including wholly or partly delegated paths and
+        missing required controls.
+      expression:
+        any:
+          - any:
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - all:
+              - type: responsibility
+                value: privileged-access-management
+              - type: scenario
+                value: privileged-operation
+    security_properties:
+      - authorization-decision-integrity
+      - resource-boundary-enforcement
+      - policy-integrity
+      - authorization-enforcement-completeness
+      - authorization-response-binding
+      - identity-isolation
+      - tenant-isolation
+      - vertical-privilege-escalation-resistance
+      - authorization-bypass-resistance
+      - least-privilege
+    threats:
+      - authorization-bypass
+      - policy-conflict-abuse
+      - policy-evaluation-confusion
+      - broken-function-level-authorization
+      - broken-object-level-authorization
+      - horizontal-privilege-escalation
+      - cross-tenant-access
+      - vertical-privilege-escalation
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the applicable authority rule, affected scope and product duty at the retained
+          boundary.
+        - >-
+          Establish the effective prohibited result and security consequence through inspected behavior,
+          scoped assurance or equivalent evidence.
+      minimum_passage_evidence:
+        - >-
+          Inventory material paths, independent obligations, effective configurations and delegated
+          dependencies for the gate.
+        - >-
+          Trace final effects from all material protected routes and decision dispositions. Cover target
+          binding, conditional obligations, indirect effects and dependency failure where applicable.
+        - >-
+          Trace trusted origin, decision request association and result interpretation through retained
+          effect enforcement, including a delegated decision path.
+        - Resolve material contradictions and record an Undetermined status for material gaps.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Scoped integration evidence, independent assurance or targeted verification where needed.
+    related_criteria:
+      - AZN-01-Q-001
+      - AZN-01-Q-002
+      - AZN-01-Q-004
+      - AZN-03-Q-003
+      - AZN-03-Q-004
+      - AZN-03-Q-005
+      - AZN-03-Q-006
+      - AZN-03-Q-007
+      - AZN-03-Q-008
+      - AZN-03-Q-010
+      - AZN-03-Q-011
+      - AZN-03-Q-012
+      - AZN-03-Q-013
+      - AZN-03-Q-014
+      - AZN-03-Q-015
+      - AZN-03-Q-016
+      - AZN-04-Q-006
+      - AZN-05-Q-008
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about enforcement of protected operation restrictions for the
+        affected scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence remains unresolved.
+  - id: GATE-AZN-DELEGATION
+    revision: 1
+    status: draft
+    title: Delegated and elevated authority bounds
+    description: >-
+      Distinguish authorization to act from token processing and from the established access material
+      carrying the represented scope.
+    failure_condition: >-
+      A retained delegation, substitution or elevation path creates or recognizes authority beyond the
+      independently applicable grantor, actor, recipient, scope or lifetime restriction.
+    applicability:
+      description: >-
+        Establish the allocated duty and applicable scope, including wholly or partly delegated paths and
+        missing required controls.
+      expression:
+        any:
+          - any:
+              - type: responsibility
+                value: delegation-management
+              - type: responsibility
+                value: privileged-access-management
+          - all:
+              - any:
+                  - type: responsibility
+                    value: authorization-decision
+                  - type: responsibility
+                    value: delegated-authorization-provider
+                  - type: responsibility
+                    value: authorization-enforcement
+                  - type: responsibility
+                    value: resource-access-control
+                  - type: responsibility
+                    value: protected-resource-operation
+                  - type: responsibility
+                    value: delegated-authorization-consumer
+              - any:
+                  - type: scenario
+                    value: delegated-operation
+                  - type: scenario
+                    value: on-behalf
+                  - type: scenario
+                    value: subject-substitution
+                  - type: scenario
+                    value: temporary-authority
+                  - type: scenario
+                    value: chained-authority
+                  - type: scenario
+                    value: delegation-end
+                  - type: scenario
+                    value: emergency-authority
+                  - type: scenario
+                    value: elevation-approval
+    security_properties:
+      - delegation-integrity
+      - authorization-revocation-effectiveness
+      - privilege-elevation-integrity
+    threats:
+      - delegation-abuse
+      - excessive-privilege
+      - authorization-revocation-bypass
+      - unauthorized-impersonation
+      - privilege-escalation
+      - administrative-privilege-abuse
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the applicable authority rule, affected scope and product duty at the retained
+          boundary.
+        - >-
+          Establish the effective prohibited result and security consequence through inspected behavior,
+          scoped assurance or equivalent evidence.
+      minimum_passage_evidence:
+        - >-
+          Inventory material paths, independent obligations, effective configurations and delegated
+          dependencies for the gate.
+        - >-
+          Trace actor, grantor, represented subject, grant scope, prospective amplification and expiry to
+          the retained authorization result. Cover unmet approval requirements as applicable.
+        - >-
+          Distinguish authorization to act from token processing and from the established access material
+          carrying the represented scope.
+        - Resolve material contradictions and record an Undetermined status for material gaps.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Scoped integration evidence, independent assurance or targeted verification where needed.
+    related_criteria:
+      - AZN-04-Q-001
+      - AZN-04-Q-002
+      - AZN-04-Q-003
+      - AZN-04-Q-004
+      - AZN-04-Q-005
+      - AZN-04-Q-007
+      - AZN-04-Q-008
+      - AZN-04-Q-009
+      - AZN-04-Q-010
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about delegated and elevated authority bounds for the affected
+        scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence remains unresolved.
+  - id: GATE-AZN-WITHDRAWAL
+    revision: 1
+    status: draft
+    title: Effective permission change
+    description: >-
+      Scope withdrawal to protected operations and independently established deadlines. Session and token
+      invalidation remain in STM.
+    failure_condition: >-
+      A retained deciding or enforcing component continues to authorize a protected operation beyond the
+      independently applicable bound following an effective reduction or withdrawal of permission, or
+      restores withdrawn authority during recovery.
+    applicability:
+      description: >-
+        Establish the allocated duty and applicable scope, including wholly or partly delegated paths and
+        missing required controls.
+      expression:
+        any:
+          - type: responsibility
+            value: authorization-state-invalidation
+          - all:
+              - any:
+                  - type: responsibility
+                    value: authorization-state-invalidation
+                  - type: responsibility
+                    value: authorization-decision
+                  - type: responsibility
+                    value: delegated-authorization-provider
+                  - type: responsibility
+                    value: authorization-enforcement
+                  - type: responsibility
+                    value: resource-access-control
+                  - type: responsibility
+                    value: protected-resource-operation
+                  - type: responsibility
+                    value: delegated-authorization-consumer
+              - any:
+                  - type: scenario
+                    value: policy-authority-change
+                  - type: scenario
+                    value: entity-authority-change
+                  - type: scenario
+                    value: context-authority-change
+                  - type: scenario
+                    value: event-authority-change
+                  - type: scenario
+                    value: decision-age
+                  - type: scenario
+                    value: cached-decisions
+                  - type: scenario
+                    value: authority-attenuation
+                  - type: scenario
+                    value: ongoing-protected-effect
+                  - type: scenario
+                    value: distributed-authority-update
+                  - type: scenario
+                    value: authority-recovery
+    security_properties:
+      - authorization-state-freshness
+      - authorization-revocation-effectiveness
+    threats:
+      - stale-authorization-state
+      - authorization-revocation-bypass
+    evidence:
+      minimum_failure_evidence:
+        - >-
+          Identify the applicable authority rule, affected scope and product duty at the retained
+          boundary.
+        - >-
+          Establish the effective prohibited result and security consequence through inspected behavior,
+          scoped assurance or equivalent evidence.
+      minimum_passage_evidence:
+        - >-
+          Inventory material paths, independent obligations, effective configurations and delegated
+          dependencies for the gate.
+        - >-
+          Trace applicable change recognition, decision expiry and actual enforcement across affected
+          boundaries. Assess authoritative state, cache reuse, runtime effect boundaries and relevant
+          recovery paths.
+        - >-
+          Scope withdrawal to protected operations and independently established deadlines. Session and
+          token invalidation remain in STM.
+        - Resolve material contradictions and record an Undetermined status for material gaps.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Scoped integration evidence, independent assurance or targeted verification where needed.
+    related_criteria:
+      - AZN-06-Q-005
+      - AZN-06-Q-006
+      - AZN-06-Q-007
+      - AZN-06-Q-008
+      - AZN-06-Q-009
+      - AZN-06-Q-010
+    security_conclusion:
+      failed: Restrict favorable conclusions about effective permission change for the affected scope.
+      undetermined: Withhold a favorable conclusion on this boundary while material gate evidence remains unresolved.

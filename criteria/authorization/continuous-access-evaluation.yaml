@@ -1,0 +1,1035 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-AZN-06
+title: Continuous Access Evaluation
+description: >-
+  Evaluates the ability to maintain appropriate authorization outcomes when relevant conditions change
+  after access has initially been established.
+status: draft
+classification:
+  assessment_type: technical
+  domain: AZN
+  subdomain: AZN.06
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: AZN-06-C-001
+    revision: 1
+    status: draft
+    title: Authorization reevaluation capability
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: authorization-reevaluation
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must deliver a supported path to reevaluate permission for the required ongoing access
+      scenario.
+    rationale: The scoped outcome depends on an available supported path for this function.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+    applicability:
+      description: >-
+        Apply when the scoped capability continuous access evaluation is independently required, including
+        when unsupported.
+      expression:
+        type: required-capability
+        value: continuous-access-evaluation
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product delivers a supported path to reevaluate permission for the required ongoing access
+          scenario across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product delivers a supported path to reevaluate permission for the required ongoing access
+          scenario across the applicable cases.
+      minimum_evidence: >-
+        Trace the subsequent decision request or change-driven invocation to the scoped permission
+        reevaluation path.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-06-Q-001
+    revision: 1
+    status: draft
+    title: Policy or grant state refresh
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: policy-and-entitlement-change-detection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must evaluate the changed effective authority under the independently applicable
+      recognition guarantee.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. An
+        applicable change to effective policy or entitlement must affect a retained later or ongoing
+        permission decision.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: policy-authority-change
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product evaluates the changed effective authority under the independently applicable
+          recognition guarantee across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product evaluates the changed effective authority under the independently applicable
+          recognition guarantee across the applicable cases.
+      minimum_evidence: >-
+        Trace a changed policy or entitlement from authoritative publication to the input of the next
+        required evaluation. Per-request reads may establish this outcome.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authorization-state-freshness
+      threats:
+        - stale-authorization-state
+  - id: AZN-06-Q-002
+    revision: 1
+    status: draft
+    title: Subject or resource change response
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: subject-and-resource-state-change-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must evaluate the applicable authority change using the updated state for the affected
+      subject or resource.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        change in authoritative subject or resource state must change permissions in the retained scope.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: entity-authority-change
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product evaluates the applicable authority change using the updated state for the affected
+          subject or resource across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product evaluates the applicable authority change using the updated state for the affected
+          subject or resource across the applicable cases.
+      minimum_evidence: >-
+        Trace the applicable state change and resulting permission evaluation, including an unrelated
+        entity with unchanged scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authorization-state-freshness
+      threats:
+        - stale-authorization-state
+  - id: AZN-06-Q-003
+    revision: 1
+    status: draft
+    title: Context change reevaluation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: security-context-change-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must reevaluate the affected permission using the updated context according to the
+      applicable response rules.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        security context change independently requires a retained update to a permission decision.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: context-authority-change
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product reevaluates the affected permission using the updated context according to the
+          applicable response rules across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product reevaluates the affected permission using the updated context according to the
+          applicable response rules across the applicable cases.
+      minimum_evidence: >-
+        Trace a changed authoritative signal to its effect on the next required decision and distinguish
+        an irrelevant context change.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - contextual-decision-integrity
+      threats:
+        - stale-authorization-state
+  - id: AZN-06-Q-004
+    revision: 1
+    status: draft
+    title: Security event dispatch integrity
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: security-event-driven-reevaluation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must dispatch reevaluation to the affected authorization scope only for security events
+      accepted under the applicable event contract.
+    rationale: The property determines whether the retained authorization boundary produces its specified effect.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scope specifies trusted security events as inputs to retained permission reevaluation.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: event-authority-change
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product dispatches reevaluation to the affected authorization scope only for security events
+          accepted under the applicable event contract across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product dispatches reevaluation to the affected authorization scope only for security events
+          accepted under the applicable event contract across the applicable cases.
+      minimum_evidence: >-
+        Trace event authority and mapping to the reevaluation request. Evaluate the eventual enforcement
+        separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authorization-state-freshness
+      threats:
+        - authorization-context-manipulation
+  - id: AZN-06-Q-005
+    revision: 1
+    status: draft
+    title: Decision age bound
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: authorization-decision-freshness
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: The product must prevent use of an authorization decision past its effective freshness allowance.
+    rationale: >-
+      An overly old decision can continue authorizing an operation after the applicable freshness
+      obligation.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The scope imposes an independently applicable freshness bound on authorization decisions or their
+        evidence at a retained decision or enforcement boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: decision-age
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product prevents use of an authorization decision past its effective freshness allowance
+          across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product prevents use of an authorization decision past its effective freshness allowance
+          across the applicable cases.
+      minimum_evidence: >-
+        Trace decision time, evidence age and tolerance to the boundary that consumes the result,
+        including an expired or stale result.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-state-freshness
+      threats:
+        - stale-authorization-state
+      criticality_rationale: >-
+        An overly old decision can continue authorizing an operation after the applicable freshness
+        obligation.
+      gate_conditions:
+        - gate_id: GATE-AZN-WITHDRAWAL
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-06-Q-006
+    revision: 1
+    status: draft
+    title: Affected cache invalidation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: cached-decision-invalidation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must stop reusing the affected cached decision according to the required invalidation
+      semantics while preserving its context isolation.
+    rationale: Cached permission can survive withdrawal or become associated with an independently protected scope.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        The retained path reuses decisions and the effective policy requires invalidating their reuse
+        following a relevant change.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: cached-decisions
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product stops reusing the affected cached decision according to the required invalidation
+          semantics while preserving its context isolation across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product stops reusing the affected cached decision according to the required invalidation
+          semantics while preserving its context isolation across the applicable cases.
+      minimum_evidence: >-
+        Trace the cache association and change-to-invalidation path, including scoped updates and possible
+        collisions between tenants or resources.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-revocation-effectiveness
+      threats:
+        - authorization-revocation-bypass
+      criticality_rationale: >-
+        Cached permission can survive withdrawal or become associated with an independently protected
+        scope.
+      gate_conditions:
+        - gate_id: GATE-AZN-WITHDRAWAL
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-06-Q-007
+    revision: 1
+    status: draft
+    title: Effective permission reduction
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: access-restriction-and-attenuation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enforce the narrowed authority while preserving independently permitted operations
+      that remain in scope.
+    rationale: A narrowed permission set otherwise leaves withdrawn protected effects reachable.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. An
+        independently required authority change narrows the permissions for ongoing access at a retained
+        effect boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: authority-attenuation
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enforces the narrowed authority while preserving independently permitted operations
+          that remain in scope across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enforces the narrowed authority while preserving independently permitted operations
+          that remain in scope across the applicable cases.
+      minimum_evidence: >-
+        Trace an operation withdrawn by the reduction and an operation still allowed after the authorized
+        transition.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-revocation-effectiveness
+      threats:
+        - authorization-revocation-bypass
+      criticality_rationale: A narrowed permission set otherwise leaves withdrawn protected effects reachable.
+      gate_conditions:
+        - gate_id: GATE-AZN-WITHDRAWAL
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-06-Q-008
+    revision: 1
+    status: draft
+    title: Ongoing effect control
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: ongoing-operation-and-connection-control
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must restrict or stop the affected ongoing protected effect within the independently
+      applicable control guarantee.
+    rationale: A previously authorized connection can otherwise keep performing withdrawn effects.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. An
+        ongoing operation or persistent connection must honor a permission change under a retained control
+        obligation.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: ongoing-protected-effect
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product restricts or stop the affected ongoing protected effect within the independently
+          applicable control guarantee across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product restricts or stop the affected ongoing protected effect within the independently
+          applicable control guarantee across the applicable cases.
+      minimum_evidence: >-
+        Trace a permission change through continuation or next-effect checks, including the defined
+        boundary of any in-flight work.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-revocation-effectiveness
+      threats:
+        - authorization-revocation-bypass
+      criticality_rationale: A previously authorized connection can otherwise keep performing withdrawn effects.
+      gate_conditions:
+        - gate_id: GATE-AZN-WITHDRAWAL
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-06-Q-009
+    revision: 1
+    status: draft
+    title: Bounded authority change propagation
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: reevaluation-latency-and-propagation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must make the updated permission effective across responsible components within the
+      applicable propagation bound.
+    rationale: A late component can continue authorizing withdrawn protected operations.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome.
+        Multiple deciding or enforcing components must honor an independently bounded authority change.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: distributed-authority-update
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product makes the updated permission effective across responsible components within the
+          applicable propagation bound across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product makes the updated permission effective across responsible components within the
+          applicable propagation bound across the applicable cases.
+      minimum_evidence: >-
+        Trace a material authority update through visibility and enforcement at each distinct accepting
+        component, including relevant partitions or delivery guarantees.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-revocation-effectiveness
+      threats:
+        - stale-authorization-state
+      criticality_rationale: A late component can continue authorizing withdrawn protected operations.
+      gate_conditions:
+        - gate_id: GATE-AZN-WITHDRAWAL
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-06-Q-010
+    revision: 1
+    status: draft
+    title: Authority recovery integrity
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: reevaluation-failure-and-recovery
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must preserve the effective authority restrictions through reevaluation failure, retry
+      and recovery.
+    rationale: Recovery can reintroduce an authority that the scope already withdrew.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+        - authorization-decision
+        - delegated-authorization-provider
+        - authorization-enforcement
+        - resource-access-control
+        - protected-resource-operation
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Evaluate when the product retains at least one of the listed responsibilities for this outcome. A
+        retained reevaluation or state recovery path can fail or restart while authority updates are
+        pending or effective.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: authorization-state-invalidation
+              - type: responsibility
+                value: authorization-decision
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: authorization-enforcement
+              - type: responsibility
+                value: resource-access-control
+              - type: responsibility
+                value: protected-resource-operation
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: authority-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product preserves the effective authority restrictions through reevaluation failure, retry
+          and recovery across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product preserves the effective authority restrictions through reevaluation failure, retry
+          and recovery across the applicable cases.
+      minimum_evidence: >-
+        Trace restoration or replay from a relevant stale or partial state and verify the recovered
+        decision cannot restore superseded permission.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-revocation-effectiveness
+      threats:
+        - authorization-revocation-bypass
+      criticality_rationale: Recovery can reintroduce an authority that the scope already withdrew.
+      gate_conditions:
+        - gate_id: GATE-AZN-WITHDRAWAL
+          condition: Assess the prohibited outcome and passage evidence independently of satisfaction.
+  - id: AZN-06-E-001
+    revision: 1
+    status: draft
+    title: Diagnose decision freshness
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: authorization-decision-freshness
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable the actor to identify the relevant decision version or age and determine the
+      supported next action after a scoped authority change.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+    applicability:
+      description: >-
+        An authorized operator or integrator troubleshoots stale or superseded authorization decisions
+        using supported product surfaces.
+      expression:
+        type: scenario
+        value: decision-freshness-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables the actor to identify the relevant decision version or age and determine the
+          supported next action after a scoped authority change across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables the actor to identify the relevant decision version or age and determine the
+          supported next action after a scoped authority change across the applicable cases.
+      minimum_evidence: >-
+        Walk a representative stale or superseded decision investigation, retaining the evidence exposed
+        by the diagnostic interface.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.
+  - id: AZN-06-E-002
+    revision: 1
+    status: draft
+    title: Inspect authority change status
+    classification:
+      assessment_type: technical
+      domain: AZN
+      subdomain: AZN.06
+      topic: policy-and-entitlement-change-detection
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Assess the authorization outcome under the independent scope and the effective product contract.
+    requirement: >-
+      The product must enable the operator to determine the affected scope and whether the change is
+      effective or pending.
+    rationale: The intended actor needs to complete this task using supported product surfaces.
+    responsibility:
+      description: Trace the named retained duty at the product boundary, including relevant integration handoffs.
+      primary:
+        - authorization-state-invalidation
+    applicability:
+      description: >-
+        An operator needs to determine when a policy or entitlement change becomes effective through
+        supported product surfaces.
+      expression:
+        type: scenario
+        value: authority-change-task
+    assessment:
+      model: binary
+      anchors:
+        "0": Evidence establishes at least one applicable case that fails the stated requirement.
+        "4": >-
+          The product enables the operator to determine the affected scope and whether the change is
+          effective or pending across the applicable cases.
+    evidence:
+      expected_properties:
+        - >-
+          The product enables the operator to determine the affected scope and whether the change is
+          effective or pending across the applicable cases.
+      minimum_evidence: >-
+        Walk a scoped update and inspect the product's supported status, version or confirmation path for
+        the affected authorization boundary.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Material effective configurations can differ for this outcome. Reuse evidence when it establishes
+        equivalence for the assessed property.

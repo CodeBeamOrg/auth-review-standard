@@ -1,4 +1,4 @@
-name: Identity, Authentication, and Session & Token Management catalog validation
+name: Core technical domain catalog validation
 
 on:
   pull_request:

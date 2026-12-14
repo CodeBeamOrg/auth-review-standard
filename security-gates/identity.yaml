@@ -1,4 +1,4 @@
-catalog_version: "0.1.1"
+catalog_version: "0.1.3"
 standard_version: "0.1.0"
 
 catalog_id: GATE-CATALOG-IDN
@@ -12,6 +12,13 @@ description: >
 
 status: draft
 
+dependencies:
+  vocabulary:
+    RSP: "0.1.1"
+    CAP: "0.1.2"
+    SEC: "0.1.0"
+    THR: "0.1.0"
+
 gates:
 
   # ============================================================
@@ -19,7 +26,7 @@ gates:
   # ============================================================
 
   - id: GATE-IDENTITY-CONFUSION
-    revision: 2
+    revision: 3
     title: Identity Boundary Integrity
     status: draft
 
@@ -38,8 +45,8 @@ gates:
     applicability:
       description: >
         Applies where the evaluated product is
-        responsible for identity representation, identification,
-        non-human subject attribution, or external identity references.
+        responsible for identity representation, identification, managed
+        identifier bindings, non-human subject attribution, or external identity references.
         Establish the actual security boundaries of those responsibilities
         when assessing the prohibited outcome.
 
@@ -50,6 +57,9 @@ gates:
 
           - type: responsibility
             value: identity-identification
+
+          - type: responsibility
+            value: identifier-management
 
           - type: responsibility
             value: non-human-subject-attribution
@@ -108,6 +118,9 @@ gates:
       - IDN-01-Q-004
       - IDN-01-Q-006
       - IDN-01-Q-007
+      - IDN-04-Q-001
+      - IDN-04-Q-002
+      - IDN-04-Q-007
 
     limitations:
       - Does not require globally unique identifiers.
@@ -231,3 +244,295 @@ gates:
         sufficiently established within the
         applicable assessment scope.
 
+  - id: GATE-IDENTITY-LIFECYCLE
+    revision: 1
+    title: Lifecycle State Authority
+    status: draft
+    description: >-
+      Evaluates the lifecycle state authority boundary within retained product or ecosystem
+      responsibilities.
+    failure_condition: >-
+      An identity becomes established, eligible or restored, or remains eligible after restriction, contrary
+      to applicable identity lifecycle authority or prerequisites, resulting in unauthorized participation.
+    applicability:
+      description: >-
+        Applies to the relevant in-scope identity lifecycle management paths, including retained checks at
+        delegation boundaries.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-lifecycle-management
+          - any:
+              - type: required-capability
+                value: identity-creation
+              - type: required-capability
+                value: identity-activation
+              - type: required-capability
+                value: identity-update
+              - any:
+                  - type: required-capability
+                    value: identity-suspension
+                  - type: required-capability
+                    value: identity-deactivation
+              - type: required-capability
+                value: identity-restoration
+    security_properties:
+      - identity-lifecycle-integrity
+      - identity-state-enforcement
+      - identity-restoration-safety
+    threats:
+      - unauthorized-identity-mutation
+      - identity-lifecycle-bypass
+      - disabled-identity-access
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant responsibility, effective policy and applicable identity boundary.
+        - Demonstrate a reachable path to the prohibited outcome and its unauthorized security consequence.
+        - Identify the affected implementation, actor or source and effective configuration.
+      minimum_passage_evidence:
+        - >-
+          Inventory relevant retained paths and their material configurations, including delegated result
+          handling.
+        - >-
+          Trace identity creation, mutation, activation, restriction and restoration paths within retained
+          scope, including current policy after recovery.
+        - >-
+          Verify material authorized and unauthorized conditions plus relevant failure and lifecycle
+          behavior.
+        - >-
+          Corroborate boundary enforcement with effective implementation, configuration or equivalent
+          assurance evidence.
+        - Record unresolved material path coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Positive and negative behavioral verification where material uncertainty remains.
+        - Equivalent independent assurance scoped to the effective integration.
+    related_criteria:
+      - IDN-02-Q-001
+      - IDN-02-Q-002
+      - IDN-02-Q-003
+      - IDN-02-Q-005
+      - IDN-02-Q-007
+    limitations:
+      - Gate conclusions are independent of criterion satisfaction scores.
+    security_conclusion:
+      failed: >-
+        An identity becomes established, eligible or restored, or remains eligible after restriction,
+        contrary to applicable identity lifecycle authority or prerequisites, resulting in unauthorized
+        participation.
+      undetermined: >-
+        Evidence does not establish passage or failure across the applicable lifecycle state authority
+        boundary.
+  - id: GATE-IDENTITY-PROOFING
+    revision: 1
+    title: Proofing Decision Integrity
+    status: draft
+    description: >-
+      Evaluates the proofing decision integrity boundary within retained product or ecosystem
+      responsibilities.
+    failure_condition: >-
+      The product grants required proofed status, assurance or enrollment to a subject whose applicable
+      proofing prerequisites were not met, resulting in a subject obtaining a proofed status or assurance
+      they were not entitled to.
+    applicability:
+      description: >-
+        Applies to the relevant in-scope identity proofing or identity enrollment paths, including retained
+        checks at delegation boundaries.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: identity-proofing
+              - type: responsibility
+                value: identity-enrollment
+          - any:
+              - type: required-capability
+                value: identity-proofing
+              - type: required-capability
+                value: identity-evidence-validation
+              - type: required-capability
+                value: proofed-identity-enrollment
+    security_properties:
+      - identity-proofing-assurance
+      - identity-evidence-integrity
+      - subject-binding
+    threats:
+      - identity-proofing-fraud
+      - identity-evidence-substitution
+      - identity-lifecycle-bypass
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant responsibility, effective policy and applicable identity boundary.
+        - Demonstrate a reachable path to the prohibited outcome and its unauthorized security consequence.
+        - Identify the affected implementation, actor or source and effective configuration.
+      minimum_passage_evidence:
+        - >-
+          Inventory relevant retained paths and their material configurations, including delegated result
+          handling.
+        - >-
+          Trace applicant, evidence, decision and enrollment binding, including exception approvals and
+          retained validation of delegated results.
+        - >-
+          Verify material authorized and unauthorized conditions plus relevant failure and lifecycle
+          behavior.
+        - >-
+          Corroborate boundary enforcement with effective implementation, configuration or equivalent
+          assurance evidence.
+        - Record unresolved material path coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Positive and negative behavioral verification where material uncertainty remains.
+        - Equivalent independent assurance scoped to the effective integration.
+    related_criteria:
+      - IDN-03-Q-001
+      - IDN-03-Q-002
+      - IDN-03-Q-003
+      - IDN-03-Q-004
+      - IDN-03-Q-005
+    limitations:
+      - Gate conclusions are independent of criterion satisfaction scores.
+    security_conclusion:
+      failed: >-
+        The product grants required proofed status, assurance or enrollment to a subject whose applicable
+        proofing prerequisites were not met, resulting in a subject obtaining a proofed status or assurance
+        they were not entitled to.
+      undetermined: >-
+        Evidence does not establish passage or failure across the applicable proofing decision integrity
+        boundary.
+  - id: GATE-IDENTITY-ORGANIZATION
+    revision: 1
+    title: Organizational Identity Boundary
+    status: draft
+    description: >-
+      Evaluates the organizational identity boundary boundary within retained product or ecosystem
+      responsibilities.
+    failure_condition: >-
+      An unauthorized organizational membership change or cross-partition identity read or mutation occurs
+      through an assessed organizational identity path.
+    applicability:
+      description: >-
+        Applies to the relevant in-scope identity relationship management or identity organization paths,
+        including retained checks at delegation boundaries.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: identity-relationship-management
+              - type: responsibility
+                value: identity-organization
+          - any:
+              - type: required-capability
+                value: identity-group-membership-management
+              - type: required-capability
+                value: tenant-aware-identity-management
+    security_properties:
+      - identity-integrity
+      - identity-isolation
+    threats:
+      - unauthorized-modification
+      - trust-boundary-violation
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant responsibility, effective policy and applicable identity boundary.
+        - Demonstrate a reachable path to the prohibited outcome and its unauthorized security consequence.
+        - Identify the affected implementation, actor or source and effective configuration.
+      minimum_passage_evidence:
+        - >-
+          Inventory relevant retained paths and their material configurations, including delegated result
+          handling.
+        - >-
+          Verify membership sources and identity partition boundaries across retained administrative, direct
+          and integrated paths.
+        - >-
+          Verify material authorized and unauthorized conditions plus relevant failure and lifecycle
+          behavior.
+        - >-
+          Corroborate boundary enforcement with effective implementation, configuration or equivalent
+          assurance evidence.
+        - Record unresolved material path coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Positive and negative behavioral verification where material uncertainty remains.
+        - Equivalent independent assurance scoped to the effective integration.
+    related_criteria:
+      - IDN-05-Q-002
+      - IDN-05-Q-003
+    limitations:
+      - Gate conclusions are independent of criterion satisfaction scores.
+    security_conclusion:
+      failed: >-
+        An unauthorized organizational membership change or cross-partition identity read or mutation occurs
+        through an assessed organizational identity path.
+      undetermined: >-
+        Evidence does not establish passage or failure across the applicable organizational identity
+        boundary boundary.
+  - id: GATE-IDENTITY-PROVISIONING
+    revision: 2
+    title: Provisioning Authority and Withdrawal
+    status: draft
+    description: >-
+      Evaluates the provisioning authority and withdrawal boundary within retained product or ecosystem
+      responsibilities.
+    failure_condition: >-
+      Within a retained provisioning path, an unauthorized source changes a destination identity, or a
+      withdrawn identity remains eligible or is re-established contrary to the authoritative withdrawal,
+      causing unauthorized destination identity state or participation.
+    applicability:
+      description: >-
+        Applies where the product undertakes identity provisioning or deprovisioning and either
+        capability is required. Include synchronous and asynchronous paths and retained checks at
+        delegation boundaries.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: identity-provisioning
+              - type: responsibility
+                value: identity-deprovisioning
+          - any:
+              - type: required-capability
+                value: identity-provisioning
+              - type: required-capability
+                value: identity-deprovisioning
+    security_properties:
+      - provisioning-integrity
+      - deprovisioning-effectiveness
+    threats:
+      - unauthorized-identity-mutation
+      - identity-lifecycle-bypass
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant responsibility, effective policy and applicable identity boundary.
+        - Demonstrate a reachable path to the prohibited outcome and its unauthorized security consequence.
+        - Identify the affected implementation, actor or source and effective configuration.
+      minimum_passage_evidence:
+        - >-
+          Inventory relevant retained paths and their material configurations, including delegated result
+          handling.
+        - >-
+          Trace source-to-destination authority and withdrawal handling across effective routes, including
+          retained acknowledgements, retries, delay and recovery where material.
+        - >-
+          Verify material authorized and unauthorized conditions plus relevant failure and lifecycle
+          behavior.
+        - >-
+          Corroborate boundary enforcement with effective implementation, configuration or equivalent
+          assurance evidence.
+        - Record unresolved material path coverage as undetermined.
+      verification_approaches:
+        - Implementation and effective configuration inspection.
+        - Positive and negative behavioral verification where material uncertainty remains.
+        - Equivalent independent assurance scoped to the effective integration.
+    related_criteria:
+      - IDN-06-Q-001
+      - IDN-06-Q-002
+    limitations:
+      - Gate conclusions are independent of criterion satisfaction scores.
+    security_conclusion:
+      failed: >-
+        Within a retained provisioning path, an unauthorized source changes a destination identity, or a
+        withdrawn identity remains eligible or is re-established contrary to the authoritative withdrawal,
+        causing unauthorized destination identity state or participation.
+      undetermined: >-
+        Evidence does not establish passage or failure across the applicable provisioning authority and
+        withdrawal boundary.

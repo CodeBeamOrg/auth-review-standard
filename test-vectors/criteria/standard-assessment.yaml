@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.1
+vector_version: 0.1.2
 suite_id: TV-CRT-STANDARD-ASSESSMENT
 title: Standard Assessment evidence and scope
 description: Focused synthetic regression cases for Standard Assessment.
@@ -231,3 +231,59 @@ vectors:
     expected:
       applicability: not-applicable
       score: null
+
+  - id: TV-CRT-614
+    title: Retained enforcement can be established by flow inspection
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: IDN-02-Q-005
+      evidence: >-
+        The scoped deployment has one eligibility decision path. Versioned configuration and
+        inspected implementation show that the path reads current lifecycle state and rejects
+        a restricted identity. Trace review covers default and delegated inputs. No tests ran.
+    expected:
+      score: 4
+      evidence: inspected-implementation
+      executed: false
+
+  - id: TV-CRT-615
+    title: Delegated proofing evidence leaves the retained binding unresolved
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: IDN-03-Q-003
+      evidence: >-
+        An independent provider's assurance report covers its claimant verification. The
+        evaluated service retains result binding. Its effective result consumption path and
+        treatment of applicant references are undisclosed.
+    expected:
+      score: null
+      evidence: insufficient
+
+  - id: TV-CRT-616
+    title: Workflow inspection establishes a partial reconciliation outcome
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: IDN-06-E-001
+      evidence: >-
+        The versioned operator guide and supported interface demonstrate how to identify the record
+        and source and preview the correction. The effective workflow exposes neither a completion
+        result nor guidance for unresolved items. No live operator behavior was observed.
+    expected:
+      score: 2
+      method: workflow-assessment
+      observed_user_behavior: false

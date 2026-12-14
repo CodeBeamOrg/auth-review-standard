@@ -1,0 +1,745 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.1
+catalog_id: CAT-IDN-04
+title: Identifiers & Attributes
+description: |
+  Evaluates the management of identifiers and descriptive information associated with identities.
+status: draft
+classification:
+  assessment_type: technical
+  domain: IDN
+  subdomain: IDN.04
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.1
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.2
+    SEC: 0.1.0
+    THR: 0.1.0
+  security_gates: 0.1.3
+  scenarios: 0.1.0
+  criterion_catalogs:
+    CAT-IDN-01: 0.1.3
+criteria:
+  - id: IDN-04-C-001
+    revision: 2
+    title: Multiple identifier types
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identifier-types
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must associate the identifier types required by scope with the same identity.
+    rationale: An identity may need different identifiers for different workflows.
+    responsibility:
+      description: identifier management within the assessed boundary.
+      primary:
+        - identifier-management
+    applicability:
+      description: >-
+        Applies for required-capability multiple-identifiers. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: multiple-identifiers
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required identifier type combination cannot be represented and consumed for its
+          intended use.
+        "4": Each required type combination can be represented and consumed for its intended use.
+    evidence:
+      expected_properties:
+        - Each required type combination can be represented and consumed for its intended use.
+      minimum_evidence: >-
+        Trace a required combination through binding and consumption, examining how the type is
+        distinguished.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-04-E-001
+    revision: 2
+    title: Identifier lookup diagnostics
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identifier-resolution
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The dimension evaluates how an intended actor performs and interprets a defined task.
+    requirement: >-
+      The product must let an integrator determine the expected type and namespace for a lookup and the
+      next action when resolution fails.
+    rationale: A usable lookup contract prevents avoidable namespace mistakes.
+    responsibility:
+      description: identity reference consumer support within the assessed boundary.
+      primary:
+        - identity-reference-consumer-support
+    applicability:
+      description: >-
+        Applies for (responsibility identity-reference-consumer-support and required-capability
+        multiple-identifiers). Establish scope and retained responsibility from the assessment fact
+        worksheet.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-reference-consumer-support
+          - type: required-capability
+            value: multiple-identifiers
+    assessment:
+      model: ternary
+      anchors:
+        "0": The integrator cannot reliably select the expected type and namespace before lookup.
+        "2": >-
+          The integrator can select the expected type and namespace, but the contract leaves the safe next
+          action unclear for at least one material failure class.
+        "4": >-
+          The integration contract explains the input and enables an authorized integrator to choose a
+          safe next action for each material failure class.
+    evidence:
+      expected_properties:
+        - >-
+          The integration contract explains the input and enables an authorized integrator to choose a
+          safe next action for each material failure class.
+      minimum_evidence: >-
+        Walk through lookup using two applicable namespaces and interpreting a failure without relying on
+        disclosure of identity existence.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          A structured walkthrough supports the task outcome and leaves observed actor behavior
+          unverified.
+    relationships:
+      related:
+        - IDN-01-Q-006
+  - id: IDN-04-Q-007
+    revision: 2
+    title: Noncanonical alias lookup
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identifier-resolution
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must return a usable identity from a noncanonical alias lookup only when the requested
+      scope identifies one intended subject.
+    rationale: An alias may match several identities or have meaning only within a particular namespace.
+    responsibility:
+      description: identifier management within the assessed boundary.
+      primary:
+        - identifier-management
+      boundary_considerations:
+        - >-
+          Assess alias lookup, including scoped discovery by associated identity data. IDN-01-Q-006 owns
+          canonical reference resolution. IDN-04-Q-002 owns equality semantics.
+    applicability:
+      description: Applies where the product undertakes managed alias lookup in the assessed identity workflow.
+      expression:
+        all:
+          - type: responsibility
+            value: identifier-management
+          - type: scenario
+            value: noncanonical-identifier-lookup
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A unique in-scope alias fails to resolve to the intended identity, or an ambiguous, absent or
+          out-of-scope match produces a usable identity.
+        "4": >-
+          A unique in-scope alias resolves to the intended identity. An ambiguous, absent or out-of-scope
+          match produces no usable identity.
+    evidence:
+      expected_properties:
+        - >-
+          A unique in-scope alias resolves to the intended identity. An ambiguous, absent or out-of-scope
+          match produces no usable identity.
+      minimum_evidence: >-
+        Trace unique, ambiguous, absent and out-of-scope matches through lookup and returned results.
+        Include retained interpretation of any delegated result.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    relationships:
+      related:
+        - IDN-01-Q-006
+        - IDN-04-Q-002
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-distinguishability
+      threats:
+        - identity-confusion
+      criticality_rationale: A usable result for the wrong subject can misdirect identity-dependent decisions.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-CONFUSION.
+  - id: IDN-04-C-002
+    revision: 2
+    title: Identifier change
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identifier-lifecycle
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must allow the required change of an identity’s managed identifier while preserving the
+      intended identity association.
+    rationale: A mutable identifier can change independently of the identity.
+    responsibility:
+      description: identifier management within the assessed boundary.
+      primary:
+        - identifier-management
+    applicability:
+      description: >-
+        Applies for required-capability identifier-change. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identifier-change
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required identifier change is unavailable or fails to preserve the intended
+          identity association.
+        "4": >-
+          The change is available for each required identifier class and leaves the intended identity
+          associated with the resulting identifier.
+    evidence:
+      expected_properties:
+        - >-
+          The change is available for each required identifier class and leaves the intended identity
+          associated with the resulting identifier.
+      minimum_evidence: Trace an intended change from the current binding to subsequent lookup of the replacement.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-04-Q-001
+    revision: 1
+    title: Reassignment boundary
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identifier-lifecycle
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must enforce reuse eligibility and clear subject-specific verification or authority when
+      a managed noncanonical identifier is reassigned.
+    rationale: Reusable identifiers can outlive the relationships that made them trustworthy.
+    responsibility:
+      description: identifier management within the assessed boundary.
+      primary:
+        - identifier-management
+      boundary_considerations:
+        - >-
+          Canonical reference continuity belongs to IDN-01-Q-004. Verification status after a value
+          changes for the same identity belongs to IDN-04-Q-005.
+    applicability:
+      description: >-
+        Applies for (required-capability identifier-change and scenario identifier-reassignment).
+        Establish scope and retained responsibility from the assessment fact worksheet.
+      expression:
+        all:
+          - type: required-capability
+            value: identifier-change
+          - type: scenario
+            value: identifier-reassignment
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An identifier is rebound before it is eligible for reuse, or the new holder inherits
+          subject-specific verification or authority from the previous holder.
+        "4": >-
+          Reassignment follows the configured eligibility rules and transfers only the identifier value,
+          with any subject-specific verification or authority established anew.
+    evidence:
+      expected_properties:
+        - >-
+          Reassignment follows the configured eligibility rules and transfers only the identifier value,
+          with any subject-specific verification or authority established anew.
+      minimum_evidence: >-
+        Trace eligible and premature reassignment, including the state of subject-specific verification
+        and authority before and after reuse.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    relationships:
+      related:
+        - IDN-01-Q-004
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identifier-binding-integrity
+      threats:
+        - identifier-reassignment-abuse
+      criticality_rationale: Reusable identifiers can outlive the relationships that made them trustworthy.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-CONFUSION.
+  - id: IDN-04-Q-002
+    revision: 1
+    title: Normalization consistency
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identifier-uniqueness-and-normalization
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must apply the declared equivalence rules consistently to managed noncanonical
+      identifier aliases.
+    rationale: Binding and lookup must share the same identity-relevant comparison rules.
+    responsibility:
+      description: identifier management within the assessed boundary.
+      primary:
+        - identifier-management
+      boundary_considerations:
+        - >-
+          Assess equality semantics for names, addresses or other aliases. IDN-01-Q-003 owns canonical
+          reference assignment and uniqueness.
+    applicability:
+      description: >-
+        Applies for (responsibility identifier-management and scenario equivalent-identifier-inputs).
+        Establish scope and retained responsibility from the assessment fact worksheet.
+      expression:
+        all:
+          - type: responsibility
+            value: identifier-management
+          - type: scenario
+            value: equivalent-identifier-inputs
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An applicable alias route applies different equivalence rules or conflates inputs the alias
+          contract declares distinct.
+        "4": Material alias write and lookup routes apply the declared equivalence rules consistently.
+    evidence:
+      expected_properties:
+        - Material alias write and lookup routes apply the declared equivalence rules consistently.
+      minimum_evidence: >-
+        Compare equivalent and distinct alias inputs across binding and lookup. Establish the alias
+        contract and effective namespace, and verify consistent treatment under each material
+        configuration.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    relationships:
+      related:
+        - IDN-01-Q-003
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identifier-binding-integrity
+      threats:
+        - identifier-normalization-confusion
+      criticality_rationale: Binding and lookup must share the same identity-relevant comparison rules.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-CONFUSION
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-CONFUSION.
+  - id: IDN-04-C-003
+    revision: 1
+    title: Identity attribute management
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: attribute-and-profile-management
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must expose the required operations for maintaining profile attributes on the intended
+      identity.
+    rationale: Profile attributes describe the identity independently of its lifecycle state.
+    responsibility:
+      description: identity attribute management within the assessed boundary.
+      primary:
+        - identity-attribute-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-attribute-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-attribute-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required attribute maintenance operation cannot be completed.
+        "4": >-
+          Each required maintenance operation produces the intended attribute state for the target
+          identity.
+    evidence:
+      expected_properties:
+        - >-
+          Each required maintenance operation produces the intended attribute state for the target
+          identity.
+      minimum_evidence: >-
+        Trace the required read, update or removal operations for representative attributes through their
+        public contract.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-04-Q-003
+    revision: 1
+    title: Attribute mutation authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: attribute-and-profile-management
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must enforce source authority over managed attribute changes.
+    rationale: Different actors can have different authority over the same profile.
+    responsibility:
+      description: identity attribute management within the assessed boundary.
+      primary:
+        - identity-attribute-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-attribute-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-attribute-management
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A source can make an effective attribute change outside its configured field or identity
+          authority.
+        "4": >-
+          Each material update route enforces applicable field and identity authority before applying the
+          change.
+    evidence:
+      expected_properties:
+        - >-
+          Each material update route enforces applicable field and identity authority before applying the
+          change.
+      minimum_evidence: Trace permitted and disallowed writes from material user, administrator and imported sources.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - identity-integrity
+      threats:
+        - unauthorized-modification
+  - id: IDN-04-Q-004
+    revision: 1
+    title: Attribute validation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: attribute-validation-and-verification
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must enforce applicable attribute schema constraints before accepting the effective
+      attribute value.
+    rationale: Downstream consumers depend on the declared attribute contract.
+    responsibility:
+      description: identity attribute management within the assessed boundary.
+      primary:
+        - identity-attribute-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-attribute-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-attribute-management
+    assessment:
+      model: binary
+      anchors:
+        "0": An applicable write route accepts a value that violates an effective constraint.
+        "4": >-
+          Each applicable write route enforces the effective constraints and prevents an invalid value
+          from becoming effective.
+    evidence:
+      expected_properties:
+        - >-
+          Each applicable write route enforces the effective constraints and prevents an invalid value
+          from becoming effective.
+      minimum_evidence: >-
+        Compare valid and invalid values at material write routes, including imported fields where those
+        routes accept attributes.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+  - id: IDN-04-Q-005
+    revision: 1
+    title: Verification status binding
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: attribute-validation-and-verification
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must bind a verified status to the specific value and subject for which verification was
+      completed.
+    rationale: Control of a contact identifier can change independently of the identity.
+    responsibility:
+      description: identifier verification within the assessed boundary.
+      primary:
+        - identifier-verification
+    applicability:
+      description: >-
+        Applies for required-capability identifier-verification. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identifier-verification
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          Changing the value or subject can preserve verified status without verification of the resulting
+          binding.
+        "4": >-
+          Verified status follows only the verified value and subject and is withdrawn or re-established
+          on change.
+    evidence:
+      expected_properties:
+        - >-
+          Verified status follows only the verified value and subject and is withdrawn or re-established
+          on change.
+      minimum_evidence: >-
+        Trace proof of control or attribute verification to status assignment, then change the value and
+        compare the resulting status.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - identifier-ownership-assurance
+      threats:
+        - identifier-substitution
+  - id: IDN-04-C-004
+    revision: 2
+    title: Extensible profile schema
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: attribute-schema-and-extensibility
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must allow the required profile extensions to be declared and used in ordinary attribute
+      operations.
+    rationale: A fixed profile does not cover every required identity information model.
+    responsibility:
+      description: identity attribute management within the assessed boundary.
+      primary:
+        - identity-attribute-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-attribute-schema-extensibility. Establish scope and
+        retained responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-attribute-schema-extensibility
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required extension cannot be declared or consumed with its configured type and
+          constraints.
+        "4": Each required extension can be declared and consumed with its configured type and constraints.
+    evidence:
+      expected_properties:
+        - Each required extension can be declared and consumed with its configured type and constraints.
+      minimum_evidence: >-
+        Trace declaration, write and read of a representative extended field and inspect its effective
+        schema.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-04-Q-006
+    revision: 1
+    title: Controlled identity data disclosure
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.04
+      topic: identity-data-privacy
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must limit identity data exposure to the fields permitted for each applicable recipient
+      and purpose.
+    rationale: Identity information can escape through secondary disclosure surfaces.
+    responsibility:
+      description: identity data protection within the assessed boundary.
+      primary:
+        - identity-data-protection
+    applicability:
+      description: >-
+        Applies for responsibility identity-data-protection. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: responsibility
+        value: identity-data-protection
+    assessment:
+      model: binary
+      anchors:
+        "0": A retained disclosure path exposes identity information outside the effective field policy.
+        "4": >-
+          Applicable disclosure paths expose only fields allowed for the recipient and purpose, including
+          on error paths where data is present.
+    evidence:
+      expected_properties:
+        - >-
+          Applicable disclosure paths expose only fields allowed for the recipient and purpose, including
+          on error paths where data is present.
+      minimum_evidence: >-
+        Trace representative sensitive fields through public and administrative views, exports and
+        diagnostic responses where applicable.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - confidentiality
+      threats:
+        - unauthorized-disclosure

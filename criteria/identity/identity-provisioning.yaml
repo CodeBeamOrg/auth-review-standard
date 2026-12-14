@@ -1,0 +1,741 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.1
+catalog_id: CAT-IDN-06
+title: Identity Provisioning
+description: |
+  Evaluates mechanisms for establishing, updating, and removing identity records across connected systems.
+status: draft
+classification:
+  assessment_type: technical
+  domain: IDN
+  subdomain: IDN.06
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.1
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.2
+    SEC: 0.1.0
+    THR: 0.1.0
+  security_gates: 0.1.3
+  references: 0.1.1
+  scenarios: 0.1.0
+  criterion_catalogs:
+    CAT-IDN-02: 0.1.1
+    CAT-IDN-04: 0.1.1
+criteria:
+  - id: IDN-06-C-001
+    revision: 2
+    title: External directory integration
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: external-directory-integration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must exchange the required identity records with the applicable independently
+      administered directory.
+    rationale: A supported record exchange is foundational to directory-driven provisioning.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability external-directory-integration. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: external-directory-integration
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required directory exchange lacks a supported counterpart that completes the
+          exchange and exposes records for the intended provisioning use.
+        "4": >-
+          Each required directory exchange completes with a supported counterpart and exposes records for
+          the intended provisioning use.
+    evidence:
+      expected_properties:
+        - >-
+          Each required directory exchange completes with a supported counterpart and exposes records for
+          the intended provisioning use.
+      minimum_evidence: >-
+        Trace an exchange through a supported integration to the product or directory boundary and inspect
+        a representative resulting record.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-06-C-002
+    revision: 1
+    title: Automated provisioning
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: automated-provisioning
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must establish or update destination identity records in response to the authoritative
+      inputs required by scope.
+    rationale: Provisioning turns an authoritative input into destination state.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability identity-provisioning. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-provisioning
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required authoritative input cannot drive its provisioning change.
+        "4": Each required input can produce the intended creation or update in the destination.
+    evidence:
+      expected_properties:
+        - Each required input can produce the intended creation or update in the destination.
+      minimum_evidence: Trace a representative authoritative input through destination record establishment or update.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-06-Q-001
+    revision: 1
+    title: Provisioning source authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: automated-provisioning
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must apply provisioning changes only within the source’s assigned authority over
+      destination identities.
+    rationale: An integration source may be authorized for only part of a destination.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability identity-provisioning. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-provisioning
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An input outside the source’s assigned destination scope produces an effective provisioning
+          change.
+        "4": >-
+          All material provisioning routes enforce the input’s source authority and destination scope
+          before applying changes.
+    evidence:
+      expected_properties:
+        - >-
+          All material provisioning routes enforce the input’s source authority and destination scope
+          before applying changes.
+      minimum_evidence: >-
+        Trace allowed and disallowed source-to-destination changes across supported inbound or outbound
+        boundaries. Corroborate the effective path and boundary with implementation, effective
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - provisioning-integrity
+      threats:
+        - unauthorized-identity-mutation
+      criticality_rationale: An integration source may be authorized for only part of a destination.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROVISIONING
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-PROVISIONING.
+  - id: IDN-06-C-003
+    revision: 1
+    title: Automated deprovisioning
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: automated-deprovisioning
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must translate required source withdrawal events into destination identity restrictions
+      or removal.
+    rationale: Source authority must be able to withdraw provisioned identities.
+    responsibility:
+      description: identity deprovisioning within the assessed boundary.
+      primary:
+        - identity-deprovisioning
+    applicability:
+      description: >-
+        Applies for required-capability identity-deprovisioning. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-deprovisioning
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required withdrawal event cannot drive destination deprovisioning.
+        "4": Each required withdrawal event can drive the intended destination effect.
+    evidence:
+      expected_properties:
+        - Each required withdrawal event can drive the intended destination effect.
+      minimum_evidence: >-
+        Trace a source withdrawal through the integration to the destination identity state or enforceable
+        handoff.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-06-Q-002
+    revision: 1
+    title: Withdrawal ordering integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: automated-deprovisioning
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must preserve effective source withdrawal when earlier provisioning changes are
+      delivered late.
+    rationale: Real integrations can deliver historical changes after withdrawal.
+    responsibility:
+      description: identity deprovisioning within the assessed boundary.
+      primary:
+        - identity-deprovisioning
+    applicability:
+      description: >-
+        Applies for (required-capability identity-deprovisioning and scenario
+        delayed-provisioning-delivery). Establish scope and retained responsibility from the assessment
+        fact worksheet.
+      expression:
+        all:
+          - type: required-capability
+            value: identity-deprovisioning
+          - type: scenario
+            value: delayed-provisioning-delivery
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A stale provisioning change can silently restore destination participation withdrawn by a newer
+          authoritative decision.
+        "4": >-
+          Delayed changes are resolved consistently with the latest valid authoritative state, including
+          after receiver interruption.
+    evidence:
+      expected_properties:
+        - >-
+          Delayed changes are resolved consistently with the latest valid authoritative state, including
+          after receiver interruption.
+      minimum_evidence: >-
+        Trace a withdrawal followed by delivery of an earlier update and inspect destination eligibility
+        after retry or interruption. Corroborate the effective path and boundary with implementation,
+        effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    relationships:
+      related:
+        - IDN-02-Q-005
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - deprovisioning-effectiveness
+      threats:
+        - identity-lifecycle-bypass
+      criticality_rationale: Real integrations can deliver historical changes after withdrawal.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROVISIONING
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-PROVISIONING.
+  - id: IDN-06-Q-003
+    revision: 2
+    title: Synchronization convergence
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: identity-synchronization
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must converge retained destination identity state to the designated authoritative values
+      under the applicable synchronization contract.
+    rationale: Incremental updates must preserve the intended authoritative state.
+    responsibility:
+      description: identity synchronization within the assessed boundary.
+      primary:
+        - identity-synchronization
+    applicability:
+      description: >-
+        Applies for required-capability identity-synchronization. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-synchronization
+    assessment:
+      model: ternary
+      anchors:
+        "0": >-
+          At least one ordinary uncontested change leaves a material destination value inconsistent after
+          the declared convergence window.
+        "2": >-
+          Uncontested changes converge within the window, but at least one applicable conflict or replay
+          fails to converge within that window according to the declared authority rules.
+        "4": >-
+          Uncontested changes and applicable conflicts or replay converge within the window according to
+          the declared authority rules.
+    evidence:
+      expected_properties:
+        - >-
+          Uncontested changes and applicable conflicts or replay converge within the window according to
+          the declared authority rules.
+      minimum_evidence: >-
+        Trace source and destination changes and relevant replay or conflicts under the configured cadence
+        and direction.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+  - id: IDN-06-Q-004
+    revision: 2
+    title: Mapping integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: attribute-mapping-and-transformation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must preserve the configured meaning of attributes transferred during provisioning.
+    rationale: Transformations can change the meaning of identity information.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability provisioning-attribute-mapping. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: provisioning-attribute-mapping
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one retained mapping changes the declared attribute meaning or handles unmapped or
+          invalid input contrary to the effective contract.
+        "4": >-
+          Configured mappings preserve the declared meaning and handle unmapped or invalid input according
+          to the effective contract.
+    evidence:
+      expected_properties:
+        - >-
+          Configured mappings preserve the declared meaning and handle unmapped or invalid input according
+          to the effective contract.
+      minimum_evidence: >-
+        Trace representative mappings through missing, invalid and multivalued inputs where material, and
+        inspect actual destination fields.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    relationships:
+      related:
+        - IDN-04-Q-004
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - provisioning-integrity
+      threats:
+        - unauthorized-modification
+  - id: IDN-06-Q-005
+    revision: 2
+    title: Recoverable drift correction
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: identity-reconciliation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must correct divergence from the designated authority without overwriting authoritative
+      state.
+    rationale: Reconciliation addresses divergence beyond ordinary in-sequence updates.
+    responsibility:
+      description: identity synchronization within the assessed boundary.
+      primary:
+        - identity-synchronization
+    applicability:
+      description: >-
+        Applies for required-capability identity-reconciliation. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-reconciliation
+    assessment:
+      model: ternary
+      anchors:
+        "0": >-
+          At least one material discrepancy is missed, lacks a correct proposed correction or is corrected
+          against the designated authority.
+        "2": >-
+          Reconciliation detects material drift and identifies correct actions, but at least one
+          applicable correction is neither applied nor handed off, or its outcome after interruption or
+          retry is indeterminate.
+        "4": >-
+          Reconciliation applies or hands off the correct action and exposes a determinate outcome after
+          interruption or retry.
+    evidence:
+      expected_properties:
+        - >-
+          Reconciliation applies or hands off the correct action and exposes a determinate outcome after
+          interruption or retry.
+      minimum_evidence: >-
+        Trace reconciliation of deliberately divergent synthetic records, including partial correction and
+        repeated execution.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+  - id: IDN-06-E-001
+    revision: 2
+    title: Reconciliation operator workflow
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: identity-reconciliation
+      dimension: experience
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The dimension evaluates how an intended actor performs and interprets a defined task.
+    requirement: >-
+      The product must let an operator determine the authoritative state and safely act on a material
+      discrepancy.
+    rationale: Reconciliation can overwrite identity data if an operator misinterprets the intended correction.
+    responsibility:
+      description: identity synchronization within the assessed boundary.
+      primary:
+        - identity-synchronization
+    applicability:
+      description: >-
+        Applies for (responsibility identity-synchronization and required-capability
+        identity-reconciliation). Establish scope and retained responsibility from the assessment fact
+        worksheet.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-synchronization
+          - type: required-capability
+            value: identity-reconciliation
+    assessment:
+      model: ordinal
+      anchors:
+        "0": The operator cannot identify the record or its authoritative source.
+        "1": >-
+          The operator can identify the record and authoritative source, but cannot preview the proposed
+          correction before acting.
+        "2": >-
+          The operator can identify the record and authoritative source and preview the correction, but
+          cannot determine the result of a successful correction.
+        "3": >-
+          The operator can identify the record and authoritative source, preview the correction and
+          determine a successful result, but cannot determine the outcome or choose the next action for at
+          least one unresolved item.
+        "4": >-
+          The operator can identify the record and authoritative source, preview the correction, determine
+          the outcome and choose the next action for unresolved items.
+    evidence:
+      expected_properties:
+        - >-
+          The operator can identify the source, preview the correction, determine its outcome and choose
+          the next action for unresolved items.
+      minimum_evidence: >-
+        Walk through a discrepancy from detection to proposed action and successful or unresolved
+        disposition with the operator interface.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          A structured walkthrough supports the task outcome and leaves observed actor behavior
+          unverified.
+  - id: IDN-06-Q-006
+    revision: 2
+    title: Bulk outcome accounting
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: bulk-identity-operations
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - industry-need
+        - ars-methodology
+      description: The external section informs this ARS outcome within the section’s operating scope.
+    requirement: >-
+      The product must expose an accurate outcome for each requested identity change when bulk processing
+      completes or stops partway.
+    rationale: Accurate outcome accounting makes recovery possible without repeating completed work.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability bulk-identity-provisioning. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: bulk-identity-provisioning
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one requested item has an inaccurate reported outcome or lacks a determinable outcome
+          after completion or partial processing.
+        "4": >-
+          All item outcomes are accurately determinable, including rejection of an entire atomic batch or
+          partial completion of a non-atomic batch.
+    evidence:
+      expected_properties:
+        - >-
+          All item outcomes are accurately determinable, including rejection of an entire atomic batch or
+          partial completion of a non-atomic batch.
+      minimum_evidence: >-
+        Trace a mixed-result batch and interruption where applicable, comparing reported items and
+        effective destination state.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    references:
+      - reference_id: REF-IETF-RFC7644
+        version: RFC 7644
+        section: 3.7.3
+        role: RP
+        relationship: contextual
+        applicability: >-
+          Relevant when the assessed product uses SCIM bulk responses or supports an equivalent outcome in
+          another interface.
+        verification_status: unverified
+        interpretation: >-
+          The cited section informs the ARS outcome within its publication scope. The ARS anchor does not
+          establish conformance.
+  - id: IDN-06-C-005
+    revision: 1
+    title: Bulk provisioning operation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: bulk-identity-operations
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must accept a logical request containing multiple applicable identity changes and
+      process it as a batch.
+    rationale: Batch submission gives the actor a way to request a set of changes as a unit.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability bulk-identity-provisioning. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: bulk-identity-provisioning
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          Required changes can only be submitted as individually initiated requests, or the required batch
+          scope is unsupported.
+        "4": The product can accept and process the required set of changes as one logical batch.
+    evidence:
+      expected_properties:
+        - The product can accept and process the required set of changes as one logical batch.
+      minimum_evidence: >-
+        Trace a representative multi-identity request through submission and batch processing under the
+        declared bounds.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-06-C-004
+    revision: 1
+    title: Standardized provisioning interoperability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.06
+      topic: standardized-provisioning-protocols
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - industry-need
+        - ars-methodology
+      description: The external section informs this ARS outcome within the section’s operating scope.
+    requirement: >-
+      The product must complete the required identity provisioning operations with an independently
+      implemented counterpart using the in-scope standard and version.
+    rationale: Standardized exchange supports deployment across independent implementations.
+    responsibility:
+      description: identity provisioning within the assessed boundary.
+      primary:
+        - identity-provisioning
+    applicability:
+      description: >-
+        Applies for required-capability standardized-identity-provisioning. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: standardized-identity-provisioning
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required provisioning operation cannot be completed with an independent
+          counterpart.
+        "4": >-
+          Each required provisioning operation can be completed with an independent counterpart under the
+          applicable version and role.
+    evidence:
+      expected_properties:
+        - >-
+          Each required provisioning operation can be completed with an independent counterpart under the
+          applicable version and role.
+      minimum_evidence: >-
+        Inspect interoperability artifacts or trace the required resource exchange using the effective
+        public contract, counterpart and options.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+    references:
+      - reference_id: REF-IETF-RFC7644
+        version: RFC 7644
+        section: "3"
+        role: RP
+        relationship: contextual
+        applicability: Relevant to assessments with a SCIM provisioning scope.
+        verification_status: unverified
+        interpretation: >-
+          The cited section informs the ARS outcome within its publication scope. The ARS anchor does not
+          establish conformance.

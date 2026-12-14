@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schemas/vocabulary.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.1"
+catalog_version: "0.1.2"
 
 category: CAP
 
@@ -306,6 +306,61 @@ entries:
     definition: >
       Ability to extract identity information
       through supported interfaces.
+
+  - key: identity-lifecycle-automation
+    revision: 1
+    title: Identity Lifecycle Automation
+    status: draft
+    definition: Drive local identity state transitions from configured lifecycle triggers.
+  - key: proofed-identity-enrollment
+    revision: 1
+    title: Proofed Identity Enrollment
+    status: draft
+    definition: Establish an enrolled identity from the eligible result of real-world identity proofing.
+  - key: identity-attribute-schema-extensibility
+    revision: 1
+    title: Identity Attribute Schema Extensibility
+    status: draft
+    definition: Declare and use additional profile attribute definitions within the supported identity schema.
+  - key: organizational-identity-relationships
+    revision: 1
+    title: Organizational Identity Relationships
+    status: draft
+    definition: Represent typed organizational relationships between separate subjects, such as manager and report.
+  - key: external-directory-integration
+    revision: 1
+    title: External Directory Integration
+    status: draft
+    definition: >-
+      Exchange identity records through a supported integration with an independently administered
+      directory.
+  - key: provisioning-attribute-mapping
+    revision: 1
+    title: Provisioning Attribute Mapping
+    status: draft
+    definition: >-
+      Translate or select profile attributes between source and destination identity models in a
+      provisioning flow.
+  - key: identity-reconciliation
+    revision: 1
+    title: Identity Reconciliation
+    status: draft
+    definition: Detect and address divergence between existing identity records and their designated authority.
+  - key: bulk-identity-provisioning
+    revision: 1
+    title: Bulk Identity Provisioning
+    status: draft
+    definition: Submit multiple identity provisioning changes as one logical request or job.
+  - key: standardized-identity-provisioning
+    revision: 1
+    title: Standardized Identity Provisioning
+    status: draft
+    definition: Exchange identity provisioning operations under an applicable published provisioning protocol.
+  - key: identity-group-membership-management
+    revision: 1
+    title: Identity Group Membership Management
+    status: draft
+    definition: Establish and end identity membership in an applicable group.
 
   # Authentication
 

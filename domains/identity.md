@@ -6,6 +6,8 @@
 | Domain Group | Core |
 | Status | Draft |
 
+See the [Identity coverage inventory and authoring review](../criteria/identity/coverage.md) for catalog coverage, boundaries and calibration notes.
+
 ## 1. Purpose
 
 The Identity domain evaluates a product's capabilities, implementation quality, and experience related to the representation, establishment, organization, and management of digital identities.

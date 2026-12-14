@@ -1,7 +1,7 @@
 {
   "format": 1,
   "context": {
-    "id": "synthetic-context-v1",
+    "id": "sha256:5dd3f0c152f5177ae85ad64ea91e38e199f8c16205f0615860aa5e8363f5d3eb",
     "standardRevision": "synthetic-catalog-v1",
     "product": {
       "name": "Synthetic access service",
@@ -58,7 +58,7 @@
   },
   "checkpoints": [
     {
-      "context": "synthetic-context-v1",
+      "context": "sha256:5dd3f0c152f5177ae85ad64ea91e38e199f8c16205f0615860aa5e8363f5d3eb",
       "domain": "IDN",
       "status": "submitted",
       "outcomes": [
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "context": "synthetic-context-v1",
+      "context": "sha256:5dd3f0c152f5177ae85ad64ea91e38e199f8c16205f0615860aa5e8363f5d3eb",
       "domain": "AZN",
       "status": "partial",
       "pending": [

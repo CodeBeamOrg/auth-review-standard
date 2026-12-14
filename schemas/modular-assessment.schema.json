@@ -36,7 +36,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^sha256:[a-f0-9]{64}$"
         },
         "standardRevision": {
           "type": "string",
@@ -268,7 +268,7 @@
       "properties": {
         "context": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^sha256:[a-f0-9]{64}$"
         },
         "domain": {
           "enum": [
@@ -378,7 +378,7 @@
         },
         "record": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^sha256:[a-f0-9]{64}$"
         }
       },
       "additionalProperties": false,
@@ -463,17 +463,39 @@
         },
         {
           "if": {
-            "properties": {
-              "applicability": {
-                "enum": [
-                  "undetermined"
-                ]
+            "not": {
+              "required": [
+                "score"
+              ],
+              "properties": {
+                "score": {
+                  "const": 4
+                }
               }
             }
           },
           "then": {
             "required": [
               "reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "score"
+            ],
+            "properties": {
+              "score": {
+                "not": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "record"
             ]
           }
         }

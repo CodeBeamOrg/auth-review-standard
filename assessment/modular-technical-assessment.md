@@ -23,11 +23,24 @@ Reuse facts about architecture, responsibility, support, and configuration when 
 resolve the catalog's applicability expressions. Map capabilities as needed by the scoped
 assessment. An omitted fact supplies no negative evidence.
 
-Freeze the context as an immutable artifact with an identifier and distribute the same
-artifact to each evaluator. The context includes a candidate criterion manifest keyed
+Freeze the context and distribute it to each evaluator with its expected identity.
+Set its `id` to `sha256:` followed by the lowercase hexadecimal SHA-256 digest of
+the canonical UTF-8 JSON for the context object with `id` removed. Canonical JSON
+for this contract uses the JSON string escaping defined by ECMAScript JSON.stringify,
+no structural whitespace,
+object keys sorted by UTF-16 code unit, and original array order. Recompute the
+digest when reading a context and compare it with the distributed identity and
+each checkpoint reference. Establish trust in the accepted scope and source artifacts
+separately from the digest check.
+
+The context includes a candidate criterion manifest keyed
 by ARS domain code. Derive it from the pinned catalog and the declared assessment boundary
 before observing scores. Retain candidates with absent capabilities or unresolved
-applicability. Document boundary exclusions and validate the manifest against the catalog.
+applicability. Document boundary exclusions. Use the pinned catalog and accepted
+scope declaration to independently reconstruct the expected manifest, then require
+the same domain ownership and candidate membership. For a full technical scope the
+expected manifest contains every technical criterion. A narrower manifest needs a
+traceable scope basis for each excluded group of criteria.
 Each evaluator derives their material instance inventory under the existing rules. A
 missing checkpoint or outcome cannot narrow the manifest.
 
@@ -87,13 +100,20 @@ work with insufficient evidence, omit the score and describe the gap in the outc
 For a candidate with insufficient evidence to resolve applicability, record Undetermined
 and the unresolved condition. An omitted outcome means no criterion result was supplied.
 Keep confirmed Not Applicable outcomes with the reason and supporting references.
+Include the reason with every partial or zero score. Explain which anchor applies
+and which limitations or failures were established.
 
 The [JSON Schema](../schemas/modular-assessment.schema.json) defines a bundle containing a
 context and checkpoints. Use the same schema definitions for separately stored context and
 checkpoint objects. Use existing normative criteria and instance records for substantive
 evaluation. Each scored outcome carries the already aggregated criterion satisfaction and
 references its instance and calculation record where required, including for verification gaps,
-configuration aggregation or established minima. Preserve the inputs needed to reproduce
+configuration aggregation or established minima. Fractional criterion scores require a record.
+Use `record` for the SHA-256 digest of the exact attachment bytes, formatted as
+`sha256:` followed by lowercase hexadecimal. Supply the attachment with the handoff
+or provide a portable resolver keyed by the digest. Verify the digest and availability
+of referenced assessment artifacts before using their results. The reviewer checks their
+contents and the sufficiency of their evidence. Preserve the inputs needed to reproduce
 normative scoring, qualification and gates. Checkpoints carry no independent score.
 
 ## 5. Consolidate and report
@@ -102,15 +122,21 @@ normative scoring, qualification and gates. Checkpoints carry no independent sco
    results. Require the same immutable context for each checkpoint. Verify revision, scope,
    profiles and mode compatibility against that artifact. Check candidate domain ownership
    and reject records for out-of-scope candidates. Defer consolidation if a required
-   attachment is missing.
+   attachment is missing. Schema checks establish structure and required references.
+   Decision consistency and substantive evidence sufficiency require the applicability,
+   evidence, and scoring rules.
 2. Merge shared and local registers by ID. Records with the same ID and identical content
    are idempotent. Reject ID collisions with differing content. Distinct IDs may describe
    the same evidence; optionally alias equivalent records and preserve their references.
    Resolve fact conflicts under the existing evidence rules. Use the same fact key for
-   the same scoped predicate. Unify evidence references for agreeing facts. An unknown
+   the same scoped predicate. Unify evidence references for agreeing facts, even when
+   their supporting sources differ. An unknown
    fact cannot override a supported decision. Check differing observations even when their
    IDs differ. Hold affected outcomes until conflicting resolved facts are reconciled or
-   marked unknown and dependent outcomes revisited.
+   marked unknown and dependent outcomes revisited. Re-evaluate affected catalog
+   expressions against the reconciled facts. An unknown predicate alone cannot justify
+   a Not Applicable decision. A separate decisive condition may still make the full
+   expression false under the existing rules.
 3. Accept one current snapshot per domain. An exact replay is harmless. When snapshots
    differ, require an explicitly selected authoritative snapshot or a reviewed replacement.
    Reject duplicate or contradictory outcomes for a candidate in that snapshot. Recheck
@@ -137,6 +163,10 @@ normative scoring, qualification and gates. Checkpoints carry no independent sco
 The [synthetic fixture](examples/modular-assessment.json) uses a small illustrative catalog.
 Its shared observations and two independent domain checkpoints produce the same report
 when supplied in either order or when the resumed snapshot replaces its earlier version.
+The repository validator also builds a full technical scope from the actual catalog and
+checks the 18 domain-dimension cells, standalone dimension results, weighted coverage,
+and score bounds using the existing numerical evaluator. These fixtures exercise
+decision consistency and score propagation with synthetic evidence.
 
 **Scoped ARS Score 71.4 / 100 · Provisional · Confirmed applicability only**
 

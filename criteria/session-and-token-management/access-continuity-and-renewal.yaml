@@ -1,0 +1,886 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-STM-03
+title: Access Continuity & Renewal
+description: >-
+  Evaluates how valid access is maintained over time without exceeding applicable lifetime,
+  authentication freshness, or assurance requirements.
+status: draft
+classification:
+  assessment_type: technical
+  domain: STM
+  subdomain: STM.03
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: STM-03-C-001
+    revision: 1
+    status: draft
+    title: Continuing access
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: access-continuity
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must provide the required continuing access path while established access remains
+      eligible.
+    rationale: The scoped contract depends on this continuing access outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: Establish required capability for access continuity from scope and responsibility evidence.
+      expression:
+        type: required-capability
+        value: access-continuity
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to provide the required continuing access path while
+          established access remains eligible.
+        "4": >-
+          All scoped cases satisfy the requirement to provide the required continuing access path while
+          established access remains eligible.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to provide the required continuing access path while
+          established access remains eligible.
+      minimum_evidence: >-
+        Trace the supported follow-on interaction after establishment and confirm the intended consumer
+        can continue.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-03-Q-001
+    revision: 1
+    status: draft
+    title: Absolute lifetime origin
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: absolute-lifetime-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must derive and preserve the effective absolute lifetime deadline from the
+      authoritative start event across permitted access transitions.
+    rationale: The scoped contract depends on this absolute lifetime origin outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-expiration
+    applicability:
+      description: >-
+        Establish responsibility for access expiration from scope and responsibility evidence. A fixed
+        maximum duration from a governing start event is required or undertaken for this access.
+      expression:
+        all:
+          - type: responsibility
+            value: access-expiration
+          - type: scenario
+            value: absolute-access-lifetime
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to derive and preserve the effective absolute lifetime
+          deadline from the authoritative start event across permitted access transitions.
+        "4": >-
+          All scoped cases satisfy the requirement to derive and preserve the effective absolute lifetime
+          deadline from the authoritative start event across permitted access transitions.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to derive and preserve the effective absolute lifetime
+          deadline from the authoritative start event across permitted access transitions.
+      minimum_evidence: >-
+        Trace deadline derivation and preservation, including activity and renewal when present.
+        Validation of an already established deadline belongs to STM.02.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - expiration-enforcement
+      threats:
+        - expiration-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-Q-002
+    revision: 1
+    status: draft
+    title: Qualifying activity clock
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: inactivity-lifetime-management
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must base the effective inactivity deadline on the last activity that qualifies under
+      the scoped policy.
+    rationale: The scoped contract depends on this qualifying activity clock outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-expiration
+    applicability:
+      description: >-
+        Establish responsibility for access expiration from scope and responsibility evidence. An
+        inactivity limit applies to continuing access.
+      expression:
+        all:
+          - type: responsibility
+            value: access-expiration
+          - type: scenario
+            value: idle-access-lifetime
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to base the effective inactivity deadline on the last
+          activity that qualifies under the scoped policy.
+        "4": >-
+          All scoped cases satisfy the requirement to base the effective inactivity deadline on the last
+          activity that qualifies under the scoped policy.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to base the effective inactivity deadline on the last
+          activity that qualifies under the scoped policy.
+      minimum_evidence: >-
+        Trace the activity record and clock update from qualifying and non-qualifying activity to the
+        deadline used by enforcement.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - expiration-enforcement
+      threats:
+        - expiration-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-C-002
+    revision: 1
+    status: draft
+    title: Renewal availability
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: access-renewal
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must provide a supported path for an eligible consumer to renew access where renewal is
+      required.
+    rationale: The scoped contract depends on this renewal availability outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: Establish required capability for access renewal from scope and responsibility evidence.
+      expression:
+        type: required-capability
+        value: access-renewal
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to provide a supported path for an eligible consumer to
+          renew access where renewal is required.
+        "4": >-
+          All scoped cases satisfy the requirement to provide a supported path for an eligible consumer
+          to renew access where renewal is required.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to provide a supported path for an eligible consumer
+          to renew access where renewal is required.
+      minimum_evidence: Inspect the consumer contract and follow eligible renewal to a usable continuation result.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-03-Q-003
+    revision: 1
+    status: draft
+    title: Renewal eligibility
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: access-renewal
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must continue access through renewal only when the initiating authority and current
+      access meet the applicable renewal eligibility conditions.
+    rationale: The scoped contract depends on this renewal eligibility outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-renewal
+    applicability:
+      description: Establish responsibility for access renewal from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: access-renewal
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to continue access through renewal only when the initiating
+          authority and current access meet the applicable renewal eligibility conditions.
+        "4": >-
+          All scoped cases satisfy the requirement to continue access through renewal only when the
+          initiating authority and current access meet the applicable renewal eligibility conditions.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to continue access through renewal only when the
+          initiating authority and current access meet the applicable renewal eligibility conditions.
+      minimum_evidence: >-
+        Trace both the authority and the eligibility decision through renewal completion, including
+        denied cases.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - renewal-integrity
+      threats:
+        - unauthorized-access-renewal
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-Q-004
+    revision: 1
+    status: draft
+    title: Renewed lineage binding
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: access-renewal
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must preserve the authoritative subject and permitted security context of the access
+      lineage during renewal.
+    rationale: The scoped contract depends on this renewed lineage binding outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-renewal
+    applicability:
+      description: Establish responsibility for access renewal from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: access-renewal
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to preserve the authoritative subject and permitted
+          security context of the access lineage during renewal.
+        "4": >-
+          All scoped cases satisfy the requirement to preserve the authoritative subject and permitted
+          security context of the access lineage during renewal.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to preserve the authoritative subject and permitted
+          security context of the access lineage during renewal.
+      minimum_evidence: >-
+        Trace old and new context associations across renewal, including mismatched or caller-provided
+        context.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - subject-binding
+      threats:
+        - subject-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-Q-005
+    revision: 1
+    status: draft
+    title: Predecessor validity
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: access-material-replacement
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must give replaced material the validity state independently required by the
+      replacement model.
+    rationale: The scoped contract depends on this predecessor validity outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: >-
+        An applicable renewal or lifecycle contract calls for replacement of material with prescribed
+        predecessor validity.
+      expression:
+        type: scenario
+        value: access-material-replacement
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to give replaced material the validity state independently
+          required by the replacement model.
+        "4": >-
+          All scoped cases satisfy the requirement to give replaced material the validity state
+          independently required by the replacement model.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to give replaced material the validity state
+          independently required by the replacement model.
+      minimum_evidence: Trace successor activation and predecessor handling across the cutover and any permitted overlap.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - rotation-integrity
+      threats:
+        - rotation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-Q-006
+    revision: 1
+    status: draft
+    title: Authentication freshness during renewal
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: authentication-freshness-preservation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must continue to represent the original authentication event as the source of freshness
+      until new authoritative authentication evidence is supplied.
+    rationale: The scoped contract depends on this authentication freshness during renewal outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-renewal
+    applicability:
+      description: >-
+        Establish responsibility for access renewal from scope and responsibility evidence. The access
+        path carries or is required to carry identity or authentication assurance facts, including
+        freshness.
+      expression:
+        all:
+          - type: responsibility
+            value: access-renewal
+          - type: scenario
+            value: access-assurance-information
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to continue to represent the original authentication event
+          as the source of freshness until new authoritative authentication evidence is supplied.
+        "4": >-
+          All scoped cases satisfy the requirement to continue to represent the original authentication
+          event as the source of freshness until new authoritative authentication evidence is supplied.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to continue to represent the original authentication
+          event as the source of freshness until new authoritative authentication evidence is supplied.
+      minimum_evidence: >-
+        Trace freshness metadata across renewal without new authentication and across a genuine
+        reauthentication result.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-context-integrity
+      threats:
+        - session-context-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-C-003
+    revision: 1
+    status: draft
+    title: Persistent continuity
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: persistent-access
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must restore eligible access after the interruption specified by the required
+      persistent access scenario.
+    rationale: The scoped contract depends on this persistent continuity outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: >-
+        A required or supported flow continues eligible access across a specified process, client or host
+        interruption.
+      expression:
+        type: scenario
+        value: required-persistent-access
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to restore eligible access after the interruption specified
+          by the required persistent access scenario.
+        "4": >-
+          All scoped cases satisfy the requirement to restore eligible access after the interruption
+          specified by the required persistent access scenario.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to restore eligible access after the interruption
+          specified by the required persistent access scenario.
+      minimum_evidence: >-
+        Inspect the supported restore contract and follow an eligible session through the required
+        lifecycle boundary.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-03-Q-007
+    revision: 1
+    status: draft
+    title: Concurrent renewal consistency
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: concurrent-renewal-and-state-transitions
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must preserve the required successor and predecessor invariants across overlapping
+      renewal operations for the same lineage.
+    rationale: The scoped contract depends on this concurrent renewal consistency outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-renewal
+    applicability:
+      description: >-
+        Establish responsibility for access renewal from scope and responsibility evidence. More than one
+        renewal operation can affect the same lineage before preceding renewal work completes.
+      expression:
+        all:
+          - type: responsibility
+            value: access-renewal
+          - type: scenario
+            value: concurrent-access-renewal
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to preserve the required successor and predecessor
+          invariants across overlapping renewal operations for the same lineage.
+        "4": >-
+          All scoped cases satisfy the requirement to preserve the required successor and predecessor
+          invariants across overlapping renewal operations for the same lineage.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to preserve the required successor and predecessor
+          invariants across overlapping renewal operations for the same lineage.
+      minimum_evidence: >-
+        Review atomicity, version checks or equivalent ordering, with representative interleavings and
+        independently required invariants.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - renewal-integrity
+      threats:
+        - unauthorized-access-renewal
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-Q-008
+    revision: 1
+    status: draft
+    title: Renewal recovery consistency
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: renewal-failure-and-recovery
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must recover from partial renewal without violating the permitted access state of that
+      lineage.
+    rationale: The scoped contract depends on this renewal recovery consistency outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-renewal
+    applicability:
+      description: >-
+        Establish responsibility for access renewal from scope and responsibility evidence. A renewal
+        operation can be interrupted between externally relevant effects or retried after uncertain
+        completion.
+      expression:
+        all:
+          - type: responsibility
+            value: access-renewal
+          - type: scenario
+            value: partial-access-renewal
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to recover from partial renewal without violating the
+          permitted access state of that lineage.
+        "4": >-
+          All scoped cases satisfy the requirement to recover from partial renewal without violating the
+          permitted access state of that lineage.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to recover from partial renewal without violating the
+          permitted access state of that lineage.
+      minimum_evidence: >-
+        Trace interruption before and after commit, retry and stale completion through the resulting
+        validity state.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - renewal-integrity
+      threats:
+        - unauthorized-access-renewal
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-03-E-001
+    revision: 1
+    status: draft
+    title: Client renewal recovery
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: renewal-failure-and-recovery
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable a client integrator to distinguish a retryable renewal result from one
+      requiring a new access establishment flow.
+    rationale: The scoped contract depends on this client renewal recovery outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: A supported client integration consumes renewal outcomes and must choose a recovery action.
+      expression:
+        type: scenario
+        value: renewal-recovery-task
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enable a client integrator to distinguish a retryable
+          renewal result from one requiring a new access establishment flow.
+        "4": >-
+          All scoped cases satisfy the requirement to enable a client integrator to distinguish a
+          retryable renewal result from one requiring a new access establishment flow.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enable a client integrator to distinguish a
+          retryable renewal result from one requiring a new access establishment flow.
+      minimum_evidence: >-
+        Walk through the documented or observable error contract for a recoverable interruption and a
+        terminal eligibility failure.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-03-E-002
+    revision: 1
+    status: draft
+    title: Inspect effective lifetime policy
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: access-lifetime-and-renewal-policies
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable an operator to determine which lifetime and renewal limits apply to a
+      representative client or context after configuration.
+    rationale: The scoped contract depends on this inspect effective lifetime policy outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: An operator configures lifetime or renewal policy through supported interfaces.
+      expression:
+        type: scenario
+        value: lifetime-policy-task
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enable an operator to determine which lifetime and
+          renewal limits apply to a representative client or context after configuration.
+        "4": >-
+          All scoped cases satisfy the requirement to enable an operator to determine which lifetime and
+          renewal limits apply to a representative client or context after configuration.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enable an operator to determine which lifetime and
+          renewal limits apply to a representative client or context after configuration.
+      minimum_evidence: >-
+        Walk through the effective policy with inherited and overridden settings and identify the
+        applicable deadlines and renewal limits.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-03-Q-009
+    revision: 1
+    status: draft
+    title: Automatic continuation boundaries
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.03
+      topic: automated-access-continuation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must stop automatic continuation when the applicable policy requires an actor to
+      reestablish access.
+    rationale: The scoped contract depends on this automatic continuation boundaries outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-continuity
+    applicability:
+      description: >-
+        An automated continuation path is required or supported and has a boundary requiring renewed
+        actor participation.
+      expression:
+        type: scenario
+        value: automated-access-continuation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to stop automatic continuation when the applicable policy
+          requires an actor to reestablish access.
+        "4": >-
+          All scoped cases satisfy the requirement to stop automatic continuation when the applicable
+          policy requires an actor to reestablish access.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to stop automatic continuation when the applicable
+          policy requires an actor to reestablish access.
+      minimum_evidence: >-
+        Trace the scheduled or delegated continuation path after a terminal policy result and verify the
+        required handoff.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - renewal-integrity
+      threats:
+        - unauthorized-access-renewal
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-CONTINUATION.
+      gate_conditions:
+        - gate_id: GATE-STM-CONTINUATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.

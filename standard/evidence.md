@@ -946,6 +946,10 @@ Sufficiency must consider relevant scope, conditions, assumptions, and limitatio
 
 The quantity of evidence items must not independently determine sufficiency.
 
+Assign the supported satisfaction anchor when reasonably obtainable evidence establishes it, whether the outcome is favorable or adverse. Evaluate separately what evidence establishes satisfaction, improves confidence, expands verification coverage, meets qualification obligations, or supports an independent Security Gate conclusion. Supplementary gaps that cannot materially change an established outcome do not suspend its score. Report the gaps with their actual effects.
+
+Use relevant source and control flow, effective configuration, public contracts, documented constraints, verification artifacts, inspected tests, supported integration evidence, or equivalent evidence for proprietary products. Record inspected tests as artifact review and executions as execution evidence. Verification methods listed for a criterion may be alternative routes to the requisite evidence. Complete any explicit verification obligations and investigate open facts that could materially affect applicability, the anchor, configuration aggregation, or independent gate conclusions. Material contradictory evidence remains subject to Section 9.
+
 ### 8.4. Partial Evidence
 
 Partial evidence may establish some required properties while leaving others unresolved.

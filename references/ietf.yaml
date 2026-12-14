@@ -1,4 +1,4 @@
-registry_version: "0.1.1"
+registry_version: "0.1.2"
 
 publisher: IETF
 
@@ -56,6 +56,82 @@ references:
     limitations:
       - Protocol clauses apply within the relevant SCIM scope.
       - ARS outcome scores do not establish SCIM conformance.
+    verification:
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false
+
+  - id: REF-IETF-RFC7009
+    publication_id: RFC 7009
+    title: OAuth 2.0 Token Revocation
+    version: RFC 7009
+    published: 2013-08
+    publication_status: Proposed Standard
+    canonical_url: https://www.rfc-editor.org/info/rfc7009
+    version_url: https://www.rfc-editor.org/rfc/rfc7009
+    reference_roles:
+      - RP
+    ars_adoption_status: Candidate
+    domains:
+      - STM
+    limitations:
+      - >-
+        Apply publication-specific requirements only within their scope. Equivalent ARS outcomes can use
+        other mechanisms.
+    verification:
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false
+  - id: REF-IETF-RFC8725
+    publication_id: RFC 8725
+    title: JSON Web Token Best Current Practices
+    version: RFC 8725
+    published: 2020-02
+    publication_status: Best Current Practice
+    canonical_url: https://www.rfc-editor.org/info/rfc8725
+    version_url: https://www.rfc-editor.org/rfc/rfc8725
+    reference_roles:
+      - RP
+    ars_adoption_status: Candidate
+    domains:
+      - STM
+    limitations:
+      - >-
+        Apply publication-specific requirements only within their scope. Equivalent ARS outcomes can use
+        other mechanisms.
+    verification:
+      identity_verified: true
+      publication_status_verified: true
+      version_verified: true
+      errata_review_completed: false
+      supersession_review_completed: false
+      criterion_mapping_review_completed: false
+      license_review_completed: false
+  - id: REF-IETF-RFC9449
+    publication_id: RFC 9449
+    title: OAuth 2.0 Demonstrating Proof of Possession (DPoP)
+    version: RFC 9449
+    published: 2023-09
+    publication_status: Proposed Standard
+    canonical_url: https://www.rfc-editor.org/info/rfc9449
+    version_url: https://www.rfc-editor.org/rfc/rfc9449
+    reference_roles:
+      - RP
+    ars_adoption_status: Candidate
+    domains:
+      - STM
+    limitations:
+      - >-
+        Apply publication-specific requirements only within their scope. Equivalent ARS outcomes can use
+        other mechanisms.
     verification:
       identity_verified: true
       publication_status_verified: true

@@ -1092,7 +1092,7 @@ vectors:
       uncertainty_width: 5
 
   - id: TV-SCR-332
-    title: Mathematically determined minimum does not establish verification
+    title: Assigned minimum preserves incomplete instance verification
     kind: bounded-criterion-uncertainty
     input:
       criteria:
@@ -1105,13 +1105,11 @@ vectors:
           weight: 0.2
           applicability: applicable
           examined: true
-          score: null
-          satisfaction_bounds:
-            lower_bound: 0
-            upper_bound: 0
+          score: 0
+          instance_verification_complete: false
     expected:
-      observed_score: 100
-      weighted_verification_coverage: 80
+      observed_score: 80
+      weighted_verification_coverage: 100
       lower_bound: 80
       upper_bound: 80
       uncertainty_width: 0

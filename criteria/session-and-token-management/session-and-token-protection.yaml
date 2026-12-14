@@ -1,0 +1,1169 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-STM-06
+title: Session & Token Protection
+description: >-
+  Evaluates mechanisms protecting access material and associated security information against
+  unauthorized disclosure, modification, acquisition, and use.
+status: draft
+classification:
+  assessment_type: technical
+  domain: STM
+  subdomain: STM.06
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+  references: 0.1.2
+criteria:
+  - id: STM-06-Q-001
+    revision: 1
+    status: draft
+    title: Unpredictable access references
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: access-material-generation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must generate access-bearing values that require unpredictability with enough effective
+      unpredictability for the assessed threat model.
+    rationale: The scoped contract depends on this unpredictable access references outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-issuance
+    applicability:
+      description: >-
+        Establish responsibility for security material issuance from scope and responsibility evidence.
+        The protection model relies on an access-bearing value being impractical for an unauthorized
+        actor to predict.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-issuance
+          - type: scenario
+            value: unpredictable-access-material
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to generate access-bearing values that require
+          unpredictability with enough effective unpredictability for the assessed threat model.
+        "4": >-
+          All scoped cases satisfy the requirement to generate access-bearing values that require
+          unpredictability with enough effective unpredictability for the assessed threat model.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to generate access-bearing values that require
+          unpredictability with enough effective unpredictability for the assessed threat model.
+      minimum_evidence: >-
+        Review source of unpredictability, effective output space, transformations and constraints that
+        can reduce it.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-unpredictability
+      threats:
+        - token-prediction
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-VALIDITY.
+      gate_conditions:
+        - gate_id: GATE-STM-VALIDITY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-002
+    revision: 1
+    status: draft
+    title: Confidential access representation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: access-material-confidentiality
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must restrict disclosure of sensitive contents of the representation to recipients
+      authorized by the independently applicable confidentiality boundary.
+    rationale: The scoped contract depends on this confidential access representation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: >-
+        Establish responsibility for security material protection from scope and responsibility evidence.
+        The representation includes contents subject to an independent confidentiality boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-protection
+          - type: scenario
+            value: confidential-access-content
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to restrict disclosure of sensitive contents of the
+          representation to recipients authorized by the independently applicable confidentiality
+          boundary.
+        "4": >-
+          All scoped cases satisfy the requirement to restrict disclosure of sensitive contents of the
+          representation to recipients authorized by the independently applicable confidentiality
+          boundary.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to restrict disclosure of sensitive contents of the
+          representation to recipients authorized by the independently applicable confidentiality
+          boundary.
+      minimum_evidence: >-
+        Inspect the actual representation and which recipients can read it. Where concealment is
+        required, trace the protection mechanism and recipient control.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-confidentiality
+      threats:
+        - token-theft
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-DISCLOSURE.
+      gate_conditions:
+        - gate_id: GATE-STM-DISCLOSURE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-003
+    revision: 1
+    status: draft
+    title: Integrity at material creation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: access-material-integrity-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must protect security-relevant access data against unauthorized creation or alteration
+      before it crosses the representation boundary.
+    rationale: The scoped contract depends on this integrity at material creation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-representation
+    applicability:
+      description: >-
+        Establish responsibility for access representation from scope and responsibility evidence. The
+        retained producer commits security-relevant access data to state or transfers it outside the
+        creating component.
+      expression:
+        all:
+          - type: responsibility
+            value: access-representation
+          - type: scenario
+            value: protected-access-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to protect security-relevant access data against
+          unauthorized creation or alteration before it crosses the representation boundary.
+        "4": >-
+          All scoped cases satisfy the requirement to protect security-relevant access data against
+          unauthorized creation or alteration before it crosses the representation boundary.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to protect security-relevant access data against
+          unauthorized creation or alteration before it crosses the representation boundary.
+      minimum_evidence: >-
+        Trace how protected data is committed to trusted state or authenticated material, including data
+        omitted from protection. Assess relying-side enforcement in STM.02.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-integrity
+      threats:
+        - token-forgery
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-VALIDITY.
+      gate_conditions:
+        - gate_id: GATE-STM-VALIDITY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-004
+    revision: 1
+    status: draft
+    title: Transport protection of access material
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: secure-access-material-transport
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must protect access material in transit according to the required confidentiality and
+      integrity at each retained transport boundary.
+    rationale: The scoped contract depends on this transport protection of access material outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-transport
+    applicability:
+      description: Establish responsibility for security material transport from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: security-material-transport
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to protect access material in transit according to the
+          required confidentiality and integrity at each retained transport boundary.
+        "4": >-
+          All scoped cases satisfy the requirement to protect access material in transit according to the
+          required confidentiality and integrity at each retained transport boundary.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to protect access material in transit according to the
+          required confidentiality and integrity at each retained transport boundary.
+      minimum_evidence: >-
+        Inspect retained endpoint destinations and effective channel protections, including redirects and
+        intermediary handoffs where in scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-confidentiality
+      threats:
+        - token-theft
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-DISCLOSURE.
+      gate_conditions:
+        - gate_id: GATE-STM-DISCLOSURE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-005
+    revision: 1
+    status: draft
+    title: Protection in client storage
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: client-side-access-material-storage
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must keep usable material held by the client inside its independently applicable
+      storage boundary.
+    rationale: The scoped contract depends on this protection in client storage outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-storage
+    applicability:
+      description: >-
+        Establish responsibility for security material storage from scope and responsibility evidence.
+        The product retains responsibility for access material stored in a client environment.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-storage
+          - type: scenario
+            value: client-access-storage
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to keep usable material held by the client inside its
+          independently applicable storage boundary.
+        "4": >-
+          All scoped cases satisfy the requirement to keep usable material held by the client inside its
+          independently applicable storage boundary.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to keep usable material held by the client inside its
+          independently applicable storage boundary.
+      minimum_evidence: >-
+        Trace the effective client store and its access restrictions during the retained material
+        lifetime.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-confidentiality
+      threats:
+        - token-theft
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-DISCLOSURE.
+      gate_conditions:
+        - gate_id: GATE-STM-DISCLOSURE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-006
+    revision: 1
+    status: draft
+    title: Protection in server storage
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: server-side-access-material-storage
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must restrict retrieval of usable material from server-side stores to authorized actors
+      and components under the applicable threat model.
+    rationale: The scoped contract depends on this protection in server storage outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-storage
+    applicability:
+      description: >-
+        Establish responsibility for security material storage from scope and responsibility evidence.
+        The product retains responsibility for usable access material stored in a server environment.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-storage
+          - type: scenario
+            value: server-access-storage
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to restrict retrieval of usable material from server-side
+          stores to authorized actors and components under the applicable threat model.
+        "4": >-
+          All scoped cases satisfy the requirement to restrict retrieval of usable material from
+          server-side stores to authorized actors and components under the applicable threat model.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to restrict retrieval of usable material from
+          server-side stores to authorized actors and components under the applicable threat model.
+      minimum_evidence: >-
+        Inspect stored form, effective read controls and retained copies exposed by storage or backup
+        contracts.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-confidentiality
+      threats:
+        - token-theft
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-DISCLOSURE.
+      gate_conditions:
+        - gate_id: GATE-STM-DISCLOSURE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-007
+    revision: 1
+    status: draft
+    title: Material exposure at product outputs
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: access-material-exposure-prevention
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must prevent usable material from entering product outputs beyond its intended
+      recipients.
+    rationale: The scoped contract depends on this material exposure at product outputs outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: >-
+        Establish responsibility for security material protection from scope and responsibility evidence.
+        A retained processing or delivery path can expose usable material in an output beyond its
+        intended destination.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-protection
+          - type: scenario
+            value: access-material-output-exposure
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to prevent usable material from entering product outputs
+          beyond its intended recipients.
+        "4": >-
+          All scoped cases satisfy the requirement to prevent usable material from entering product
+          outputs beyond its intended recipients.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to prevent usable material from entering product
+          outputs beyond its intended recipients.
+      minimum_evidence: >-
+        Trace material to diagnostics, error, telemetry or redirect output sinks that cross the evaluated
+        trust boundary.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-confidentiality
+      threats:
+        - token-theft
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-DISCLOSURE.
+      gate_conditions:
+        - gate_id: GATE-STM-DISCLOSURE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-E-001
+    revision: 1
+    status: draft
+    title: Safe access troubleshooting
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: access-material-exposure-prevention
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable the responsible actor to locate a failed access event, associate it with
+      the affected context, identify the cause category, and determine the next action without exposing
+      usable access material.
+    rationale: The scoped contract depends on this safe access troubleshooting outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: An integrator or operator troubleshoots failed access using supported product surfaces.
+      expression:
+        type: scenario
+        value: access-diagnostics-task
+    assessment:
+      model: ordinal
+      anchors:
+        "0": >-
+          The actor completes 0 of the four specified troubleshooting steps without exposing usable
+          material.
+        "1": >-
+          The actor completes 1 of the four specified troubleshooting steps without exposing usable
+          material.
+        "2": >-
+          The actor completes 2 of the four specified troubleshooting steps without exposing usable
+          material.
+        "3": >-
+          The actor completes 3 of the four specified troubleshooting steps without exposing usable
+          material.
+        "4": >-
+          The actor completes 4 of the four specified troubleshooting steps without exposing usable
+          material.
+    evidence:
+      expected_properties:
+        - >-
+          The actor completes 4 of the four specified troubleshooting steps without exposing usable
+          material.
+      minimum_evidence: >-
+        Walk through four steps using product-supported surfaces. Locate the relevant event, associate it
+        with the affected access context, identify the cause category, and determine the appropriate next
+        action. Count each independently demonstrated step only when it can be completed without exposing
+        usable material.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-06-Q-008
+    revision: 1
+    status: draft
+    title: Fixation resistance
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: session-fixation-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must prevent access established or elevated for one subject from becoming exercisable
+      through an attacker-known or attacker-chosen preexisting reference.
+    rationale: The scoped contract depends on this fixation resistance outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: >-
+        Establish responsibility for access establishment from scope and responsibility evidence. A
+        preexisting reference may be known or influenced by another actor before it acquires
+        authenticated or elevated authority. Relevant clients include non-browser clients with this
+        property.
+      expression:
+        all:
+          - type: responsibility
+            value: access-establishment
+          - type: scenario
+            value: access-fixation-exposure
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to prevent access established or elevated for one subject
+          from becoming exercisable through an attacker-known or attacker-chosen preexisting reference.
+        "4": >-
+          All scoped cases satisfy the requirement to prevent access established or elevated for one
+          subject from becoming exercisable through an attacker-known or attacker-chosen preexisting
+          reference.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to prevent access established or elevated for one
+          subject from becoming exercisable through an attacker-known or attacker-chosen preexisting
+          reference.
+      minimum_evidence: >-
+        Trace how authority changes at establishment or elevation, including references originating
+        before the transition.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - session-fixation-resistance
+      threats:
+        - session-fixation
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-009
+    revision: 1
+    status: draft
+    title: Hijacked access detection
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: session-hijacking-protection
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must identify the affected access context when the defined hijacking detection signal
+      is received.
+    rationale: The scoped contract depends on this hijacked access detection outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: The scope requires or supports detection using a defined signal of hijacked established access.
+      expression:
+        type: scenario
+        value: access-hijack-detection
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to identify the affected access context when the defined
+          hijacking detection signal is received.
+        "4": >-
+          All scoped cases satisfy the requirement to identify the affected access context when the
+          defined hijacking detection signal is received.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to identify the affected access context when the
+          defined hijacking detection signal is received.
+      minimum_evidence: >-
+        Trace a scoped detection signal into the retained detection decision, including a similar signal
+        belonging to another context.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - session-hijacking-resistance
+      threats:
+        - session-hijacking
+  - id: STM-06-Q-010
+    revision: 1
+    status: draft
+    title: Prohibited access material reuse
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: replay-and-unauthorized-reuse-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enforce the independently applicable access material reuse restriction across the
+      contexts it covers.
+    rationale: The scoped contract depends on this prohibited access material reuse outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-validation
+    applicability:
+      description: >-
+        Establish responsibility for access validation from scope and responsibility evidence. An
+        independent boundary forbids reuse of established access material or associated proof. Ordinary
+        allowed bearer reuse alone does not establish this scenario.
+      expression:
+        all:
+          - type: responsibility
+            value: access-validation
+          - type: scenario
+            value: prohibited-access-reuse
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enforce the independently applicable access material
+          reuse restriction across the contexts it covers.
+        "4": >-
+          All scoped cases satisfy the requirement to enforce the independently applicable access
+          material reuse restriction across the contexts it covers.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enforce the independently applicable access
+          material reuse restriction across the contexts it covers.
+      minimum_evidence: >-
+        Trace legitimate repeated use where permitted and disallowed reuse of the scoped material or
+        proof, including overlap where the guarantee requires it.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - replay-resistance
+      threats:
+        - token-replay
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-BOUNDARY.
+      gate_conditions:
+        - gate_id: GATE-STM-BOUNDARY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-C-001
+    revision: 1
+    status: draft
+    title: Sender constraint capability
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: sender-constrained-access
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must provide the required access flow with a supported mechanism that binds exercise of
+      access to the intended sender.
+    rationale: The scoped contract depends on this sender constraint capability outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: >-
+        Establish required capability for sender constrained access from scope and responsibility
+        evidence.
+      expression:
+        type: required-capability
+        value: sender-constrained-access
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to provide the required access flow with a supported
+          mechanism that binds exercise of access to the intended sender.
+        "4": >-
+          All scoped cases satisfy the requirement to provide the required access flow with a supported
+          mechanism that binds exercise of access to the intended sender.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to provide the required access flow with a supported
+          mechanism that binds exercise of access to the intended sender.
+      minimum_evidence: Inspect the issuance-to-validation contract and a supported sender binding path.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-06-Q-011
+    revision: 1
+    status: draft
+    title: Sender proof enforcement
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: sender-constrained-access
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must require proof satisfying the intended sender binding before accepting access
+      subject to a sender constraint.
+    rationale: The scoped contract depends on this sender proof enforcement outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-validation
+    applicability:
+      description: >-
+        Establish responsibility for access validation from scope and responsibility evidence. The
+        effective access flow requires or undertakes possession-bound exercise of established access.
+      expression:
+        all:
+          - type: responsibility
+            value: access-validation
+          - type: scenario
+            value: sender-constraint-obligation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to require proof satisfying the intended sender binding
+          before accepting access subject to a sender constraint.
+        "4": >-
+          All scoped cases satisfy the requirement to require proof satisfying the intended sender
+          binding before accepting access subject to a sender constraint.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to require proof satisfying the intended sender
+          binding before accepting access subject to a sender constraint.
+      minimum_evidence: >-
+        Trace proof verification and binding to material, sender and applicable request properties. Check
+        the outcome with absent or mismatched proof.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - sender-binding
+      threats:
+        - sender-binding-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-BOUNDARY.
+      gate_conditions:
+        - gate_id: GATE-STM-BOUNDARY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+    references:
+      - reference_id: REF-IETF-RFC9449
+        version: RFC 9449
+        section: 4.3 and 7
+        role: RP
+        relationship: contextual
+        applicability: Relevant to assessed implementations within the cited publication scope.
+        verification_status: unverified
+        interpretation: Provides a protocol-specific method for proof verification and binding at a resource server.
+  - id: STM-06-Q-012
+    revision: 1
+    status: draft
+    title: Cross-site access boundary
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: cross-site-request-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must prevent a request induced from an untrusted site from exercising ambient access
+      authority where request integrity is required.
+    rationale: The scoped contract depends on this cross-site access boundary outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: >-
+        An external site can induce requests with automatically supplied access authority and request
+        integrity is required.
+      expression:
+        type: scenario
+        value: ambient-cross-site-authority
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to prevent a request induced from an untrusted site from
+          exercising ambient access authority where request integrity is required.
+        "4": >-
+          All scoped cases satisfy the requirement to prevent a request induced from an untrusted site
+          from exercising ambient access authority where request integrity is required.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to prevent a request induced from an untrusted site
+          from exercising ambient access authority where request integrity is required.
+      minimum_evidence: >-
+        Trace client attachment of authority and effective request-boundary enforcement for the scoped
+        state-changing operations and cross-site request contexts.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cross-site-request-forgery-resistance
+      threats:
+        - cross-site-request-forgery
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-BOUNDARY.
+      gate_conditions:
+        - gate_id: GATE-STM-BOUNDARY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-013
+    revision: 1
+    status: draft
+    title: Access material type separation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: access-material-substitution-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must reject otherwise authentic material of an incompatible semantic type at the
+      evaluated access interface.
+    rationale: The scoped contract depends on this access material type separation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-validation
+    applicability:
+      description: >-
+        Establish responsibility for access validation from scope and responsibility evidence. Multiple
+        material classes or interfaces overlap sufficiently for an unintended authenticated type to reach
+        the evaluated validator.
+      expression:
+        all:
+          - type: responsibility
+            value: access-validation
+          - type: scenario
+            value: access-material-substitution
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to reject otherwise authentic material of an incompatible
+          semantic type at the evaluated access interface.
+        "4": >-
+          All scoped cases satisfy the requirement to reject otherwise authentic material of an
+          incompatible semantic type at the evaluated access interface.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to reject otherwise authentic material of an
+          incompatible semantic type at the evaluated access interface.
+      minimum_evidence: >-
+        Trace type discrimination across admitted material families, including material for an adjacent
+        interface with compatible parsing or trust.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - purpose-binding
+      threats:
+        - token-substitution
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-VALIDITY.
+      gate_conditions:
+        - gate_id: GATE-STM-VALIDITY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+    references:
+      - reference_id: REF-IETF-RFC8725
+        version: RFC 8725
+        section: "3.12"
+        role: RP
+        relationship: contextual
+        applicability: Relevant to assessed implementations within the cited publication scope.
+        verification_status: unverified
+        interpretation: Provides scoped guidance for separating different kinds of JWT.
+  - id: STM-06-Q-014
+    revision: 1
+    status: draft
+    title: Access protection key transition
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: cryptographic-protection-and-key-transition
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must use only keys eligible for the relevant access operation throughout the
+      independently applicable transition window.
+    rationale: The scoped contract depends on this access protection key transition outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: Issuing or accepting access material depends on a retained key transition function or guarantee.
+      expression:
+        type: scenario
+        value: access-key-transition
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to use only keys eligible for the relevant access operation
+          throughout the independently applicable transition window.
+        "4": >-
+          All scoped cases satisfy the requirement to use only keys eligible for the relevant access
+          operation throughout the independently applicable transition window.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to use only keys eligible for the relevant access
+          operation throughout the independently applicable transition window.
+      minimum_evidence: >-
+        Trace issuing and consuming key selection during deployment, overlap and retirement. Include the
+        applicable emergency transition policy where in scope.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-integrity
+      threats:
+        - token-forgery
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-VALIDITY.
+      gate_conditions:
+        - gate_id: GATE-STM-VALIDITY
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-06-Q-015
+    revision: 1
+    status: draft
+    title: Compromised authority isolation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.06
+      topic: compromise-containment-and-recovery
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: The product must prevent recovery from restoring the compromised access authority to accepted use.
+    rationale: The scoped contract depends on this compromised authority isolation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-protection
+    applicability:
+      description: >-
+        The product retains recovery of access after containment of compromised access material or a
+        binding authority.
+      expression:
+        type: scenario
+        value: access-compromise-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to prevent recovery from restoring the compromised access
+          authority to accepted use.
+        "4": >-
+          All scoped cases satisfy the requirement to prevent recovery from restoring the compromised
+          access authority to accepted use.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to prevent recovery from restoring the compromised
+          access authority to accepted use.
+      minimum_evidence: >-
+        Trace recovery of authorized access after containment, verifying that the recovered path does not
+        reactivate compromised material or binding authority.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - invalidated-access-non-resurrection
+      threats:
+        - access-state-resurrection
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.

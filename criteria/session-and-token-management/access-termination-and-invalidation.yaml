@@ -1,0 +1,861 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-STM-04
+title: Access Termination & Invalidation
+description: Evaluates the ability of a product to terminate access and prevent its subsequent unauthorized use.
+status: draft
+classification:
+  assessment_type: technical
+  domain: STM
+  subdomain: STM.04
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+  references: 0.1.2
+criteria:
+  - id: STM-04-C-001
+    revision: 1
+    status: draft
+    title: Explicit termination operation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: explicit-access-termination
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must provide the required actor with a supported operation for ending the intended
+      access under the scoped guarantee.
+    rationale: The scoped contract depends on this explicit termination operation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: Establish required capability for access termination from scope and responsibility evidence.
+      expression:
+        type: required-capability
+        value: access-termination
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to provide the required actor with a supported operation
+          for ending the intended access under the scoped guarantee.
+        "4": >-
+          All scoped cases satisfy the requirement to provide the required actor with a supported
+          operation for ending the intended access under the scoped guarantee.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to provide the required actor with a supported
+          operation for ending the intended access under the scoped guarantee.
+      minimum_evidence: >-
+        Follow a supported request through the declared termination result, recording whether it acts on
+        client possession or server acceptance.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-04-Q-001
+    revision: 1
+    status: draft
+    title: Automatic termination trigger
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: automatic-access-termination
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must initiate termination for the intended access when an applicable non-temporal
+      automatic trigger occurs.
+    rationale: The scoped contract depends on this automatic termination trigger outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-termination
+    applicability:
+      description: >-
+        Establish responsibility for access termination from scope and responsibility evidence. The scope
+        specifies an automatic non-temporal termination trigger.
+      expression:
+        all:
+          - type: responsibility
+            value: access-termination
+          - type: scenario
+            value: automatic-access-termination
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to initiate termination for the intended access when an
+          applicable non-temporal automatic trigger occurs.
+        "4": >-
+          All scoped cases satisfy the requirement to initiate termination for the intended access when
+          an applicable non-temporal automatic trigger occurs.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to initiate termination for the intended access when
+          an applicable non-temporal automatic trigger occurs.
+      minimum_evidence: >-
+        Trace the qualifying state transition to initiation and compare a transition that should leave
+        access unchanged.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-lifecycle-integrity
+      threats:
+        - invalidation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-Q-002
+    revision: 1
+    status: draft
+    title: Administrative invalidation authority
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: administrative-access-invalidation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must permit an administrative invalidation request to take effect only within the
+      caller's authority for the targeted access scope.
+    rationale: The scoped contract depends on this administrative invalidation authority outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. A
+        required or supported administrative operation withdraws established access.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: administrative-access-invalidation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to permit an administrative invalidation request to take
+          effect only within the caller's authority for the targeted access scope.
+        "4": >-
+          All scoped cases satisfy the requirement to permit an administrative invalidation request to
+          take effect only within the caller's authority for the targeted access scope.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to permit an administrative invalidation request to
+          take effect only within the caller's authority for the targeted access scope.
+      minimum_evidence: >-
+        Trace enforcement of administrative authority at the invalidation interface, including external
+        administrative callers and resource scope boundaries.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - selective-revocation-integrity
+      threats:
+        - invalidation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-E-001
+    revision: 1
+    status: draft
+    title: Administrative invalidation confirmation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: administrative-access-invalidation
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable an administrator to identify the target and verify the accepted
+      invalidation scope and expected effect through supported interfaces.
+    rationale: The scoped contract depends on this administrative invalidation confirmation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: An administrator must select a target and interpret the result using supported interfaces.
+      expression:
+        type: scenario
+        value: administrative-invalidation-task
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enable an administrator to identify the target and
+          verify the accepted invalidation scope and expected effect through supported interfaces.
+        "4": >-
+          All scoped cases satisfy the requirement to enable an administrator to identify the target and
+          verify the accepted invalidation scope and expected effect through supported interfaces.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enable an administrator to identify the target and
+          verify the accepted invalidation scope and expected effect through supported interfaces.
+      minimum_evidence: >-
+        Walk through target selection and confirmation for an allowed administrative action under the
+        supported operating model.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-04-Q-003
+    revision: 1
+    status: draft
+    title: Security event dispatch
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: security-event-driven-invalidation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must associate a qualifying trusted security event with the independently required
+      invalidation action.
+    rationale: The scoped contract depends on this security event dispatch outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. A
+        qualifying security event independently requires a retained access invalidation action.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: security-event-access-invalidation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to associate a qualifying trusted security event with the
+          independently required invalidation action.
+        "4": >-
+          All scoped cases satisfy the requirement to associate a qualifying trusted security event with
+          the independently required invalidation action.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to associate a qualifying trusted security event with
+          the independently required invalidation action.
+      minimum_evidence: >-
+        Trace event authenticity at the retained boundary, event classification and dispatch, including
+        irrelevant or unmatched events.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - revocation-effectiveness
+      threats:
+        - invalidation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-C-002
+    revision: 1
+    status: draft
+    title: Invalidation target selection
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: targeted-and-aggregate-invalidation
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: The product must provide each required invalidation target selection mode to its intended actor.
+    rationale: The scoped contract depends on this invalidation target selection outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        The scope requires invalidation selection by individual context, subject, group or another
+        defined mode.
+      expression:
+        type: scenario
+        value: required-invalidation-targeting
+    assessment:
+      model: ternary
+      anchors:
+        "0": No required target selection mode is available to the intended actor.
+        "2": At least one required target selection mode is available and at least one is missing.
+        "4": Every required target selection mode is available to the intended actor.
+    evidence:
+      expected_properties:
+        - Every required target selection mode is available to the intended actor.
+      minimum_evidence: >-
+        Trace the supported action contract for an individual access context and each required aggregate
+        selector.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-04-Q-004
+    revision: 1
+    status: draft
+    title: Invalidation target accuracy
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: invalidation-scope
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must invalidate access within the intended target set while preserving access outside
+      that set.
+    rationale: The scoped contract depends on this invalidation target accuracy outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. An
+        invalidation obligation or supported operation targets a defined set of access contexts.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: targeted-access-invalidation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to invalidate access within the intended target set while
+          preserving access outside that set.
+        "4": >-
+          All scoped cases satisfy the requirement to invalidate access within the intended target set
+          while preserving access outside that set.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to invalidate access within the intended target set
+          while preserving access outside that set.
+      minimum_evidence: >-
+        Trace the selector into the affected records or lineage, including similarly identified or
+        unrelated access.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - selective-revocation-integrity
+      threats:
+        - invalidation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-Q-005
+    revision: 1
+    status: draft
+    title: Invalidation deadline
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: invalidation-effectiveness-and-latency
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must stop acceptance of invalidated material by the independently applicable deadline
+      at a representative accepting boundary for each materially distinct enforcement model.
+    rationale: The scoped contract depends on this invalidation deadline outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. A
+        retained withdrawal obligation requires acceptance to stop within an established time after
+        effective invalidation.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: access-invalidation-deadline
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to stop acceptance of invalidated material by the
+          independently applicable deadline at a representative accepting boundary for each materially
+          distinct enforcement model.
+        "4": >-
+          All scoped cases satisfy the requirement to stop acceptance of invalidated material by the
+          independently applicable deadline at a representative accepting boundary for each materially
+          distinct enforcement model.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to stop acceptance of invalidated material by the
+          independently applicable deadline at a representative accepting boundary for each materially
+          distinct enforcement model.
+      minimum_evidence: >-
+        Trace a committed invalidation through the local acceptance decision and its time bound. Assess
+        distributed propagation separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - revocation-effectiveness
+      threats:
+        - invalidation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-E-002
+    revision: 1
+    status: draft
+    title: Interpret termination effect
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: invalidation-effectiveness-and-latency
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable the intended actor to determine whether an action removes locally held
+      material, stops acceptance immediately, stops it by a deadline, or leaves expiration as the
+      remaining limit.
+    rationale: The scoped contract depends on this interpret termination effect outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: An actor needs to interpret the effective guarantee of a supported termination operation.
+      expression:
+        type: scenario
+        value: termination-guarantee-task
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enable the intended actor to determine whether an action
+          removes locally held material, stops acceptance immediately, stops it by a deadline, or leaves
+          expiration as the remaining limit.
+        "4": >-
+          All scoped cases satisfy the requirement to enable the intended actor to determine whether an
+          action removes locally held material, stops acceptance immediately, stops it by a deadline, or
+          leaves expiration as the remaining limit.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enable the intended actor to determine whether an
+          action removes locally held material, stops acceptance immediately, stops it by a deadline, or
+          leaves expiration as the remaining limit.
+      minimum_evidence: >-
+        Walk through the operation and its documentation or confirmation. Compare the communicated
+        guarantee with the observable contract.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-04-Q-006
+    revision: 1
+    status: draft
+    title: Related material invalidation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: related-access-material-invalidation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must apply the prescribed invalidation effect to related access material in the
+      targeted lineage.
+    rationale: The scoped contract depends on this related material invalidation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. An
+        independently applicable obligation prescribes invalidation effects on related access material.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: related-access-invalidation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to apply the prescribed invalidation effect to related
+          access material in the targeted lineage.
+        "4": >-
+          All scoped cases satisfy the requirement to apply the prescribed invalidation effect to related
+          access material in the targeted lineage.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to apply the prescribed invalidation effect to related
+          access material in the targeted lineage.
+      minimum_evidence: >-
+        Trace each related material class from the target through the invalidation decision, including
+        continuation material and any intentionally independent lineage.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - renewal-invalidation-effectiveness
+      threats:
+        - invalidation-bypass
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+    references:
+      - reference_id: REF-IETF-RFC7009
+        version: RFC 7009
+        section: 2.1–2.2
+        role: RP
+        relationship: contextual
+        applicability: Relevant to assessed implementations within the cited publication scope.
+        verification_status: unverified
+        interpretation: Describes revocation effects and related token handling within the scoped OAuth protocol.
+  - id: STM-04-Q-007
+    revision: 1
+    status: draft
+    title: Distributed invalidation convergence
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: invalidation-propagation-and-consistency
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must propagate invalidation to all responsible validators within the independently
+      applicable consistency and latency guarantee.
+    rationale: The scoped contract depends on this distributed invalidation convergence outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. Multiple
+        accepting components depend on a retained coordinated invalidation guarantee.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: distributed-access-invalidation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to propagate invalidation to all responsible validators
+          within the independently applicable consistency and latency guarantee.
+        "4": >-
+          All scoped cases satisfy the requirement to propagate invalidation to all responsible
+          validators within the independently applicable consistency and latency guarantee.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to propagate invalidation to all responsible
+          validators within the independently applicable consistency and latency guarantee.
+      minimum_evidence: >-
+        Trace propagation, cache or replica reconciliation, and evidence of the bound under relevant
+        delivery and partition conditions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - revocation-consistency
+      threats:
+        - revocation-propagation-failure
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-Q-008
+    revision: 1
+    status: draft
+    title: Termination precedence
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: termination-and-renewal-interaction
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must prevent an overlapping renewal from restoring an access lineage after termination
+      has taken precedence under the applicable rules.
+    rationale: The scoped contract depends on this termination precedence outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-renewal
+    applicability:
+      description: >-
+        Establish responsibility for access renewal from scope and responsibility evidence. Renewal can
+        overlap an applicable termination action on the same lineage.
+      expression:
+        all:
+          - type: responsibility
+            value: access-renewal
+          - type: scenario
+            value: termination-overlaps-renewal
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to prevent an overlapping renewal from restoring an access
+          lineage after termination has taken precedence under the applicable rules.
+        "4": >-
+          All scoped cases satisfy the requirement to prevent an overlapping renewal from restoring an
+          access lineage after termination has taken precedence under the applicable rules.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to prevent an overlapping renewal from restoring an
+          access lineage after termination has taken precedence under the applicable rules.
+      minimum_evidence: >-
+        Inspect the commit ordering and the validity state when termination takes effect before a
+        concurrent renewal can complete.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - invalidated-access-non-resurrection
+      threats:
+        - access-state-resurrection
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-04-Q-009
+    revision: 1
+    status: draft
+    title: Durable invalidation recovery
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.04
+      topic: termination-failure-and-recovery
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must preserve committed invalidation through retry, restart, and reconciliation of a
+      partial termination operation.
+    rationale: The scoped contract depends on this durable invalidation recovery outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-invalidation
+    applicability:
+      description: >-
+        Establish responsibility for access invalidation from scope and responsibility evidence. A
+        retained termination operation can experience partial execution or recovery via stale state.
+      expression:
+        all:
+          - type: responsibility
+            value: access-invalidation
+          - type: scenario
+            value: partial-access-invalidation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to preserve committed invalidation through retry, restart,
+          and reconciliation of a partial termination operation.
+        "4": >-
+          All scoped cases satisfy the requirement to preserve committed invalidation through retry,
+          restart, and reconciliation of a partial termination operation.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to preserve committed invalidation through retry,
+          restart, and reconciliation of a partial termination operation.
+      minimum_evidence: >-
+        Trace durable state transitions and recovery from interruption after commitment, including stale
+        data restoration where applicable.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - invalidated-access-non-resurrection
+      threats:
+        - access-state-resurrection
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-TERMINATION.
+      gate_conditions:
+        - gate_id: GATE-STM-TERMINATION
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.

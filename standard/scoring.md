@@ -650,7 +650,7 @@ ObservedScore =
     / Sum(w(i), for i in V)
 ```
 
-Calculate and report the Observed Score whenever the validated scope has positive effective weight represented by assigned scores. When verified weight is zero, the Observed Score is Unavailable. A valid assigned satisfaction of zero contributes verified weight and may yield an Observed Score of zero. Reject invalid weighting or denominator inputs under Section 6. An empty resolved applicable scope follows Section 11.6.
+Calculate and report the Observed Score whenever the validated scope has positive effective weight represented by assigned scores. When assigned-score weight is zero, the Observed Score is Unavailable. A valid assigned satisfaction of zero contributes assigned-score weight and may yield an Observed Score of zero. Reject invalid weighting or denominator inputs under Section 6. An empty resolved applicable scope follows Section 11.6.
 
 ### 10.3. Interpretation
 
@@ -661,6 +661,8 @@ The Observed Score must always be interpreted together with:
 - Applicable assessment scope.
 - Material evidence limitations.
 - Security Gate Status.
+
+Report applicable unassigned criteria as limitations. Retain them in the applicable coverage and uncertainty denominators, and report unresolved applicability separately. Keep unassigned satisfaction distinct from zero, maximum satisfaction, and Not Applicable.
 
 A high Observed Score with low verification coverage must not be represented as a comprehensive favorable result.
 
@@ -696,7 +698,7 @@ CountBasedVerificationCoverage =
     / ApplicableCriterionCount
 ```
 
-Both demonstrated satisfaction and demonstrated deficiencies may contribute to verification coverage.
+Both demonstrated satisfaction and demonstrated deficiencies may contribute to verification coverage. For this metric, verification means the applicable criterion satisfaction outcome is established. Report required instance verification completeness separately, including for criteria with assigned scores.
 
 ### 11.3. Weighted Verification Coverage
 
@@ -715,7 +717,7 @@ WeightedVerificationCoverage =
     100 × Sum(w(i), for i in V)
 ```
 
-Weighted Verification Coverage is the primary coverage measurement associated with numerical score uncertainty.
+Weighted Verification Coverage is the primary coverage measurement associated with numerical score uncertainty. Assigned weight represents known satisfaction under Section 30. It does not establish completion of required instance verification.
 
 Count-based coverage must remain available for assessment transparency.
 
@@ -744,6 +746,8 @@ Coverage must be reported at material aggregation levels, including:
 - Overall assessment.
 
 High aggregate coverage must not conceal material coverage gaps within an individual assessment area.
+
+Critical Verification Coverage is the count of confirmed applicable security-critical criteria with both an assigned satisfaction and complete required critical verification divided by the confirmed applicable security-critical criterion count. Report the counts and percentage together. Use Not Applicable only for a resolved empty critical inventory. Where critical applicability remains unresolved, report the unresolved candidates alongside any conditional coverage. Keep the independent Security Gate result visible. Critical Verification Coverage does not substitute for gate passage.
 
 ### 11.6. Empty Assessment Scope
 
@@ -1362,7 +1366,7 @@ The gate failure must additionally prevent an unqualified favorable security con
 
 ### 17.7. Gate Uncertainty
 
-An unresolved gate must prevent a claim that all applicable critical security requirements have been verified.
+An unresolved gate must prevent a claim that all applicable critical security obligations have been verified. Report criterion critical verification coverage and the independent gate obligations with their respective scopes.
 
 An unresolved gate must not automatically establish that the product is insecure.
 
@@ -1446,7 +1450,7 @@ ARS reports the following numerical result states. Qualification describes evide
 | Unavailable | No valid Observed Score can be calculated for the scope. Bounds may still be calculable |
 | Provisional | A valid Observed Score exists and one or more qualification requirements are unmet or unresolved |
 | Qualified | A valid Observed Score meets the applicable qualification requirements and assessment remains incomplete |
-| Complete | All applicable criteria within the defined result scope have sufficiently established scores |
+| Complete | All applicable criteria have established scores and all required verification and qualification obligations are met |
 
 Complete refers to assessment completeness within the defined scope.
 
@@ -1462,7 +1466,8 @@ The following thresholds constitute the initial experimental ARS qualification c
 | Count-Based Verification Coverage | At least 80% |
 | Weighted Verification Coverage within each applicable material aggregation area | At least 75% |
 | Applicability Resolution Coverage | 100% |
-| Security-critical requirement verification | 100% |
+| Security-critical requirement verification | 100%, including required instance verification |
+| Material required verification obligations outstanding | None |
 | Material unresolved contradictory evidence affecting assigned scores | None |
 
 Material aggregation areas include applicable technical domains, domain-dimension cells, Product Assessment areas, and predefined material assessment scenarios.
@@ -1501,6 +1506,7 @@ A result may be classified as Complete where:
 
 - All applicability decisions are resolved.
 - All applicable criteria have sufficiently established scores.
+- All required instance verification and qualification obligations are met.
 - Material evidence conflicts affecting those scores are resolved.
 - Required assessment records are available.
 
@@ -2172,7 +2178,7 @@ Publication status MUST be derived from validated assessment results using the f
 A fully resolved empty applicable inventory is Not Applicable under Section 11.6. For other valid assessment records:
 
 1. **Unavailable:** No Observed Score can be calculated.
-2. **Complete:** An Observed Score exists, all applicable criteria have supported scores, and all applicability and qualification requirements are satisfied.
+2. **Complete:** An Observed Score exists, all applicable criteria have supported scores, all required instance verification is complete, and all applicability and qualification requirements are satisfied.
 3. **Qualified:** An Observed Score exists and all minimum qualification requirements are satisfied, with some applicable scores still unassigned.
 4. **Provisional:** An Observed Score exists and one or more qualification requirements remain unsatisfied or unresolved.
 
@@ -2220,16 +2226,15 @@ Confirmed Not Applicable instances MUST be excluded.
 
 Applicable instances with unassigned satisfaction MUST NOT be silently excluded.
 
-When applicable instances remain unverified, the observed minimum MAY be reported separately from the aggregate satisfaction score.
+Assign the aggregate satisfaction score when sufficient evidence fixes the minimum across every admissible completion of the evaluation instance record. At least one confirmed applicable instance must exist. Establish the instance scope independently of the result and account for all material configurations, including unknown and potentially applicable instances.
 
-For a fixed and resolved applicability set containing unverified instances:
+For a confirmed applicable instance with a supported score of zero, the minimum is zero. Additional instances can neither lower it below the scale floor nor raise it. This rule requires evidence sufficient to establish that instance's applicability and zero anchor under the effective scope. A material unresolved conflict about either fact prevents using that instance to fix the minimum.
 
-- The lower satisfaction bound is zero.
-- The upper satisfaction bound is the lowest verified instance score, or the maximum possible score when no verified instance score exists.
+In other cases, establish a sound lower and upper bound for the minimum across the admissible outcomes. The default bounds for an unexamined, potentially applicable instance are zero and the model maximum. A confirmed applicable instance with a supported score supplies an upper bound. Narrow instance bounds only when evidence establishes them. Assign a score only if the aggregate bounds coincide at a permitted anchor. Otherwise leave satisfaction unassigned and report the observed instance minimum separately where available.
 
-A mathematically determined minimum does not independently establish verification completeness.
+For example, a confirmed applicable instance at 2 and a second applicable instance with possible scores of 0, 2 or 4 leave the minimum bounded by 0 and 2. If evidence rules out 0 for the second instance, the minimum is 2 even if that instance remains unassigned. A successful representative instance never establishes a maximum by itself. Reuse positive evidence across instances only upon demonstrating material equivalence for the scored property.
 
-An aggregate satisfaction score MUST remain unassigned until the applicable instance verification requirements have been satisfied.
+Keep each instance's applicability and verification status. Report unexamined instances, unresolved configurations, missing verification obligations and their effect on qualification and gates. Use the established minimum in Observed Score, score coverage and uncertainty calculations once at the criterion's effective weight. Critical verification coverage counts a criterion only when its required verification is complete. Gate passage requires independently sufficient evidence under the gate specification.
 
 #### Separate Results
 

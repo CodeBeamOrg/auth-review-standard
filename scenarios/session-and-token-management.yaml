@@ -1,0 +1,482 @@
+registry_version: 0.1.0
+standard_version: 0.1.0
+status: draft
+scenarios:
+  - id: scoped-access-purpose
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Scoped access purpose
+    scope: An independently applicable recipient or purpose restriction governs established access.
+    required_outcome: Represent and enforce that restriction at the owned boundary.
+  - id: access-assurance-information
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access assurance information
+    scope: >-
+      The access path carries or is required to carry identity or authentication assurance facts,
+      including freshness.
+    required_outcome: Preserve provenance and semantics of the authoritative facts.
+  - id: distinct-access-material
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Distinct access material
+    scope: >-
+      Separate access contexts must remain distinguishable by material under the scoped resolution or
+      lifecycle contract.
+    required_outcome: Preserve that distinction at issuance.
+  - id: constrained-access-issuance
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Constrained access issuance
+    scope: >-
+      Issuance is subject to independently scoped limits on issued material, such as usable lifetime or
+      admitted material class.
+    required_outcome: Apply the limits before exposing issued material.
+  - id: representation-extension
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Representation extension
+    scope: >-
+      A required or explicitly supported product scenario calls for third-party representation
+      adaptation.
+    required_outcome: Provide a supported adaptation contract.
+  - id: implemented-representation-extension
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Implemented representation extension
+    scope: An active supported extension can change issuance output or access representation.
+    required_outcome: Preserve issuance constraints at the extension boundary.
+  - id: issuance-integration-task
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Issuance integration task
+    scope: An integrator consumes issued material through a supported contract.
+    required_outcome: Make material handling and consumer handoff discoverable.
+  - id: access-issuer-boundary
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Access issuer boundary
+    scope: A validator must distinguish authorized issuers or authorities across a trust boundary.
+    required_outcome: Accept material only under the appropriate issuer trust.
+  - id: finite-access-validity
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Finite access validity
+    scope: >-
+      An independently applicable time window bounds acceptance of established access, even without
+      renewal.
+    required_outcome: Reject access outside that window.
+  - id: validation-context-expectation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Validation context expectation
+    scope: >-
+      An authoritative expected subject or context constrains the validation request independently of the
+      presented material.
+    required_outcome: Enforce the expected association.
+  - id: access-state-obligation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access state obligation
+    scope: Changing access state is an independently applicable acceptance condition.
+    required_outcome: Enforce the required authoritative state.
+  - id: validation-freshness-obligation
+    revision: 1
+    status: draft
+    family: distributed-access-management
+    title: Validation freshness obligation
+    scope: A validation decision depends on changing external state or a time-bounded delegated result.
+    required_outcome: Meet the applicable staleness allowance.
+  - id: validation-policy-task
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Validation policy task
+    scope: An operator has a supported task configuring validation policy.
+    required_outcome: Identify the effective value after configuration.
+  - id: validation-dependency
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Validation dependency
+    scope: >-
+      Validation requires or consumes a dependency result whose absence can leave required evidence
+      missing.
+    required_outcome: Preserve the acceptance condition on dependency failure.
+  - id: validation-performance-obligation
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Validation performance obligation
+    scope: A scoped workload has an independently established validation latency or resource budget.
+    required_outcome: Meet the budget with required checks in place.
+  - id: absolute-access-lifetime
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Absolute access lifetime
+    scope: A fixed maximum duration from a governing start event is required or undertaken for this access.
+    required_outcome: Preserve its authoritative deadline.
+  - id: idle-access-lifetime
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Idle access lifetime
+    scope: An inactivity limit applies to continuing access.
+    required_outcome: Derive the deadline from qualifying activity.
+  - id: access-material-replacement
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access material replacement
+    scope: >-
+      An applicable renewal or lifecycle contract calls for replacement of material with prescribed
+      predecessor validity.
+    required_outcome: Enforce the prescribed predecessor state.
+  - id: required-persistent-access
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Required persistent access
+    scope: >-
+      A required or supported flow continues eligible access across a specified process, client or host
+      interruption.
+    required_outcome: Restore eligibility across the scoped interruption.
+  - id: concurrent-access-renewal
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Concurrent access renewal
+    scope: >-
+      More than one renewal operation can affect the same lineage before preceding renewal work
+      completes.
+    required_outcome: Preserve the required lineage invariant.
+  - id: partial-access-renewal
+    revision: 1
+    status: draft
+    family: distributed-access-management
+    title: Partial access renewal
+    scope: >-
+      A renewal operation can be interrupted between externally relevant effects or retried after
+      uncertain completion.
+    required_outcome: Preserve the valid lineage state on recovery.
+  - id: renewal-recovery-task
+    revision: 1
+    status: draft
+    family: public-client-access
+    title: Renewal recovery task
+    scope: A supported client integration consumes renewal outcomes and must choose a recovery action.
+    required_outcome: Expose actionable recovery outcomes.
+  - id: lifetime-policy-task
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Lifetime policy task
+    scope: An operator configures lifetime or renewal policy through supported interfaces.
+    required_outcome: Make the effective policy determinable.
+  - id: automated-access-continuation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Automated access continuation
+    scope: >-
+      An automated continuation path is required or supported and has a boundary requiring renewed actor
+      participation.
+    required_outcome: Honor that boundary.
+  - id: automatic-access-termination
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Automatic access termination
+    scope: The scope specifies an automatic non-temporal termination trigger.
+    required_outcome: Initiate termination for the applicable target.
+  - id: administrative-access-invalidation
+    revision: 1
+    status: draft
+    family: privileged-access-management
+    title: Administrative access invalidation
+    scope: A required or supported administrative operation withdraws established access.
+    required_outcome: Constrain administrative invalidation to authorized targets.
+  - id: administrative-invalidation-task
+    revision: 1
+    status: draft
+    family: privileged-access-management
+    title: Administrative invalidation task
+    scope: An administrator must select a target and interpret the result using supported interfaces.
+    required_outcome: Make the selected scope and resulting effect verifiable.
+  - id: security-event-access-invalidation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Security event access invalidation
+    scope: A qualifying security event independently requires a retained access invalidation action.
+    required_outcome: Dispatch the right action for the trusted event.
+  - id: required-invalidation-targeting
+    revision: 1
+    status: draft
+    family: privileged-access-management
+    title: Required invalidation targeting
+    scope: >-
+      The scope requires invalidation selection by individual context, subject, group or another defined
+      mode.
+    required_outcome: Provide each required selection mode.
+  - id: targeted-access-invalidation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Targeted access invalidation
+    scope: An invalidation obligation or supported operation targets a defined set of access contexts.
+    required_outcome: Preserve the precise affected set.
+  - id: access-invalidation-deadline
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access invalidation deadline
+    scope: >-
+      A retained withdrawal obligation requires acceptance to stop within an established time after
+      effective invalidation.
+    required_outcome: Stop acceptance by that deadline.
+  - id: termination-guarantee-task
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Termination guarantee task
+    scope: An actor needs to interpret the effective guarantee of a supported termination operation.
+    required_outcome: Communicate the effective acceptance or removal boundary.
+  - id: related-access-invalidation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Related access invalidation
+    scope: An independently applicable obligation prescribes invalidation effects on related access material.
+    required_outcome: Apply effects to the required material in the lineage.
+  - id: distributed-access-invalidation
+    revision: 1
+    status: draft
+    family: distributed-access-management
+    title: Distributed access invalidation
+    scope: Multiple accepting components depend on a retained coordinated invalidation guarantee.
+    required_outcome: Meet the applicable propagation and consistency bound.
+  - id: termination-overlaps-renewal
+    revision: 1
+    status: draft
+    family: distributed-access-management
+    title: Termination overlaps renewal
+    scope: Renewal can overlap an applicable termination action on the same lineage.
+    required_outcome: Preserve effective termination where it takes precedence.
+  - id: partial-access-invalidation
+    revision: 1
+    status: draft
+    family: distributed-access-management
+    title: Partial access invalidation
+    scope: A retained termination operation can experience partial execution or recovery via stale state.
+    required_outcome: Preserve committed invalidation during recovery.
+  - id: client-associated-access
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Client associated access
+    scope: The access context carries or must carry an authoritative client or application association.
+    required_outcome: Represent the intended association faithfully.
+  - id: device-associated-access
+    revision: 1
+    status: draft
+    family: native-application-access
+    title: Device associated access
+    scope: The access context retains or must retain a device association with specified semantics.
+    required_outcome: Meet the required association strength.
+  - id: bound-access-context
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Bound access context
+    scope: >-
+      An independent constraint requires acceptance to depend on an external context binding other than
+      sender possession.
+    required_outcome: Enforce that binding.
+  - id: required-concurrent-access-management
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Required concurrent access management
+    scope: The assessed actor needs a defined operation to manage multiple simultaneous access contexts.
+    required_outcome: Provide a supported control operation.
+  - id: bounded-access-admission
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Bounded access admission
+    scope: The scope imposes a limit on active access or a supported admission limit is enabled.
+    required_outcome: Enforce the effective limit.
+  - id: subject-access-management-task
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Subject access management task
+    scope: A subject manages a specific established access context in a supported workflow.
+    required_outcome: Make the target and result identifiable.
+  - id: administrative-context-management
+    revision: 1
+    status: draft
+    family: privileged-access-management
+    title: Administrative context management
+    scope: A retained administrative operation inspects or changes access context apart from invalidation.
+    required_outcome: Enforce administrative scope.
+  - id: access-activity-reporting
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access activity reporting
+    scope: A retained interface reports activity for established access contexts.
+    required_outcome: Attribute activity to the correct context.
+  - id: access-context-change-obligation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access context change obligation
+    scope: The scoped access policy requires a lifecycle or validity response to an external context change.
+    required_outcome: Apply the required response to the affected context.
+  - id: unpredictable-access-material
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Unpredictable access material
+    scope: >-
+      The protection model relies on an access-bearing value being impractical for an unauthorized actor
+      to predict.
+    required_outcome: Supply sufficient effective unpredictability.
+  - id: confidential-access-content
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Confidential access content
+    scope: The representation includes contents subject to an independent confidentiality boundary.
+    required_outcome: Restrict content disclosure to authorized recipients.
+  - id: protected-access-representation
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Protected access representation
+    scope: >-
+      The retained producer commits security-relevant access data to state or transfers it outside the
+      creating component.
+    required_outcome: Preserve the applicable integrity boundary during creation.
+  - id: client-access-storage
+    revision: 1
+    status: draft
+    family: public-client-access
+    title: Client access storage
+    scope: The product retains responsibility for access material stored in a client environment.
+    required_outcome: Protect the material at rest under the scoped threat model.
+  - id: server-access-storage
+    revision: 1
+    status: draft
+    family: confidential-client-access
+    title: Server access storage
+    scope: The product retains responsibility for usable access material stored in a server environment.
+    required_outcome: Protect server-side copies under the scoped threat model.
+  - id: access-material-output-exposure
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access material output exposure
+    scope: >-
+      A retained processing or delivery path can expose usable material in an output beyond its intended
+      destination.
+    required_outcome: Prevent unauthorized output disclosure.
+  - id: access-diagnostics-task
+    revision: 1
+    status: draft
+    family: service-to-service-access
+    title: Access diagnostics task
+    scope: An integrator or operator troubleshoots failed access using supported product surfaces.
+    required_outcome: Give usable correlation and reason without disclosure.
+  - id: access-fixation-exposure
+    revision: 1
+    status: draft
+    family: browser-based-access
+    title: Access fixation exposure
+    scope: >-
+      A preexisting reference may be known or influenced by another actor before it acquires
+      authenticated or elevated authority. Relevant clients include non-browser clients with this
+      property.
+    required_outcome: Prevent the preexisting reference from transferring newly established access.
+  - id: access-hijack-detection
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access hijack detection
+    scope: The scope requires or supports detection using a defined signal of hijacked established access.
+    required_outcome: Identify the affected access context from the signal.
+  - id: prohibited-access-reuse
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Prohibited access reuse
+    scope: >-
+      An independent boundary forbids reuse of established access material or associated proof. Ordinary
+      allowed bearer reuse alone does not establish this scenario.
+    required_outcome: Enforce the particular reuse restriction.
+  - id: sender-constraint-obligation
+    revision: 1
+    status: draft
+    family: delegated-resource-access
+    title: Sender constraint obligation
+    scope: The effective access flow requires or undertakes possession-bound exercise of established access.
+    required_outcome: Enforce the intended sender proof.
+  - id: ambient-cross-site-authority
+    revision: 1
+    status: draft
+    family: browser-based-access
+    title: Ambient cross site authority
+    scope: >-
+      An external site can induce requests with automatically supplied access authority and request
+      integrity is required.
+    required_outcome: Prevent unauthorized exercise of ambient authority.
+  - id: access-material-substitution
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access material substitution
+    scope: >-
+      Multiple material classes or interfaces overlap sufficiently for an unintended authenticated type
+      to reach the evaluated validator.
+    required_outcome: Reject the incompatible semantic type.
+  - id: access-key-transition
+    revision: 1
+    status: draft
+    family: distributed-access-management
+    title: Access key transition
+    scope: Issuing or accepting access material depends on a retained key transition function or guarantee.
+    required_outcome: Honor effective key eligibility throughout transition.
+  - id: access-compromise-recovery
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Access compromise recovery
+    scope: >-
+      The product retains recovery of access after containment of compromised access material or a
+      binding authority.
+    required_outcome: Preserve containment through recovery.
+  - id: retained-access-withdrawal
+    revision: 1
+    status: draft
+    family: continuous-access-management
+    title: Retained access withdrawal
+    scope: >-
+      The assessment scope assigns the product a duty in honoring an independently applicable early
+      withdrawal or containment of established access. Determine this fact from the required effect and
+      retained validation, renewal or reconciliation boundary, including external requests or events.
+      Ordinary age-based expiration alone does not establish this fact.
+    required_outcome: Preserve the required withdrawal or containment guarantee at the retained boundary.

@@ -1,0 +1,819 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-STM-01
+title: Access Establishment & Representation
+description: >-
+  Evaluates how authenticated or delegated access is established and represented within the applicable
+  security context.
+status: draft
+classification:
+  assessment_type: technical
+  domain: STM
+  subdomain: STM.01
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: STM-01-C-001
+    revision: 1
+    status: draft
+    title: Establish access
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-establishment
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must make established access available to the intended consumer in every required
+      establishment flow.
+    rationale: The scoped contract depends on this establish access outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: Establish required capability for access establishment from scope and responsibility evidence.
+      expression:
+        type: required-capability
+        value: access-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to make established access available to the intended
+          consumer in every required establishment flow.
+        "4": >-
+          All scoped cases satisfy the requirement to make established access available to the intended
+          consumer in every required establishment flow.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to make established access available to the intended
+          consumer in every required establishment flow.
+      minimum_evidence: >-
+        Trace the supported entry point from a successful prerequisite decision to usable access at the
+        consumer.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-01-Q-001
+    revision: 1
+    status: draft
+    title: Establishment prerequisites
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-establishment
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must establish access only after receiving an authoritative result satisfying the
+      prerequisites of that flow.
+    rationale: The scoped contract depends on this establishment prerequisites outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: Establish responsibility for access establishment from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: access-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to establish access only after receiving an authoritative
+          result satisfying the prerequisites of that flow.
+        "4": >-
+          All scoped cases satisfy the requirement to establish access only after receiving an
+          authoritative result satisfying the prerequisites of that flow.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to establish access only after receiving an
+          authoritative result satisfying the prerequisites of that flow.
+      minimum_evidence: >-
+        Trace each completion path to the authoritative decision, including missing or unsuccessful
+        prerequisites.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-lifecycle-integrity
+      threats:
+        - unauthorized-access
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-C-002
+    revision: 1
+    status: draft
+    title: Supported material issuance
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-material-issuance
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must deliver usable access material to the intended consumer when the required access
+      flow calls for issuance.
+    rationale: The scoped contract depends on this supported material issuance outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: >-
+        Establish required capability for security material issuance from scope and responsibility
+        evidence.
+      expression:
+        type: required-capability
+        value: security-material-issuance
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to deliver usable access material to the intended consumer
+          when the required access flow calls for issuance.
+        "4": >-
+          All scoped cases satisfy the requirement to deliver usable access material to the intended
+          consumer when the required access flow calls for issuance.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to deliver usable access material to the intended
+          consumer when the required access flow calls for issuance.
+      minimum_evidence: Trace the supported delivery of material after successful establishment in the required flow.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-01-Q-002
+    revision: 1
+    status: draft
+    title: Issuance authority
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-material-issuance
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must restrict the creation of usable access material to actors and components with
+      issuance authority for its scope.
+    rationale: The scoped contract depends on this issuance authority outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-issuance
+    applicability:
+      description: Establish responsibility for security material issuance from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: security-material-issuance
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to restrict the creation of usable access material to
+          actors and components with issuance authority for its scope.
+        "4": >-
+          All scoped cases satisfy the requirement to restrict the creation of usable access material to
+          actors and components with issuance authority for its scope.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to restrict the creation of usable access material to
+          actors and components with issuance authority for its scope.
+      minimum_evidence: >-
+        Inspect issuance callers and trust crossings, including delegation and caller-controlled issuance
+        parameters.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-material-authenticity
+      threats:
+        - token-forgery
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-C-003
+    revision: 1
+    status: draft
+    title: Usable access representation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-representation-models
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must deliver a supported representation through which the required consumers can
+      exercise established access.
+    rationale: The scoped contract depends on this usable access representation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: Establish required capability for access establishment from scope and responsibility evidence.
+      expression:
+        type: required-capability
+        value: access-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to deliver a supported representation through which the
+          required consumers can exercise established access.
+        "4": >-
+          All scoped cases satisfy the requirement to deliver a supported representation through which
+          the required consumers can exercise established access.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to deliver a supported representation through which
+          the required consumers can exercise established access.
+      minimum_evidence: >-
+        Follow one supported representation through the producer and consumer contract for each required
+        access outcome. Equivalent representations satisfy the same outcome.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-01-Q-003
+    revision: 1
+    status: draft
+    title: Established subject binding
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: subject-and-principal-association
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must associate established access with the subject and represented principal determined
+      by the authoritative prerequisite result.
+    rationale: The scoped contract depends on this established subject binding outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: Establish responsibility for access establishment from scope and responsibility evidence.
+      expression:
+        type: responsibility
+        value: access-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to associate established access with the subject and
+          represented principal determined by the authoritative prerequisite result.
+        "4": >-
+          All scoped cases satisfy the requirement to associate established access with the subject and
+          represented principal determined by the authoritative prerequisite result.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to associate established access with the subject and
+          represented principal determined by the authoritative prerequisite result.
+      minimum_evidence: >-
+        Trace authoritative identity selection and ambiguous or conflicting subject inputs through
+        establishment.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - subject-binding
+      threats:
+        - subject-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-Q-004
+    revision: 1
+    status: draft
+    title: Purpose preservation at establishment
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-purpose-and-context
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must preserve the applicable intended-use restrictions in the established context made
+      available to the validator.
+    rationale: The scoped contract depends on this purpose preservation at establishment outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-representation
+    applicability:
+      description: >-
+        Establish responsibility for access representation from scope and responsibility evidence. An
+        independently applicable recipient or purpose restriction governs established access.
+      expression:
+        all:
+          - type: responsibility
+            value: access-representation
+          - type: scenario
+            value: scoped-access-purpose
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to preserve the applicable intended-use restrictions in the
+          established context made available to the validator.
+        "4": >-
+          All scoped cases satisfy the requirement to preserve the applicable intended-use restrictions
+          in the established context made available to the validator.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to preserve the applicable intended-use restrictions
+          in the established context made available to the validator.
+      minimum_evidence: >-
+        Trace the origin and representation of each required purpose restriction from issuance policy to
+        the consumer contract.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - purpose-binding
+      threats:
+        - token-purpose-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-Q-005
+    revision: 1
+    status: draft
+    title: Faithful assurance representation
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: identity-and-assurance-information
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must represent required identity and assurance facts with the semantics and provenance
+      established by the authoritative result.
+    rationale: The scoped contract depends on this faithful assurance representation outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-representation
+    applicability:
+      description: >-
+        Establish responsibility for access representation from scope and responsibility evidence. The
+        access path carries or is required to carry identity or authentication assurance facts, including
+        freshness.
+      expression:
+        all:
+          - type: responsibility
+            value: access-representation
+          - type: scenario
+            value: access-assurance-information
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to represent required identity and assurance facts with the
+          semantics and provenance established by the authoritative result.
+        "4": >-
+          All scoped cases satisfy the requirement to represent required identity and assurance facts
+          with the semantics and provenance established by the authoritative result.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to represent required identity and assurance facts
+          with the semantics and provenance established by the authoritative result.
+      minimum_evidence: >-
+        Trace exposed facts to their source, checking omission or ambiguity and unsupported assurance
+        elevation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-context-integrity
+      threats:
+        - session-context-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-Q-006
+    revision: 1
+    status: draft
+    title: Access material distinction
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-material-uniqueness
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must prevent collisions from associating material with the wrong access context
+      wherever material must distinguish contexts.
+    rationale: The scoped contract depends on this access material distinction outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-issuance
+    applicability:
+      description: >-
+        Establish responsibility for security material issuance from scope and responsibility evidence.
+        Separate access contexts must remain distinguishable by material under the scoped resolution or
+        lifecycle contract.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-issuance
+          - type: scenario
+            value: distinct-access-material
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to prevent collisions from associating material with the
+          wrong access context wherever material must distinguish contexts.
+        "4": >-
+          All scoped cases satisfy the requirement to prevent collisions from associating material with
+          the wrong access context wherever material must distinguish contexts.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to prevent collisions from associating material with
+          the wrong access context wherever material must distinguish contexts.
+      minimum_evidence: Inspect identifier allocation, namespace and collision behavior for the required distinction.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - subject-binding
+      threats:
+        - subject-confusion
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-Q-007
+    revision: 1
+    status: draft
+    title: Issuance constraints
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: issuance-policies-and-constraints
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must apply independently applicable issuance constraints on the issued material before
+      exposing it.
+    rationale: The scoped contract depends on this issuance constraints outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - security-material-issuance
+    applicability:
+      description: >-
+        Establish responsibility for security material issuance from scope and responsibility evidence.
+        Issuance is subject to independently scoped limits on issued material, such as usable lifetime or
+        admitted material class.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-issuance
+          - type: scenario
+            value: constrained-access-issuance
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to apply independently applicable issuance constraints on
+          the issued material before exposing it.
+        "4": >-
+          All scoped cases satisfy the requirement to apply independently applicable issuance constraints
+          on the issued material before exposing it.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to apply independently applicable issuance constraints
+          on the issued material before exposing it.
+      minimum_evidence: >-
+        Trace selection and enforcement of material constraints including default, inherited and
+        overridden settings.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-lifecycle-integrity
+      threats:
+        - unauthorized-access
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-C-004
+    revision: 1
+    status: draft
+    title: Supported representation extension
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-representation-extensibility
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must provide a supported extension contract through which an integrator can implement
+      the required representation adaptation.
+    rationale: The scoped contract depends on this supported representation extension outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-establishment
+    applicability:
+      description: >-
+        A required or explicitly supported product scenario calls for third-party representation
+        adaptation.
+      expression:
+        type: scenario
+        value: representation-extension
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to provide a supported extension contract through which an
+          integrator can implement the required representation adaptation.
+        "4": >-
+          All scoped cases satisfy the requirement to provide a supported extension contract through
+          which an integrator can implement the required representation adaptation.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to provide a supported extension contract through
+          which an integrator can implement the required representation adaptation.
+      minimum_evidence: >-
+        Walk through a documented integration extension, its inputs and outputs, and version
+        compatibility.
+      verification_methods:
+        - implementation-analysis
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+  - id: STM-01-Q-008
+    revision: 1
+    status: draft
+    title: Extension boundary integrity
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-representation-extensibility
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must preserve mandatory issuance constraints on the result of a representation
+      extension.
+    rationale: The scoped contract depends on this extension boundary integrity outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-representation
+    applicability:
+      description: An active supported extension can change issuance output or access representation.
+      expression:
+        type: scenario
+        value: implemented-representation-extension
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to preserve mandatory issuance constraints on the result of
+          a representation extension.
+        "4": >-
+          All scoped cases satisfy the requirement to preserve mandatory issuance constraints on the
+          result of a representation extension.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to preserve mandatory issuance constraints on the
+          result of a representation extension.
+      minimum_evidence: >-
+        Trace extension authority and the validation of extension outputs, including unsupported changes
+        to required restrictions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - access-lifecycle-integrity
+      threats:
+        - unauthorized-access
+      criticality_rationale: A deficient path can contribute to the prohibited behavior evaluated by GATE-STM-ISSUE.
+      gate_conditions:
+        - gate_id: GATE-STM-ISSUE
+          condition: Evaluate the prohibited outcome and passage evidence independently of numerical satisfaction.
+  - id: STM-01-E-001
+    revision: 1
+    status: draft
+    title: Issued material integration
+    classification:
+      assessment_type: technical
+      domain: STM
+      subdomain: STM.01
+      topic: access-material-issuance
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the observable outcome for the scoped access model.
+    requirement: >-
+      The product must enable an integrator to identify the issued material, hand it to the intended
+      consumer, and determine required handling from supported product surfaces.
+    rationale: The scoped contract depends on this issued material integration outcome.
+    responsibility:
+      description: Evaluate the retained work and supported handoffs for this outcome.
+      primary:
+        - access-representation
+    applicability:
+      description: An integrator consumes issued material through a supported contract.
+      expression:
+        type: scenario
+        value: issuance-integration-task
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A scoped case fails the requirement to enable an integrator to identify the issued material,
+          hand it to the intended consumer, and determine required handling from supported product
+          surfaces.
+        "4": >-
+          All scoped cases satisfy the requirement to enable an integrator to identify the issued
+          material, hand it to the intended consumer, and determine required handling from supported
+          product surfaces.
+    evidence:
+      expected_properties:
+        - >-
+          All scoped cases satisfy the requirement to enable an integrator to identify the issued
+          material, hand it to the intended consumer, and determine required handling from supported
+          product surfaces.
+      minimum_evidence: >-
+        Walk through a supported issuance-to-consumer integration. Check how the actor identifies the
+        output and handling instructions.
+      verification_methods:
+        - workflow-assessment
+        - interface-inspection
+        - documentation-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A distinct effective configuration can change the evaluated outcome.

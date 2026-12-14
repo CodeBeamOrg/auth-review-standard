@@ -80,3 +80,5 @@ Draft gate definitions must not be represented as approved active Security Gates
 
 The machine-readable gate schema and release validation contracts remain under development.
 The [Draft Authentication gate catalog](authentication.yaml) covers retained evidence acceptance, authenticator authority, assurance, recovery, secret handling and adaptive enforcement.
+
+The [Draft Session & Token Management gate catalog](session-and-token-management.yaml) covers prohibited outcomes at retained established-access boundaries.

@@ -1,5 +1,5 @@
 schema_version: "0.1.0"
-vector_version: "0.1.0"
+vector_version: "0.1.1"
 
 suite_id: TV-SCR-CONFIGURATION-AGGREGATION
 
@@ -481,7 +481,7 @@ vectors:
         - { id: INS-A, applicability: applicable, score: 0 }
         - { id: INS-B, applicability: applicable, score: null }
     expected:
-      aggregate_score: null
+      aggregate_score: 0
       observed_minimum: 0
       mathematically_determined_score: 0
       verification_complete: false
@@ -497,7 +497,7 @@ vectors:
         - { id: INS-A, applicability: applicable, score: 0 }
         - { id: INS-B, applicability: undetermined, score: null }
     expected:
-      aggregate_score: null
+      aggregate_score: 0
       observed_minimum: 0
       applicability_resolution_complete: false
       verification_complete: false

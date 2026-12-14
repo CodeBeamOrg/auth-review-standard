@@ -1,0 +1,924 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-IDN-02
+title: Identity Lifecycle
+description: |
+  Evaluates the management of identities throughout their existence within a system.
+status: draft
+classification:
+  assessment_type: technical
+  domain: IDN
+  subdomain: IDN.02
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.1
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.2
+    SEC: 0.1.0
+    THR: 0.1.0
+  security_gates: 0.1.2
+  scenarios: 0.1.0
+criteria:
+  - id: IDN-02-C-001
+    revision: 1
+    title: Identity creation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-creation-and-registration
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must establish a digital identity through each required creation path.
+    rationale: Creation is the entry point for identity management.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-creation. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-creation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required path cannot create an identity usable by the intended consumer.
+        "4": Each required path returns or exposes a newly established identity to its intended consumer.
+    evidence:
+      expected_properties:
+        - Each required path returns or exposes a newly established identity to its intended consumer.
+      minimum_evidence: >-
+        Trace a representative creation request per required path to record establishment and first
+        consumer use.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-Q-001
+    revision: 1
+    title: Creation authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-creation-and-registration
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must enforce the configured authority to establish an identity.
+    rationale: An unintended creator can establish a participating identity.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-creation. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-creation
+    assessment:
+      model: binary
+      anchors:
+        "0": A creation path accepts an actor or source outside its configured authority.
+        "4": >-
+          Every applicable creation path enforces its configured authority before establishing the
+          identity.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable creation path enforces its configured authority before establishing the
+          identity.
+      minimum_evidence: >-
+        Trace allowed and disallowed creator classes, including configured self-registration and delegated
+        entry points, to the point of creation. Corroborate the effective path and boundary with
+        implementation, effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-lifecycle-integrity
+      threats:
+        - unauthorized-identity-mutation
+      criticality_rationale: An unintended creator can establish a participating identity.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-LIFECYCLE
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-LIFECYCLE.
+  - id: IDN-02-Q-002
+    revision: 1
+    title: Activation prerequisites
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-activation
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must enforce the applicable prerequisites before an identity becomes eligible to
+      participate.
+    rationale: Participation may depend on activation prerequisites.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-activation. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-activation
+    assessment:
+      model: binary
+      anchors:
+        "0": An identity becomes eligible with a required prerequisite unmet.
+        "4": >-
+          Eligibility is withheld until all configured prerequisites are met, including when activation
+          occurs during creation.
+    evidence:
+      expected_properties:
+        - >-
+          Eligibility is withheld until all configured prerequisites are met, including when activation
+          occurs during creation.
+      minimum_evidence: >-
+        Trace eligible and ineligible starting states through direct and automated activation where
+        offered. Corroborate the effective path and boundary with implementation, effective configuration
+        or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-state-enforcement
+      threats:
+        - identity-lifecycle-bypass
+      criticality_rationale: Participation may depend on activation prerequisites.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-LIFECYCLE
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-LIFECYCLE.
+  - id: IDN-02-C-006
+    revision: 1
+    title: Identity activation availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-activation
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must provide the activation behavior required to make an eligible identity available for
+      participation.
+    rationale: Some identity lifecycles distinguish establishment from eligibility.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-activation. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-activation
+    assessment:
+      model: binary
+      anchors:
+        "0": An eligible identity cannot be activated through at least one required route.
+        "4": Every required route can make an eligible identity available for its intended participation.
+    evidence:
+      expected_properties:
+        - Every required route can make an eligible identity available for its intended participation.
+      minimum_evidence: >-
+        Trace a valid identity through its required transition or activation during creation to its
+        eligible state.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-Q-003
+    revision: 1
+    title: Lifecycle mutation authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-modification
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must enforce who may change lifecycle-level identity properties.
+    rationale: Identity status or record ownership can affect participation.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-update. Establish scope and retained responsibility from
+        the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-update
+    assessment:
+      model: binary
+      anchors:
+        "0": An actor can commit an identity-level change outside its permitted mutation scope.
+        "4": >-
+          Every applicable mutation route enforces the actor’s permitted identity and operation scope
+          before committing.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable mutation route enforces the actor’s permitted identity and operation scope
+          before committing.
+      minimum_evidence: >-
+        Trace owner, administrator and delegated actor changes as applicable, including wrong-target
+        requests. Corroborate the effective path and boundary with implementation, effective configuration
+        or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-lifecycle-integrity
+      threats:
+        - unauthorized-identity-mutation
+      criticality_rationale: Identity status or record ownership can affect participation.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-LIFECYCLE
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-LIFECYCLE.
+  - id: IDN-02-Q-004
+    revision: 1
+    title: Concurrent identity modification
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-modification
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must preserve the declared update semantics when permitted lifecycle mutations overlap.
+    rationale: Overlapping legitimate changes must preserve intended state.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for (required-capability identity-update and scenario concurrent-identity-updates).
+        Establish scope and retained responsibility from the assessment fact worksheet.
+      expression:
+        all:
+          - type: required-capability
+            value: identity-update
+          - type: scenario
+            value: concurrent-identity-updates
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An accepted overlap silently loses a change that the contract requires to be preserved or
+          violates a lifecycle invariant.
+        "4": >-
+          Every material overlap serializes, merges according to the contract, or rejects a conflict
+          without violating invariants.
+    evidence:
+      expected_properties:
+        - >-
+          Every material overlap serializes, merges according to the contract, or rejects a conflict
+          without violating invariants.
+      minimum_evidence: >-
+        Trace competing writes to the same identity through state read, conflict handling and commit,
+        including the reported result.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - identity-lifecycle-integrity
+      threats:
+        - unauthorized-identity-mutation
+  - id: IDN-02-C-007
+    revision: 1
+    title: Identity record modification
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-modification
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must provide the required operations for updating identity-level record properties.
+    rationale: An identity record can require changes to its lifecycle metadata independently of profile data.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: Applies where identity-level record modification is required by scope.
+      expression:
+        type: required-capability
+        value: identity-update
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required identity-level record update cannot be completed.
+        "4": >-
+          An intended actor can update each required identity-level property and observe the resulting
+          record state.
+    evidence:
+      expected_properties:
+        - >-
+          An intended actor can update each required identity-level property and observe the resulting
+          record state.
+      minimum_evidence: >-
+        Trace one update per required property class such as lifecycle metadata to the resulting record
+        state. Assess profile fields, identifiers and specialized lifecycle transitions in their own
+        criteria.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-C-002
+    revision: 1
+    title: Restriction of identity participation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-suspension-and-deactivation
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must provide the temporary or permanent identity restriction operations required by
+      scope.
+    rationale: Operators need an identity-level way to withdraw participation.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for (required-capability identity-suspension or required-capability
+        identity-deactivation). Establish scope and retained responsibility from the assessment fact
+        worksheet.
+      expression:
+        any:
+          - type: required-capability
+            value: identity-suspension
+          - type: required-capability
+            value: identity-deactivation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required restriction operation cannot put the identity in its intended restricted
+          state.
+        "4": Each required restriction operation places the identity in the intended restricted state.
+    evidence:
+      expected_properties:
+        - Each required restriction operation places the identity in the intended restricted state.
+      minimum_evidence: Trace each required restriction operation to its identity state and eligibility interface.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-Q-005
+    revision: 1
+    title: Restricted identity enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-suspension-and-deactivation
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must honor the restricted state wherever the product decides identity participation.
+    rationale: A stored restriction provides protection only when consumers honor it.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for (required-capability identity-suspension or required-capability
+        identity-deactivation). Establish scope and retained responsibility from the assessment fact
+        worksheet.
+      expression:
+        any:
+          - type: required-capability
+            value: identity-suspension
+          - type: required-capability
+            value: identity-deactivation
+    assessment:
+      model: binary
+      anchors:
+        "0": A retained eligibility decision permits participation contrary to the effective restriction.
+        "4": >-
+          All retained eligibility paths honor the effective restriction within the applicable enforcement
+          window.
+    evidence:
+      expected_properties:
+        - >-
+          All retained eligibility paths honor the effective restriction within the applicable enforcement
+          window.
+      minimum_evidence: >-
+        Trace restricted and unrestricted identities through retained eligibility paths, including stale
+        state where material. Corroborate the effective path and boundary with implementation, effective
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-state-enforcement
+      threats:
+        - disabled-identity-access
+      criticality_rationale: A stored restriction provides protection only when consumers honor it.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-LIFECYCLE
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-LIFECYCLE.
+  - id: IDN-02-C-003
+    revision: 1
+    title: Identity disposition operations
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-deletion-and-retention
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must provide the identity removal or erasure operations required by scope.
+    rationale: Deletion and erasure address different disposition obligations.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for (required-capability identity-deletion or required-capability identity-erasure).
+        Establish scope and retained responsibility from the assessment fact worksheet.
+      expression:
+        any:
+          - type: required-capability
+            value: identity-deletion
+          - type: required-capability
+            value: identity-erasure
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required disposition operation cannot be completed.
+        "4": >-
+          Each required disposition operation is available with its applicable target and disposition
+          semantics.
+    evidence:
+      expected_properties:
+        - >-
+          Each required disposition operation is available with its applicable target and disposition
+          semantics.
+      minimum_evidence: >-
+        Inspect the contract and trace removal or erasure to the destination state for the required
+        operations.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-Q-006
+    revision: 1
+    title: Disposition policy enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-deletion-and-retention
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must apply the effective disposition and retention policy to identity records under
+      retained control.
+    rationale: Disposition obligations extend beyond a successful delete response.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for (required-capability identity-deletion or required-capability identity-erasure).
+        Establish scope and retained responsibility from the assessment fact worksheet.
+      expression:
+        any:
+          - type: required-capability
+            value: identity-deletion
+          - type: required-capability
+            value: identity-erasure
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A material record is removed before a required retention period expires or remains retrievable
+          beyond its permitted disposition window.
+        "4": >-
+          Applicable record copies follow the effective retention and disposition policy, including
+          restrictions on held copies.
+    evidence:
+      expected_properties:
+        - >-
+          Applicable record copies follow the effective retention and disposition policy, including
+          restrictions on held copies.
+      minimum_evidence: >-
+        Trace the primary record and material replicas or recoverable copies across hold, expiry and
+        recovery where supported.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - identity-lifecycle-integrity
+      threats:
+        - unauthorized-disclosure
+  - id: IDN-02-E-001
+    revision: 1
+    title: Disposition workflow clarity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-deletion-and-retention
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The dimension evaluates how an intended actor performs and interprets a defined task.
+    requirement: >-
+      The product must let the intended disposition operator determine the target, consequences and
+      handling of an incomplete request.
+    rationale: Irreversible changes require a predictable operator workflow.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for (responsibility identity-lifecycle-management and (required-capability
+        identity-deletion or required-capability identity-erasure)). Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-lifecycle-management
+          - any:
+              - type: required-capability
+                value: identity-deletion
+              - type: required-capability
+                value: identity-erasure
+    assessment:
+      model: ternary
+      anchors:
+        "0": The operator cannot establish the target and disposition effect before committing.
+        "2": >-
+          The operator can establish the target and effect before committing, but must infer the next
+          action after an incomplete request.
+        "4": >-
+          The operator can establish the target and effect before committing and identify the disposition
+          status and appropriate next action after an incomplete request.
+    evidence:
+      expected_properties:
+        - >-
+          The operator can establish the target and effect before committing and identify the disposition
+          status and appropriate next action after an incomplete request.
+      minimum_evidence: >-
+        Walk through selecting a record, reviewing effects and handling a rejected or pending request with
+        the intended interface and documentation.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          A structured walkthrough supports the task outcome and leaves observed actor behavior
+          unverified.
+  - id: IDN-02-C-004
+    revision: 1
+    title: Restore a recoverable identity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-restoration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must provide a restoration operation for the identity states required by scope.
+    rationale: Restoration is distinct from creating a replacement identity.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-restoration. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-restoration
+    assessment:
+      model: binary
+      anchors:
+        "0": The product cannot restore identities from any required recoverable state.
+        "4": An intended actor can restore identities from each required recoverable state.
+    evidence:
+      expected_properties:
+        - An intended actor can restore identities from each required recoverable state.
+      minimum_evidence: Trace each required recoverable state through restoration to the resulting identity record.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-Q-007
+    revision: 1
+    title: Safe restoration state
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: identity-restoration
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must apply current lifecycle restrictions when restoring a recoverable identity.
+    rationale: Recovering a record can inadvertently reinstate participation.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-restoration. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-restoration
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          Restoration can silently reinstate identity participation withdrawn by an applicable
+          restriction.
+        "4": >-
+          Restoration preserves the effective restriction or requires fresh authorization for reactivation
+          under current policy.
+    evidence:
+      expected_properties:
+        - >-
+          Restoration preserves the effective restriction or requires fresh authorization for reactivation
+          under current policy.
+      minimum_evidence: >-
+        Compare restored identity state before and after restriction, including expired or revoked
+        eligibility and stale recovery material where applicable. Corroborate the effective path and
+        boundary with implementation, effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-restoration-safety
+      threats:
+        - identity-lifecycle-bypass
+      criticality_rationale: Recovering a record can inadvertently reinstate participation.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-LIFECYCLE
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-LIFECYCLE.
+  - id: IDN-02-C-005
+    revision: 1
+    title: Lifecycle policy automation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: lifecycle-policies-and-automation
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must apply a configured identity transition in response to each required lifecycle
+      trigger.
+    rationale: Automation reduces dependence on manually initiated transitions.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-lifecycle-automation. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-lifecycle-automation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required trigger cannot drive its configured transition.
+        "4": Each required trigger can drive its configured transition within the declared lifecycle scope.
+    evidence:
+      expected_properties:
+        - Each required trigger can drive its configured transition within the declared lifecycle scope.
+      minimum_evidence: Trace an accepted event or schedule through policy selection and the intended state change.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-02-Q-008
+    revision: 1
+    title: Lifecycle automation recovery
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.02
+      topic: lifecycle-policies-and-automation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must keep automated lifecycle outcomes consistent when a trigger is repeated or
+      execution is interrupted.
+    rationale: Interruption recovery determines whether automation remains trustworthy.
+    responsibility:
+      description: identity lifecycle management within the assessed boundary.
+      primary:
+        - identity-lifecycle-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-lifecycle-automation. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-lifecycle-automation
+    assessment:
+      model: ternary
+      anchors:
+        "0": Repetition or interruption can produce a forbidden state or a false success.
+        "2": >-
+          The effective state remains valid, but a stalled transition requires manual reconstruction from
+          underlying records.
+        "4": >-
+          An interrupted or repeated transition preserves the valid state and has a reliable continuation
+          or explicit handoff that identifies the outstanding work.
+    evidence:
+      expected_properties:
+        - >-
+          An interrupted or repeated transition preserves the valid state and has a reliable continuation
+          or explicit handoff that identifies the outstanding work.
+      minimum_evidence: >-
+        Trace repeated delivery, interruption before completion and continuation under the effective
+        policy.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.

@@ -70,7 +70,7 @@ Applicable protocol-specific and mechanism-specific security requirements remain
 
 ## 7. Catalog Development
 
-The initial catalog supports the Identity Model criterion authoring pilot.
+The Draft catalog covers Identity Model and applicable lifecycle, proofing, identifier, organizational and provisioning boundaries.
 
 Additional gates will be introduced where independently justified security conditions require separate security conclusions.
 

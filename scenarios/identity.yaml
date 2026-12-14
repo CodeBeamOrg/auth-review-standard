@@ -1,0 +1,74 @@
+registry_version: 0.1.0
+standard_version: 0.1.0
+status: draft
+scenarios:
+  - id: concurrent-identity-updates
+    revision: 1
+    status: draft
+    family: consumer-identity-management
+    title: Concurrent Identity Updates
+    scope: The assessed workflow calls for lifecycle updates to the same identity that can overlap.
+    required_outcome: Preserve the applicable lifecycle update invariant when independently permitted operations overlap.
+  - id: coordinated-proofing-fraud
+    revision: 1
+    status: draft
+    family: identity-proofing
+    title: Coordinated Proofing Fraud
+    scope: >-
+      The applicable proofing risk model calls for decisions informed by relationships across multiple
+      attempts.
+    required_outcome: Apply the applicable aggregate risk disposition before proofing approval.
+  - id: proofing-redress
+    revision: 1
+    status: draft
+    family: identity-proofing
+    title: Proofing Redress
+    scope: Applicants require assistance or review for inconclusive, failed or disputed proofing outcomes.
+    required_outcome: Provide applicants a way to submit and track redress for proofing outcomes in scope.
+  - id: identifier-reassignment
+    revision: 1
+    status: draft
+    family: consumer-identity-management
+    title: Identifier Reassignment
+    scope: >-
+      The assessed identifier policy permits reuse of previously assigned identifier values for another
+      subject.
+    required_outcome: >-
+      Enforce current eligibility and re-establish any subject-specific verification or authority on
+      reuse.
+  - id: equivalent-identifier-inputs
+    revision: 1
+    status: draft
+    family: consumer-identity-management
+    title: Equivalent Identifier Inputs
+    scope: >-
+      The effective identifier contract declares distinct input forms equivalent within the same
+      namespace.
+    required_outcome: Apply the declared alias equivalence rules across material acceptance and interpretation paths.
+  - id: organization-hierarchy-changes
+    revision: 1
+    status: draft
+    family: workforce-identity-management
+    title: Organization Hierarchy Changes
+    scope: >-
+      The assessed workflow requires moving or changing parent relationships within an organization
+      structure.
+    required_outcome: Preserve the applicable organizational structure constraints when moving a parent relationship.
+  - id: delayed-provisioning-delivery
+    revision: 1
+    status: draft
+    family: cross-system-identity-provisioning
+    title: Delayed Provisioning Delivery
+    scope: >-
+      The assessed integration must tolerate provisioning changes delivered out of source order or
+      replayed after withdrawal.
+    required_outcome: Preserve authoritative withdrawal when older provisioning input is delivered later.
+  - id: noncanonical-identifier-lookup
+    revision: 1
+    status: draft
+    family: consumer-identity-management
+    title: Noncanonical Identifier Lookup
+    scope: >-
+      The assessed workflow resolves identities through managed aliases or identity data outside the
+      canonical subject-reference contract.
+    required_outcome: Return a usable identity only when alias lookup identifies the intended subject within scope.

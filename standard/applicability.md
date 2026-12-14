@@ -620,6 +620,18 @@ For a required external, stable, or representation outcome, record the authoriti
 
 For IDN.01 responsibility facts, trace separately who maintains representations, resolves identities, preserves acting versus represented subjects, manages authority-scoped references, and changes associations. Establish a consumer-support responsibility only where a supported interface or explicit task allocation gives an integrator or operator that task. Record which party controls the relevant namespace and which checks remain at the product boundary. A product may undertake identity resolution without maintaining the authoritative records.
 
+For IDN.02 through IDN.06, establish the required outcomes and responsibilities from the same scope record. Use the supported or required workflow as evidence for the outcome. Record which operations, subjects, sources and configurations are in scope.
+
+| Subdomain | Capability and responsibility facts to establish |
+|---|---|
+| Identity Lifecycle | Inventory required creation, update, activation, restriction, disposition, restoration and automation operations individually. An identity created ready to participate can satisfy activation where activation at creation is permitted. Record the authority for each operation, the effective eligibility and disposition policies, and any overlapping write workflow. |
+| Identity Proofing | Identify who resolves the real-world subject, validates the required evidence classes, verifies the claimant and consumes the result. Record separate proofed enrollment, redress and cross-attempt risk obligations. Proof of control of an email or phone number alone supports an identifier verification fact. |
+| Identifiers & Attributes | Identify the managed identifier types, namespaces, equality policy, reassignment policy, profile operations, required extensions, verification obligations and retained data disclosure controls. Record consumer support when a supported contract allocates lookup tasks to an integrator. |
+| Identity Organization | Establish whether the scope requires group definitions, group membership changes, organization structures, typed relationships or partition-aware management. Record who controls memberships and partitions, and whether the workflow requires hierarchy changes. |
+| Identity Provisioning | Record source and destination authority, required directory exchange, provisioning, withdrawal, synchronization, mapping, reconciliation and bulk operations separately. For standardized exchange, record the applicable protocol version, role, operations and counterpart. Record delayed delivery when the workflow or contract permits or requires it. |
+
+For new Identity scenario predicates, record the workflow or independent obligation that makes the condition relevant, using the definition in [the Draft Identity scenario registry](../scenarios/identity.yaml). For delegated work, map the responsible component and the product's retained checks at each boundary. A native function and a compatible, maintained integration can establish the same outcome when the delivery path is in scope and the evidence establishes it. A contract or independent obligation can establish a required capability before a supported delivery path is found.
+
 ### 7.8. Implemented Capability Conditions
 
 Implemented capability conditions determine whether a relevant implementation is present.

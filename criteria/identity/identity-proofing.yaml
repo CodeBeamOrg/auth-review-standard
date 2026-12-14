@@ -1,0 +1,626 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-IDN-03
+title: Identity Proofing
+description: >
+  Evaluates mechanisms used to establish confidence in the association between a digital identity and its
+  claimed real-world subject.
+status: draft
+classification:
+  assessment_type: technical
+  domain: IDN
+  subdomain: IDN.03
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.1
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.2
+    SEC: 0.1.0
+    THR: 0.1.0
+  security_gates: 0.1.2
+  references: 0.1.0
+  scenarios: 0.1.0
+  criterion_catalogs:
+    CAT-IDN-02: 0.1.0
+criteria:
+  - id: IDN-03-Q-001
+    revision: 1
+    title: Proofing subject resolution
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-resolution
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must resolve a proofing claim within the applicable subject population without affirming
+      an ambiguous match.
+    rationale: A proofing outcome must identify the intended subject.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for required-capability identity-proofing. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-proofing
+    assessment:
+      model: binary
+      anchors:
+        "0": An unresolved or ambiguous claim can be accepted as a unique subject.
+        "4": >-
+          A claim is affirmed only when the required evidence distinguishes one subject in the applicable
+          population.
+    evidence:
+      expected_properties:
+        - >-
+          A claim is affirmed only when the required evidence distinguishes one subject in the applicable
+          population.
+      minimum_evidence: >-
+        Trace unique, ambiguous and absent subjects through the proofing decision, including retained
+        handling of delegated outcomes. Corroborate the effective path and boundary with implementation,
+        effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-proofing-assurance
+      threats:
+        - identity-proofing-fraud
+      criticality_rationale: A proofing outcome must identify the intended subject.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROOFING
+          condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
+  - id: IDN-03-C-001
+    revision: 1
+    title: Identity evidence validation availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-evidence-validation
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must provide validation of the evidence classes required by the proofing scope.
+    rationale: Proofing may require evidence from more than one class.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for required-capability identity-evidence-validation. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-evidence-validation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required evidence class cannot be submitted for a validation decision.
+        "4": Each required class can be submitted and receives a validation decision usable by proofing.
+    evidence:
+      expected_properties:
+        - Each required class can be submitted and receives a validation decision usable by proofing.
+      minimum_evidence: >-
+        Trace one representative input per required evidence class to the validation result consumed by
+        proofing.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-03-Q-002
+    revision: 1
+    title: Evidence acceptance integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-evidence-validation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - industry-need
+        - ars-methodology
+      description: The external section informs this ARS outcome within the section’s operating scope.
+    requirement: The product must accept evidence only when it meets the effective proofing validation policy.
+    rationale: An authentic subject claim can only be established from admissible evidence.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for required-capability identity-evidence-validation. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-evidence-validation
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          The validity, integrity or issuing-source checks required by policy can be omitted on an
+          acceptance path.
+        "4": >-
+          Each accepted evidence class satisfies its configured validation checks, including applicable
+          authority, integrity and validity conditions.
+    evidence:
+      expected_properties:
+        - >-
+          Each accepted evidence class satisfies its configured validation checks, including applicable
+          authority, integrity and validity conditions.
+      minimum_evidence: >-
+        Trace acceptable and unacceptable evidence for each material validation route, including
+        unavailable validation results. Corroborate the effective path and boundary with implementation,
+        effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-evidence-integrity
+      threats:
+        - identity-evidence-substitution
+      criticality_rationale: An authentic subject claim can only be established from admissible evidence.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROOFING
+          condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
+    references:
+      - reference_id: REF-NIST-800-63A-4
+        version: July 2025
+        section: 2.4.2.1
+        role: RP
+        relationship: contextual
+        applicability: Human identity proofing within the publication’s scoped assurance model.
+        verification_status: unverified
+        interpretation: >-
+          The cited section informs the ARS outcome within its publication scope. The ARS anchor does not
+          establish conformance.
+  - id: IDN-03-Q-003
+    revision: 1
+    title: Claimant and evidence binding
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-verification
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must bind a successful verification result to the current claimant and the validated
+      evidence for that proofing decision.
+    rationale: Valid evidence alone cannot establish who presented it.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for required-capability identity-proofing. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-proofing
+    assessment:
+      model: binary
+      anchors:
+        "0": A verification result can be credited to a different claimant or unrelated validated evidence.
+        "4": >-
+          Every successful verification is tied to the claimant and validated evidence under the effective
+          proofing policy.
+    evidence:
+      expected_properties:
+        - >-
+          Every successful verification is tied to the claimant and validated evidence under the effective
+          proofing policy.
+      minimum_evidence: >-
+        Trace matching and mismatching subject or transaction references through result intake and
+        verification completion. Corroborate the effective path and boundary with implementation,
+        effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - subject-binding
+      threats:
+        - identity-proofing-fraud
+      criticality_rationale: Valid evidence alone cannot establish who presented it.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROOFING
+          condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
+  - id: IDN-03-C-003
+    revision: 1
+    title: Claimant verification availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-verification
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must provide the required means to establish a claimant’s connection to validated
+      identity evidence.
+    rationale: Proofing requires a means to connect evidence to its claimant.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for required-capability identity-proofing. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-proofing
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required proofing route cannot produce a verification decision about the claimant
+          and evidence.
+        "4": >-
+          Each required route can produce a verification decision about the claimant and validated
+          evidence.
+    evidence:
+      expected_properties:
+        - >-
+          Each required route can produce a verification decision about the claimant and validated
+          evidence.
+      minimum_evidence: Trace one eligible claimant through each required verification route to the decision interface.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-03-Q-004
+    revision: 1
+    title: Assurance outcome accuracy
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-assurance
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must represent proofing assurance at or below the assurance established for that subject
+      under the effective policy.
+    rationale: Assurance consumers rely on accurate qualification of proofing results.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for required-capability identity-proofing. Establish scope and retained responsibility
+        from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-proofing
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An assurance result overstates the checks completed or credits a decision to the wrong policy or
+          subject.
+        "4": >-
+          Assurance output accurately reflects the completed checks, policy and subject, including
+          incomplete or expired outcomes where defined.
+    evidence:
+      expected_properties:
+        - >-
+          Assurance output accurately reflects the completed checks, policy and subject, including
+          incomplete or expired outcomes where defined.
+      minimum_evidence: >-
+        Compare proofing records against emitted assurance for completed, incomplete and policy-change
+        cases as applicable. Corroborate the effective path and boundary with implementation, effective
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-proofing-assurance
+      threats:
+        - identity-proofing-fraud
+      criticality_rationale: Assurance consumers rely on accurate qualification of proofing results.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROOFING
+          condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
+  - id: IDN-03-C-002
+    revision: 1
+    title: Enrollment from proofing
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-enrollment
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must establish an enrolled identity from the eligible proofing outcome required by
+      scope.
+    rationale: Enrollment realizes the outcome of completed proofing.
+    responsibility:
+      description: identity enrollment within the assessed boundary.
+      primary:
+        - identity-enrollment
+    applicability:
+      description: >-
+        Applies for required-capability proofed-identity-enrollment. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: proofed-identity-enrollment
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one required enrollment path cannot establish an enrolled identity from a proofing
+          outcome.
+        "4": Each required path establishes an enrolled identity from its eligible proofing outcome.
+    evidence:
+      expected_properties:
+        - Each required path establishes an enrolled identity from its eligible proofing outcome.
+      minimum_evidence: Trace successful proofing through the enrollment interface to the established identity.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-03-Q-005
+    revision: 1
+    title: Enrollment prerequisite enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: identity-enrollment
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: The product must require the appropriate proofing outcome before committing enrollment.
+    rationale: Enrollment must preserve the boundary established by proofing.
+    responsibility:
+      description: identity enrollment within the assessed boundary.
+      primary:
+        - identity-enrollment
+    applicability:
+      description: >-
+        Applies for required-capability proofed-identity-enrollment. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: proofed-identity-enrollment
+    assessment:
+      model: binary
+      anchors:
+        "0": Enrollment can commit without the proofing decision required for that applicant.
+        "4": >-
+          Enrollment commits only with the eligible proofing outcome for the same applicant and enrollment
+          context.
+    evidence:
+      expected_properties:
+        - >-
+          Enrollment commits only with the eligible proofing outcome for the same applicant and enrollment
+          context.
+      minimum_evidence: >-
+        Trace permitted enrollment and missing, expired or unrelated decisions through every material
+        approval route. Corroborate the effective path and boundary with implementation, effective
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    relationships:
+      related:
+        - IDN-02-Q-002
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-proofing-assurance
+      threats:
+        - identity-lifecycle-bypass
+      criticality_rationale: Enrollment must preserve the boundary established by proofing.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-PROOFING
+          condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
+  - id: IDN-03-Q-006
+    revision: 1
+    title: Cross-attempt fraud disposition
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: proofing-fraud-prevention
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must apply the configured fraud disposition when related proofing attempts meet an
+      applicable cross-attempt risk condition.
+    rationale: Per-attempt checks can miss patterns that emerge across attempts.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for (required-capability identity-proofing and scenario coordinated-proofing-fraud).
+        Establish scope and retained responsibility from the assessment fact worksheet.
+      expression:
+        all:
+          - type: required-capability
+            value: identity-proofing
+          - type: scenario
+            value: coordinated-proofing-fraud
+    assessment:
+      model: binary
+      anchors:
+        "0": A risk condition identified by the effective policy has no required effect on the decision.
+        "4": Each applicable risk condition produces the required hold, review or rejection before approval.
+    evidence:
+      expected_properties:
+        - Each applicable risk condition produces the required hold, review or rejection before approval.
+      minimum_evidence: >-
+        Trace a configured risk condition spanning multiple attempts and compare its decision path with
+        unrelated traffic, including unavailable required signals.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - identity-proofing-assurance
+      threats:
+        - identity-proofing-fraud
+  - id: IDN-03-E-001
+    revision: 1
+    title: Proofing redress workflow
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.03
+      topic: proofing-exceptions-and-redress
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The dimension evaluates how an intended actor performs and interprets a defined task.
+    requirement: >-
+      The product must let an applicant with an unresolved outcome identify, initiate and follow the
+      appropriate redress route.
+    rationale: An unresolved proofing result can prevent access to a service.
+    responsibility:
+      description: identity proofing within the assessed boundary.
+      primary:
+        - identity-proofing
+    applicability:
+      description: >-
+        Applies for (responsibility identity-proofing and scenario proofing-redress). Establish scope and
+        retained responsibility from the assessment fact worksheet.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-proofing
+          - type: scenario
+            value: proofing-redress
+    assessment:
+      model: ternary
+      anchors:
+        "0": The applicant cannot identify a usable redress route for the outcome.
+        "2": >-
+          The route is discoverable, but the applicant cannot determine the required next action or later
+          disposition.
+        "4": >-
+          The applicant can identify the route, determine the required next action and follow the request
+          to a disposition or handoff.
+    evidence:
+      expected_properties:
+        - >-
+          The applicant can identify the route, determine the required next action and follow the request
+          to a disposition or handoff.
+      minimum_evidence: >-
+        Walk through an inconclusive or disputed outcome using the applicable applicant interface and
+        redress instructions, including accessible alternatives required by scope.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          A structured walkthrough supports the task outcome and leaves observed actor behavior
+          unverified.

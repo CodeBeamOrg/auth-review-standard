@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.1"
+catalog_version: "0.1.2"
 
 catalog_id: CAT-IDN-01
 
@@ -30,12 +30,12 @@ dependencies:
 
   vocabulary:
     RSP: "0.1.1"
-    CAP: "0.1.1"
+    CAP: "0.1.2"
     SEC: "0.1.0"
     THR: "0.1.0"
     VFM: "0.1.1"
 
-  security_gates: "0.1.1"
+  security_gates: "0.1.2"
 
 limitations:
   - This draft pilot covers the five IDN.01 topics. Its scoring anchors and applicability rules require maintainer and pilot-assessment review.

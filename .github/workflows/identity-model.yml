@@ -1,4 +1,4 @@
-name: Identity Model validation
+name: Identity domain validation
 
 on:
   pull_request:

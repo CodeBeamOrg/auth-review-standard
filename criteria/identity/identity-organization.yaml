@@ -1,0 +1,460 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-IDN-05
+title: Identity Organization
+description: |
+  Evaluates the organization of identities into logical, administrative, and organizational structures.
+status: draft
+classification:
+  assessment_type: technical
+  domain: IDN
+  subdomain: IDN.05
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.1
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.2
+    SEC: 0.1.0
+    THR: 0.1.0
+  security_gates: 0.1.2
+  scenarios: 0.1.0
+criteria:
+  - id: IDN-05-C-001
+    revision: 1
+    title: Identity group management
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: identity-groups
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must provide the required operations to establish and maintain identity groups.
+    rationale: A group definition is a distinct object from its membership.
+    responsibility:
+      description: identity organization within the assessed boundary.
+      primary:
+        - identity-organization
+    applicability:
+      description: >-
+        Applies for required-capability identity-group-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-group-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required group definition cannot be established and maintained.
+        "4": Each required group definition can be established and maintained for its intended consumers.
+    evidence:
+      expected_properties:
+        - Each required group definition can be established and maintained for its intended consumers.
+      minimum_evidence: >-
+        Trace defining a representative group and modifying the definition through the supported
+        interface.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-05-C-002
+    revision: 1
+    title: Organization structures
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: organizations-and-hierarchies
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: The product must represent the organizations and structural relationships required by scope.
+    rationale: Organizational boundaries can require more structure than grouping alone.
+    responsibility:
+      description: identity organization within the assessed boundary.
+      primary:
+        - identity-organization
+    applicability:
+      description: >-
+        Applies for required-capability organizational-identity-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: organizational-identity-management
+    assessment:
+      model: binary
+      anchors:
+        "0": The product cannot represent the required organization structures.
+        "4": >-
+          The product can establish and retrieve each required organization structure and its
+          relationships.
+    evidence:
+      expected_properties:
+        - >-
+          The product can establish and retrieve each required organization structure and its
+          relationships.
+      minimum_evidence: Trace a minimal example of each required structural relationship through creation and retrieval.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-05-Q-001
+    revision: 1
+    title: Hierarchy invariant preservation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: organizations-and-hierarchies
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must preserve the declared organizational structure constraints when parent
+      relationships change.
+    rationale: An invalid hierarchy can affect interpretation of identity affiliation.
+    responsibility:
+      description: identity organization within the assessed boundary.
+      primary:
+        - identity-organization
+    applicability:
+      description: >-
+        Applies for (required-capability organizational-identity-management and scenario
+        organization-hierarchy-changes). Establish scope and retained responsibility from the assessment
+        fact worksheet.
+      expression:
+        all:
+          - type: required-capability
+            value: organizational-identity-management
+          - type: scenario
+            value: organization-hierarchy-changes
+    assessment:
+      model: binary
+      anchors:
+        "0": An accepted change produces a prohibited organizational structure.
+        "4": >-
+          Allowed changes preserve the declared constraints and rejected moves leave the prior structure
+          valid.
+    evidence:
+      expected_properties:
+        - >-
+          Allowed changes preserve the declared constraints and rejected moves leave the prior structure
+          valid.
+      minimum_evidence: >-
+        Trace an allowed move and a prohibited move such as a cycle where acyclicity is required,
+        including overlapping edits where applicable.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+  - id: IDN-05-Q-002
+    revision: 1
+    title: Group membership authority
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: membership-management
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must apply a group membership change only within the acting source’s
+      membership-management authority.
+    rationale: Membership can carry security consequences even before a separate authorization decision.
+    responsibility:
+      description: identity relationship management within the assessed boundary.
+      primary:
+        - identity-relationship-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-group-membership-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-group-membership-management
+    assessment:
+      model: binary
+      anchors:
+        "0": An unauthorized add or removal becomes an effective membership change.
+        "4": >-
+          Every material membership route enforces authority over the specific group and member before the
+          change takes effect.
+    evidence:
+      expected_properties:
+        - >-
+          Every material membership route enforces authority over the specific group and member before the
+          change takes effect.
+      minimum_evidence: >-
+        Trace normal and disallowed membership changes, including indirect and externally managed routes
+        within scope. Corroborate the effective path and boundary with implementation, effective
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-integrity
+      threats:
+        - unauthorized-modification
+      criticality_rationale: Membership can carry security consequences even before a separate authorization decision.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-ORGANIZATION
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-ORGANIZATION.
+  - id: IDN-05-E-001
+    revision: 1
+    title: Membership administration workflow
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: membership-management
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The dimension evaluates how an intended actor performs and interprets a defined task.
+    requirement: >-
+      The product must let a membership administrator identify the member, group and source of an
+      effective membership before attempting a change.
+    rationale: Knowing the controlling source reduces misdirected changes.
+    responsibility:
+      description: identity relationship management within the assessed boundary.
+      primary:
+        - identity-relationship-management
+    applicability:
+      description: >-
+        Applies for (responsibility identity-relationship-management and required-capability
+        identity-group-membership-management). Establish scope and retained responsibility from the
+        assessment fact worksheet.
+      expression:
+        all:
+          - type: responsibility
+            value: identity-relationship-management
+          - type: required-capability
+            value: identity-group-membership-management
+    assessment:
+      model: ternary
+      anchors:
+        "0": >-
+          The administrator cannot reliably identify the member and target group in the management
+          workflow.
+        "2": >-
+          The member and group are identifiable, but the administrator must infer where a managed
+          membership can be changed.
+        "4": >-
+          The workflow identifies both endpoints and indicates the controlling source and actionable route
+          for changing the membership.
+    evidence:
+      expected_properties:
+        - >-
+          The workflow identifies both endpoints and indicates the controlling source and actionable route
+          for changing the membership.
+      minimum_evidence: >-
+        Walk through changing one directly managed and one inherited or externally managed membership
+        where supported.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          A structured walkthrough supports the task outcome and leaves observed actor behavior
+          unverified.
+  - id: IDN-05-C-004
+    revision: 1
+    title: Group membership management
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: membership-management
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must provide the required operations to establish and end memberships of identities in
+      applicable groups.
+    rationale: Membership changes are independent of changes to the group definition.
+    responsibility:
+      description: identity relationship management within the assessed boundary.
+      primary:
+        - identity-relationship-management
+    applicability:
+      description: >-
+        Applies for required-capability identity-group-membership-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: identity-group-membership-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required membership operation cannot be completed.
+        "4": Each required operation produces the intended membership state for the identity and group.
+    evidence:
+      expected_properties:
+        - Each required operation produces the intended membership state for the identity and group.
+      minimum_evidence: >-
+        Trace required membership assignment and removal methods, including rule-driven membership where
+        required.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: IDN-05-Q-003
+    revision: 1
+    title: Identity partition enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: tenancy-and-identity-partitioning
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: The evaluated property concerns effective behavior on the applicable identity path.
+    requirement: >-
+      The product must preserve applicable tenant boundaries for identity reads and mutations under
+      retained control.
+    rationale: A correct identity reference alone does not confer authority over its partition.
+    responsibility:
+      description: identity organization within the assessed boundary.
+      primary:
+        - identity-organization
+    applicability:
+      description: >-
+        Applies for required-capability tenant-aware-identity-management. Establish scope and retained
+        responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: tenant-aware-identity-management
+    assessment:
+      model: binary
+      anchors:
+        "0": An identity read or mutation crosses an unauthorized tenant boundary.
+        "4": >-
+          Every applicable route derives the effective partition from authorized scope and enforces it on
+          the identity operation.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable route derives the effective partition from authorized scope and enforces it on
+          the identity operation.
+      minimum_evidence: >-
+        Trace equivalent references in two partitions and authorized versus out-of-scope operations,
+        including administrative and integration paths. Corroborate the effective path and boundary with
+        implementation, effective configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - identity-isolation
+      threats:
+        - trust-boundary-violation
+      criticality_rationale: A correct identity reference alone does not confer authority over its partition.
+      gate_conditions:
+        - gate_id: GATE-IDENTITY-ORGANIZATION
+          condition: >-
+            Use the independently verified prohibited outcome and scope defined in
+            GATE-IDENTITY-ORGANIZATION.
+  - id: IDN-05-C-003
+    revision: 1
+    title: Typed organizational relationships
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: IDN
+      subdomain: IDN.05
+      topic: identity-relationships
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: The assessment scope establishes the functional outcome and required variants.
+    requirement: >-
+      The product must represent required typed relationships between distinct identities in their
+      intended direction and organizational scope.
+    rationale: Organizational relationships express affiliation between separate subjects.
+    responsibility:
+      description: identity relationship management within the assessed boundary.
+      primary:
+        - identity-relationship-management
+    applicability:
+      description: >-
+        Applies for required-capability organizational-identity-relationships. Establish scope and
+        retained responsibility from the assessment fact worksheet.
+      expression:
+        type: required-capability
+        value: organizational-identity-relationships
+    assessment:
+      model: binary
+      anchors:
+        "0": A required relationship cannot be represented with distinguishable endpoints and meaning.
+        "4": >-
+          Each required relationship can be established and retrieved with its endpoints, direction where
+          applicable and organizational scope.
+    evidence:
+      expected_properties:
+        - >-
+          Each required relationship can be established and retrieved with its endpoints, direction where
+          applicable and organizational scope.
+      minimum_evidence: Trace a representative relationship such as manager-of through establishment and retrieval.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing

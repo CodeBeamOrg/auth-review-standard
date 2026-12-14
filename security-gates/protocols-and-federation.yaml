@@ -1,0 +1,481 @@
+catalog_version: 0.1.0
+standard_version: 0.1.0
+catalog_id: GATE-CATALOG-PFD
+title: Protocols & Federation Security Gates
+description: Prohibited security outcomes at retained protocols & federation boundaries.
+status: draft
+dependencies:
+  vocabulary:
+    RSP: 0.1.1
+    SEC: 0.1.0
+    THR: 0.1.0
+gates:
+  - id: GATE-PFD-TRANSACTION
+    revision: 1
+    status: draft
+    title: Authorized protocol transaction completion
+    description: >-
+      Assess the cross-system exchange and its handoff. Effective permission and access material
+      lifetime remain in AZN and STM.
+    failure_condition: >-
+      A retained authorization protocol path completes a transaction without the participant, approval,
+      transaction binding or response authority independently required for that result, or conveys
+      broader authority than approved.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: delegated-authorization-provider
+          - type: responsibility
+            value: delegated-authorization-consumer
+    security_properties:
+      - protocol-participant-authenticity
+      - consent-integrity
+      - authorization-response-binding
+      - cross-system-authority-integrity
+      - protocol-interaction-integrity
+    threats:
+      - client-impersonation
+      - protocol-state-manipulation
+      - authorization-response-substitution
+      - cross-system-authority-confusion
+      - protocol-message-substitution
+      - redirect-uri-manipulation
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace registration, applicable participant proof, request and approval association, response
+          processing and result handoff across retained completion paths.
+        - >-
+          Assess the cross-system exchange and its handoff. Effective permission and access material
+          lifetime remain in AZN and STM.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-01-Q-001
+      - PFD-01-Q-003
+      - PFD-01-Q-004
+      - PFD-01-Q-005
+      - PFD-01-Q-006
+      - PFD-01-Q-007
+      - PFD-01-Q-008
+      - PFD-01-Q-009
+      - PFD-01-Q-010
+      - PFD-01-Q-011
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about authorized protocol transaction completion for affected
+        scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-PFD-ASSERTION
+    revision: 1
+    status: draft
+    title: Federation assertion and sign-on integrity
+    description: >-
+      Verify the retained federation role. Local authentication evidence and local identity mutation
+      remain in ATH and IDN.
+    failure_condition: >-
+      A retained federation or sign-on path issues or accepts an assertion, subject, assurance or
+      context contrary to its governing authority or required association, establishing unsupported
+      federated identity or sign-on.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: federation-identity-provider
+          - type: responsibility
+            value: federation-relying-party
+          - type: responsibility
+            value: federation-session-coordination
+    security_properties:
+      - federation-trust-integrity
+      - assertion-validation-integrity
+      - federated-identity-binding
+      - assertion-substitution-resistance
+      - selective-disclosure
+      - protocol-interaction-integrity
+    threats:
+      - assertion-forgery
+      - assertion-validation-bypass
+      - federated-identity-misbinding
+      - federation-trust-confusion
+      - assertion-substitution
+      - assertion-replay
+      - unauthorized-disclosure
+      - credential-holder-misbinding
+      - protocol-mix-up
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace authoritative assertion issuance or acceptance, trust relationships, subject and
+          recipient association, context freshness, and independently required assertion reuse controls.
+        - >-
+          Verify the retained federation role. Local authentication evidence and local identity mutation
+          remain in ATH and IDN.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-02-Q-001
+      - PFD-02-Q-002
+      - PFD-02-Q-003
+      - PFD-02-Q-005
+      - PFD-02-Q-006
+      - PFD-02-Q-007
+      - PFD-02-Q-008
+      - PFD-02-Q-010
+      - PFD-03-Q-001
+      - PFD-03-Q-002
+      - PFD-03-Q-003
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about federation assertion and sign-on integrity for affected
+        scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-PFD-LOGOUT
+    revision: 1
+    status: draft
+    title: Cross-system logout coordination integrity
+    description: >-
+      Assess retained dispatch and acceptance independently of a participant’s local STM termination
+      guarantee.
+    failure_condition: >-
+      A retained cross-system logout path initiates or applies an unauthorized or mis-scoped logout, or
+      breaches a required coordination guarantee and thereby leaves targeted access active beyond that
+      guarantee.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: federation-logout-coordination
+          - type: responsibility
+            value: federation-session-coordination
+    security_properties:
+      - coordinated-logout-effectiveness
+    threats:
+      - federated-logout-failure
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace authorized source, participant and session scope, delivery and confirmation including
+          failure semantics. Distinguish local termination from remote coordination.
+        - >-
+          Assess retained dispatch and acceptance independently of a participant’s local STM termination
+          guarantee.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-03-Q-004
+      - PFD-03-Q-005
+      - PFD-03-Q-006
+      - PFD-03-Q-008
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about cross-system logout coordination integrity for affected
+        scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-PFD-BROKER
+    revision: 1
+    status: draft
+    title: Federated identity brokerage integrity
+    description: >-
+      Evaluate the federation-specific trust and proof exchange, including the delegated identity
+      mutation contract.
+    failure_condition: >-
+      A retained broker or link exchange misbinds an external principal, permits unauthorized linking or
+      unlinking, or conveys authority or assurance outside its allowed upstream relationship, affecting
+      an identity or its access.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: federation-brokering
+          - type: responsibility
+            value: federation-account-linking
+    security_properties:
+      - federation-trust-integrity
+      - federated-identity-binding
+    threats:
+      - protocol-mix-up
+      - federated-identity-misbinding
+      - federated-account-takeover
+      - federation-trust-confusion
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace effective provider selection, external subject namespace, authorized link and unlink
+          actions and scoped transformations across sources and destinations.
+        - >-
+          Evaluate the federation-specific trust and proof exchange, including the delegated identity
+          mutation contract.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-04-Q-001
+      - PFD-04-Q-002
+      - PFD-04-Q-003
+      - PFD-04-Q-004
+      - PFD-04-Q-006
+      - PFD-04-Q-007
+      - PFD-04-Q-008
+    security_conclusion:
+      failed: Restrict favorable conclusions about federated identity brokerage integrity for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-PFD-TRUST
+    revision: 1
+    status: draft
+    title: Cross-system trust and exchange integrity
+    description: >-
+      Evaluate only the retained trust and exchange processing, including delegated material provenance.
+      General key lifecycle remains in INF.
+    failure_condition: >-
+      A retained trust or exchange boundary accepts an unauthorized trust relationship or verification
+      source, breaches its effective withdrawal guarantee, or conveys authority or assurance beyond the
+      applicable cross-system exchange limits.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: federation-trust-management
+          - type: responsibility
+            value: protocol-metadata-management
+          - type: responsibility
+            value: security-material-exchange
+    security_properties:
+      - federation-trust-integrity
+      - protocol-participant-authenticity
+      - protocol-metadata-integrity
+      - cross-system-authority-integrity
+    threats:
+      - trust-anchor-substitution
+      - unauthorized-client-registration
+      - protocol-metadata-poisoning
+      - federation-trust-confusion
+      - cross-system-authority-confusion
+      - token-exchange-abuse
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace the trusted onboarding, metadata, trust anchors and verification use to effective
+          exchange and required withdrawal outcomes.
+        - >-
+          Evaluate only the retained trust and exchange processing, including delegated material
+          provenance. General key lifecycle remains in INF.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-05-Q-001
+      - PFD-05-Q-002
+      - PFD-05-Q-003
+      - PFD-05-Q-004
+      - PFD-05-Q-006
+      - PFD-05-Q-007
+      - PFD-05-Q-008
+      - PFD-05-Q-009
+      - PFD-05-Q-010
+      - PFD-05-Q-011
+      - PFD-05-Q-012
+    security_conclusion:
+      failed: >-
+        Restrict favorable conclusions about cross-system trust and exchange integrity for affected
+        scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-PFD-SIGNAL
+    revision: 1
+    status: draft
+    title: Security signal exchange integrity
+    description: >-
+      Assess signal delivery and interpretation. Downstream permission reevaluation and access
+      invalidation remain in AZN and STM.
+    failure_condition: >-
+      A retained exchange accepts a forged, unauthorized, misassociated or prohibited stale security
+      signal, or discloses it outside authorized scope, causing an invalid security input or
+      unauthorized exposure.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: security-signal-reception
+          - type: responsibility
+            value: security-signal-mediation
+          - type: responsibility
+            value: security-signal-transmission
+    security_properties:
+      - security-signal-authenticity
+      - security-signal-integrity
+      - security-signal-processing-integrity
+      - security-signal-freshness
+      - data-minimization
+    threats:
+      - security-signal-forgery
+      - security-signal-misassociation
+      - security-signal-replay
+      - unauthorized-disclosure
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace source, recipient, signature or equivalent provenance, association and required signal
+          freshness through retained transmission, brokerage and receipt.
+        - >-
+          Assess signal delivery and interpretation. Downstream permission reevaluation and access
+          invalidation remain in AZN and STM.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-06-Q-002
+      - PFD-06-Q-003
+      - PFD-06-Q-004
+      - PFD-06-Q-005
+      - PFD-06-Q-008
+      - PFD-06-Q-009
+    security_conclusion:
+      failed: Restrict favorable conclusions about security signal exchange integrity for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.
+  - id: GATE-PFD-PROFILE
+    revision: 1
+    status: draft
+    title: Protocol security profile integrity
+    description: >-
+      Assess the selected role and effective mode, including the retained handoff across any protocol
+      adapter.
+    failure_condition: >-
+      A retained protocol path admits a downgrade or translation outside independently required security
+      constraints, or accepts an interaction in violation of an applicable normative security check,
+      enabling unsupported trust or authority.
+    applicability:
+      description: >-
+        Establish retained responsibility independently of the score. Identify applicable protocol,
+        trust, state or deployment obligations in the effective scope.
+      expression:
+        any:
+          - type: responsibility
+            value: protocol-message-processing
+          - type: responsibility
+            value: federation-relying-party
+    security_properties:
+      - protocol-downgrade-resistance
+      - assertion-validation-integrity
+      - protocol-interaction-integrity
+    threats:
+      - protocol-downgrade
+      - protocol-mix-up
+      - protocol-message-substitution
+    evidence:
+      minimum_failure_evidence:
+        - Establish the relevant obligation, retained boundary and effective configuration.
+        - >-
+          Establish that the scoped path permits the prohibited effect and identify the affected trust
+          or security boundary.
+      minimum_passage_evidence:
+        - Inventory material paths, independently applicable obligations, and effective configurations.
+        - >-
+          Trace policy and normative profile applicability to selection, message handling and validated
+          transitions. Keep the governing provision and tested scope in the evidence record.
+        - >-
+          Assess the selected role and effective mode, including the retained handoff across any
+          protocol adapter.
+        - Resolve material contradictions and document remaining uncertainties.
+      verification_approaches:
+        - Implementation, contract and effective configuration inspection.
+        - >-
+          Scoped verification evidence or equivalent independent assurance when sufficient for the
+          retained boundary.
+    related_criteria:
+      - PFD-07-Q-002
+      - PFD-07-Q-005
+      - PFD-07-Q-006
+      - PFD-07-Q-007
+    security_conclusion:
+      failed: Restrict favorable conclusions about protocol security profile integrity for affected scope.
+      undetermined: >-
+        Withhold a favorable conclusion on this boundary while material gate evidence remains
+        unresolved.

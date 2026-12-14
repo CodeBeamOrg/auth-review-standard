@@ -1,0 +1,888 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-PFD-05
+title: Cross-System Trust & Token Exchange
+description: >-
+  Evaluates establishment, maintenance, validation, transformation, and termination of trust and
+  security material relationships across participating systems.
+status: draft
+classification:
+  assessment_type: technical
+  domain: PFD
+  subdomain: PFD.05
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: PFD-05-Q-001
+    revision: 1
+    status: draft
+    title: Authorized trust establishment
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: trust-relationship-establishment
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must activate a relationship only under the applicable onboarding authority and
+      participant scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: Applies where a product establishes cross-system trust relationships.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: trust-relationship-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: activate a relationship only under the
+          applicable onboarding authority and participant scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: activate a relationship only under the
+          applicable onboarding authority and participant scope.
+      minimum_evidence: >-
+        Trace trust creation from authorized input to the effective trust record and check an
+        unauthorized configuration change.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - trust-anchor-substitution
+      criticality_rationale: >-
+        A failure affecting authorized trust establishment can permit unauthorized cross-system trust or
+        amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-002
+    revision: 1
+    status: draft
+    title: Scoped participant registration
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: participant-registration-and-onboarding
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must bind the registration to the authenticated participant and independently
+      permitted capabilities.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - protocol-metadata-management
+        - federation-trust-management
+    applicability:
+      description: Applies where a protocol supports or requires participant registration.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: protocol-metadata-management
+              - type: responsibility
+                value: federation-trust-management
+          - type: scenario
+            value: participant-registration-and-onboarding
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: bind the registration to the authenticated
+          participant and independently permitted capabilities.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: bind the registration to the authenticated
+          participant and independently permitted capabilities.
+      minimum_evidence: Trace registration initiator authority and validation of the registered rights and destinations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-participant-authenticity
+      threats:
+        - unauthorized-client-registration
+      criticality_rationale: >-
+        A failure affecting scoped participant registration can permit unauthorized cross-system trust
+        or amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-003
+    revision: 1
+    status: draft
+    title: Authentic participant metadata
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: participant-discovery-and-metadata
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must use only authoritative metadata for the intended participant and applicable trust
+      purpose.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - protocol-metadata-management
+        - federation-trust-management
+    applicability:
+      description: Applies where metadata influences an independently relevant cross-system trust decision.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: protocol-metadata-management
+              - type: responsibility
+                value: federation-trust-management
+          - type: scenario
+            value: participant-discovery-and-metadata
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: use only authoritative metadata for the
+          intended participant and applicable trust purpose.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: use only authoritative metadata for the
+          intended participant and applicable trust purpose.
+      minimum_evidence: >-
+        Trace effective discovery or preconfiguration through the authoritative metadata source and
+        consumer.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-metadata-integrity
+      threats:
+        - protocol-metadata-poisoning
+      criticality_rationale: >-
+        A failure affecting authentic participant metadata can permit unauthorized cross-system trust or
+        amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-004
+    revision: 1
+    status: draft
+    title: Verification material provenance
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: trust-anchor-and-verification-material-exchange
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must associate verification material with the independently authorized participant,
+      provenance and purpose.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: Applies where verification material is accepted or distributed across cross-system trust.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: trust-anchor-and-verification-material-exchange
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: associate verification material with the
+          independently authorized participant, provenance and purpose.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: associate verification material with the
+          independently authorized participant, provenance and purpose.
+      minimum_evidence: >-
+        Trace a material update from its authority to use and check handling of a mismatched
+        relationship.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - trust-anchor-substitution
+      criticality_rationale: >-
+        A failure affecting verification material provenance can permit unauthorized cross-system trust
+        or amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-005
+    revision: 1
+    status: draft
+    title: Trust lifecycle transition
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: trust-relationship-lifecycle
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply the intended lifecycle state to the affected relationship at the retained
+      trust boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: Applies where a cross-system trust relationship can transition between lifecycle states.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: trust-relationship-lifecycle
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply the intended lifecycle state to the
+          affected relationship at the retained trust boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply the intended lifecycle state to the
+          affected relationship at the retained trust boundary.
+      minimum_evidence: >-
+        Trace one transition through effective relationship state and its downstream effect; assess
+        emergency withdrawal separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-05-Q-006
+    revision: 1
+    status: draft
+    title: Dynamic trust acceptance
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: dynamic-and-federated-trust
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must accept a dynamically derived relationship only under the applicable anchors and
+      participant constraints.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: Applies where trust can be established through dynamic or federated discovery.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: dynamic-and-federated-trust
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: accept a dynamically derived relationship
+          only under the applicable anchors and participant constraints.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: accept a dynamically derived relationship
+          only under the applicable anchors and participant constraints.
+      minimum_evidence: Trace trust policy inspection and anchor selection through a representative discovery path.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting dynamic trust acceptance can permit unauthorized cross-system trust or
+        amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-C-001
+    revision: 1
+    status: draft
+    title: Supported material exchange
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: security-material-exchange
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide a supported exchange operation for each independently required material
+      flow.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-material-exchange
+    applicability:
+      description: >-
+        Applies when security material exchange is independently required in this scope, including when
+        absent. Applies where a product must exchange one security material class for another across an
+        agreed trust boundary.
+      expression:
+        type: required-capability
+        value: security-material-exchange
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported exchange operation for
+          each independently required material flow.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported exchange operation for
+          each independently required material flow.
+      minimum_evidence: Trace a scoped request and returned exchange output through the participant contract.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-05-Q-007
+    revision: 1
+    status: draft
+    title: Security context transformation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: security-context-transformation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must retain the authorized subject context and applicable restrictions in the
+      resulting representation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-material-exchange
+    applicability:
+      description: Applies where an exchange translates security context across a protocol boundary.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-exchange
+          - type: scenario
+            value: security-context-transformation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: retain the authorized subject context and
+          applicable restrictions in the resulting representation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: retain the authorized subject context and
+          applicable restrictions in the resulting representation.
+      minimum_evidence: >-
+        Compare original and exchanged context for a distinct source or recipient and inspect rejection
+        of unsupported translation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cross-system-authority-integrity
+      threats:
+        - cross-system-authority-confusion
+      criticality_rationale: >-
+        A failure affecting security context transformation can permit unauthorized cross-system trust
+        or amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-008
+    revision: 1
+    status: draft
+    title: Actor association during exchange
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: cross-system-delegation-and-actor-context
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the independently authoritative actor and represented-subject
+      association across the exchange.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-material-exchange
+    applicability:
+      description: Applies where the protocol carries a distinction between an actor and a represented subject.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-exchange
+          - type: scenario
+            value: cross-system-delegation-and-actor-context
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the independently authoritative
+          actor and represented-subject association across the exchange.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the independently authoritative
+          actor and represented-subject association across the exchange.
+      minimum_evidence: Trace both associations into the issued result and the intended receiving context.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cross-system-authority-integrity
+      threats:
+        - cross-system-authority-confusion
+      criticality_rationale: >-
+        A failure affecting actor association during exchange can permit unauthorized cross-system trust
+        or amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-009
+    revision: 1
+    status: draft
+    title: Exchange restriction preservation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: authority-and-assurance-preservation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must prevent the exchange from producing authority or assurance above the maximum
+      independently permitted for the target relationship.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-material-exchange
+    applicability:
+      description: >-
+        Applies where a cross-system exchange carries authority or established assurance into a distinct
+        trust scope.
+      expression:
+        all:
+          - type: responsibility
+            value: security-material-exchange
+          - type: scenario
+            value: authority-and-assurance-preservation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: prevent the exchange from producing authority
+          or assurance above the maximum independently permitted for the target relationship.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: prevent the exchange from producing authority
+          or assurance above the maximum independently permitted for the target relationship.
+      minimum_evidence: >-
+        Trace sources of scope and assurance, eligible exchange request and emitted constraints.
+        Authorization assesses the downstream permission decision.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cross-system-authority-integrity
+      threats:
+        - token-exchange-abuse
+      criticality_rationale: >-
+        A failure affecting exchange restriction preservation can permit unauthorized cross-system trust
+        or amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-010
+    revision: 1
+    status: draft
+    title: Trust chain validation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: trust-chain-validation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must accept trust only through a chain terminating in an applicable anchor with the
+      necessary constraints at each relationship.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: Applies where a retained proof of cross-system trust uses a chain of authorities.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: trust-chain-validation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: accept trust only through a chain terminating
+          in an applicable anchor with the necessary constraints at each relationship.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: accept trust only through a chain terminating
+          in an applicable anchor with the necessary constraints at each relationship.
+      minimum_evidence: Trace the selected chain, ancestor constraints and validation of an unsupported anchor.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - trust-anchor-substitution
+      criticality_rationale: >-
+        A failure affecting trust chain validation can permit unauthorized cross-system trust or
+        amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-011
+    revision: 1
+    status: draft
+    title: Compromised relationship withdrawal
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: trust-revocation-and-compromise-handling
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must stop using withdrawn trust material or relationships within the applicable
+      boundary and time allowance.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: >-
+        Applies where a retained relationship must cease reliance after withdrawal or compromise within
+        a scoped bound.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: trust-revocation-and-compromise-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: stop using withdrawn trust material or
+          relationships within the applicable boundary and time allowance.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: stop using withdrawn trust material or
+          relationships within the applicable boundary and time allowance.
+      minimum_evidence: >-
+        Trace withdrawal from the authoritative state to reliance, including stale caches where
+        independently relevant.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting compromised relationship withdrawal can permit unauthorized cross-system
+        trust or amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-05-Q-012
+    revision: 1
+    status: draft
+    title: Trust relationship separation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.05
+      topic: cross-system-trust-isolation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must keep metadata and authority of each relationship within its independently allowed
+      trust scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-trust-management
+    applicability:
+      description: Applies where more than one cross-system trust scope is supported or independently required.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-trust-management
+          - type: scenario
+            value: cross-system-trust-isolation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: keep metadata and authority of each
+          relationship within its independently allowed trust scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: keep metadata and authority of each
+          relationship within its independently allowed trust scope.
+      minimum_evidence: >-
+        Trace a lookup or decision for separately scoped participants and examine namespace and key
+        scope boundaries.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting trust relationship separation can permit unauthorized cross-system trust or
+        amplified exchange authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRUST
+          condition: Establish the prohibited security effect and gate scope independently.

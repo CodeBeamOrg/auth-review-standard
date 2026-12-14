@@ -1,0 +1,856 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-PFD-02
+title: Identity Federation
+description: >-
+  Evaluates cross-system establishment and consumption of identity information and authentication
+  context under applicable trust relationships.
+status: draft
+classification:
+  assessment_type: technical
+  domain: PFD
+  subdomain: PFD.02
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: PFD-02-C-001
+    revision: 1
+    status: draft
+    title: Federated establishment capability
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: federated-identity-establishment
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must offer a supported path from an external identity authority to a usable federated
+      result.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where a scoped product is required to establish federated identity.
+      expression:
+        type: scenario
+        value: federated-identity-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: offer a supported path from an external
+          identity authority to a usable federated result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: offer a supported path from an external
+          identity authority to a usable federated result.
+      minimum_evidence: Follow the required exchange and locate the intended receiving identity interface.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-02-C-002
+    revision: 1
+    status: draft
+    title: Identity provider delivery
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: identity-provider-responsibilities
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must issue a protocol result that the intended relying role can consume in the
+      required scenario.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+    applicability:
+      description: >-
+        Applies when federated identity issuance is independently required in this scope, including when
+        absent. Applies where a provider role must deliver a federated identity result.
+      expression:
+        type: required-capability
+        value: federated-identity-issuance
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: issue a protocol result that the intended
+          relying role can consume in the required scenario.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: issue a protocol result that the intended
+          relying role can consume in the required scenario.
+      minimum_evidence: >-
+        Trace authoritative input to the issued contract and confirm the intended consumer can interpret
+        it.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-02-C-003
+    revision: 1
+    status: draft
+    title: Relying party delivery
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: relying-party-responsibilities
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must deliver a supported path from an accepted assertion to the required local
+      federation result.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-relying-party
+    applicability:
+      description: >-
+        Applies when federated identity consumption is independently required in this scope, including
+        when absent. Applies where a relying role must consume federated identity results.
+      expression:
+        type: required-capability
+        value: federated-identity-consumption
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: deliver a supported path from an accepted
+          assertion to the required local federation result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: deliver a supported path from an accepted
+          assertion to the required local federation result.
+      minimum_evidence: Trace the consuming contract and its result boundary, including a valid provider example.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-02-Q-001
+    revision: 1
+    status: draft
+    title: Assertion issuance authority
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: identity-assertion-issuance
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must issue assertions only under the applicable authority for the intended recipient
+      and purpose.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+    applicability:
+      description: Applies where the product issues identity assertions.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-identity-provider
+          - type: scenario
+            value: identity-assertion-issuance
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: issue assertions only under the applicable
+          authority for the intended recipient and purpose.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: issue assertions only under the applicable
+          authority for the intended recipient and purpose.
+      minimum_evidence: >-
+        Trace the issuance authorization and recipient selection from effective policy into the
+        assertion.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - assertion-forgery
+      criticality_rationale: >-
+        A failure affecting assertion issuance authority can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-002
+    revision: 1
+    status: draft
+    title: Assertion validity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: identity-assertion-validation
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must require authoritative evidence of assertion origin, integrity and applicable
+      validity before acceptance.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-relying-party
+    applicability:
+      description: Applies where the product relies on external assertions for federated identity.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-relying-party
+          - type: scenario
+            value: identity-assertion-validation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: require authoritative evidence of assertion
+          origin, integrity and applicable validity before acceptance.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: require authoritative evidence of assertion
+          origin, integrity and applicable validity before acceptance.
+      minimum_evidence: >-
+        Trace trusted verification material and acceptance logic including recipient, purpose and time
+        constraints. Exact lexical issuer comparison for the scoped OIDC profile is evaluated
+        separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - assertion-validation-integrity
+      threats:
+        - assertion-validation-bypass
+      criticality_rationale: >-
+        A failure affecting assertion validity can permit an unsupported federated identity or sign-on
+        result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-003
+    revision: 1
+    status: draft
+    title: Federated subject namespace
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: federated-subject-identification
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must bind subject identity to the authoritative provider namespace and identifier for
+      the applicable intended recipient.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where a retained role assigns a federated subject from assertion data.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-identity-provider
+              - type: responsibility
+                value: federation-relying-party
+          - type: scenario
+            value: federated-subject-identification
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: bind subject identity to the authoritative
+          provider namespace and identifier for the applicable intended recipient.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: bind subject identity to the authoritative
+          provider namespace and identifier for the applicable intended recipient.
+      minimum_evidence: Trace provider and subject resolution for equal external identifiers from different namespaces.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - federated-identity-misbinding
+      criticality_rationale: >-
+        A failure affecting federated subject namespace can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-004
+    revision: 1
+    status: draft
+    title: Attribute exchange semantics
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: identity-attribute-exchange
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the specified provenance and meaning of exchanged attributes across the
+      interface.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where a federation exchange carries or must carry scoped identity attributes.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-identity-provider
+              - type: responsibility
+                value: federation-relying-party
+          - type: scenario
+            value: identity-attribute-exchange
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the specified provenance and meaning
+          of exchanged attributes across the interface.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the specified provenance and meaning
+          of exchanged attributes across the interface.
+      minimum_evidence: >-
+        Trace name and type mappings with omitted, conflicting and representative values without
+        evaluating local identity storage.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-02-Q-005
+    revision: 1
+    status: draft
+    title: Assurance exchange fidelity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: authentication-context-and-assurance-exchange
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the assurance and freshness meanings supported by the authoritative
+      producer while consuming or issuing the result.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where authentication context or assurance crosses a federation boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-identity-provider
+              - type: responsibility
+                value: federation-relying-party
+          - type: scenario
+            value: authentication-context-and-assurance-exchange
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the assurance and freshness meanings
+          supported by the authoritative producer while consuming or issuing the result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the assurance and freshness meanings
+          supported by the authoritative producer while consuming or issuing the result.
+      minimum_evidence: >-
+        Trace an evidence mapping from incoming or local authentication context through the federation
+        contract, including unsupported values.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting assurance exchange fidelity can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-006
+    revision: 1
+    status: draft
+    title: Federation transaction binding
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: federation-transaction-binding
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must bind acceptance to the independently required initiating transaction or receiving
+      context.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-relying-party
+    applicability:
+      description: Applies where the federation result is tied to a request or receiving context.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-relying-party
+          - type: scenario
+            value: federation-transaction-binding
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: bind acceptance to the independently required
+          initiating transaction or receiving context.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: bind acceptance to the independently required
+          initiating transaction or receiving context.
+      minimum_evidence: Trace intended and mismatched transaction or context records through the acceptance decision.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - assertion-substitution-resistance
+      threats:
+        - assertion-substitution
+      criticality_rationale: >-
+        A failure affecting federation transaction binding can permit an unsupported federated identity
+        or sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-007
+    revision: 1
+    status: draft
+    title: Permitted assertion reuse
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: assertion-replay-and-injection-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must enforce the specified reuse restriction before establishing a federated result.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-relying-party
+    applicability:
+      description: Applies where the federation contract restricts assertion or proof reuse.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-relying-party
+          - type: scenario
+            value: assertion-replay-and-injection-protection
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enforce the specified reuse restriction
+          before establishing a federated result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enforce the specified reuse restriction
+          before establishing a federated result.
+      minimum_evidence: >-
+        Trace duplicate or stale presentations against the applicable consumption and injection
+        boundary. Cover overlap only when required.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - assertion-substitution-resistance
+      threats:
+        - assertion-replay
+      criticality_rationale: >-
+        A failure affecting permitted assertion reuse can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-008
+    revision: 1
+    status: draft
+    title: Required disclosure limits
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: federation-privacy-and-selective-disclosure
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must disclose only attributes permitted for the relying party and stated purpose.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where the exchange imposes an independently applicable data disclosure boundary.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-identity-provider
+              - type: responsibility
+                value: federation-relying-party
+          - type: scenario
+            value: federation-privacy-and-selective-disclosure
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: disclose only attributes permitted for the
+          relying party and stated purpose.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: disclose only attributes permitted for the
+          relying party and stated purpose.
+      minimum_evidence: >-
+        Compare the actual disclosed attributes and recipients to effective filters and any supported
+        selective disclosure contract.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - selective-disclosure
+      threats:
+        - unauthorized-disclosure
+      criticality_rationale: >-
+        A failure affecting required disclosure limits can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-02-Q-009
+    revision: 1
+    status: draft
+    title: Federation lifecycle handoff
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: federated-identity-lifecycle-coordination
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must deliver the scoped lifecycle change to the intended local identity integration
+      with its authoritative subject association.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where the federation contract coordinates external identity changes.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-identity-provider
+              - type: responsibility
+                value: federation-relying-party
+          - type: scenario
+            value: federated-identity-lifecycle-coordination
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: deliver the scoped lifecycle change to the
+          intended local identity integration with its authoritative subject association.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: deliver the scoped lifecycle change to the
+          intended local identity integration with its authoritative subject association.
+      minimum_evidence: >-
+        Trace change notification or lookup to its integration handoff. Assess local lifecycle effects
+        in Identity.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-02-Q-010
+    revision: 1
+    status: draft
+    title: Subscriber presentation association
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.02
+      topic: subscriber-controlled-identity-presentation
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must verify the holder or presenter association required by the scoped presentation
+      contract.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-identity-provider
+        - federation-relying-party
+    applicability:
+      description: Applies where a federation flow accepts a subscriber-controlled identity presentation.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-identity-provider
+              - type: responsibility
+                value: federation-relying-party
+          - type: scenario
+            value: subscriber-controlled-identity-presentation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: verify the holder or presenter association
+          required by the scoped presentation contract.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: verify the holder or presenter association
+          required by the scoped presentation contract.
+      minimum_evidence: >-
+        Trace the authoritative association and context evidence through reliance. A format or signature
+        alone cannot establish holder binding.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - credential-holder-misbinding
+      criticality_rationale: >-
+        A failure affecting subscriber presentation association can permit an unsupported federated
+        identity or sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.

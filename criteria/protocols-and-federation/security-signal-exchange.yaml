@@ -1,0 +1,807 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-PFD-06
+title: Security Signal Exchange
+description: >-
+  Evaluates communication, validation, distribution, and operational management of security events and
+  signals across applicable system participants.
+status: draft
+classification:
+  assessment_type: technical
+  domain: PFD
+  subdomain: PFD.06
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: PFD-06-Q-001
+    revision: 1
+    status: draft
+    title: Security event semantics
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: security-event-representation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must preserve the agreed event type and data semantics across the exchange format.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where a cross-system signal interface must represent scoped security events.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: security-event-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the agreed event type and data
+          semantics across the exchange format.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the agreed event type and data
+          semantics across the exchange format.
+      minimum_evidence: >-
+        Compare emitted or received event fields with a representative scoped event and the documented
+        exchange contract.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-06-C-001
+    revision: 1
+    status: draft
+    title: Supported signal publication
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: security-signal-publication
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide a supported publication path for the required event classes and
+      authorized recipients.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+    applicability:
+      description: >-
+        Applies when security signal transmission is independently required in this scope, including
+        when absent. Applies where the scoped role is required to publish signals.
+      expression:
+        type: required-capability
+        value: security-signal-transmission
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported publication path for the
+          required event classes and authorized recipients.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported publication path for the
+          required event classes and authorized recipients.
+      minimum_evidence: Trace an eligible event to the supported publishing interface and its recipient handoff.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-06-C-002
+    revision: 1
+    status: draft
+    title: Supported signal reception
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: security-signal-reception
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide a supported receiving path that exposes the required event to its
+      designated downstream interface.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-reception
+    applicability:
+      description: >-
+        Applies when security signal consumption is independently required in this scope, including when
+        absent. Applies where the scoped role is required to receive signals.
+      expression:
+        type: required-capability
+        value: security-signal-consumption
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported receiving path that
+          exposes the required event to its designated downstream interface.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported receiving path that
+          exposes the required event to its designated downstream interface.
+      minimum_evidence: >-
+        Trace receipt through the public contract and handoff. Evaluate downstream effects
+        independently.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-06-Q-002
+    revision: 1
+    status: draft
+    title: Signal source authenticity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-source-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must accept an event only from a source authorized for the event and receiving
+      boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where signals are accepted from independently distinguishable producers.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: signal-source-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: accept an event only from a source authorized
+          for the event and receiving boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: accept an event only from a source authorized
+          for the event and receiving boundary.
+      minimum_evidence: >-
+        Trace source identity and scope checks through the acceptance path, including delegated
+        mediation.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-signal-authenticity
+      threats:
+        - security-signal-forgery
+      criticality_rationale: >-
+        A failure affecting signal source authenticity can permit a misleading security input or
+        prohibited signal disclosure.
+      gate_conditions:
+        - gate_id: GATE-PFD-SIGNAL
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-06-Q-003
+    revision: 1
+    status: draft
+    title: Signal protection
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-integrity-and-confidentiality
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply the integrity or confidentiality protection required for the retained
+      signal channel and representation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: >-
+        Applies where a retained signal crosses a boundary with integrity or confidentiality
+        obligations.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: signal-integrity-and-confidentiality
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply the integrity or confidentiality
+          protection required for the retained signal channel and representation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply the integrity or confidentiality
+          protection required for the retained signal channel and representation.
+      minimum_evidence: Trace protected fields, receiving actors and the scope of protection across the owned handoff.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-signal-integrity
+      threats:
+        - security-signal-forgery
+      criticality_rationale: >-
+        A failure affecting signal protection can permit a misleading security input or prohibited
+        signal disclosure.
+      gate_conditions:
+        - gate_id: GATE-PFD-SIGNAL
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-06-Q-004
+    revision: 1
+    status: draft
+    title: Signal subject and resource correlation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: subject-and-resource-correlation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must associate the accepted event only with the authoritative subject or resource in
+      the scoped namespace.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where an event identifies an affected subject or resource.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: subject-and-resource-correlation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: associate the accepted event only with the
+          authoritative subject or resource in the scoped namespace.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: associate the accepted event only with the
+          authoritative subject or resource in the scoped namespace.
+      minimum_evidence: Trace identifier origin and correlation across an ambiguous or cross-tenant reference.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-signal-processing-integrity
+      threats:
+        - security-signal-misassociation
+      criticality_rationale: >-
+        A failure affecting signal subject and resource correlation can permit a misleading security
+        input or prohibited signal disclosure.
+      gate_conditions:
+        - gate_id: GATE-PFD-SIGNAL
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-06-Q-005
+    revision: 1
+    status: draft
+    title: Subscription authority
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-subscription-and-distribution
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must deliver each event only under an authorized subscription and disclosure scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where signal subscriptions or recipient selections are supported.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: signal-subscription-and-distribution
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: deliver each event only under an authorized
+          subscription and disclosure scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: deliver each event only under an authorized
+          subscription and disclosure scope.
+      minimum_evidence: Trace subscriber authority and distribution filters through the recipient handoff.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-signal-processing-integrity
+      threats:
+        - security-signal-misassociation
+      criticality_rationale: >-
+        A failure affecting subscription authority can permit a misleading security input or prohibited
+        signal disclosure.
+      gate_conditions:
+        - gate_id: GATE-PFD-SIGNAL
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-06-Q-006
+    revision: 1
+    status: draft
+    title: Delivery and retry guarantee
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: delivery-reliability-and-retry-handling
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must meet the specified event delivery semantics at the applicable protocol boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where the signal exchange undertakes a retained delivery, durability or retry guarantee.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: delivery-reliability-and-retry-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the specified event delivery semantics
+          at the applicable protocol boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the specified event delivery semantics
+          at the applicable protocol boundary.
+      minimum_evidence: >-
+        Trace eligible send, acknowledgment and failed delivery through retry scheduling or durable
+        records.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-06-Q-007
+    revision: 1
+    status: draft
+    title: Ordering and duplicate semantics
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-ordering-and-duplicate-handling
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the scope's required ordering or duplicate tolerance before the event is
+      handed off.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where the exchange contract requires ordering or duplicate handling.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: signal-ordering-and-duplicate-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the scope's required ordering or
+          duplicate tolerance before the event is handed off.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the scope's required ordering or
+          duplicate tolerance before the event is handed off.
+      minimum_evidence: >-
+        Trace a delayed, repeated or out-of-order event to the relevant outcome. General transport
+        guarantees are separate.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-06-Q-008
+    revision: 1
+    status: draft
+    title: Signal freshness limits
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-freshness-and-replay-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must accept signal processing only within the applicable freshness and reuse limits.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where the independently applicable signal contract restricts stale or repeated delivery.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: signal-freshness-and-replay-protection
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: accept signal processing only within the
+          applicable freshness and reuse limits.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: accept signal processing only within the
+          applicable freshness and reuse limits.
+      minimum_evidence: >-
+        Trace event time and permitted reuse to acceptance, including duplicate or stale events where
+        restricted.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - security-signal-freshness
+      threats:
+        - security-signal-replay
+      criticality_rationale: >-
+        A failure affecting signal freshness limits can permit a misleading security input or prohibited
+        signal disclosure.
+      gate_conditions:
+        - gate_id: GATE-PFD-SIGNAL
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-06-Q-009
+    revision: 1
+    status: draft
+    title: Signal disclosure control
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-privacy-and-disclosure-control
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must emit only the event data independently permitted for each recipient and purpose.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where security events carry data limited by an applicable disclosure policy.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: security-signal-transmission
+              - type: responsibility
+                value: security-signal-reception
+              - type: responsibility
+                value: security-signal-mediation
+          - type: scenario
+            value: signal-privacy-and-disclosure-control
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: emit only the event data independently
+          permitted for each recipient and purpose.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: emit only the event data independently
+          permitted for each recipient and purpose.
+      minimum_evidence: >-
+        Trace event projection or redaction at representative recipients against the actual disclosure
+        obligations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - data-minimization
+      threats:
+        - unauthorized-disclosure
+      criticality_rationale: >-
+        A failure affecting signal disclosure control can permit a misleading security input or
+        prohibited signal disclosure.
+      gate_conditions:
+        - gate_id: GATE-PFD-SIGNAL
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-06-E-001
+    revision: 1
+    status: draft
+    title: Recover a signal exchange
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.06
+      topic: signal-exchange-monitoring-and-recovery
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the operator to identify the affected stream and status and determine
+      whether to retry, resume or reconcile under the supported contract.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - security-signal-transmission
+        - security-signal-reception
+        - security-signal-mediation
+    applicability:
+      description: Applies where an operator handles a scoped degraded or interrupted signal exchange.
+      expression:
+        type: scenario
+        value: signal-exchange-monitoring-and-recovery
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enable the operator to identify the affected
+          stream and status and determine whether to retry, resume or reconcile under the supported
+          contract.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enable the operator to identify the affected
+          stream and status and determine whether to retry, resume or reconcile under the supported
+          contract.
+      minimum_evidence: >-
+        Walk a representative delivery interruption, exposed diagnostic state and the documented
+        recovery action.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

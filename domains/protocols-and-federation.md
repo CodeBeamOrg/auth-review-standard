@@ -1,10 +1,12 @@
-﻿# Protocols & Federation
+# Protocols & Federation
 
 | Property | Value |
 |---|---|
 | Domain ID | PFD |
 | Domain Group | Extended |
 | Status | Draft |
+
+See the [Draft catalogs and coverage inventory](../criteria/protocols-and-federation/coverage.md), [scenario registry](../scenarios/protocols-and-federation.yaml), and [Security Gates](../security-gates/protocols-and-federation.yaml).
 
 ## 1. Purpose
 

@@ -1,0 +1,949 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-PFD-01
+title: Delegated Authorization Protocols
+description: >-
+  Evaluates cross-system mechanisms through which participants request, establish, communicate, and
+  exercise delegated authority.
+status: draft
+classification:
+  assessment_type: technical
+  domain: PFD
+  subdomain: PFD.01
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: PFD-01-C-001
+    revision: 1
+    status: draft
+    title: Authorization flow entry
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: cross-system-authorization-initiation
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide an initiation path to the intended provider for the required participant
+      classes.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Applies when delegated authorization consumption is independently required in this scope,
+        including when absent. Applies where a cross-system authorization request is required.
+      expression:
+        type: required-capability
+        value: delegated-authorization-consumption
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide an initiation path to the intended
+          provider for the required participant classes.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide an initiation path to the intended
+          provider for the required participant classes.
+      minimum_evidence: Follow a supported initiation from client interface to provider transaction intake.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-01-Q-001
+    revision: 1
+    status: draft
+    title: Protocol participant authenticity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: participant-identification-and-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must establish the participant from the evidence required for its role and operation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where a participant must be identified or authenticated by the protocol.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: participant-identification-and-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: establish the participant from the evidence
+          required for its role and operation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: establish the participant from the evidence
+          required for its role and operation.
+      minimum_evidence: Trace the identifier and its authoritative evidence through the participant decision.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-participant-authenticity
+      threats:
+        - client-impersonation
+      criticality_rationale: >-
+        A failure affecting protocol participant authenticity can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-002
+    revision: 1
+    status: draft
+    title: Authorization request semantics
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: authorization-request-representation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the effective meaning of recognized request parameters between producer
+      and recipient.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where a retained interface processes authorization request fields.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: authorization-request-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the effective meaning of recognized
+          request parameters between producer and recipient.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the effective meaning of recognized
+          request parameters between producer and recipient.
+      minimum_evidence: >-
+        Trace scoped request fields and ambiguous or unsupported combinations to the interpreted
+        request.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-01-Q-003
+    revision: 1
+    status: draft
+    title: Approval binding
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: authorization-approval-and-consent
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must bind the authoritative approval to the intended participant, request and approved
+      scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where the applicable transaction requires approval or consent.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: authorization-approval-and-consent
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: bind the authoritative approval to the
+          intended participant, request and approved scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: bind the authoritative approval to the
+          intended participant, request and approved scope.
+      minimum_evidence: >-
+        Trace consent evidence to the request and follow refusal or withdrawal before transaction
+        completion.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - consent-integrity
+      threats:
+        - protocol-state-manipulation
+      criticality_rationale: >-
+        A failure affecting approval binding can permit an unauthorized cross-system authorization
+        transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-004
+    revision: 1
+    status: draft
+    title: Response interpretation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: authorization-response-processing
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must interpret the status of the associated response without treating refusal, pending
+      or unknown outcomes as success.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where the retained consumer handles protocol responses.
+      expression:
+        all:
+          - type: responsibility
+            value: delegated-authorization-consumer
+          - type: scenario
+            value: authorization-response-processing
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: interpret the status of the associated
+          response without treating refusal, pending or unknown outcomes as success.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: interpret the status of the associated
+          response without treating refusal, pending or unknown outcomes as success.
+      minimum_evidence: Trace each applicable disposition through the client result contract.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authorization-response-binding
+      threats:
+        - authorization-response-substitution
+      criticality_rationale: >-
+        A failure affecting response interpretation can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-005
+    revision: 1
+    status: draft
+    title: Delegated result handoff
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: delegated-access-establishment
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must hand off the authenticated protocol result and its restrictions to the authorized
+      access-establishment consumer.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where cross-system authorization creates a result intended for access establishment.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: delegated-access-establishment
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: hand off the authenticated protocol result
+          and its restrictions to the authorized access-establishment consumer.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: hand off the authenticated protocol result
+          and its restrictions to the authorized access-establishment consumer.
+      minimum_evidence: >-
+        Trace the successful result to the consuming access interface and identify the first retained
+        STM decision.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cross-system-authority-integrity
+      threats:
+        - cross-system-authority-confusion
+      criticality_rationale: >-
+        A failure affecting delegated result handoff can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-006
+    revision: 1
+    status: draft
+    title: Protocol scope preservation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: authority-scope-and-resource-restriction
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must carry only the authorized resource and scope into the protocol output.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where the protocol conveys resource or authority scope restrictions.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: authority-scope-and-resource-restriction
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: carry only the authorized resource and scope
+          into the protocol output.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: carry only the authorized resource and scope
+          into the protocol output.
+      minimum_evidence: Compare requested, approved and emitted scope in scoped test artifacts or source paths.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - cross-system-authority-integrity
+      threats:
+        - cross-system-authority-confusion
+      criticality_rationale: >-
+        A failure affecting protocol scope preservation can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-007
+    revision: 1
+    status: draft
+    title: Transaction association
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: authorization-transaction-binding
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must complete the operation only with protocol evidence bound to the intended
+      transaction and participant.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where the retained role completes a cross-system authorization transaction.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: authorization-transaction-binding
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: complete the operation only with protocol
+          evidence bound to the intended transaction and participant.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: complete the operation only with protocol
+          evidence bound to the intended transaction and participant.
+      minimum_evidence: >-
+        Trace state and response binding through completion, including acceptance of duplicate or
+        mismatched responses where restricted.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-interaction-integrity
+      threats:
+        - protocol-message-substitution
+      criticality_rationale: >-
+        A failure affecting transaction association can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-008
+    revision: 1
+    status: draft
+    title: Return destination control
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: redirect-and-callback-security
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must use only destinations allowed by the applicable transaction and participant
+      contract.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: >-
+        Applies where a retained participant selects or accepts a negotiated redirect or callback
+        destination.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: redirect-and-callback-security
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: use only destinations allowed by the
+          applicable transaction and participant contract.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: use only destinations allowed by the
+          applicable transaction and participant contract.
+      minimum_evidence: >-
+        Trace destination registration or selection and effective matching to the final dispatch or
+        callback.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-interaction-integrity
+      threats:
+        - redirect-uri-manipulation
+      criticality_rationale: >-
+        A failure affecting return destination control can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-009
+    revision: 1
+    status: draft
+    title: Participant class restrictions
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: public-and-confidential-participant-models
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply the restrictions for the effective participant class using trustworthy
+      registration or equivalent evidence.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where participant classes have different proof or credential obligations.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: public-and-confidential-participant-models
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply the restrictions for the effective
+          participant class using trustworthy registration or equivalent evidence.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply the restrictions for the effective
+          participant class using trustworthy registration or equivalent evidence.
+      minimum_evidence: >-
+        Trace participant classification and the required evidence path. Public clients need no shared
+        secret when scope permits alternatives.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-participant-authenticity
+      threats:
+        - client-impersonation
+      criticality_rationale: >-
+        A failure affecting participant class restrictions can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-Q-010
+    revision: 1
+    status: draft
+    title: Cross-device completion
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: cross-device-and-decoupled-authorization
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must bind completion to the initiating transaction and the intended completing
+      participant across devices or channels.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where a decoupled or cross-device transaction is required or undertaken.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: cross-device-and-decoupled-authorization
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: bind completion to the initiating transaction
+          and the intended completing participant across devices or channels.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: bind completion to the initiating transaction
+          and the intended completing participant across devices or channels.
+      minimum_evidence: >-
+        Trace transferable transaction references and completion binding for independently scoped
+        transactions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-interaction-integrity
+      threats:
+        - protocol-message-substitution
+      criticality_rationale: >-
+        A failure affecting cross-device completion can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-C-002
+    revision: 1
+    status: draft
+    title: Non-human authorization exchange
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: non-human-delegated-authorization
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must offer a supported exchange that delivers the result to the intended workload or
+      service participant.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where a non-human participant needs a cross-system authorization result.
+      expression:
+        type: scenario
+        value: non-human-delegated-authorization
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: offer a supported exchange that delivers the
+          result to the intended workload or service participant.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: offer a supported exchange that delivers the
+          result to the intended workload or service participant.
+      minimum_evidence: Trace one required service or workload flow and its authority handoff.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-01-Q-011
+    revision: 1
+    status: draft
+    title: Protocol failure outcome
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: protocol-error-and-failure-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must withhold a successful handoff when a failed or unavailable step leaves required
+      protocol evidence missing.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where failure occurs within a retained authorization exchange.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: delegated-authorization-provider
+              - type: responsibility
+                value: delegated-authorization-consumer
+          - type: scenario
+            value: protocol-error-and-failure-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: withhold a successful handoff when a failed
+          or unavailable step leaves required protocol evidence missing.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: withhold a successful handoff when a failed
+          or unavailable step leaves required protocol evidence missing.
+      minimum_evidence: Trace interruption or rejection to the observable completion state and eligible recovery path.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-interaction-integrity
+      threats:
+        - protocol-state-manipulation
+      criticality_rationale: >-
+        A failure affecting protocol failure outcome can permit an unauthorized cross-system
+        authorization transaction.
+      gate_conditions:
+        - gate_id: GATE-PFD-TRANSACTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-01-E-001
+    revision: 1
+    status: draft
+    title: Integrate authorization exchange
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.01
+      topic: cross-system-authorization-initiation
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the integrator to complete a scoped exchange setup and identify where to
+      handle its failure outcome.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - delegated-authorization-provider
+        - delegated-authorization-consumer
+    applicability:
+      description: Applies where an integrator configures and consumes a supported authorization exchange.
+      expression:
+        type: scenario
+        value: cross-system-authorization-initiation-actor-task
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enable the integrator to complete a scoped
+          exchange setup and identify where to handle its failure outcome.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enable the integrator to complete a scoped
+          exchange setup and identify where to handle its failure outcome.
+      minimum_evidence: Walk configuration, successful handoff and one error outcome through supported surfaces.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

@@ -1,0 +1,712 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-PFD-03
+title: Single Sign-On & Logout
+description: >-
+  Evaluates coordination of authentication context, sign-on, session association, and logout across
+  participating systems.
+status: draft
+classification:
+  assessment_type: technical
+  domain: PFD
+  subdomain: PFD.03
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: PFD-03-C-001
+    revision: 1
+    status: draft
+    title: Cross-system sign-on capability
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: cross-system-single-sign-on
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide a supported sign-on handoff for the required participating systems.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-session-coordination
+    applicability:
+      description: >-
+        Applies when single sign on is independently required in this scope, including when absent.
+        Applies where the assessed scope requires sign-on across participants using a previous
+        authentication outcome.
+      expression:
+        type: required-capability
+        value: single-sign-on
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported sign-on handoff for the
+          required participating systems.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported sign-on handoff for the
+          required participating systems.
+      minimum_evidence: >-
+        Trace a successful sign-on across two independently scoped participants and identify the
+        integration boundaries.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-03-Q-001
+    revision: 1
+    status: draft
+    title: Context reuse provenance
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: authentication-context-reuse
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must reuse only authentication context from an authoritatively associated source
+      subject and participant.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-session-coordination
+    applicability:
+      description: Applies where an existing authentication context contributes to cross-system sign-on.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-session-coordination
+          - type: scenario
+            value: authentication-context-reuse
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: reuse only authentication context from an
+          authoritatively associated source subject and participant.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: reuse only authentication context from an
+          authoritatively associated source subject and participant.
+      minimum_evidence: Trace the source and association of reused context into the receiving sign-on path.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - federated-identity-misbinding
+      criticality_rationale: >-
+        A failure affecting context reuse provenance can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-Q-002
+    revision: 1
+    status: draft
+    title: Sign-on initiation association
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: participant-initiated-sign-on
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must associate the initiated flow with its intended receiving participant and request
+      context.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-session-coordination
+    applicability:
+      description: Applies where a participant can or must initiate cross-system sign-on.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-session-coordination
+          - type: scenario
+            value: participant-initiated-sign-on
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: associate the initiated flow with its
+          intended receiving participant and request context.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: associate the initiated flow with its
+          intended receiving participant and request context.
+      minimum_evidence: Trace an initiated flow including how unrecognized or conflicting participants are handled.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - protocol-interaction-integrity
+      threats:
+        - protocol-mix-up
+      criticality_rationale: >-
+        A failure affecting sign-on initiation association can permit an unsupported federated identity
+        or sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-Q-003
+    revision: 1
+    status: draft
+    title: Cross-system freshness
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: authentication-freshness-coordination
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must satisfy the receiving party's applicable freshness requirement before reuse or
+      obtain a new authoritative result.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-session-coordination
+    applicability:
+      description: Applies where a participant requires authoritative authentication freshness for sign-on.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-session-coordination
+          - type: scenario
+            value: authentication-freshness-coordination
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: satisfy the receiving party's applicable
+          freshness requirement before reuse or obtain a new authoritative result.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: satisfy the receiving party's applicable
+          freshness requirement before reuse or obtain a new authoritative result.
+      minimum_evidence: >-
+        Trace the original time and the receiving requirement through reuse and new authentication
+        handling.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting cross-system freshness can permit an unsupported federated identity or
+        sign-on result.
+      gate_conditions:
+        - gate_id: GATE-PFD-ASSERTION
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-C-002
+    revision: 1
+    status: draft
+    title: Coordinated logout initiation
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: cross-system-logout-initiation
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must provide a supported initiation operation for the designated actor and
+      coordination scope.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-logout-coordination
+    applicability:
+      description: >-
+        Applies when coordinated logout is independently required in this scope, including when absent.
+        Applies where the scope requires initiating logout across participants.
+      expression:
+        type: required-capability
+        value: coordinated-logout
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported initiation operation for
+          the designated actor and coordination scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported initiation operation for
+          the designated actor and coordination scope.
+      minimum_evidence: Follow the initiating contract to the coordination path and distinguish local withdrawal.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-03-Q-004
+    revision: 1
+    status: draft
+    title: Logout request authenticity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: logout-request-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must act only on an instruction from an authorized source for the asserted operation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-logout-coordination
+    applicability:
+      description: Applies where the product processes cross-system logout instructions.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-logout-coordination
+          - type: scenario
+            value: logout-request-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: act only on an instruction from an authorized
+          source for the asserted operation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: act only on an instruction from an authorized
+          source for the asserted operation.
+      minimum_evidence: Trace source authentication and scope authorization before dispatch or consumption.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - coordinated-logout-effectiveness
+      threats:
+        - federated-logout-failure
+      criticality_rationale: >-
+        A failure affecting logout request authenticity can permit unauthorized logout or continued
+        access under a violated coordination guarantee.
+      gate_conditions:
+        - gate_id: GATE-PFD-LOGOUT
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-Q-005
+    revision: 1
+    status: draft
+    title: Logout target scope
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: logout-scope-and-participant-coordination
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must dispatch logout only for the participants and access associations selected under
+      the scoped contract.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-logout-coordination
+    applicability:
+      description: Applies where a coordinated logout must affect defined participants or sessions.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-logout-coordination
+          - type: scenario
+            value: logout-scope-and-participant-coordination
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: dispatch logout only for the participants and
+          access associations selected under the scoped contract.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: dispatch logout only for the participants and
+          access associations selected under the scoped contract.
+      minimum_evidence: Compare target derivation for individual and aggregated logout as applicable.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - coordinated-logout-effectiveness
+      threats:
+        - federated-logout-failure
+      criticality_rationale: >-
+        A failure affecting logout target scope can permit unauthorized logout or continued access under
+        a violated coordination guarantee.
+      gate_conditions:
+        - gate_id: GATE-PFD-LOGOUT
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-Q-006
+    revision: 1
+    status: draft
+    title: Coordination completion
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: logout-propagation-and-confirmation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must meet the retained delivery or acknowledgment guarantee at the specified
+      participating interface.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-logout-coordination
+    applicability:
+      description: >-
+        Applies where a scoped logout contract requires delivery or acknowledgment within a defined
+        bound.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-logout-coordination
+          - type: scenario
+            value: logout-propagation-and-confirmation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: meet the retained delivery or acknowledgment
+          guarantee at the specified participating interface.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: meet the retained delivery or acknowledgment
+          guarantee at the specified participating interface.
+      minimum_evidence: >-
+        Trace dispatch, retry and acknowledgment within the scoped bound and distinguish local
+        enforcement evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - coordinated-logout-effectiveness
+      threats:
+        - federated-logout-failure
+      criticality_rationale: >-
+        A failure affecting coordination completion can permit unauthorized logout or continued access
+        under a violated coordination guarantee.
+      gate_conditions:
+        - gate_id: GATE-PFD-LOGOUT
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-Q-007
+    revision: 1
+    status: draft
+    title: Partial logout reporting
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: partial-logout-and-failure-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must represent partial completion without reporting unconfirmed participants as
+      completed.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-logout-coordination
+    applicability:
+      description: Applies where coordinated logout can have an incomplete participant result.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-logout-coordination
+          - type: scenario
+            value: partial-logout-and-failure-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: represent partial completion without
+          reporting unconfirmed participants as completed.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: represent partial completion without
+          reporting unconfirmed participants as completed.
+      minimum_evidence: Trace a partial or unavailable participant result through status and retry semantics.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-03-Q-008
+    revision: 1
+    status: draft
+    title: Cross-system session association
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: cross-system-session-association
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must resolve each coordination identifier to only the intended participant and session
+      association.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-session-coordination
+        - federation-logout-coordination
+    applicability:
+      description: Applies where the scoped exchange correlates access contexts across participants.
+      expression:
+        all:
+          - any:
+              - type: responsibility
+                value: federation-session-coordination
+              - type: responsibility
+                value: federation-logout-coordination
+          - type: scenario
+            value: cross-system-session-association
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: resolve each coordination identifier to only
+          the intended participant and session association.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: resolve each coordination identifier to only
+          the intended participant and session association.
+      minimum_evidence: Trace correlation across separately issued contexts and check ambiguous or absent associations.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - coordinated-logout-effectiveness
+      threats:
+        - federated-logout-failure
+      criticality_rationale: >-
+        A failure affecting cross-system session association can permit unauthorized logout or continued
+        access under a violated coordination guarantee.
+      gate_conditions:
+        - gate_id: GATE-PFD-LOGOUT
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-03-E-001
+    revision: 1
+    status: draft
+    title: Understand sign-on or logout result
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.03
+      topic: sign-on-and-logout-experience
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the actor to determine the affected participant scope and whether the
+      workflow completed, remains pending or requires another action.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-session-coordination
+        - federation-logout-coordination
+    applicability:
+      description: Applies where an actor uses a supported cross-system sign-on or logout workflow.
+      expression:
+        type: scenario
+        value: sign-on-and-logout-experience
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enable the actor to determine the affected
+          participant scope and whether the workflow completed, remains pending or requires another
+          action.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enable the actor to determine the affected
+          participant scope and whether the workflow completed, remains pending or requires another
+          action.
+      minimum_evidence: >-
+        Walk a completed flow and a representative incomplete flow and inspect the exposed status and
+        next action.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

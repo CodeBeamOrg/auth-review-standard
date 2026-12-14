@@ -1,0 +1,712 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-PFD-04
+title: Identity Brokering & Account Linking
+description: >-
+  Evaluates intermediary identity services, external identity resolution, federated account association,
+  and transformation of identity and authentication context.
+status: draft
+classification:
+  assessment_type: technical
+  domain: PFD
+  subdomain: PFD.04
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: PFD-04-C-001
+    revision: 1
+    status: draft
+    title: Brokered federation path
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: identity-brokering
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide a supported path between the required upstream and downstream roles.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: >-
+        Applies when identity brokering is independently required in this scope, including when absent.
+        Applies where the product is required to broker a federated exchange.
+      expression:
+        type: required-capability
+        value: identity-brokering
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported path between the required
+          upstream and downstream roles.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported path between the required
+          upstream and downstream roles.
+      minimum_evidence: Trace one required broker flow and its authoritative source and destination contracts.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-04-C-002
+    revision: 1
+    status: draft
+    title: Multiple provider delivery
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: multiple-identity-provider-integration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must provide a supported integration for each required provider scope.
+    rationale: The required scope depends on a supported delivery path.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where the required scenario includes more than one independently administered provider.
+      expression:
+        type: scenario
+        value: multiple-identity-provider-integration
+    assessment:
+      model: ternary
+      anchors:
+        "0": >-
+          The product delivers none of the independently required scoped operations or integration
+          cases.
+        "2": >-
+          The product delivers at least one independently required case and lacks at least one other
+          required case.
+        "4": >-
+          The required outcome holds for all scoped cases: provide a supported integration for each
+          required provider scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: provide a supported integration for each
+          required provider scope.
+      minimum_evidence: >-
+        Walk the enabled provider paths and identify compatibility evidence for each required scope.
+        Count supported scopes rather than brands.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-04-Q-001
+    revision: 1
+    status: draft
+    title: Provider routing authority
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: identity-provider-selection-and-routing
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must route only to a provider authorized for the intended interaction and tenant or
+      subject scope.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where a broker selects among provider trust relationships.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-brokering
+          - type: scenario
+            value: identity-provider-selection-and-routing
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: route only to a provider authorized for the
+          intended interaction and tenant or subject scope.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: route only to a provider authorized for the
+          intended interaction and tenant or subject scope.
+      minimum_evidence: Trace effective routing inputs and defaults to the selected trust relationship.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - protocol-mix-up
+      criticality_rationale: >-
+        A failure affecting provider routing authority can permit an unauthorized federated identity
+        association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-Q-002
+    revision: 1
+    status: draft
+    title: External identity resolution
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: external-identity-resolution
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must resolve external references within their authoritative issuer and applicable
+      recipient namespace.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where a broker resolves an external identity reference.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-brokering
+          - type: scenario
+            value: external-identity-resolution
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: resolve external references within their
+          authoritative issuer and applicable recipient namespace.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: resolve external references within their
+          authoritative issuer and applicable recipient namespace.
+      minimum_evidence: Trace an external lookup with colliding identifiers from independent issuers.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - federated-identity-misbinding
+      criticality_rationale: >-
+        A failure affecting external identity resolution can permit an unauthorized federated identity
+        association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-Q-003
+    revision: 1
+    status: draft
+    title: Federation link authorization
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: federated-account-linking
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must complete linking only when required proof associates the intended external and
+      local subjects under authorized linking consent.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-account-linking
+    applicability:
+      description: Applies where the product owns a federation-specific linking exchange.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-account-linking
+          - type: scenario
+            value: federated-account-linking
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: complete linking only when required proof
+          associates the intended external and local subjects under authorized linking consent.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: complete linking only when required proof
+          associates the intended external and local subjects under authorized linking consent.
+      minimum_evidence: >-
+        Trace both identities and authorization of the current link transaction. Matching asserted
+        attributes alone do not establish the binding.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - federated-account-takeover
+      criticality_rationale: >-
+        A failure affecting federation link authorization can permit an unauthorized federated identity
+        association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-Q-004
+    revision: 1
+    status: draft
+    title: Federation unlink authorization
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: federated-account-unlinking
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must apply an authorized unlink to the intended association without retaining
+      federation reliance on that link past its applicable effect boundary.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-account-linking
+    applicability:
+      description: Applies where the product initiates or processes scoped unlinking of a federation association.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-account-linking
+          - type: scenario
+            value: federated-account-unlinking
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: apply an authorized unlink to the intended
+          association without retaining federation reliance on that link past its applicable effect
+          boundary.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: apply an authorized unlink to the intended
+          association without retaining federation reliance on that link past its applicable effect
+          boundary.
+      minimum_evidence: >-
+        Trace initiator authority, external association and handoff to the identity mutation or reliance
+        interface.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - federated-account-takeover
+      criticality_rationale: >-
+        A failure affecting federation unlink authorization can permit an unauthorized federated
+        identity association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-Q-005
+    revision: 1
+    status: draft
+    title: Attribute transformation fidelity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: identity-and-attribute-transformation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must preserve the intended authoritative semantics and constraints through attribute
+      transformation.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where a broker transforms exchanged identity attributes.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-brokering
+          - type: scenario
+            value: identity-and-attribute-transformation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the intended authoritative semantics
+          and constraints through attribute transformation.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the intended authoritative semantics
+          and constraints through attribute transformation.
+      minimum_evidence: >-
+        Compare assertions before and after transformation for representative attribute conflicts and
+        unsupported inputs.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+  - id: PFD-04-Q-006
+    revision: 1
+    status: draft
+    title: Assurance transformation fidelity
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: authentication-context-transformation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must emit only assurance and freshness supported by the authoritative upstream context
+      and the applicable mapping.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where a broker transforms authentication context across trust relationships.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-brokering
+          - type: scenario
+            value: authentication-context-transformation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: emit only assurance and freshness supported
+          by the authoritative upstream context and the applicable mapping.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: emit only assurance and freshness supported
+          by the authoritative upstream context and the applicable mapping.
+      minimum_evidence: >-
+        Trace a weaker and a stronger upstream result through configuration, mapping and downstream
+        output.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting assurance transformation fidelity can permit an unauthorized federated
+        identity association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-Q-007
+    revision: 1
+    status: draft
+    title: External collision handling
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: identity-collision-and-conflict-handling
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must withhold authoritative resolution when the broker cannot distinguish the intended
+      external identity.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where external identity matches can be ambiguous or collide.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-brokering
+          - type: scenario
+            value: identity-collision-and-conflict-handling
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: withhold authoritative resolution when the
+          broker cannot distinguish the intended external identity.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: withhold authoritative resolution when the
+          broker cannot distinguish the intended external identity.
+      minimum_evidence: >-
+        Trace conflicting external identifiers or attributes to the ambiguity outcome, excluding
+        independently authorized linking workflow.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federated-identity-binding
+      threats:
+        - federated-account-takeover
+      criticality_rationale: >-
+        A failure affecting external collision handling can permit an unauthorized federated identity
+        association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-Q-008
+    revision: 1
+    status: draft
+    title: Broker retained trust
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: broker-trust-and-authority-preservation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: The product must preserve the allowed source and destination trust restrictions across brokerage.
+    rationale: The retained boundary must preserve this property under the independently applicable requirements.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-brokering
+    applicability:
+      description: Applies where the broker translates between separately scoped trust contexts.
+      expression:
+        all:
+          - type: responsibility
+            value: federation-brokering
+          - type: scenario
+            value: broker-trust-and-authority-preservation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: preserve the allowed source and destination
+          trust restrictions across brokerage.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: preserve the allowed source and destination
+          trust restrictions across brokerage.
+      minimum_evidence: >-
+        Trace trust and scope selection across both interfaces without crediting a provider guarantee
+        unsupported by integration evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - federation-trust-integrity
+      threats:
+        - federation-trust-confusion
+      criticality_rationale: >-
+        A failure affecting broker retained trust can permit an unauthorized federated identity
+        association or unsupported authority.
+      gate_conditions:
+        - gate_id: GATE-PFD-BROKER
+          condition: Establish the prohibited security effect and gate scope independently.
+  - id: PFD-04-E-001
+    revision: 1
+    status: draft
+    title: Manage federation link recovery
+    classification:
+      assessment_type: technical
+      domain: PFD
+      subdomain: PFD.04
+      topic: account-linking-recovery-and-management
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: Evaluate the independently applicable outcome at the retained boundary.
+    requirement: >-
+      The product must enable the actor to identify the affected association and determine the supported
+      recovery or unlink action and its status.
+    rationale: The intended actor needs to complete this task through supported surfaces.
+    responsibility:
+      description: Trace the retained operation and its handoff to any delegated component.
+      primary:
+        - federation-account-linking
+        - federation-brokering
+    applicability:
+      description: Applies where an actor uses a supported recovery or management workflow for a federated link.
+      expression:
+        type: scenario
+        value: account-linking-recovery-and-management
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one scoped case is demonstrated to fail the stated requirement.
+        "4": >-
+          The required outcome holds for all scoped cases: enable the actor to identify the affected
+          association and determine the supported recovery or unlink action and its status.
+    evidence:
+      expected_properties:
+        - >-
+          The required outcome holds for all scoped cases: enable the actor to identify the affected
+          association and determine the supported recovery or unlink action and its status.
+      minimum_evidence: Walk a representative link recovery or management task across the supported interfaces.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Effective configuration can change this outcome. Reuse evidence where material equivalence is
+        established.

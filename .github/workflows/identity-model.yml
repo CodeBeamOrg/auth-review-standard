@@ -1,4 +1,4 @@
-name: Core technical domain catalog validation
+name: Combined technical catalog validation
 
 on:
   pull_request:

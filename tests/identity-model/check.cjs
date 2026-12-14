@@ -36,7 +36,7 @@ for (const file of fs.readdirSync(path.join(root, 'schemas'))) {
 for (const [key, definition] of Object.entries(schema)) ajv.getSchema(definition.$id ?? key + '.schema.json');
 const records = new Map();
 const yamlCounts = [];
-const domainFiles = ['identity', 'authentication', 'session-and-token-management', 'authorization'];
+const domainFiles = ['identity', 'authentication', 'session-and-token-management', 'authorization', 'protocols-and-federation'];
 const criterionDirs = domainFiles.map(name => 'criteria/' + name);
 for (const directory of [...criterionDirs, 'vocabulary', 'taxonomy', 'references', 'security-gates', 'scenarios', 'conformance-claims']) {
   const files = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'));
@@ -238,10 +238,10 @@ for (const catalog of catalogs) {
   assert.deepEqual(new Set(catalog.criteria.map(c => c.classification.topic)), topics, 'Topic coverage: ' + subdomain.id);
 }
 assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Auth Review Standard subdomain coverage');
-assert.equal(subdomains.size, 25, 'Four core domain subdomains');
+assert.equal(subdomains.size, 32, 'Authored technical subdomains');
 assert.equal([...subdomains.values()].reduce((total, subdomain) => total + subdomain.topics.length, 0),
-  247, 'Four core domain taxonomy topics');
-const topicInventories = new Map(['session-and-token-management', 'authorization'].map(name =>
+  333, 'Authored technical taxonomy topics');
+const topicInventories = new Map(['session-and-token-management', 'authorization', 'protocols-and-federation'].map(name =>
   [records.get('taxonomy/' + name + '.yaml').domain, read('criteria/' + name + '/coverage.md')]));
 for (const catalog of catalogs.filter(item => topicInventories.has(item.classification.domain))) {
   const subdomain = subdomains.get(catalog.classification.subdomain);
@@ -253,7 +253,7 @@ for (const catalog of catalogs.filter(item => topicInventories.has(item.classifi
     const expectedIds = catalog.criteria.filter(criterion => criterion.classification.topic === topic.key)
       .map(criterion => criterion.id);
     const criterionCell = inventoryRows[0].split('|')[2];
-    assert.deepEqual(criterionCell.match(/(?:STM|AZN)-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
+    assert.deepEqual(criterionCell.match(/(?:STM|AZN|PFD)-\d{2}-[CQE]-\d{3}/g), expectedIds, topic.key);
   }
   for (const criterion of catalog.criteria) {
     assert.equal(criterion.configuration?.aggregation, 'minimum-satisfaction', criterion.id);
@@ -349,7 +349,24 @@ const enforcementOnly = {
   'responsibility:authorization-decision': false,
   'responsibility:authorization-enforcement': true,
 };
+const relyingParty = { 'responsibility:federation-relying-party': true, 'responsibility:federation-identity-provider': false };
+const providerOnly = { 'responsibility:federation-relying-party': false, 'responsibility:federation-identity-provider': true };
+const standardClaim = 'conformance-claim:oidc-core-errata2-code-flow-rp';
+const oidcProfile = 'scenario:specification-requirement-conformance';
 const tests = [
+  ['PFD-02-Q-001', { ...providerOnly, 'scenario:identity-assertion-issuance': true }, true],
+  ['PFD-02-Q-001', { ...relyingParty, 'scenario:identity-assertion-issuance': true }, false],
+  ['PFD-02-Q-002', { ...relyingParty, 'scenario:identity-assertion-validation': true, protocol: 'proprietary' }, true],
+  ['PFD-02-Q-002', { ...relyingParty, 'scenario:identity-assertion-validation': true, protocol: 'standardized' }, true],
+  ['PFD-02-Q-002', { ...providerOnly, 'scenario:identity-assertion-validation': true }, false],
+  ['PFD-02-C-003', { 'required-capability:federated-identity-consumption': true, 'implemented-capability:federated-identity-consumption': false }, true],
+  ['PFD-07-Q-005', { ...relyingParty, [standardClaim]: false, [oidcProfile]: true }, true],
+  ['PFD-07-Q-005', { ...relyingParty, [standardClaim]: true, [oidcProfile]: false }, true],
+  ['PFD-07-Q-005', { ...relyingParty, [standardClaim]: false, [oidcProfile]: false }, false],
+  ['PFD-07-Q-005', { ...relyingParty, [standardClaim]: false }, null],
+  ['PFD-07-Q-005', { ...providerOnly, [standardClaim]: true }, false],
+  ['GATE-PFD-ASSERTION', { ...providerOnly, score: 4 }, true],
+  ['GATE-PFD-SIGNAL', { 'responsibility:security-signal-reception': true, score: null }, true],
   ['AZN-01-Q-001', { ...decisionOnly, subject: 'anonymous' }, true],
   ['AZN-01-Q-001', { ...decisionOnly, subject: 'authenticated' }, true],
   ['AZN-01-C-002', { 'scenario:permission-grouping': true, 'implemented-capability:role-based-access-control': false }, true],
@@ -542,7 +559,7 @@ for (const criterion of pilot.criteria.filter(item => item.classification.dimens
 const validateSuite = ajv.getSchema(schema['test-vector-suite'].$id ?? 'test-vector-suite.schema.json');
 const numericalSuite = parse(read('test-vectors/scoring/standard-assessment.yaml'));
 const instanceSuite = parse(read('test-vectors/scoring/known-minimum.yaml'));
-const evidenceSuites = ['standard-assessment', 'session-and-token-management', 'authorization'].map(name =>
+const evidenceSuites = ['standard-assessment', 'session-and-token-management', 'authorization', 'protocols-and-federation'].map(name =>
   parse(read('test-vectors/criteria/' + name + '.yaml')));
 for (const suite of [numericalSuite, instanceSuite, ...evidenceSuites]) {
   assert(validateSuite(suite), ajv.errorsText(validateSuite.errors));

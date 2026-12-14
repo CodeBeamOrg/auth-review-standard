@@ -1,0 +1,44 @@
+schema_version: 0.1.0
+vector_version: 0.1.0
+suite_id: TV-CRT-PROTOCOLS-FEDERATION
+title: Protocol and federation evidence scope
+description: Semantic walkthroughs for role allocation, interoperability and scoped conformance.
+status: draft
+dependencies: {standard: 0.1.0}
+vectors:
+  - id: TV-CRT-901
+    title: Proprietary and standardized federation have equivalent scoped assertion outcomes
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: PFD-02-Q-002
+      evidence: Each effective relying implementation substantiates authorized origin, protected assertion data, audience and time validity in its independently scoped contract.
+    expected: {each_score: 4, executed: false}
+  - id: TV-CRT-902
+    title: Scope a specific OIDC provision to the relying role and exact flow
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: PFD-07-Q-005
+      evidence: The scoped code-flow RP's version-aligned source establishes the specified issuer comparison on the effective path. Interoperability certification has no evidence.
+    expected: {score: 4, executed: false, certification: undetermined}
+  - id: TV-CRT-903
+    title: Provider-only assessment retains assertion issuance scope
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/applicability.md, version: 0.1.0, section: '7.7'}]
+    input:
+      criterion: PFD-02-Q-001
+      evidence: The provider owns issuance for the scoped relying parties. An independent relying application owns local validation.
+    expected: {issuance: applicable, relying_validation: outside-scope}
+  - id: TV-CRT-904
+    title: Event delivery supplies a bounded handoff
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings: [{document: standard/evidence.md, version: 0.1.0, section: '8.3'}]
+    input:
+      criterion: PFD-06-Q-006
+      evidence: The supported stream is at-least-once and its owned delivery and retry boundary is evidenced. Downstream permission changes are governed by another product.
+    expected: {delivery: independently-assessable, downstream_effect: outside-scope}

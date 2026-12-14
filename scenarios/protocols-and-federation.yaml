@@ -1,0 +1,621 @@
+registry_version: 0.1.0
+standard_version: 0.1.0
+status: draft
+scenarios:
+  - id: participant-identification-and-authentication
+    revision: 1
+    status: draft
+    title: Protocol participant authenticity
+    family: delegated-resource-access
+    scope: Applies where a participant must be identified or authenticated by the protocol.
+    required_outcome: Establish the participant from the evidence required for its role and operation.
+  - id: authorization-request-representation
+    revision: 1
+    status: draft
+    title: Authorization request semantics
+    family: delegated-resource-access
+    scope: Applies where a retained interface processes authorization request fields.
+    required_outcome: Preserve the effective meaning of recognized request parameters between producer and recipient.
+  - id: authorization-approval-and-consent
+    revision: 1
+    status: draft
+    title: Approval binding
+    family: delegated-resource-access
+    scope: Applies where the applicable transaction requires approval or consent.
+    required_outcome: Bind the authoritative approval to the intended participant, request and approved scope.
+  - id: authorization-response-processing
+    revision: 1
+    status: draft
+    title: Response interpretation
+    family: delegated-resource-access
+    scope: Applies where the retained consumer handles protocol responses.
+    required_outcome: >-
+      Interpret the status of the associated response without treating refusal, pending or unknown
+      outcomes as success.
+  - id: delegated-access-establishment
+    revision: 1
+    status: draft
+    title: Delegated result handoff
+    family: delegated-resource-access
+    scope: Applies where cross-system authorization creates a result intended for access establishment.
+    required_outcome: >-
+      Hand off the authenticated protocol result and its restrictions to the authorized
+      access-establishment consumer.
+  - id: authority-scope-and-resource-restriction
+    revision: 1
+    status: draft
+    title: Protocol scope preservation
+    family: delegated-resource-access
+    scope: Applies where the protocol conveys resource or authority scope restrictions.
+    required_outcome: Carry only the authorized resource and scope into the protocol output.
+  - id: authorization-transaction-binding
+    revision: 1
+    status: draft
+    title: Transaction association
+    family: delegated-resource-access
+    scope: Applies where the retained role completes a cross-system authorization transaction.
+    required_outcome: >-
+      Complete the operation only with protocol evidence bound to the intended transaction and
+      participant.
+  - id: redirect-and-callback-security
+    revision: 1
+    status: draft
+    title: Return destination control
+    family: delegated-resource-access
+    scope: >-
+      Applies where a retained participant selects or accepts a negotiated redirect or callback
+      destination.
+    required_outcome: Use only destinations allowed by the applicable transaction and participant contract.
+  - id: public-and-confidential-participant-models
+    revision: 1
+    status: draft
+    title: Participant class restrictions
+    family: delegated-resource-access
+    scope: Applies where participant classes have different proof or credential obligations.
+    required_outcome: >-
+      Apply the restrictions for the effective participant class using trustworthy registration or
+      equivalent evidence.
+  - id: cross-device-and-decoupled-authorization
+    revision: 1
+    status: draft
+    title: Cross-device completion
+    family: delegated-resource-access
+    scope: Applies where a decoupled or cross-device transaction is required or undertaken.
+    required_outcome: >-
+      Bind completion to the initiating transaction and the intended completing participant across
+      devices or channels.
+  - id: non-human-delegated-authorization
+    revision: 1
+    status: draft
+    title: Non-human authorization exchange
+    family: delegated-resource-access
+    scope: Applies where a non-human participant needs a cross-system authorization result.
+    required_outcome: >-
+      Offer a supported exchange that delivers the result to the intended workload or service
+      participant.
+  - id: protocol-error-and-failure-handling
+    revision: 1
+    status: draft
+    title: Protocol failure outcome
+    family: delegated-resource-access
+    scope: Applies where failure occurs within a retained authorization exchange.
+    required_outcome: >-
+      Withhold a successful handoff when a failed or unavailable step leaves required protocol evidence
+      missing.
+  - id: cross-system-authorization-initiation-actor-task
+    revision: 1
+    status: draft
+    title: Integrate authorization exchange
+    family: delegated-resource-access
+    scope: Applies where an integrator configures and consumes a supported authorization exchange.
+    required_outcome: >-
+      Enable the integrator to complete a scoped exchange setup and identify where to handle its failure
+      outcome.
+  - id: federated-identity-establishment
+    revision: 1
+    status: draft
+    title: Federated establishment capability
+    family: federated-identity-access
+    scope: Applies where a scoped product is required to establish federated identity.
+    required_outcome: Offer a supported path from an external identity authority to a usable federated result.
+  - id: identity-assertion-issuance
+    revision: 1
+    status: draft
+    title: Assertion issuance authority
+    family: federated-identity-access
+    scope: Applies where the product issues identity assertions.
+    required_outcome: Issue assertions only under the applicable authority for the intended recipient and purpose.
+  - id: identity-assertion-validation
+    revision: 1
+    status: draft
+    title: Assertion validity
+    family: federated-identity-access
+    scope: Applies where the product relies on external assertions for federated identity.
+    required_outcome: >-
+      Require authoritative evidence of assertion origin, integrity and applicable validity before
+      acceptance.
+  - id: federated-subject-identification
+    revision: 1
+    status: draft
+    title: Federated subject namespace
+    family: federated-identity-access
+    scope: Applies where a retained role assigns a federated subject from assertion data.
+    required_outcome: >-
+      Bind subject identity to the authoritative provider namespace and identifier for the applicable
+      intended recipient.
+  - id: identity-attribute-exchange
+    revision: 1
+    status: draft
+    title: Attribute exchange semantics
+    family: federated-identity-access
+    scope: Applies where a federation exchange carries or must carry scoped identity attributes.
+    required_outcome: Preserve the specified provenance and meaning of exchanged attributes across the interface.
+  - id: authentication-context-and-assurance-exchange
+    revision: 1
+    status: draft
+    title: Assurance exchange fidelity
+    family: federated-identity-access
+    scope: Applies where authentication context or assurance crosses a federation boundary.
+    required_outcome: >-
+      Preserve the assurance and freshness meanings supported by the authoritative producer while
+      consuming or issuing the result.
+  - id: federation-transaction-binding
+    revision: 1
+    status: draft
+    title: Federation transaction binding
+    family: federated-identity-access
+    scope: Applies where the federation result is tied to a request or receiving context.
+    required_outcome: Bind acceptance to the independently required initiating transaction or receiving context.
+  - id: assertion-replay-and-injection-protection
+    revision: 1
+    status: draft
+    title: Permitted assertion reuse
+    family: federated-identity-access
+    scope: Applies where the federation contract restricts assertion or proof reuse.
+    required_outcome: Enforce the specified reuse restriction before establishing a federated result.
+  - id: federation-privacy-and-selective-disclosure
+    revision: 1
+    status: draft
+    title: Required disclosure limits
+    family: federated-identity-access
+    scope: Applies where the exchange imposes an independently applicable data disclosure boundary.
+    required_outcome: Disclose only attributes permitted for the relying party and stated purpose.
+  - id: federated-identity-lifecycle-coordination
+    revision: 1
+    status: draft
+    title: Federation lifecycle handoff
+    family: federated-identity-access
+    scope: Applies where the federation contract coordinates external identity changes.
+    required_outcome: >-
+      Deliver the scoped lifecycle change to the intended local identity integration with its
+      authoritative subject association.
+  - id: subscriber-controlled-identity-presentation
+    revision: 1
+    status: draft
+    title: Subscriber presentation association
+    family: federated-identity-access
+    scope: Applies where a federation flow accepts a subscriber-controlled identity presentation.
+    required_outcome: Verify the holder or presenter association required by the scoped presentation contract.
+  - id: authentication-context-reuse
+    revision: 1
+    status: draft
+    title: Context reuse provenance
+    family: federated-identity-access
+    scope: Applies where an existing authentication context contributes to cross-system sign-on.
+    required_outcome: >-
+      Reuse only authentication context from an authoritatively associated source subject and
+      participant.
+  - id: participant-initiated-sign-on
+    revision: 1
+    status: draft
+    title: Sign-on initiation association
+    family: federated-identity-access
+    scope: Applies where a participant can or must initiate cross-system sign-on.
+    required_outcome: Associate the initiated flow with its intended receiving participant and request context.
+  - id: authentication-freshness-coordination
+    revision: 1
+    status: draft
+    title: Cross-system freshness
+    family: federated-identity-access
+    scope: Applies where a participant requires authoritative authentication freshness for sign-on.
+    required_outcome: >-
+      Satisfy the receiving party's applicable freshness requirement before reuse or obtain a new
+      authoritative result.
+  - id: logout-request-authentication
+    revision: 1
+    status: draft
+    title: Logout request authenticity
+    family: federated-identity-access
+    scope: Applies where the product processes cross-system logout instructions.
+    required_outcome: Act only on an instruction from an authorized source for the asserted operation.
+  - id: logout-scope-and-participant-coordination
+    revision: 1
+    status: draft
+    title: Logout target scope
+    family: federated-identity-access
+    scope: Applies where a coordinated logout must affect defined participants or sessions.
+    required_outcome: >-
+      Dispatch logout only for the participants and access associations selected under the scoped
+      contract.
+  - id: logout-propagation-and-confirmation
+    revision: 1
+    status: draft
+    title: Coordination completion
+    family: federated-identity-access
+    scope: Applies where a scoped logout contract requires delivery or acknowledgment within a defined bound.
+    required_outcome: Meet the retained delivery or acknowledgment guarantee at the specified participating interface.
+  - id: partial-logout-and-failure-handling
+    revision: 1
+    status: draft
+    title: Partial logout reporting
+    family: federated-identity-access
+    scope: Applies where coordinated logout can have an incomplete participant result.
+    required_outcome: Represent partial completion without reporting unconfirmed participants as completed.
+  - id: cross-system-session-association
+    revision: 1
+    status: draft
+    title: Cross-system session association
+    family: federated-identity-access
+    scope: Applies where the scoped exchange correlates access contexts across participants.
+    required_outcome: Resolve each coordination identifier to only the intended participant and session association.
+  - id: sign-on-and-logout-experience
+    revision: 1
+    status: draft
+    title: Understand sign-on or logout result
+    family: federated-identity-access
+    scope: Applies where an actor uses a supported cross-system sign-on or logout workflow.
+    required_outcome: >-
+      Enable the actor to determine the affected participant scope and whether the workflow completed,
+      remains pending or requires another action.
+  - id: multiple-identity-provider-integration
+    revision: 1
+    status: draft
+    title: Multiple provider delivery
+    family: federated-identity-access
+    scope: Applies where the required scenario includes more than one independently administered provider.
+    required_outcome: Provide a supported integration for each required provider scope.
+  - id: identity-provider-selection-and-routing
+    revision: 1
+    status: draft
+    title: Provider routing authority
+    family: federated-identity-access
+    scope: Applies where a broker selects among provider trust relationships.
+    required_outcome: Route only to a provider authorized for the intended interaction and tenant or subject scope.
+  - id: external-identity-resolution
+    revision: 1
+    status: draft
+    title: External identity resolution
+    family: federated-identity-access
+    scope: Applies where a broker resolves an external identity reference.
+    required_outcome: Resolve external references within their authoritative issuer and applicable recipient namespace.
+  - id: federated-account-linking
+    revision: 1
+    status: draft
+    title: Federation link authorization
+    family: federated-identity-access
+    scope: Applies where the product owns a federation-specific linking exchange.
+    required_outcome: >-
+      Complete linking only when required proof associates the intended external and local subjects
+      under authorized linking consent.
+  - id: federated-account-unlinking
+    revision: 1
+    status: draft
+    title: Federation unlink authorization
+    family: federated-identity-access
+    scope: Applies where the product initiates or processes scoped unlinking of a federation association.
+    required_outcome: >-
+      Apply an authorized unlink to the intended association without retaining federation reliance on
+      that link past its applicable effect boundary.
+  - id: identity-and-attribute-transformation
+    revision: 1
+    status: draft
+    title: Attribute transformation fidelity
+    family: federated-identity-access
+    scope: Applies where a broker transforms exchanged identity attributes.
+    required_outcome: Preserve the intended authoritative semantics and constraints through attribute transformation.
+  - id: authentication-context-transformation
+    revision: 1
+    status: draft
+    title: Assurance transformation fidelity
+    family: federated-identity-access
+    scope: Applies where a broker transforms authentication context across trust relationships.
+    required_outcome: >-
+      Emit only assurance and freshness supported by the authoritative upstream context and the
+      applicable mapping.
+  - id: identity-collision-and-conflict-handling
+    revision: 1
+    status: draft
+    title: External collision handling
+    family: federated-identity-access
+    scope: Applies where external identity matches can be ambiguous or collide.
+    required_outcome: >-
+      Withhold authoritative resolution when the broker cannot distinguish the intended external
+      identity.
+  - id: broker-trust-and-authority-preservation
+    revision: 1
+    status: draft
+    title: Broker retained trust
+    family: federated-identity-access
+    scope: Applies where the broker translates between separately scoped trust contexts.
+    required_outcome: Preserve the allowed source and destination trust restrictions across brokerage.
+  - id: account-linking-recovery-and-management
+    revision: 1
+    status: draft
+    title: Manage federation link recovery
+    family: federated-identity-access
+    scope: Applies where an actor uses a supported recovery or management workflow for a federated link.
+    required_outcome: >-
+      Enable the actor to identify the affected association and determine the supported recovery or
+      unlink action and its status.
+  - id: trust-relationship-establishment
+    revision: 1
+    status: draft
+    title: Authorized trust establishment
+    family: cross-organization-access
+    scope: Applies where a product establishes cross-system trust relationships.
+    required_outcome: Activate a relationship only under the applicable onboarding authority and participant scope.
+  - id: participant-registration-and-onboarding
+    revision: 1
+    status: draft
+    title: Scoped participant registration
+    family: cross-organization-access
+    scope: Applies where a protocol supports or requires participant registration.
+    required_outcome: Bind the registration to the authenticated participant and independently permitted capabilities.
+  - id: participant-discovery-and-metadata
+    revision: 1
+    status: draft
+    title: Authentic participant metadata
+    family: cross-organization-access
+    scope: Applies where metadata influences an independently relevant cross-system trust decision.
+    required_outcome: Use only authoritative metadata for the intended participant and applicable trust purpose.
+  - id: trust-anchor-and-verification-material-exchange
+    revision: 1
+    status: draft
+    title: Verification material provenance
+    family: cross-organization-access
+    scope: Applies where verification material is accepted or distributed across cross-system trust.
+    required_outcome: >-
+      Associate verification material with the independently authorized participant, provenance and
+      purpose.
+  - id: trust-relationship-lifecycle
+    revision: 1
+    status: draft
+    title: Trust lifecycle transition
+    family: cross-organization-access
+    scope: Applies where a cross-system trust relationship can transition between lifecycle states.
+    required_outcome: Apply the intended lifecycle state to the affected relationship at the retained trust boundary.
+  - id: dynamic-and-federated-trust
+    revision: 1
+    status: draft
+    title: Dynamic trust acceptance
+    family: cross-organization-access
+    scope: Applies where trust can be established through dynamic or federated discovery.
+    required_outcome: >-
+      Accept a dynamically derived relationship only under the applicable anchors and participant
+      constraints.
+  - id: security-context-transformation
+    revision: 1
+    status: draft
+    title: Security context transformation
+    family: cross-organization-access
+    scope: Applies where an exchange translates security context across a protocol boundary.
+    required_outcome: Retain the authorized subject context and applicable restrictions in the resulting representation.
+  - id: cross-system-delegation-and-actor-context
+    revision: 1
+    status: draft
+    title: Actor association during exchange
+    family: cross-organization-access
+    scope: Applies where the protocol carries a distinction between an actor and a represented subject.
+    required_outcome: >-
+      Preserve the independently authoritative actor and represented-subject association across the
+      exchange.
+  - id: authority-and-assurance-preservation
+    revision: 1
+    status: draft
+    title: Exchange restriction preservation
+    family: cross-organization-access
+    scope: >-
+      Applies where a cross-system exchange carries authority or established assurance into a distinct
+      trust scope.
+    required_outcome: >-
+      Prevent the exchange from producing authority or assurance above the maximum independently
+      permitted for the target relationship.
+  - id: trust-chain-validation
+    revision: 1
+    status: draft
+    title: Trust chain validation
+    family: cross-organization-access
+    scope: Applies where a retained proof of cross-system trust uses a chain of authorities.
+    required_outcome: >-
+      Accept trust only through a chain terminating in an applicable anchor with the necessary
+      constraints at each relationship.
+  - id: trust-revocation-and-compromise-handling
+    revision: 1
+    status: draft
+    title: Compromised relationship withdrawal
+    family: cross-organization-access
+    scope: >-
+      Applies where a retained relationship must cease reliance after withdrawal or compromise within a
+      scoped bound.
+    required_outcome: >-
+      Stop using withdrawn trust material or relationships within the applicable boundary and time
+      allowance.
+  - id: cross-system-trust-isolation
+    revision: 1
+    status: draft
+    title: Trust relationship separation
+    family: cross-organization-access
+    scope: Applies where more than one cross-system trust scope is supported or independently required.
+    required_outcome: Keep metadata and authority of each relationship within its independently allowed trust scope.
+  - id: security-event-representation
+    revision: 1
+    status: draft
+    title: Security event semantics
+    family: continuous-access-management
+    scope: Applies where a cross-system signal interface must represent scoped security events.
+    required_outcome: Preserve the agreed event type and data semantics across the exchange format.
+  - id: signal-source-authentication
+    revision: 1
+    status: draft
+    title: Signal source authenticity
+    family: continuous-access-management
+    scope: Applies where signals are accepted from independently distinguishable producers.
+    required_outcome: Accept an event only from a source authorized for the event and receiving boundary.
+  - id: signal-integrity-and-confidentiality
+    revision: 1
+    status: draft
+    title: Signal protection
+    family: continuous-access-management
+    scope: Applies where a retained signal crosses a boundary with integrity or confidentiality obligations.
+    required_outcome: >-
+      Apply the integrity or confidentiality protection required for the retained signal channel and
+      representation.
+  - id: subject-and-resource-correlation
+    revision: 1
+    status: draft
+    title: Signal subject and resource correlation
+    family: continuous-access-management
+    scope: Applies where an event identifies an affected subject or resource.
+    required_outcome: >-
+      Associate the accepted event only with the authoritative subject or resource in the scoped
+      namespace.
+  - id: signal-subscription-and-distribution
+    revision: 1
+    status: draft
+    title: Subscription authority
+    family: continuous-access-management
+    scope: Applies where signal subscriptions or recipient selections are supported.
+    required_outcome: Deliver each event only under an authorized subscription and disclosure scope.
+  - id: delivery-reliability-and-retry-handling
+    revision: 1
+    status: draft
+    title: Delivery and retry guarantee
+    family: continuous-access-management
+    scope: Applies where the signal exchange undertakes a retained delivery, durability or retry guarantee.
+    required_outcome: Meet the specified event delivery semantics at the applicable protocol boundary.
+  - id: signal-ordering-and-duplicate-handling
+    revision: 1
+    status: draft
+    title: Ordering and duplicate semantics
+    family: continuous-access-management
+    scope: Applies where the exchange contract requires ordering or duplicate handling.
+    required_outcome: Preserve the scope's required ordering or duplicate tolerance before the event is handed off.
+  - id: signal-freshness-and-replay-protection
+    revision: 1
+    status: draft
+    title: Signal freshness limits
+    family: continuous-access-management
+    scope: Applies where the independently applicable signal contract restricts stale or repeated delivery.
+    required_outcome: Accept signal processing only within the applicable freshness and reuse limits.
+  - id: signal-privacy-and-disclosure-control
+    revision: 1
+    status: draft
+    title: Signal disclosure control
+    family: continuous-access-management
+    scope: Applies where security events carry data limited by an applicable disclosure policy.
+    required_outcome: Emit only the event data independently permitted for each recipient and purpose.
+  - id: signal-exchange-monitoring-and-recovery
+    revision: 1
+    status: draft
+    title: Recover a signal exchange
+    family: continuous-access-management
+    scope: Applies where an operator handles a scoped degraded or interrupted signal exchange.
+    required_outcome: >-
+      Enable the operator to identify the affected stream and status and determine whether to retry,
+      resume or reconcile under the supported contract.
+  - id: protocol-specification-availability
+    revision: 1
+    status: draft
+    title: Protocol specification access
+    family: cross-organization-access
+    scope: Applies where an integrator must implement or configure a scoped protocol relationship.
+    required_outcome: >-
+      Enable the integrator to locate the governing version and the interface contract for the intended
+      role.
+  - id: protocol-role-and-profile-support
+    revision: 1
+    status: draft
+    title: Scoped role and profile delivery
+    family: cross-organization-access
+    scope: Applies where a specific protocol role or profile is required in the assessment scope.
+    required_outcome: Provide the independently required roles and profile behaviors at the applicable interfaces.
+  - id: standardized-protocol-interoperability
+    revision: 1
+    status: draft
+    title: Standardized peer compatibility
+    family: cross-organization-access
+    scope: Applies where the scope independently requires standardized interoperability.
+    required_outcome: Exchange messages with a distinct conforming peer implementation under the required profile.
+  - id: message-and-data-format-compatibility
+    revision: 1
+    status: draft
+    title: Message format compatibility
+    family: cross-organization-access
+    scope: Applies where the product processes messages under an applicable format contract.
+    required_outcome: Interpret and produce the required format semantics for the selected profile.
+  - id: protocol-discovery-and-negotiation
+    revision: 1
+    status: draft
+    title: Discovery and negotiation constraints
+    family: cross-organization-access
+    scope: Applies where peer discovery or negotiation can change the effective protocol or profile.
+    required_outcome: >-
+      Negotiate only among independently allowed profiles and preserve mandatory constraints during
+      discovery.
+  - id: protocol-version-compatibility
+    revision: 1
+    status: draft
+    title: Protocol version compatibility
+    family: cross-organization-access
+    scope: Applies where the support contract includes multiple version combinations.
+    required_outcome: Preserve the behavior specified for each supported peer version combination.
+  - id: protocol-extension-compatibility
+    revision: 1
+    status: draft
+    title: Extension compatibility
+    family: cross-organization-access
+    scope: Applies where protocol peers may send extensions under the scoped contract.
+    required_outcome: Apply the declared distinction between safely ignorable and mandatory extensions.
+  - id: specification-requirement-conformance
+    revision: 1
+    status: draft
+    title: OIDC code-flow issuer comparison
+    family: cross-organization-access
+    scope: Applies where the relying party implements the OIDC code flow under Core 1.0 Errata Set 2.
+    required_outcome: >-
+      Require the ID Token issuer identifier to exactly match the expected OpenID Provider issuer at the
+      scoped code-flow validation boundary.
+  - id: security-profile-conformance
+    revision: 1
+    status: draft
+    title: Security profile adherence
+    family: cross-organization-access
+    scope: >-
+      Applies where an independently applicable protocol security profile specifies behavior beyond the
+      base protocol.
+    required_outcome: Preserve the profile's mandatory security constraints in the effective interaction.
+  - id: interoperability-and-conformance-testing
+    revision: 1
+    status: draft
+    title: Interpret interoperability evidence
+    family: cross-organization-access
+    scope: Applies where an integrator must select a supported peer profile based on available evidence.
+    required_outcome: >-
+      Enable the integrator to determine the tested role, profile and version and distinguish
+      observations from certification claims.
+  - id: protocol-adaptation-and-translation
+    revision: 1
+    status: draft
+    title: Protocol translation correctness
+    family: cross-organization-access
+    scope: Applies where a retained product adapts between different protocol contracts.
+    required_outcome: >-
+      Translate the specified message behavior without changing security-critical meaning outside the
+      permitted translation rules.
+  - id: protocol-evolution-and-migration
+    revision: 1
+    status: draft
+    title: Protocol migration compatibility
+    family: cross-organization-access
+    scope: Applies where a required or supported migration changes protocol versions or profiles.
+    required_outcome: Preserve independently required interoperability and security through the supported transition.

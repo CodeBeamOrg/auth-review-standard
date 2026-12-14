@@ -1,0 +1,791 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-ATH-06
+title: Authentication Protection
+description: >
+  Evaluates safeguards against attacks targeting authentication methods, authentication flows,
+  authenticators, and recovery mechanisms.
+status: draft
+classification:
+  assessment_type: technical
+  domain: ATH
+  subdomain: ATH.06
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: ATH-06-Q-001
+    revision: 1
+    title: Per-subject guessing protection
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: brute-force-protection
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enforce the applicable restriction on repeated unsuccessful authentication for the
+      same subject.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for (required-capability password-authentication and scenario online-guessing-exposure).
+        Establish facts against the assessed interface and retained responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: password-authentication
+          - type: scenario
+            value: online-guessing-exposure
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An applicable subject can exceed the effective guessing allowance without the required
+          restriction.
+        "4": >-
+          Repeated unsuccessful attempts for each applicable subject trigger the required restriction
+          within its effective allowance.
+    evidence:
+      expected_properties:
+        - >-
+          Repeated unsuccessful attempts for each applicable subject trigger the required restriction
+          within its effective allowance.
+      minimum_evidence: >-
+        Trace the scoped synthetic attempt policy and result accounting for a single subject. Assess
+        cross-subject patterns separately.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - online-guessing-resistance
+      threats:
+        - online-credential-guessing
+  - id: ATH-06-Q-002
+    revision: 1
+    title: Compromised-pair traffic protection
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: credential-stuffing-protection
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the required protective response to high-volume use of previously
+      compromised subject-and-secret pairs.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for (required-capability password-authentication and scenario compromised-pair-traffic).
+        Establish facts against the assessed interface and retained responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: password-authentication
+          - type: scenario
+            value: compromised-pair-traffic
+    assessment:
+      model: binary
+      anchors:
+        "0": The effective policy fails to apply a required response to the scoped compromised-pair traffic.
+        "4": >-
+          The applicable control produces the required response to the scoped traffic while applying its
+          designated policy to ordinary requests.
+    evidence:
+      expected_properties:
+        - >-
+          The applicable control produces the required response to the scoped traffic while applying its
+          designated policy to ordinary requests.
+      minimum_evidence: >-
+        Review outcome evidence against the defined workload and effective policy. Shared throttling is
+        sufficient only if it establishes this outcome.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - credential-stuffing-resistance
+      threats:
+        - credential-stuffing
+  - id: ATH-06-Q-003
+    revision: 1
+    title: Cross-subject guessing protection
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: password-spraying-protection
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the required protective response to low-per-subject guessing distributed
+      across subjects.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for (required-capability password-authentication and scenario cross-subject-guessing).
+        Establish facts against the assessed interface and retained responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: password-authentication
+          - type: scenario
+            value: cross-subject-guessing
+    assessment:
+      model: binary
+      anchors:
+        "0": The scoped cross-subject pattern avoids the required policy response.
+        "4": The applicable control applies the required response to the scoped cross-subject pattern.
+    evidence:
+      expected_properties:
+        - The applicable control applies the required response to the scoped cross-subject pattern.
+      minimum_evidence: >-
+        Review synthetic aggregate observations and their effective protection outcome, including cases
+        that stay within individual subject limits.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - password-spraying-resistance
+      threats:
+        - password-spraying
+  - id: ATH-06-Q-004
+    revision: 1
+    title: Concurrent attempt budget enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-rate-limiting
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must preserve the effective attempt budget across concurrent requests within the same
+      policy scope.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for (required-capability authentication-attempt-restriction and scenario
+        concurrent-authentication-attempts). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: authentication-attempt-restriction
+          - type: scenario
+            value: concurrent-authentication-attempts
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A material concurrency condition allows requests to exceed the effective budget contrary to
+          policy.
+        "4": >-
+          Each material concurrent condition preserves the effective budget or applies the policy's
+          permitted failure behavior.
+    evidence:
+      expected_properties:
+        - >-
+          Each material concurrent condition preserves the effective budget or applies the policy's
+          permitted failure behavior.
+      minimum_evidence: >-
+        Trace shared policy scope, accounting and effective enforcement across concurrent requests.
+        Include independent routes and component failure when material.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authentication-abuse-resistance
+      threats:
+        - rate-limit-bypass
+  - id: ATH-06-E-001
+    revision: 1
+    title: Lockout resolution workflow
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-lockout-and-unlock
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must let the intended authenticated operator or verified claimant determine the
+      supported route to restore legitimate access after lockout.
+    rationale: An intended actor must be able to interpret and act on the information available during this task.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for required-capability authentication-lockout. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-lockout
+    assessment:
+      model: ternary
+      anchors:
+        "0": The actor cannot identify a supported resolution route.
+        "2": >-
+          The actor can identify the route, but cannot determine an action or its status for at least one
+          scoped lockout condition.
+        "4": >-
+          The actor can identify the route and interpret the action and status for each scoped lockout
+          condition.
+    evidence:
+      expected_properties:
+        - >-
+          The actor can identify the route and interpret the action and status for each scoped lockout
+          condition.
+      minimum_evidence: >-
+        Walk through a representative lockout and resolution as the intended actor, without exposing
+        protected status to unverified users.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          Workflow inspection establishes available task outcomes. Record observed user behavior only
+          when independently observed.
+  - id: ATH-06-Q-005
+    revision: 1
+    title: Account-existence disclosure control
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: account-enumeration-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must constrain unauthenticated observable differences to the applicable
+      account-existence disclosure policy.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for (responsibility authentication-attempt-processing and scenario
+        public-subject-discovery). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: responsibility
+            value: authentication-attempt-processing
+          - type: scenario
+            value: public-subject-discovery
+    assessment:
+      model: binary
+      anchors:
+        "0": An applicable response exposes account existence contrary to the scoped disclosure policy.
+        "4": >-
+          Each applicable public response, including material timing behavior, meets the scoped
+          disclosure policy.
+    evidence:
+      expected_properties:
+        - >-
+          Each applicable public response, including material timing behavior, meets the scoped
+          disclosure policy.
+      minimum_evidence: >-
+        Compare authorized synthetic observations for known and unknown subjects, including relevant
+        error classes under equivalent conditions.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authentication-enumeration-resistance
+      threats:
+        - identity-enumeration
+  - id: ATH-06-Q-006
+    revision: 1
+    title: Compromise status enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: compromised-credential-detection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must use the effective compromise decision to apply the required disposition to an
+      authenticator where applicable.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for required-capability compromised-authenticator-detection. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: compromised-authenticator-detection
+    assessment:
+      model: binary
+      anchors:
+        "0": A matching compromise decision can produce a disposition other than the one required by policy.
+        "4": >-
+          Each applicable compromise decision produces the required disposition with correct
+          authenticator association.
+    evidence:
+      expected_properties:
+        - >-
+          Each applicable compromise decision produces the required disposition with correct
+          authenticator association.
+      minimum_evidence: >-
+        Trace representative positive, negative and unavailable status decisions under the effective
+        contract. Enrollment screening and login-time screening are evaluated where required.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authentication-abuse-resistance
+      threats:
+        - compromised-credential-reuse
+  - id: ATH-06-Q-007
+    revision: 1
+    title: Automated interaction containment
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: automated-abuse-and-bot-protection
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the scoped protective response to automated authentication interaction
+      volume or behavior across applicable routes.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for (responsibility authentication-abuse-protection and scenario
+        automated-authentication-load). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: responsibility
+            value: authentication-abuse-protection
+          - type: scenario
+            value: automated-authentication-load
+    assessment:
+      model: binary
+      anchors:
+        "0": An applicable automated interaction class misses the required protection response.
+        "4": >-
+          Applicable automated interaction classes receive the required response under the stated scope
+          and permitted fallback policy.
+    evidence:
+      expected_properties:
+        - >-
+          Applicable automated interaction classes receive the required response under the stated scope
+          and permitted fallback policy.
+      minimum_evidence: >-
+        Review synthetic policy observations for automated request or challenge volume and normal
+        interaction. Focus on interaction automation rather than credential patterns.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - authentication-abuse-resistance
+      threats:
+        - automated-authentication-abuse
+  - id: ATH-06-Q-008
+    revision: 1
+    title: Single-use authentication evidence
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-replay-protection
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must prevent an accepted single-use authentication result or proof from being accepted
+      a second time.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication attempt processing within the assessed boundary.
+      primary:
+        - authentication-attempt-processing
+    applicability:
+      description: >-
+        Applies for (responsibility authentication-attempt-processing and scenario
+        single-use-authentication-evidence). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: responsibility
+            value: authentication-attempt-processing
+          - type: scenario
+            value: single-use-authentication-evidence
+    assessment:
+      model: binary
+      anchors:
+        "0": An already consumed proof or result can be accepted again outside its reuse policy.
+        "4": >-
+          All applicable retained paths enforce the consumption policy for accepted single-use proof or
+          results.
+    evidence:
+      expected_properties:
+        - >-
+          All applicable retained paths enforce the consumption policy for accepted single-use proof or
+          results.
+      minimum_evidence: >-
+        Trace successful use and a repeated submission in synthetic fixtures. Include competing
+        submissions where the same evidence can reach concurrent paths. Corroborate retained enforcement
+        with effective implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - single-use-enforcement
+      threats:
+        - authentication-challenge-replay
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-06-Q-009
+    revision: 1
+    title: Authentication request integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-request-and-channel-integrity
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must preserve the security-relevant request context through the product's retained
+      authentication channel boundary.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication attempt processing within the assessed boundary.
+      primary:
+        - authentication-attempt-processing
+    applicability:
+      description: >-
+        Applies for responsibility authentication-attempt-processing. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: responsibility
+        value: authentication-attempt-processing
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A context change outside the authorized channel can influence an effective authentication
+          decision.
+        "4": >-
+          Material request context is integrity-protected or validated against a trusted context on every
+          retained route.
+    evidence:
+      expected_properties:
+        - >-
+          Material request context is integrity-protected or validated against a trusted context on every
+          retained route.
+      minimum_evidence: >-
+        Trace the effective interface and trust boundary from request to accepted context, including
+        invalid, untrusted and delegated inputs. Corroborate retained enforcement with effective
+        implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - request-context-integrity
+      threats:
+        - authentication-transaction-confusion
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-06-Q-010
+    revision: 1
+    title: Interaction-time secret disclosure prevention
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-secret-exposure-prevention
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must prevent authentication secrets from appearing in unauthorized outputs of the
+      authentication interaction.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication attempt processing within the assessed boundary.
+      primary:
+        - authentication-attempt-processing
+    applicability:
+      description: >-
+        Applies for (responsibility authentication-attempt-processing and scenario
+        interaction-authentication-secrets). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: responsibility
+            value: authentication-attempt-processing
+          - type: scenario
+            value: interaction-authentication-secrets
+    assessment:
+      model: binary
+      anchors:
+        "0": An interaction output exposes an authentication secret across its effective trust boundary.
+        "4": >-
+          Applicable interfaces, diagnostics, errors and telemetry keep authentication secrets within
+          their authorized destinations.
+    evidence:
+      expected_properties:
+        - >-
+          Applicable interfaces, diagnostics, errors and telemetry keep authentication secrets within
+          their authorized destinations.
+      minimum_evidence: >-
+        Trace representative interaction secrets through normal and error output paths under effective
+        logging and diagnostic configurations. Corroborate retained enforcement with effective
+        implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authenticator-secret-confidentiality
+      threats:
+        - credential-theft
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication secret boundary
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-DISCLOSURE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-06-Q-011
+    revision: 1
+    title: Authentication event notification integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.06
+      topic: authentication-security-notifications
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must associate scoped security notifications with the correct authentication event and
+      authorized recipient.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication abuse protection within the assessed boundary.
+      primary:
+        - authentication-abuse-protection
+    applicability:
+      description: >-
+        Applies for required-capability authentication-security-notifications. Establish facts against
+        the assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-security-notifications
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A required security notification is omitted, misattributed or sent to an unauthorized
+          recipient.
+        "4": >-
+          Each required event supplies an accurate notification to its intended authorized recipient
+          within the scoped delivery policy.
+    evidence:
+      expected_properties:
+        - >-
+          Each required event supplies an accurate notification to its intended authorized recipient
+          within the scoped delivery policy.
+      minimum_evidence: >-
+        Trace configured event classes through attribution, recipient selection and the retained delivery
+        handoff.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.

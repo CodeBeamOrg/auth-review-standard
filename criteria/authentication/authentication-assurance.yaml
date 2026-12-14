@@ -1,0 +1,653 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-ATH-04
+title: Authentication Assurance
+description: >
+  Evaluates the ability of a product to establish, communicate, and enforce authentication strength and
+  assurance requirements.
+status: draft
+classification:
+  assessment_type: technical
+  domain: ATH
+  subdomain: ATH.04
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: ATH-04-C-001
+    revision: 1
+    title: Assurance outcome representation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: authentication-assurance-models
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must represent authentication assurance outcomes for the strength distinctions required
+      by scope.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authentication assurance evaluation within the assessed boundary.
+      primary:
+        - authentication-assurance-evaluation
+    applicability:
+      description: >-
+        Applies for required-capability authentication-assurance-representation. Establish facts against
+        the assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-assurance-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required strength distinction cannot be represented at the consumer interface.
+        "4": All required strength distinctions are available at the intended consumer interface.
+    evidence:
+      expected_properties:
+        - All required strength distinctions are available at the intended consumer interface.
+      minimum_evidence: Inspect the versioned outcome contract and trace representative distinct assurance results.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-04-Q-001
+    revision: 1
+    title: Effective strength policy enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: authentication-strength-policies
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must apply the strength requirement selected for the current authentication context.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication assurance enforcement within the assessed boundary.
+      primary:
+        - authentication-assurance-enforcement
+    applicability:
+      description: >-
+        Applies for required-capability authentication-assurance-enforcement. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-assurance-enforcement
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A route reports success under the required strength policy when its evidence falls short of
+          that requirement.
+        "4": >-
+          Each applicable route reports success under the required strength policy only when the
+          established evidence meets it.
+    evidence:
+      expected_properties:
+        - >-
+          Each applicable route reports success under the required strength policy only when the
+          established evidence meets it.
+      minimum_evidence: >-
+        Trace policy selection and decisions using evidence below and at the applicable threshold. Assess
+        factor independence separately. Corroborate retained enforcement with effective implementation,
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-assurance-integrity
+      threats:
+        - authentication-assurance-downgrade
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-Q-002
+    revision: 1
+    title: Assurance context accuracy
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: authentication-method-and-assurance-context
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must represent the assurance and method facts established by the completed
+      authentication transaction.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication assurance evaluation within the assessed boundary.
+      primary:
+        - authentication-assurance-evaluation
+    applicability:
+      description: >-
+        Applies for required-capability authentication-assurance-representation. Establish facts against
+        the assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-assurance-representation
+    assessment:
+      model: binary
+      anchors:
+        "0": An output overstates established evidence or attributes assurance to a different transaction.
+        "4": >-
+          Each emitted method and assurance fact matches the evidence established for the intended
+          completed transaction.
+    evidence:
+      expected_properties:
+        - >-
+          Each emitted method and assurance fact matches the evidence established for the intended
+          completed transaction.
+      minimum_evidence: >-
+        Compare the retained evidence, method result and emitted context for materially different
+        outcomes. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-assurance-integrity
+      threats:
+        - authentication-assurance-misrepresentation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-Q-003
+    revision: 1
+    title: Verifier binding for phishing resistance
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: phishing-resistant-authentication
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must bind evidence to the intended verifier under the applicable phishing-resistance
+      requirement.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability phishing-resistant-authentication. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: phishing-resistant-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          Evidence for an unintended verifier can satisfy a route presented or required as phishing
+          resistant.
+        "4": >-
+          Applicable routes enforce verifier binding so evidence for an unintended verifier cannot
+          satisfy the phishing-resistant outcome.
+    evidence:
+      expected_properties:
+        - >-
+          Applicable routes enforce verifier binding so evidence for an unintended verifier cannot
+          satisfy the phishing-resistant outcome.
+      minimum_evidence: >-
+        Trace verifier identity establishment and the effective evidence binding under the stated threat
+        model. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - phishing-resistance
+      threats:
+        - verifier-impersonation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-Q-004
+    revision: 1
+    title: Intent confirmation
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: authentication-intent
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must establish affirmative claimant intent where the effective policy requires intent
+      for an authentication operation.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication flow management within the assessed boundary.
+      primary:
+        - authentication-flow-management
+    applicability:
+      description: >-
+        Applies for required-capability authentication-intent. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-intent
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An operation requiring intent can complete without valid affirmative evidence for that
+          operation.
+        "4": >-
+          Each operation requiring intent completes only after receiving affirmative evidence associated
+          with that operation.
+    evidence:
+      expected_properties:
+        - >-
+          Each operation requiring intent completes only after receiving affirmative evidence associated
+          with that operation.
+      minimum_evidence: >-
+        Trace intent collection and handling for affirmative, declined and missing intent. Corroborate
+        retained enforcement with effective implementation, configuration or equivalent assurance
+        evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-evidence-binding
+      threats:
+        - authentication-fatigue
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-Q-005
+    revision: 1
+    title: Hardware-backed guarantee reliance
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: hardware-backed-authentication
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must credit hardware-backed assurance only when evidence establishes the required
+      hardware property for the authenticator used.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication assurance evaluation within the assessed boundary.
+      primary:
+        - authentication-assurance-evaluation
+    applicability:
+      description: >-
+        Applies for required-capability hardware-backed-authentication. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: hardware-backed-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A result credits hardware backing without evidence of the required property for the used
+          authenticator.
+        "4": >-
+          Every hardware-backed result is supported by evidence of the required property for that
+          authenticator.
+    evidence:
+      expected_properties:
+        - >-
+          Every hardware-backed result is supported by evidence of the required property for that
+          authenticator.
+      minimum_evidence: >-
+        Trace assurance derivation from authenticator property evidence, including unknown properties and
+        acceptable delegated results. Corroborate retained enforcement with effective implementation,
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-assurance-integrity
+      threats:
+        - authentication-assurance-misrepresentation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-Q-006
+    revision: 1
+    title: Fresh authentication enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: reauthentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must require authentication evidence meeting the effective freshness requirement when
+      reauthentication is required.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate reauthentication within the assessed boundary.
+      primary:
+        - reauthentication
+    applicability:
+      description: >-
+        Applies for required-capability reauthentication. Establish facts against the assessed interface
+        and retained responsibilities.
+      expression:
+        type: required-capability
+        value: reauthentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A reauthentication-required outcome can be satisfied by stale evidence.
+        "4": >-
+          Every applicable reauthentication decision requires evidence within the effective freshness
+          condition.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable reauthentication decision requires evidence within the effective freshness
+          condition.
+      minimum_evidence: >-
+        Trace a fresh result, a stale result and missing timing evidence through the reauthentication
+        decision. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-freshness
+      threats:
+        - authentication-assurance-downgrade
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-C-002
+    revision: 1
+    title: Step-up availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: step-up-authentication
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must complete the required transitions to stronger authentication assurance.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authentication assurance enforcement within the assessed boundary.
+      primary:
+        - authentication-assurance-enforcement
+    applicability:
+      description: >-
+        Applies for required-capability step-up-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: step-up-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required assurance transition cannot be completed.
+        "4": Each required transition can be completed through a supported step-up interaction.
+    evidence:
+      expected_properties:
+        - Each required transition can be completed through a supported step-up interaction.
+      minimum_evidence: >-
+        Trace required initial assurance and corresponding step-up interaction to the resulting stronger
+        assurance.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-04-Q-008
+    revision: 1
+    title: Step-up elevation integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: step-up-authentication
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must elevate assurance only after stronger evidence required for that transition is
+      established.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication assurance enforcement within the assessed boundary.
+      primary:
+        - authentication-assurance-enforcement
+    applicability:
+      description: >-
+        Applies for required-capability step-up-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: step-up-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A transition can elevate assurance despite missing or unacceptable additional evidence.
+        "4": Each assurance elevation requires the applicable stronger evidence before taking effect.
+    evidence:
+      expected_properties:
+        - Each assurance elevation requires the applicable stronger evidence before taking effect.
+      minimum_evidence: >-
+        Trace the initial and final assurances for completed, incomplete and rejected step-up
+        interactions. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-assurance-integrity
+      threats:
+        - authentication-assurance-misrepresentation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-04-Q-007
+    revision: 1
+    title: Sensitive operation evidence binding
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.04
+      topic: sensitive-operation-authentication
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must bind the required authentication result to the intended sensitive operation or
+      operation context.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication assurance enforcement within the assessed boundary.
+      primary:
+        - authentication-assurance-enforcement
+    applicability:
+      description: >-
+        Applies for required-capability sensitive-operation-authentication. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: sensitive-operation-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          Authentication evidence for an unrelated operation can satisfy the scoped operation-specific
+          requirement.
+        "4": >-
+          Only evidence bound to the intended operation or permitted operation context satisfies its
+          authentication requirement.
+    evidence:
+      expected_properties:
+        - >-
+          Only evidence bound to the intended operation or permitted operation context satisfies its
+          authentication requirement.
+      minimum_evidence: >-
+        Trace the requested operation reference and freshness through authentication result acceptance.
+        Resource permission is evaluated separately. Corroborate retained enforcement with effective
+        implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - transaction-binding
+      threats:
+        - authentication-transaction-confusion
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication assurance integrity
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ASSURANCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.

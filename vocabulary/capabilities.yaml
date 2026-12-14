@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schemas/vocabulary.schema.json
 
 schema_version: "0.1.0"
-catalog_version: "0.1.2"
+catalog_version: "0.1.3"
 
 category: CAP
 
@@ -1397,3 +1397,94 @@ entries:
     definition: >
       Ability to provide information supporting
       investigation of operational conditions.
+
+  - key: out-of-band-authentication
+    revision: 1
+    title: Out Of Band Authentication
+    status: draft
+    definition: Authenticate using evidence delivered or approved through a separately addressed channel.
+  - key: link-based-authentication
+    revision: 1
+    title: Link Based Authentication
+    status: draft
+    definition: Authenticate through redemption of a link issued for an authentication purpose.
+  - key: passkey-authentication
+    revision: 1
+    title: Passkey Authentication
+    status: draft
+    definition: Authenticate using an applicable passkey across the supported client and relying-party interaction.
+  - key: certificate-authentication
+    revision: 1
+    title: Certificate Authentication
+    status: draft
+    definition: Authenticate using evidence based on a certificate and its associated key.
+  - key: authentication-method-extensibility
+    revision: 1
+    title: Authentication Method Extensibility
+    status: draft
+    definition: Supply an authentication method via a supported product extension contract.
+  - key: authenticator-renewal
+    revision: 1
+    title: Authenticator Renewal
+    status: draft
+    definition: Extend or establish a new validity period for an eligible authenticator.
+  - key: authenticator-attestation
+    revision: 1
+    title: Authenticator Attestation
+    status: draft
+    definition: Consume evidence concerning authenticator properties in an applicable trust decision.
+  - key: authenticator-lifecycle-policy-management
+    revision: 1
+    title: Authenticator Lifecycle Policy Management
+    status: draft
+    definition: Configure an effective policy controlling authenticator lifecycle operations or states.
+  - key: single-factor-authentication
+    revision: 1
+    title: Single Factor Authentication
+    status: draft
+    definition: Complete an authentication interaction under a selected policy requiring one factor.
+  - key: cross-device-authentication
+    revision: 1
+    title: Cross Device Authentication
+    status: draft
+    definition: Complete an authentication interaction across distinct originating and participating devices.
+  - key: authentication-flow-customization
+    revision: 1
+    title: Authentication Flow Customization
+    status: draft
+    definition: Configure the composition or transitions of a supported authentication interaction.
+  - key: authentication-intent
+    revision: 1
+    title: Authentication Intent
+    status: draft
+    definition: Obtain affirmative claimant intent for a scoped authentication operation.
+  - key: hardware-backed-authentication
+    revision: 1
+    title: Hardware Backed Authentication
+    status: draft
+    definition: Establish authentication using a credential with a scoped hardware-backed security property.
+  - key: sensitive-operation-authentication
+    revision: 1
+    title: Sensitive Operation Authentication
+    status: draft
+    definition: Establish required authentication evidence for a designated sensitive operation or context.
+  - key: recovery-channel-management
+    revision: 1
+    title: Recovery Channel Management
+    status: draft
+    definition: Establish or change a destination used for account recovery.
+  - key: assisted-account-recovery
+    revision: 1
+    title: Assisted Account Recovery
+    status: draft
+    definition: Recover account or authenticator control with an authorized support or administrative participant.
+  - key: recovery-notifications
+    revision: 1
+    title: Recovery Notifications
+    status: draft
+    definition: Notify the authorized contact of a scoped account recovery event.
+  - key: authentication-security-notifications
+    revision: 1
+    title: Authentication Security Notifications
+    status: draft
+    definition: Notify an authorized recipient of a scoped authentication security event.

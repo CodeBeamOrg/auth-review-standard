@@ -1,0 +1,592 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-ATH-07
+title: Adaptive Authentication
+description: >
+  Evaluates the ability of a product to adapt authentication requirements and outcomes according to
+  contextual information, risk signals, and changing conditions.
+status: draft
+classification:
+  assessment_type: technical
+  domain: ATH
+  subdomain: ATH.07
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    SEC: 0.1.0
+    THR: 0.1.0
+  scenarios: 0.1.0
+  security_gates: 0.1.0
+criteria:
+  - id: ATH-07-Q-001
+    revision: 1
+    title: Signal provenance and freshness
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: authentication-context-signals
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the declared provenance and freshness rules before treating contextual
+      evidence as usable.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication risk evaluation within the assessed boundary.
+      primary:
+        - authentication-risk-evaluation
+    applicability:
+      description: >-
+        Applies for required-capability authentication-risk-evaluation. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-risk-evaluation
+    assessment:
+      model: binary
+      anchors:
+        "0": A signal outside its effective provenance or freshness policy is treated as usable.
+        "4": >-
+          Each material signal is evaluated against its provenance and freshness policy or handled as
+          unavailable.
+    evidence:
+      expected_properties:
+        - >-
+          Each material signal is evaluated against its provenance and freshness policy or handled as
+          unavailable.
+      minimum_evidence: >-
+        Trace the signal's origin and time information through preprocessing and policy input
+        classification. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - risk-signal-integrity
+      threats:
+        - risk-signal-manipulation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the adaptive authentication enforcement
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ADAPTIVE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-07-Q-002
+    revision: 1
+    title: Device signal association
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: device-and-client-trust-signals
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must associate device or client trust evidence with the device or client relevant to
+      the current authentication transaction.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication risk evaluation within the assessed boundary.
+      primary:
+        - authentication-risk-evaluation
+    applicability:
+      description: >-
+        Applies for (required-capability authentication-risk-evaluation and scenario
+        device-trust-inputs). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: authentication-risk-evaluation
+          - type: scenario
+            value: device-trust-inputs
+    assessment:
+      model: binary
+      anchors:
+        "0": Trust evidence for a different device or client can be credited as this transaction's evidence.
+        "4": >-
+          A credited device or client trust result is associated with the intended device or client and
+          scoped transaction.
+    evidence:
+      expected_properties:
+        - >-
+          A credited device or client trust result is associated with the intended device or client and
+          scoped transaction.
+      minimum_evidence: >-
+        Trace intended and mismatched device or client results from intake to decision input. Corroborate
+        retained enforcement with effective implementation, configuration or equivalent assurance
+        evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - device-binding-integrity
+      threats:
+        - risk-signal-manipulation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the adaptive authentication enforcement
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ADAPTIVE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-07-Q-003
+    revision: 1
+    title: Network and location uncertainty
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: network-and-location-risk-signals
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must distinguish unknown or unreliable network and location information from
+      affirmative low-risk evidence.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication risk evaluation within the assessed boundary.
+      primary:
+        - authentication-risk-evaluation
+    applicability:
+      description: >-
+        Applies for (required-capability authentication-risk-evaluation and scenario
+        network-location-inputs). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: authentication-risk-evaluation
+          - type: scenario
+            value: network-location-inputs
+    assessment:
+      model: binary
+      anchors:
+        "0": A scoped unknown or unreliable signal is treated as confirmed low risk contrary to policy.
+        "4": Applicable unknown and unreliable signals receive their designated uncertain treatment.
+    evidence:
+      expected_properties:
+        - Applicable unknown and unreliable signals receive their designated uncertain treatment.
+      minimum_evidence: >-
+        Trace network or location inputs with missing or conflicting provenance to the evaluated
+        uncertainty state. Corroborate retained enforcement with effective implementation, configuration
+        or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - risk-signal-integrity
+      threats:
+        - risk-signal-manipulation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the adaptive authentication enforcement
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ADAPTIVE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-07-Q-004
+    revision: 1
+    title: Behavioral data use limits
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: behavioral-and-anomaly-signals
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the scoped collection and retention limits for authentication behavior
+      inputs.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication risk evaluation within the assessed boundary.
+      primary:
+        - authentication-risk-evaluation
+    applicability:
+      description: >-
+        Applies for (required-capability authentication-risk-evaluation and scenario
+        behavioral-risk-inputs). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: authentication-risk-evaluation
+          - type: scenario
+            value: behavioral-risk-inputs
+    assessment:
+      model: binary
+      anchors:
+        "0": An effective path collects or retains behavioral observations outside the scoped policy limits.
+        "4": Material collection and retention paths enforce the applicable behavioral data limits.
+    evidence:
+      expected_properties:
+        - Material collection and retention paths enforce the applicable behavioral data limits.
+      minimum_evidence: >-
+        Trace behavioral inputs through collection, retained storage and expiry or deletion under the
+        effective policy.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: false
+      properties:
+        - confidentiality
+      threats:
+        - unauthorized-disclosure
+  - id: ATH-07-Q-005
+    revision: 1
+    title: Risk decision correctness
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: authentication-risk-evaluation
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must produce the risk decision dictated by the effective policy for the supplied
+      trusted and uncertain signal state.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication risk evaluation within the assessed boundary.
+      primary:
+        - authentication-risk-evaluation
+    applicability:
+      description: >-
+        Applies for required-capability authentication-risk-evaluation. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-risk-evaluation
+    assessment:
+      model: binary
+      anchors:
+        "0": An applicable input state produces a decision inconsistent with the effective policy.
+        "4": All examined material input states produce the decision specified by the effective policy.
+    evidence:
+      expected_properties:
+        - All examined material input states produce the decision specified by the effective policy.
+      minimum_evidence: >-
+        Trace policy boundaries and missing or conflicting signal cases to the resulting decision. Assess
+        enforcement separately. Corroborate retained enforcement with effective implementation,
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - adaptive-decision-integrity
+      threats:
+        - adaptive-authentication-evasion
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the adaptive authentication enforcement
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ADAPTIVE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-07-E-001
+    revision: 1
+    title: Adaptive policy administration
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: risk-based-authentication-policies
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must let the administrator determine the effective policy for a representative signal
+      conflict and preview the expected response before applying a change.
+    rationale: An intended actor must be able to interpret and act on the information available during this task.
+    responsibility:
+      description: Evaluate authentication adaptation within the assessed boundary.
+      primary:
+        - authentication-adaptation
+    applicability:
+      description: >-
+        Applies for required-capability adaptive-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: adaptive-authentication
+    assessment:
+      model: ternary
+      anchors:
+        "0": The administrator cannot identify the effective policy for the scoped conflicting signals.
+        "2": >-
+          The administrator can identify the effective policy, but cannot determine the expected result
+          before applying a change.
+        "4": >-
+          The administrator can identify effective precedence and determine the expected response before
+          applying a change.
+    evidence:
+      expected_properties:
+        - >-
+          The administrator can identify effective precedence and determine the expected response before
+          applying a change.
+      minimum_evidence: >-
+        Walk through a representative conflict and policy change with versioned documentation and the
+        actual configuration interface.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          Workflow inspection establishes available task outcomes. Record observed user behavior only
+          when independently observed.
+  - id: ATH-07-C-001
+    revision: 1
+    title: Adaptive response availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: adaptive-authentication-responses
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must provide each adaptive authentication response required in scope.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authentication adaptation within the assessed boundary.
+      primary:
+        - authentication-adaptation
+    applicability:
+      description: >-
+        Applies for required-capability adaptive-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: adaptive-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required response cannot be invoked for its configured decision.
+        "4": Each required response can be invoked for its configured decision.
+    evidence:
+      expected_properties:
+        - Each required response can be invoked for its configured decision.
+      minimum_evidence: >-
+        Trace each scoped decision to the corresponding response, such as additional authentication or
+        denial.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-07-Q-006
+    revision: 1
+    title: Adaptive response enforcement
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: adaptive-authentication-responses
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must enforce the required adaptive response before allowing authentication completion.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication adaptation within the assessed boundary.
+      primary:
+        - authentication-adaptation
+    applicability:
+      description: >-
+        Applies for required-capability adaptive-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: adaptive-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A retained completion path can issue success despite an unmet required adaptive response.
+        "4": >-
+          Every applicable completion path respects the required adaptive response before issuing
+          success.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable completion path respects the required adaptive response before issuing
+          success.
+      minimum_evidence: >-
+        Trace required additional evidence, denial and unavailable response conditions through retained
+        completion. Corroborate retained enforcement with effective implementation, configuration or
+        equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - adaptive-decision-integrity
+      threats:
+        - adaptive-authentication-evasion
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the adaptive authentication enforcement
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ADAPTIVE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-07-Q-007
+    revision: 1
+    title: External risk provider failure handling
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.07
+      topic: risk-signal-integration-and-extensibility
+      dimension: quality
+    maturity: advanced
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the configured security policy when a required external risk signal is
+      unavailable.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication risk evaluation within the assessed boundary.
+      primary:
+        - authentication-risk-evaluation
+    applicability:
+      description: >-
+        Applies for (required-capability authentication-risk-evaluation and scenario
+        external-risk-provider). Establish facts against the assessed interface and retained
+        responsibilities.
+      expression:
+        all:
+          - type: required-capability
+            value: authentication-risk-evaluation
+          - type: scenario
+            value: external-risk-provider
+    assessment:
+      model: binary
+      anchors:
+        "0": The provider's unavailable outcome can silently lead to a weaker result than policy permits.
+        "4": >-
+          Every applicable unavailable outcome receives the prescribed fallback or refusal, including the
+          retained decision boundary.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable unavailable outcome receives the prescribed fallback or refusal, including the
+          retained decision boundary.
+      minimum_evidence: >-
+        Trace representative timeout and unavailable responses through the integration and effective
+        policy. Evidence may come from scoped external assurances plus retained implementation analysis.
+        Corroborate retained enforcement with effective implementation, configuration or equivalent
+        assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - adaptive-decision-integrity
+      threats:
+        - adaptive-authentication-evasion
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the adaptive authentication enforcement
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-ADAPTIVE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.

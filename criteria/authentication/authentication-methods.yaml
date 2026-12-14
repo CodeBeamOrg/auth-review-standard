@@ -1,0 +1,1088 @@
+# yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
+
+schema_version: 0.1.0
+catalog_version: 0.1.0
+catalog_id: CAT-ATH-01
+title: Authentication Methods
+description: >
+  Evaluates mechanisms through which a subject demonstrates control of authentication material or
+  satisfies an authentication requirement.
+status: draft
+classification:
+  assessment_type: technical
+  domain: ATH
+  subdomain: ATH.01
+dependencies:
+  standard: 0.1.0
+  schemas:
+    criterion: 0.1.0
+  taxonomy: 0.1.0
+  vocabulary:
+    RSP: 0.1.1
+    VFM: 0.1.1
+    CAP: 0.1.3
+    MEC: 0.1.0
+    SEC: 0.1.0
+    THR: 0.1.0
+  conformance_claims: 0.1.0
+  security_gates: 0.1.0
+  references: 0.1.0
+criteria:
+  - id: ATH-01-C-001
+    revision: 1
+    title: Password authentication
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: password-based-authentication
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must authenticate with a password for each required subject and entry point.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate password verification within the assessed boundary.
+      primary:
+        - password-verification
+    applicability:
+      description: >-
+        Applies for required-capability password-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: password-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required path cannot authenticate a subject using its valid password.
+        "4": Each required path authenticates the intended subject using its valid password.
+    evidence:
+      expected_properties:
+        - Each required path authenticates the intended subject using its valid password.
+      minimum_evidence: Trace each required subject class and entry point to a successful authentication decision.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-Q-001
+    revision: 1
+    title: Password verification correctness
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: password-based-authentication
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must accept a submitted password only under the applicable verification contract for
+      the selected subject.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate password verification within the assessed boundary.
+      primary:
+        - password-verification
+    applicability:
+      description: >-
+        Applies for required-capability password-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: password-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": An applicable verifier accepts an incorrect password or resolves the wrong verifier record.
+        "4": >-
+          Each applicable verifier selects the intended password record and applies the configured
+          verification contract to accept or reject input.
+    evidence:
+      expected_properties:
+        - >-
+          Each applicable verifier selects the intended password record and applies the configured
+          verification contract to accept or reject input.
+      minimum_evidence: >-
+        Trace valid and incorrect synthetic inputs through verifier selection and the final decision.
+        Corroborate retained enforcement with effective implementation, configuration or equivalent
+        assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-integrity
+      threats:
+        - authentication-bypass
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-C-002
+    revision: 1
+    title: One-time code authentication
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: one-time-password-authentication
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must support the one-time code authentication methods required by scope.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability one-time-code-authentication. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: one-time-code-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A required code method cannot authenticate an eligible subject with valid evidence.
+        "4": Each required code method authenticates an eligible subject with valid evidence.
+    evidence:
+      expected_properties:
+        - Each required code method authenticates an eligible subject with valid evidence.
+      minimum_evidence: Trace issuance or generation, presentation and successful acceptance for required code methods.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-Q-002
+    revision: 1
+    title: Code validity envelope
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: one-time-password-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enforce the applicable acceptance window and bound authenticator for one-time
+      codes.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability one-time-code-authentication. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: one-time-code-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A code outside its effective validity window or bound authenticator can be accepted.
+        "4": >-
+          Every applicable verifier applies its acceptance window and bound authenticator selection,
+          including permitted clock tolerance.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable verifier applies its acceptance window and bound authenticator selection,
+          including permitted clock tolerance.
+      minimum_evidence: >-
+        Trace configured validity boundaries and evidence for two distinct authenticator registrations.
+        Consumption is assessed separately. Corroborate retained enforcement with effective
+        implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-evidence-binding
+      threats:
+        - authentication-bypass
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-Q-003
+    revision: 1
+    title: Out-of-band recipient binding
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: out-of-band-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must direct out-of-band authentication to a destination authorized for the subject and
+      applicable challenge.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authentication challenge management within the assessed boundary.
+      primary:
+        - authentication-challenge-management
+    applicability:
+      description: >-
+        Applies for required-capability out-of-band-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: out-of-band-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A challenge can be directed to an unauthorized destination and used for authentication.
+        "4": >-
+          Each delivered challenge uses an authorized subject destination and any resulting approval is
+          checked against that delivery.
+    evidence:
+      expected_properties:
+        - >-
+          Each delivered challenge uses an authorized subject destination and any resulting approval is
+          checked against that delivery.
+      minimum_evidence: >-
+        Trace destination selection, an authorized destination change and a nonmatching delivery result.
+        Corroborate retained enforcement with effective implementation, configuration or equivalent
+        assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - challenge-response-binding
+      threats:
+        - authentication-challenge-substitution
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-C-006
+    revision: 1
+    title: Out-of-band authentication availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: out-of-band-authentication
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must complete each required authentication interaction through its authorized separate
+      channel.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authentication challenge management within the assessed boundary.
+      primary:
+        - authentication-challenge-management
+    applicability:
+      description: >-
+        Applies for required-capability out-of-band-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: out-of-band-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required channel interaction cannot complete with eligible evidence.
+        "4": Each required channel interaction can complete with eligible evidence.
+    evidence:
+      expected_properties:
+        - Each required channel interaction can complete with eligible evidence.
+      minimum_evidence: Trace the supported channel and its result handoff for each required interaction.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-Q-004
+    revision: 1
+    title: Authentication link scope
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: link-based-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enforce the intended subject, authentication purpose and validity of
+      authentication links.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability link-based-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: link-based-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A link grants authentication outside its bound subject, purpose or validity.
+        "4": >-
+          Every applicable path accepts a link only for its bound subject and purpose during its
+          effective validity period.
+    evidence:
+      expected_properties:
+        - >-
+          Every applicable path accepts a link only for its bound subject and purpose during its
+          effective validity period.
+      minimum_evidence: >-
+        Trace link issuance and interpretation of scope, expiry and rejected results through completion.
+        Corroborate retained enforcement with effective implementation, configuration or equivalent
+        assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-evidence-binding
+      threats:
+        - authentication-bypass
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-C-007
+    revision: 1
+    title: Authentication link availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: link-based-authentication
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must authenticate through each required link-based interaction.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability link-based-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: link-based-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required interaction cannot authenticate using its eligible link.
+        "4": Each required interaction can authenticate using its eligible link.
+    evidence:
+      expected_properties:
+        - Each required interaction can authenticate using its eligible link.
+      minimum_evidence: Trace issuance and supported redemption to completion for required interactions.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-C-003
+    revision: 1
+    title: Public-key authentication availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: public-key-authentication
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must authenticate using the required public-key credential classes.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability public-key-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: public-key-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required class cannot authenticate using valid evidence.
+        "4": Each required public-key credential class can authenticate with valid evidence.
+    evidence:
+      expected_properties:
+        - Each required public-key credential class can authenticate with valid evidence.
+      minimum_evidence: Trace a supported public-key interaction for each required credential class.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-Q-005
+    revision: 1
+    title: Proof of key possession
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: public-key-authentication
+      dimension: quality
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must verify proof of possession of the private key corresponding to the registered or
+      trusted public key.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability public-key-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: public-key-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          An authentication decision accepts evidence that does not prove possession under the selected
+          public key.
+        "4": >-
+          The verifier establishes possession under the selected public key before accepting the
+          evidence.
+    evidence:
+      expected_properties:
+        - >-
+          The verifier establishes possession under the selected public key before accepting the
+          evidence.
+      minimum_evidence: >-
+        Trace key selection and positive and negative verification results. Assess protocol-specific
+        relying-party scope separately. Corroborate retained enforcement with effective implementation,
+        configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - proof-of-possession-assurance
+      threats:
+        - authentication-bypass
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-C-004
+    revision: 1
+    title: Passkey authentication availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: passkeys-and-webauthn
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must support the required passkey interactions through the scoped client and
+      relying-party roles.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability passkey-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: passkey-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A required interaction cannot authenticate using an eligible passkey.
+        "4": Every required interaction can authenticate using an eligible passkey.
+    evidence:
+      expected_properties:
+        - Every required interaction can authenticate using an eligible passkey.
+      minimum_evidence: >-
+        Inspect applicable client and relying-party contracts and trace a successful result for each
+        required interaction.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-Q-006
+    revision: 1
+    title: WebAuthn relying-party scope
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: passkeys-and-webauthn
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - industry-need
+      description: The cited publication informs this outcome within its applicable scope.
+    requirement: >-
+      The product must enforce relying-party and origin scope checks for WebAuthn authentication under
+      the applicable specification version.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for (conformance-claim webauthn-level-2-rp or mechanism webauthn). Establish facts
+        against the assessed interface and retained responsibilities.
+      expression:
+        any:
+          - type: conformance-claim
+            value: webauthn-level-2-rp
+          - type: mechanism
+            value: webauthn
+    assessment:
+      model: binary
+      anchors:
+        "0": An assertion from outside the applicable origin or relying-party scope is accepted.
+        "4": >-
+          Origin and relying-party scope are checked under the applicable specification version and an
+          out-of-scope assertion is rejected.
+    evidence:
+      expected_properties:
+        - >-
+          Origin and relying-party scope are checked under the applicable claimed version and an
+          out-of-scope assertion is rejected.
+      minimum_evidence: >-
+        Trace the effective origin and relying-party policy and its checks before a WebAuthn
+        authentication decision. This criterion covers scope checks only. Corroborate retained
+        enforcement with effective implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - verifier-impersonation-resistance
+      threats:
+        - verifier-impersonation
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+    references:
+      - reference_id: REF-W3C-WEBAUTHN-2
+        version: Level 2
+        section: "7.2"
+        role: RP
+        relationship: partial
+        applicability: >-
+          Use the selected Level 2 relying-party role and its scope. The criterion assesses origin and
+          relying-party identifier checks.
+        verification_status: unverified
+  - id: ATH-01-Q-007
+    revision: 1
+    title: Certificate trust acceptance
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: certificate-based-authentication
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must apply the effective certificate trust and identity association policy to
+      authentication evidence.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability certificate-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: certificate-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": A certificate outside the effective trust or subject association policy is accepted.
+        "4": >-
+          Each accepted certificate satisfies the effective trust and subject association policy,
+          including validity and status checks where required.
+    evidence:
+      expected_properties:
+        - >-
+          Each accepted certificate satisfies the effective trust and subject association policy,
+          including validity and status checks where required.
+      minimum_evidence: >-
+        Trace trust policy selection and treatment of untrusted, out-of-validity and mismatched-subject
+        evidence. Proof of possession is assessed separately. Corroborate retained enforcement with
+        effective implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-evidence-binding
+      threats:
+        - authenticator-binding-confusion
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-C-008
+    revision: 1
+    title: Certificate authentication availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: certificate-based-authentication
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must support authentication using the certificate configurations required by scope.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability certificate-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: certificate-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required certificate configuration cannot authenticate with eligible evidence.
+        "4": Each required configuration can authenticate with eligible evidence.
+    evidence:
+      expected_properties:
+        - Each required configuration can authenticate with eligible evidence.
+      minimum_evidence: >-
+        Trace eligible proof and the certificate from a scoped client and trust configuration through
+        authentication.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-Q-008
+    revision: 1
+    title: Biometric result reliance
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: biometric-authentication-integration
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must accept a biometric result only from the intended verifier and for the intended
+      operation.
+    rationale: Authentication contracts depend on preserving this property across applicable effective paths.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability biometric-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: biometric-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          A biometric result missing the required verifier provenance or operation association is
+          accepted.
+        "4": >-
+          Each applicable retained path applies the required verifier provenance and operation
+          association checks before relying on the result.
+    evidence:
+      expected_properties:
+        - >-
+          Each applicable retained path applies the required verifier provenance and operation
+          association checks before relying on the result.
+      minimum_evidence: >-
+        Trace result handling at the trust boundary, including a negative and unavailable result. Assess
+        local authenticator activation within its actual role. Corroborate retained enforcement with
+        effective implementation, configuration or equivalent assurance evidence.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-evidence-binding
+      threats:
+        - authentication-factor-bypass
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
+  - id: ATH-01-C-009
+    revision: 1
+    title: Biometric integration availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: biometric-authentication-integration
+      dimension: capability
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must integrate the required biometric verification or authenticator activation
+      outcomes.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability biometric-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: biometric-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required biometric integration cannot deliver a usable eligible decision.
+        "4": Each required integration makes a usable eligible decision available to its intended consumer.
+    evidence:
+      expected_properties:
+        - Each required integration makes a usable eligible decision available to its intended consumer.
+      minimum_evidence: Trace each required integration role and interface to confirm how a verified outcome is used.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-C-005
+    revision: 1
+    title: Non-human authentication availability
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: non-human-authentication
+      dimension: capability
+    maturity: baseline
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: The product must authenticate each non-human subject class required in the assessed scope.
+    rationale: An independently required authentication outcome needs a supported delivery path.
+    responsibility:
+      description: Evaluate authenticator verification within the assessed boundary.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: >-
+        Applies for required-capability non-human-authentication. Establish facts against the assessed
+        interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: non-human-authentication
+    assessment:
+      model: binary
+      anchors:
+        "0": At least one required subject class cannot authenticate as the intended non-human principal.
+        "4": Each required class can authenticate and yields its intended non-human principal.
+    evidence:
+      expected_properties:
+        - Each required class can authenticate and yields its intended non-human principal.
+      minimum_evidence: >-
+        Trace a scoped workload, device or other representative principal to the authentication result
+        and consuming interface.
+      verification_methods:
+        - interface-inspection
+        - implementation-analysis
+        - positive-functional-testing
+  - id: ATH-01-E-001
+    revision: 1
+    title: Authentication method integration guidance
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: authentication-method-extensibility
+      dimension: experience
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must enable an integrator to identify required extension inputs and interpret
+      registration and verification failures.
+    rationale: An intended actor must be able to interpret and act on the information available during this task.
+    responsibility:
+      description: Evaluate authentication flow management within the assessed boundary.
+      primary:
+        - authentication-flow-management
+    applicability:
+      description: >-
+        Applies for required-capability authentication-method-extensibility. Establish facts against the
+        assessed interface and retained responsibilities.
+      expression:
+        type: required-capability
+        value: authentication-method-extensibility
+    assessment:
+      model: ternary
+      anchors:
+        "0": The integrator cannot determine the required inputs and supported registration procedure.
+        "2": >-
+          The integration contract explains the inputs and registration, but omits an actionable response
+          to at least one material failure class.
+        "4": >-
+          The contract guides registration and gives the integrator an actionable response to each
+          material failure class.
+    evidence:
+      expected_properties:
+        - >-
+          The contract guides registration and gives the integrator an actionable response to each
+          material failure class.
+      minimum_evidence: >-
+        Walk through integrating a synthetic method and interpreting unsupported input and failed
+        registration.
+      verification_methods:
+        - workflow-assessment
+        - documentation-inspection
+        - interface-inspection
+      limitations:
+        - >-
+          Workflow inspection establishes available task outcomes. Record observed user behavior only
+          when independently observed.
+  - id: ATH-01-Q-009
+    revision: 1
+    title: Extension result contract integrity
+    status: draft
+    classification:
+      assessment_type: technical
+      domain: ATH
+      subdomain: ATH.01
+      topic: authentication-method-extensibility
+      dimension: quality
+    maturity: established
+    basis:
+      types:
+        - ars-methodology
+      description: This outcome evaluates the applicable authentication responsibility.
+    requirement: >-
+      The product must use an authentication method extension result only when the result satisfies the
+      retained extension contract for the selected method.
+    rationale: >-
+      The retained dispatch boundary controls which extension result can contribute authentication
+      evidence.
+    responsibility:
+      description: Evaluate the consumer of authentication method extension results.
+      primary:
+        - authenticator-verification
+    applicability:
+      description: Applies where a supported authentication method extension contract is required.
+      expression:
+        type: required-capability
+        value: authentication-method-extensibility
+    assessment:
+      model: binary
+      anchors:
+        "0": >-
+          At least one material extension result can contribute evidence despite failing the retained
+          dispatch or result contract.
+        "4": >-
+          Every material extension result contributes evidence only when the retained dispatch and result
+          contracts are satisfied.
+    evidence:
+      expected_properties:
+        - >-
+          Extension outputs satisfy the retained dispatch and result contracts before being used as
+          evidence.
+      minimum_evidence: >-
+        Trace selected method dispatch and configured extension identity through result interpretation,
+        comparing accepted, declined and unsupported extension outputs.
+      verification_methods:
+        - implementation-analysis
+        - configuration-analysis
+        - behavioral-verification
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: A material effective configuration can weaken the scoped authentication guarantee.
+    security:
+      relevant: true
+      critical_verification: true
+      properties:
+        - authentication-evidence-binding
+      threats:
+        - authentication-factor-bypass
+      criticality_rationale: >-
+        Failure on an applicable effective path can compromise the authentication evidence acceptance
+        boundary.
+      gate_conditions:
+        - gate_id: GATE-AUTHENTICATION-EVIDENCE
+          condition: Evaluate the gate independently against its prohibited outcome and passage evidence.

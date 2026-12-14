@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.2
+vector_version: 0.1.3
 suite_id: TV-CRT-STANDARD-ASSESSMENT
 title: Standard Assessment evidence and scope
 description: Focused synthetic regression cases for Standard Assessment.
@@ -287,3 +287,39 @@ vectors:
       score: 2
       method: workflow-assessment
       observed_user_behavior: false
+
+  - id: TV-CRT-617
+    title: Delegated verification leaves retained acceptance unresolved
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '13.3'
+    input:
+      criterion: ATH-03-Q-001
+      evidence: >-
+        Independent verification evidence establishes the provider's authentication controls.
+        The assessed product makes the completion decision. Its treatment of missing intermediate
+        approval remains undisclosed and no equivalent assurance covers that retained decision.
+    expected:
+      score: null
+      evidence: insufficient
+
+  - id: TV-CRT-618
+    title: A deployable adapter can supply a required non-human method
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/profiles.md
+        version: 0.1.0
+        section: '4.2'
+    input:
+      criterion: ATH-01-C-005
+      evidence: >-
+        The in-scope supported adapter version authenticates each required non-human class as
+        its intended subject. The product consumes the resulting principal through an established
+        compatible interface. No human authentication path is required by scope.
+    expected:
+      applicability: applicable
+      score: 4

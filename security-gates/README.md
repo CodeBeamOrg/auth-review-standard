@@ -79,3 +79,4 @@ A gate must not be introduced solely because a new criterion, evaluation topic, 
 Draft gate definitions must not be represented as approved active Security Gates.
 
 The machine-readable gate schema and release validation contracts remain under development.
+The [Draft Authentication gate catalog](authentication.yaml) covers retained evidence acceptance, authenticator authority, assurance, recovery, secret handling and adaptive enforcement.

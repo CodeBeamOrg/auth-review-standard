@@ -36,13 +36,15 @@ for (const file of fs.readdirSync(path.join(root, 'schemas'))) {
 for (const [key, definition] of Object.entries(schema)) ajv.getSchema(definition.$id ?? key + '.schema.json');
 const records = new Map();
 const yamlCounts = [];
-for (const directory of ['criteria/identity', 'vocabulary', 'taxonomy', 'references', 'security-gates', 'scenarios']) {
+const domainFiles = ['identity', 'authentication'];
+const criterionDirs = domainFiles.map(name => 'criteria/' + name);
+for (const directory of [...criterionDirs, 'vocabulary', 'taxonomy', 'references', 'security-gates', 'scenarios', 'conformance-claims']) {
   const files = fs.readdirSync(path.join(root, directory)).filter(name => name.endsWith('.yaml'));
   yamlCounts.push(directory + '=' + files.length);
   for (const file of files) {
     const name = directory + '/' + file;
     const value = parse(read(name));
-    const kind = { 'criteria/identity': 'criterion-catalog', vocabulary: 'vocabulary', taxonomy: 'taxonomy' }[directory];
+    const kind = criterionDirs.includes(directory) ? 'criterion-catalog' : { vocabulary: 'vocabulary', taxonomy: 'taxonomy' }[directory];
     if (kind) {
       const validate = ajv.getSchema(schema[kind].$id ?? kind + '.schema.json');
       if (!validate(value)) {
@@ -55,11 +57,17 @@ for (const directory of ['criteria/identity', 'vocabulary', 'taxonomy', 'referen
 }
 if (process.exitCode) process.exit(process.exitCode);
 
-const catalogs = [...records].filter(([file]) => file.startsWith('criteria/identity/')).map(([, catalog]) => catalog);
+const catalogs = [...records].filter(([file]) => criterionDirs.some(dir => file.startsWith(dir + '/'))).map(([, catalog]) => catalog);
 const pilot = catalogs.find(catalog => catalog.catalog_id === 'CAT-IDN-01');
-const taxonomy = records.get('taxonomy/identity.yaml');
-const gateCatalog = records.get('security-gates/identity.yaml');
-const scenarioRegistry = records.get('scenarios/identity.yaml');
+const domains = new Map(domainFiles.map(name => {
+  const taxonomy = records.get('taxonomy/' + name + '.yaml');
+  return [taxonomy.domain, {
+    taxonomy,
+    gateCatalog: records.get('security-gates/' + name + '.yaml'),
+    scenarioRegistry: records.get('scenarios/' + name + '.yaml'),
+    claimRegistry: records.get('conformance-claims/' + name + '.yaml'),
+  }];
+}));
 const vocab = new Map();
 const references = new Map();
 for (const [file, value] of records) {
@@ -86,20 +94,24 @@ const applicabilityCategories = {
   responsibility: 'RSP', 'required-capability': 'CAP', 'implemented-capability': 'CAP',
   mechanism: 'MEC', configuration: 'CFG',
 };
-function inspectExpression(node, dependencies) {
+function inspectExpression(node, dependencies, domain) {
+  const { scenarioRegistry, claimRegistry } = domains.get(domain);
   if (node.type === 'scenario') {
     if (dependencies) assert.equal(dependencies.scenarios, scenarioRegistry.registry_version, 'Scenario registry dependency');
-    assert(scenarios.has(node.value), 'Unresolved scenario: ' + node.value);
+    assert(scenarioRegistry.scenarios.some(scenario => scenario.id === node.value), 'Unresolved scenario: ' + node.value);
+  } else if (node.type === 'conformance-claim') {
+    assert.equal(dependencies?.conformance_claims, claimRegistry?.registry_version, 'Conformance claim registry dependency');
+    assert(claimRegistry?.claims.some(claim => claim.id === node.value), 'Unresolved conformance claim: ' + node.value);
   } else if (node.type) {
     const category = applicabilityCategories[node.type];
-    assert(category, 'Unbound Identity condition category: ' + node.type);
+    assert(category, 'Unbound condition category: ' + node.type);
     resolve(category, node.value, dependencies?.vocabulary);
-  } else if (node.not) inspectExpression(node.not, dependencies);
-  else (node.all ?? node.any ?? []).forEach(child => inspectExpression(child, dependencies));
+  } else if (node.not) inspectExpression(node.not, dependencies, domain);
+  else (node.all ?? node.any ?? []).forEach(child => inspectExpression(child, dependencies, domain));
 }
-function checkExpression(node, dependencies) {
+function checkExpression(node, dependencies, domain = 'IDN') {
   assert(validateExpression(node), ajv.errorsText(validateExpression.errors));
-  inspectExpression(node, dependencies);
+  inspectExpression(node, dependencies, domain);
 }
 function uniqueById(items, label) {
   const index = new Map();
@@ -110,21 +122,35 @@ function uniqueById(items, label) {
   return index;
 }
 const criteria = uniqueById(catalogs.flatMap(catalog => catalog.criteria), 'criterion');
-const gates = uniqueById(gateCatalog.gates, 'gate');
-const scenarios = uniqueById(scenarioRegistry.scenarios, 'scenario');
-assert.equal(scenarioRegistry.status, 'draft');
-assert.equal(scenarioRegistry.standard_version, taxonomy.standard_version);
-for (const scenario of scenarios.values()) {
-  assert.match(scenario.id, /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
-  assert.equal(scenario.status, scenarioRegistry.status);
-  assert(Number.isInteger(scenario.revision) && scenario.revision >= 1, scenario.id);
-  assert(scenario.title?.trim() && scenario.scope?.trim() && scenario.required_outcome?.trim(), scenario.id);
-  resolve('SCN', scenario.family);
+const gates = uniqueById([...domains.values()].flatMap(record => record.gateCatalog.gates), 'gate');
+for (const { taxonomy, scenarioRegistry, claimRegistry } of domains.values()) {
+  assert.equal(scenarioRegistry.status, 'draft');
+  assert.equal(scenarioRegistry.standard_version, taxonomy.standard_version);
+  for (const scenario of uniqueById(scenarioRegistry.scenarios, 'scenario').values()) {
+    assert.match(scenario.id, /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
+    assert.equal(scenario.status, scenarioRegistry.status);
+    assert(Number.isInteger(scenario.revision) && scenario.revision >= 1, scenario.id);
+    assert(scenario.title?.trim() && scenario.scope?.trim() && scenario.required_outcome?.trim(), scenario.id);
+    resolve('SCN', scenario.family);
+  }
+  if (claimRegistry) {
+    assert.equal(claimRegistry.status, 'draft');
+    assert.equal(claimRegistry.standard_version, taxonomy.standard_version);
+    for (const claim of uniqueById(claimRegistry.claims, 'conformance claim').values()) {
+      assert.match(claim.id, /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
+      assert.equal(claim.status, claimRegistry.status);
+      assert(Number.isInteger(claim.revision) && claim.revision >= 1, claim.id);
+      const reference = references.get(claim.reference_id);
+      assert(reference && reference.domains.includes(taxonomy.domain), claim.id);
+      assert.equal(reference.version, claim.version, claim.id);
+      assert(claim.role?.trim() && claim.scope?.trim() && claim.sections?.every(section => section.trim()), claim.id);
+    }
+  }
 }
 const owners = new Map(catalogs.flatMap(catalog => catalog.criteria.map(c => [c.id, catalog])));
 const catalogsById = new Map(catalogs.map(catalog => [catalog.catalog_id, catalog]));
 const catalogIds = new Set();
-const subdomains = uniqueById(taxonomy.subdomains, 'taxonomy subdomain');
+const subdomains = uniqueById([...domains.values()].flatMap(record => record.taxonomy.subdomains), 'taxonomy subdomain');
 const coveredSubdomains = new Set();
 const anchors = { binary: ['0', '4'], ternary: ['0', '2', '4'], ordinal: ['0', '1', '2', '3', '4'] };
 
@@ -138,7 +164,7 @@ function validateCriterion(criterion, catalog, subdomain, topics) {
   assert.equal(c.subdomain, subdomain.id);
   assert(topics.has(c.topic), criterion.id);
   assert(criterion.id.startsWith(c.subdomain.replace('.', '-') + '-' + c.dimension[0].toUpperCase() + '-'));
-  checkExpression(criterion.applicability.expression, dependencies);
+  checkExpression(criterion.applicability.expression, dependencies, c.domain);
   for (const key of [...(criterion.responsibility?.primary ?? []), ...(criterion.responsibility?.related ?? [])]) bind('RSP', key);
   for (const method of criterion.evidence.verification_methods) bind('VFM', method);
   for (const v of criterion.evidence.verification_paths ?? []) for (const method of v.methods) bind('VFM', method);
@@ -155,10 +181,12 @@ function validateCriterion(criterion, catalog, subdomain, topics) {
       }
     }
   }
+  for (const domain of criterion.relationships?.cross_domains ?? []) assert.notEqual(domain, c.domain, criterion.id);
+  const gateCatalog = domains.get(c.domain).gateCatalog;
   const gateConditions = criterion.security?.gate_conditions ?? [];
   if (gateConditions.length) assert.equal(dependencies.security_gates, gateCatalog.catalog_version, criterion.id);
   for (const { gate_id } of gateConditions) {
-    assert(gates.get(gate_id)?.related_criteria?.includes(criterion.id), criterion.id + ' -> ' + gate_id);
+    assert(gateCatalog.gates.some(gate => gate.id === gate_id && gate.related_criteria?.includes(criterion.id)), criterion.id + ' -> ' + gate_id);
   }
   for (const mapping of criterion.references ?? []) {
     const record = references.get(mapping.reference_id);
@@ -182,11 +210,13 @@ for (const catalog of catalogs) {
   assert(!catalogIds.has(catalog.catalog_id), catalog.catalog_id);
   catalogIds.add(catalog.catalog_id);
   const dependencies = catalog.dependencies;
+  const { taxonomy, gateCatalog, scenarioRegistry, claimRegistry } = domains.get(catalog.classification.domain);
   assert.equal(taxonomy.taxonomy_version, dependencies.taxonomy);
   assert.equal(taxonomy.standard_version, dependencies.standard);
   assert.equal(dependencies.schemas.criterion, '0.1.0', 'criterion schema revision bound to checkout');
   if (dependencies.security_gates) assert.equal(dependencies.security_gates, gateCatalog.catalog_version);
   if (dependencies.scenarios) assert.equal(dependencies.scenarios, scenarioRegistry.registry_version);
+  if (dependencies.conformance_claims) assert.equal(dependencies.conformance_claims, claimRegistry?.registry_version);
   for (const [id, version] of Object.entries(dependencies.criterion_catalogs ?? {})) {
     assert.notEqual(id, catalog.catalog_id, 'Self dependency');
     assert.equal(catalogsById.get(id)?.catalog_version, version, id);
@@ -207,40 +237,42 @@ for (const catalog of catalogs) {
   for (const criterion of catalog.criteria) validateCriterion(criterion, catalog, subdomain, topics);
   assert.deepEqual(new Set(catalog.criteria.map(c => c.classification.topic)), topics, 'Topic coverage: ' + subdomain.id);
 }
-assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Identity subdomain coverage');
-assert.equal(gateCatalog.standard_version, taxonomy.standard_version);
-if (gateCatalog.dependencies.scenarios) assert.equal(gateCatalog.dependencies.scenarios, scenarioRegistry.registry_version);
-for (const [category, version] of Object.entries(gateCatalog.dependencies.vocabulary)) {
-  assert.equal(vocab.get(category)?.version, version, category);
-}
+assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Auth Review Standard subdomain coverage');
 function checkPrerequisites(id, route = []) {
   assert(!route.includes(id), 'Circular criterion prerequisite: ' + [...route, id].join(' -> '));
   for (const prerequisite of criteria.get(id).relationships?.prerequisites ?? []) checkPrerequisites(prerequisite, [...route, id]);
 }
 for (const id of criteria.keys()) checkPrerequisites(id);
-for (const gate of gates.values()) {
-  assert.equal(gate.status, 'draft');
-  assert.match(gate.id, /^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*$/);
-  assert(Number.isInteger(gate.revision) && gate.revision >= 1, gate.id);
-  for (const field of ['description', 'failure_condition']) assert(gate[field]?.trim(), gate.id + ': ' + field);
-  for (const field of ['minimum_failure_evidence', 'minimum_passage_evidence', 'verification_approaches']) {
-    assert(gate.evidence?.[field]?.length, gate.id + ': ' + field);
-    assert(gate.evidence[field].every(item => typeof item === 'string' && item.trim()), gate.id + ': ' + field);
+for (const { taxonomy, gateCatalog, scenarioRegistry } of domains.values()) {
+  assert.equal(gateCatalog.standard_version, taxonomy.standard_version);
+  if (gateCatalog.dependencies.scenarios) assert.equal(gateCatalog.dependencies.scenarios, scenarioRegistry.registry_version);
+  for (const [category, version] of Object.entries(gateCatalog.dependencies.vocabulary)) {
+    assert.equal(vocab.get(category)?.version, version, category);
   }
-  for (const state of ['failed', 'undetermined']) assert(gate.security_conclusion?.[state]?.trim(), gate.id);
-  assert.equal(new Set(gate.related_criteria).size, gate.related_criteria?.length, gate.id);
-  checkExpression(gate.applicability.expression, gateCatalog.dependencies);
-  for (const key of gate.security_properties) resolve('SEC', key, gateCatalog.dependencies.vocabulary);
-  for (const key of gate.threats) resolve('THR', key, gateCatalog.dependencies.vocabulary);
-  for (const id of gate.related_criteria ?? []) {
-    assert(criteria.get(id)?.security?.gate_conditions?.some(condition => condition.gate_id === gate.id), gate.id + ' -> ' + id);
+  for (const gate of gateCatalog.gates) {
+    assert.equal(gate.status, 'draft');
+    assert.match(gate.id, /^GATE-[A-Z0-9]+(?:-[A-Z0-9]+)*$/);
+    assert(Number.isInteger(gate.revision) && gate.revision >= 1, gate.id);
+    for (const field of ['description', 'failure_condition']) assert(gate[field]?.trim(), gate.id + ': ' + field);
+    for (const field of ['minimum_failure_evidence', 'minimum_passage_evidence', 'verification_approaches']) {
+      assert(gate.evidence?.[field]?.length, gate.id + ': ' + field);
+      assert(gate.evidence[field].every(item => typeof item === 'string' && item.trim()), gate.id + ': ' + field);
+    }
+    for (const state of ['failed', 'undetermined']) assert(gate.security_conclusion?.[state]?.trim(), gate.id);
+    assert.equal(new Set(gate.related_criteria).size, gate.related_criteria?.length, gate.id);
+    checkExpression(gate.applicability.expression, gateCatalog.dependencies, taxonomy.domain);
+    for (const key of gate.security_properties) resolve('SEC', key, gateCatalog.dependencies.vocabulary);
+    for (const key of gate.threats) resolve('THR', key, gateCatalog.dependencies.vocabulary);
+    for (const id of gate.related_criteria ?? []) {
+      assert(criteria.get(id)?.security?.gate_conditions?.some(condition => condition.gate_id === gate.id), gate.id + ' -> ' + id);
+    }
   }
 }
 console.log(Object.keys(schema).length, 'Draft 2020-12 schemas compiled;', records.size, 'YAML documents parsed;',
   criteria.size, 'criteria;', gates.size, 'draft gates;', references.size, 'candidate reference records');
 console.log('YAML by directory:', yamlCounts.join(', '));
 
-// Evaluate only the expression forms exercised by the Identity catalogs. Missing facts are unknown.
+// Evaluate only the expression forms exercised by the authored catalogs. Missing facts are unknown.
 function evaluate(node, facts) {
   if (node.type) return facts[node.type + ':' + node.value] ?? null;
   if (node.universal) return true;
@@ -264,6 +296,21 @@ const asynchronousWithdrawal = {
   'scenario:delayed-provisioning-delivery': true,
 };
 const tests = [
+  ['ATH-01-C-001', { 'required-capability:password-authentication': true, 'implemented-capability:password-authentication': false }, true],
+  ['ATH-01-C-001', { 'required-capability:password-authentication': false, 'implemented-capability:password-authentication': true }, false],
+  ['ATH-01-C-005', { 'required-capability:non-human-authentication': true, 'required-capability:password-authentication': false }, true],
+  ['ATH-01-C-005', { 'required-capability:non-human-authentication': false }, false],
+  ['ATH-01-Q-006', { 'conformance-claim:webauthn-level-2-rp': true, 'mechanism:webauthn': false }, true],
+  ['ATH-01-Q-006', { 'conformance-claim:webauthn-level-2-rp': false, 'mechanism:webauthn': true }, true],
+  ['ATH-01-Q-006', { 'conformance-claim:webauthn-level-2-rp': false }, null],
+  ['ATH-04-Q-001', { 'required-capability:authentication-assurance-enforcement': true, 'implemented-capability:authentication-assurance-enforcement': false }, true],
+  ['GATE-AUTHENTICATION-EVIDENCE', { 'responsibility:authenticator-verification': true }, true],
+  ['GATE-AUTHENTICATION-RECOVERY', { 'responsibility:authentication-recovery': false, 'implemented-capability:account-recovery': true }, false],
+  ['GATE-AUTHENTICATION-RECOVERY', {}, null],
+  ['GATE-AUTHENTICATION-RECOVERY', { 'responsibility:authentication-recovery': true, score: 4 }, true],
+  ['ATH-03-Q-004', { 'responsibility:authentication-flow-management': true, 'scenario:concurrent-authentication-attempts': true }, true],
+  ['ATH-03-Q-004', { 'responsibility:authentication-flow-management': true, 'scenario:concurrent-authentication-attempts': false }, false],
+
   ['GATE-IDENTITY-PROVISIONING', synchronousWithdrawal, true],
   ['GATE-IDENTITY-PROVISIONING', asynchronousWithdrawal, true],
   ['GATE-IDENTITY-PROVISIONING', {
@@ -340,7 +387,14 @@ const invalidConfiguration = structuredClone(alias);
 invalidConfiguration.configuration.aggregation = 'single-instance';
 const validateCriterionSchema = ajv.getSchema(expressionSchema);
 assert(!validateCriterionSchema(invalidConfiguration), 'Reject single-instance aggregation across configurations');
-console.log(tests.length, 'Identity applicability cases and 8 negative validation cases passed');
+assert.throws(() => checkExpression({ type: 'conformance-claim', value: 'webauthn-level-2-rp' }, {}, 'ATH'), /Conformance claim registry dependency/);
+assert.throws(() => checkExpression({ type: 'scenario', value: 'concurrent-identity-updates' }, { scenarios: '0.1.0' }, 'ATH'), /Unresolved scenario/);
+const completion = criteria.get('ATH-03-Q-001');
+const completionCatalog = structuredClone(owners.get(completion.id));
+delete completionCatalog.dependencies.criterion_catalogs;
+assert.throws(() => validateCriterion(completion, completionCatalog, subdomains.get('ATH.03'),
+  new Set([completion.classification.topic])), /ATH-03-Q-001 -> IDN-01-Q-006/);
+console.log(tests.length, 'applicability cases and 11 negative validation cases passed');
 
 for (const criterion of pilot.criteria.filter(item => item.classification.dimension === 'experience')) {
   assert.equal(criterion.assessment.model, 'binary', criterion.id);

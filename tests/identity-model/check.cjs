@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const yaml = require('js-yaml');
 const Ajv = require('ajv/dist/2020').default;
@@ -627,7 +628,7 @@ function applicableLeaves(nodes, included) {
     const weight = relativeWeight(node) / denominator;
     return below
       ? below.map(row => ({ ...row, weight: weight * row.weight, areas: [...(node.areas ?? []), ...row.areas] }))
-      : [{ weight, areas: node.areas ?? [], score: node.score ?? null,
+      : [{ id: node.id, weight, areas: node.areas ?? [], score: node.score ?? null,
         critical: node.critical ?? false, verificationComplete: node.verification_complete ?? true,
         requiredVerificationOutstanding: node.required_verification_outstanding ?? false }];
   });
@@ -784,3 +785,357 @@ for (const [score, anchor] of Object.entries(keyTask.anchors)) {
   assert(anchor.includes('completes ' + score + ' of the four specified actions'));
 }
 console.log('Six-domain Technical Assessment scorecard and key transition anchors passed');
+
+// Exercise the portable handoff with the existing numerical evaluator.
+const modular = JSON.parse(read('assessment/examples/modular-assessment.json'));
+const validateModular = ajv.getSchema('modular-assessment.schema.json');
+
+function mergeRecords(target, incoming) {
+  for (const record of incoming ?? []) {
+    if (target.has(record.id)) assert.deepEqual(target.get(record.id), record, 'conflicting record');
+    else target.set(record.id, record);
+  }
+}
+
+// The context contract sorts object keys recursively and preserves array order.
+function canonicalContext(value) {
+  if (Array.isArray(value)) return '[' + value.map(canonicalContext).join(',') + ']';
+  if (value && typeof value === 'object') {
+    return '{' + Object.keys(value).sort().map(key =>
+      JSON.stringify(key) + ':' + canonicalContext(value[key])).join(',') + '}';
+  }
+  return JSON.stringify(value);
+}
+
+function digest(bytes) {
+  return 'sha256:' + createHash('sha256').update(bytes).digest('hex');
+}
+
+function contextDigest({ id, ...content }) {
+  return digest(canonicalContext(content));
+}
+
+function mergeFact(facts, fact) {
+  const previous = facts.get(fact.id);
+  if (!previous || (previous.state === 'unknown' && fact.state !== 'unknown')) {
+    facts.set(fact.id, fact);
+  } else if (fact.state !== 'unknown' || previous.state === 'unknown') {
+    assert.equal(fact.state, previous.state, 'conflicting resolved facts');
+    assert.equal(fact.condition, previous.condition, 'conflicting fact conditions');
+    facts.set(fact.id, {
+      ...fact, evidence: [...new Set([...previous.evidence, ...fact.evidence])].sort(),
+    });
+  }
+}
+
+// Structural and decision-consistency checks. A reviewer still verifies evidence and anchors.
+function consolidate(bundle, { revision, expectedCandidates, evaluateOutcome, attachments = new Map() } = {}) {
+  assert(validateModular(bundle), ajv.errorsText(validateModular.errors));
+  const { context, checkpoints } = bundle;
+  assert.equal(context.id, contextDigest(context), 'invalid context digest');
+  if (revision) assert.equal(context.standardRevision, revision, 'incompatible catalog revision');
+  if (expectedCandidates) {
+    const ordered = manifest => Object.entries(manifest).sort().map(([domain, ids]) => [domain, [...ids].sort()]);
+    assert.deepEqual(ordered(context.candidates), ordered(expectedCandidates), 'scope manifest mismatch');
+  }
+  const current = new Map();
+  const outcomes = new Map();
+  const evidence = new Map();
+  const facts = new Map();
+  mergeRecords(evidence, context.evidence);
+  for (const checkpoint of checkpoints) {
+    const { domain } = checkpoint;
+    assert.equal(checkpoint.context, context.id, 'incompatible context');
+    assert(Object.hasOwn(context.candidates, domain), 'out-of-scope domain');
+    if (current.has(domain)) {
+      assert.deepEqual(checkpoint, current.get(domain), 'conflicting checkpoint');
+      continue;
+    }
+    current.set(domain, checkpoint);
+    mergeRecords(evidence, checkpoint.evidence);
+    for (const outcome of checkpoint.outcomes) {
+      assert(context.candidates[domain].includes(outcome.criterion), 'out-of-scope criterion');
+      assert(!outcomes.has(outcome.criterion), 'duplicate outcome');
+      outcomes.set(outcome.criterion, outcome);
+    }
+  }
+  const claims = [...(context.facts ?? []), ...[...current.values()].flatMap(domain => domain.facts ?? [])];
+  for (const record of [...outcomes.values(), ...claims]) {
+    for (const id of record.evidence ?? []) assert(evidence.has(id), 'missing evidence');
+  }
+  for (const fact of claims) mergeFact(facts, fact);
+  for (const record of outcomes.values()) {
+    for (const id of record.facts ?? []) assert(facts.has(id), 'missing fact');
+    if (record.applicability === 'not-applicable' && !record.evidence?.length) {
+      assert(record.facts.some(id => facts.get(id).state !== 'unknown'), 'exclusion rests on unknown facts');
+    }
+    if (record.record) {
+      assert(attachments.has(record.record), 'missing assessment record');
+      assert.equal(digest(attachments.get(record.record)), record.record, 'invalid assessment record digest');
+    }
+    if (evaluateOutcome) evaluateOutcome(record, facts);
+  }
+
+  const candidates = Object.values(context.candidates).flat();
+  assert.equal(new Set(candidates).size, candidates.length, 'duplicate candidate');
+  return { outcomes, facts };
+}
+
+function demoHierarchy(bundle) {
+  const { outcomes } = consolidate(bundle);
+  return Object.keys(bundle.context.candidates).sort().map(domain => ({
+    id: domain,
+    children: [...bundle.context.candidates[domain]].sort().map(id => ({
+      id,
+      weight: id === 'DEMO-ENFORCE' ? 2 : 1,
+      applicability: outcomes.get(id)?.applicability ?? 'undetermined',
+      score: outcomes.get(id)?.score ?? null,
+    })),
+  }));
+}
+
+const modularHierarchy = demoHierarchy(modular);
+const modularReport = hierarchy => reportingResult({ hierarchy });
+const consolidated = modularReport(modularHierarchy);
+assert.equal(consolidated.observed, 71.428571429);
+assert.equal(consolidated.weighted, 87.5);
+assert.equal(consolidated.count, 75);
+assert.deepEqual(consolidated.bounds, [62.5, 75]);
+assert.equal(consolidated.status, 'provisional');
+assert.equal(consolidated.conditional, true);
+const [, authorization] = modular.checkpoints;
+assert.deepEqual(demoHierarchy({ ...modular, checkpoints: [...modular.checkpoints].reverse() }), modularHierarchy);
+assert.deepEqual(demoHierarchy({ ...modular, checkpoints: [...modular.checkpoints, authorization] }), modularHierarchy);
+
+const interrupted = structuredClone(modular);
+const checkpoint = interrupted.checkpoints[1];
+const [write, enforcement, audit] = checkpoint.outcomes.splice(0);
+checkpoint.outcomes.push(write);
+assert.equal(modularReport(demoHierarchy(interrupted)).observed, 100);
+checkpoint.outcomes.push(enforcement, audit);
+assert.deepEqual(demoHierarchy(JSON.parse(JSON.stringify(interrupted))), modularHierarchy);
+const missing = demoHierarchy({ ...modular, checkpoints: modular.checkpoints.slice(0, 1) });
+assert.equal(modularReport(missing).conditional, true);
+assert.equal(modularReport([missing[0]]).status, 'unavailable');
+assert.equal(modularReport(demoHierarchy({ ...modular, checkpoints: [] })).observed, null);
+assert.equal(modularReport([[...modularHierarchy[1].children].find(row =>
+  row.applicability === 'not-applicable')]).status, 'not-applicable');
+assert.equal(modularReport([modularHierarchy[0].children.find(row =>
+  row.id === 'DEMO-AUDIT')]).weighted, 0);
+assert.equal(modularReport([modularHierarchy[0].children.find(row =>
+  row.id === 'DEMO-ENFORCE')]).observed, 0);
+
+function rejectsModular(change, expected) {
+  const changed = structuredClone(modular);
+  change(changed);
+  assert.throws(() => consolidate(changed), expected);
+}
+rejectsModular(bundle => { bundle.checkpoints[0].context = digest('other-revision'); }, /incompatible context/);
+rejectsModular(bundle => { bundle.checkpoints.push({ ...authorization, status: 'submitted' }); }, /conflicting checkpoint/);
+rejectsModular(bundle => {
+  bundle.checkpoints[0].outcomes.push({ ...bundle.checkpoints[0].outcomes[0], score: 2, reason: 'Duplicate fixture.' });
+}, /duplicate outcome/);
+rejectsModular(bundle => { bundle.checkpoints[0].outcomes[0].evidence = ['missing']; }, /missing evidence/);
+rejectsModular(bundle => { bundle.checkpoints[0].facts = [{ ...bundle.context.facts[0], state: 'present' }]; }, /conflicting resolved facts/);
+rejectsModular(bundle => { bundle.checkpoints[0].outcomes[1].score = 4; }, /equal to one of the allowed values/);
+console.log('Modular checkpoint, replay, conflict and partial reporting cases passed');
+
+function predicateKeys(expression) {
+  if (expression.type) return [expression.type + ':' + expression.value];
+  if (expression.universal) return [];
+  if (expression.not) return predicateKeys(expression.not);
+  return (expression.all ?? expression.any).flatMap(predicateKeys);
+}
+
+function catalogApplicability(criterion, store, keys) {
+  const values = Object.fromEntries(keys.map(key => [key,
+    store.get(key)?.state === 'present' ? true : store.get(key)?.state === 'absent' ? false : null,
+  ]));
+  const applies = evaluate(criterion.applicability.expression, values);
+  return applies === null ? 'undetermined' : applies ? 'applicable' : 'not-applicable';
+}
+
+const revisionInputs = [...records.keys()].filter(file =>
+  file.startsWith('criteria/') || file.startsWith('taxonomy/'));
+revisionInputs.push('standard/applicability.md', 'standard/scoring.md', 'standard/dimensions.md');
+const catalogRevision = digest(canonicalContext(Object.fromEntries(revisionInputs.map(file => [file, read(file)]))));
+const fullScope = Object.fromEntries([...domains.keys()].sort().map(domain => [domain, [...criteria.values()]
+  .filter(criterion => criterion.classification.domain === domain).map(criterion => criterion.id).sort()]));
+const factKeys = new Set([...criteria.values()].flatMap(criterion => predicateKeys(criterion.applicability.expression)));
+const absentKey = 'required-capability:human-identity-representation';
+assert(factKeys.has(absentKey));
+const scopeEvidence = { id: 'scope', type: 'EVD.05', source: 'fixture:scope',
+  observation: 'Synthetic truth assignments for applicability regression only.' };
+const anchorEvidence = { id: 'anchor', type: 'EVD.04', source: 'fixture:anchors',
+  observation: 'Synthetic anchor inputs for scoring propagation only.' };
+const catalogContext = {
+  standardRevision: catalogRevision,
+  product: { name: 'Catalog integration fixture', release: '1', revision: 'fixture:1' },
+  scope: 'Every criterion in all six technical domains of the pinned catalog, one mode.',
+  profiles: [],
+  candidates: structuredClone(fullScope),
+  evidence: [scopeEvidence, anchorEvidence],
+  facts: [...factKeys].sort().map(id => ({ id, state: id === absentKey ? 'absent' : 'present', evidence: ['scope'] })),
+};
+catalogContext.id = contextDigest(catalogContext);
+const catalogFacts = new Map(catalogContext.facts.map(fact => [fact.id, fact]));
+const catalogCheckpoints = Object.entries(fullScope).map(([domain, ids]) => ({
+  context: catalogContext.id,
+  domain,
+  status: 'submitted',
+  outcomes: ids.map(id => {
+    const criterion = criteria.get(id);
+    const facts = [...new Set(predicateKeys(criterion.applicability.expression))];
+    const applicability = catalogApplicability(criterion, catalogFacts, facts);
+    const outcome = { criterion: id, applicability, facts };
+    if (applicability === 'not-applicable') return { ...outcome, reason: 'False catalog expression in fixture scope.' };
+    assert.equal(applicability, 'applicable');
+    if (criterion.classification.dimension === 'quality') {
+      if (domain === 'AZN') return { ...outcome, reason: 'Fixture leaves this applicable dimension unscored.' };
+      return { ...outcome, score: 0, reason: 'Fixture uses the minimum anchor.', evidence: ['anchor'] };
+    }
+    return { ...outcome, score: 4, evidence: ['anchor'] };
+  }),
+}));
+const catalogBundle = { format: 1, context: catalogContext, checkpoints: catalogCheckpoints };
+const catalogContract = {
+  revision: catalogRevision,
+  expectedCandidates: fullScope,
+  evaluateOutcome(outcome, factStore) {
+    const criterion = criteria.get(outcome.criterion);
+    const decision = catalogApplicability(criterion, factStore, outcome.facts ?? []);
+    assert.equal(outcome.applicability, decision, 'applicability requires revalidation');
+    if (outcome.score !== undefined && !outcome.record) {
+      assert(Object.hasOwn(criterion.assessment.anchors, outcome.score), 'unsupported atomic anchor');
+    }
+  },
+};
+
+// Build the standard hierarchy from pinned classification, then use the existing scorer.
+// Omissions are retained as unresolved leaves. Equal sibling defaults and dimension
+// factors come from the scorer already exercised by the normative numerical vectors.
+function technicalHierarchy(bundle) {
+  const { outcomes } = consolidate(bundle, catalogContract);
+  const group = (ids, key, children) => Object.entries(Object.groupBy(ids, id => criteria.get(id).classification[key]))
+    .sort().map(([name, members]) => ({ id: name, children: children(members) }));
+  return Object.entries(fullScope).map(([domain, ids]) => ({
+    id: domain,
+    children: group(ids, 'dimension', dimension => group(dimension, 'subdomain',
+      subdomain => group(subdomain, 'topic', topic => topic.map(id => ({
+        id,
+        score: outcomes.get(id)?.score ?? null,
+        applicability: outcomes.get(id)?.applicability ?? 'undetermined',
+      }))))).map(cell => ({ ...cell, dimension: cell.id, areas: [domain + ':' + cell.id] })),
+  }));
+}
+
+const technical = technicalHierarchy(catalogBundle);
+assert.equal(technical.length, 6);
+assert.equal(leaves(technical).length, 522);
+assert(technical.every(domain => domain.children.length === 3));
+assert(leaves(technical).some(row => row.applicability === 'not-applicable'));
+assert.deepEqual(technicalHierarchy({ ...catalogBundle, checkpoints: [...catalogCheckpoints].reverse() }), technical);
+const matrix = technical.flatMap(domain => domain.children.map(cell => modularReport([cell])));
+assert.equal(matrix.length, 18);
+assert.equal(matrix.filter(cell => cell.observed === 100).length, 12);
+assert.equal(matrix.filter(cell => cell.observed === 0).length, 5);
+assert.equal(matrix.filter(cell => cell.observed === null).length, 1);
+assert.deepEqual(matrix.find(cell => cell.observed === null).bounds, [0, 100]);
+const catalogReport = modularReport(technical);
+assert.equal(catalogReport.weighted, 92.5);
+assert.equal(catalogReport.observed, 59.459459459);
+assert.deepEqual(catalogReport.bounds, [55, 62.5]);
+assert.equal(catalogReport.status, 'provisional');
+const applicable = applicableLeaves(technical, []);
+assert(new Set(applicable.map(row => row.weight)).size > 1, 'catalog hierarchy produces unequal effective weights');
+assert.equal(catalogReport.count, display(100 * applicable.filter(row => row.score !== null).length / applicable.length));
+for (const dimension of Object.keys(dimensionWeights)) {
+  const view = technical.map(domain => ({
+    ...domain, children: domain.children.filter(cell => cell.dimension === dimension),
+  }));
+  const result = modularReport(view);
+  assert.equal(result.observed, dimension === 'quality' ? 0 : 100);
+  assert.equal(result.weighted, dimension === 'quality' ? 83.333333333 : 100);
+}
+const withoutDomain = technicalHierarchy({
+  ...catalogBundle, checkpoints: catalogBundle.checkpoints.filter(checkpoint => checkpoint.domain !== 'AZN'),
+});
+assert.equal(leaves(withoutDomain).length, 522);
+assert(leaves(withoutDomain.find(domain => domain.id === 'AZN').children)
+  .every(row => row.applicability === 'undetermined' && row.score === null));
+assert.equal(modularReport(withoutDomain).conditional, true);
+
+function reseal(bundle) {
+  bundle.context.id = contextDigest(bundle.context);
+  for (const checkpoint of bundle.checkpoints) checkpoint.context = bundle.context.id;
+}
+
+function rejectsCatalog(change, expected) {
+  const changed = structuredClone(catalogBundle);
+  change(changed);
+  assert.throws(() => technicalHierarchy(changed), expected);
+}
+rejectsCatalog(bundle => { bundle.context.scope += ' Mutated after freeze.'; }, /invalid context digest/);
+rejectsCatalog(bundle => {
+  bundle.context.candidates.AZN.pop();
+  reseal(bundle);
+}, /scope manifest mismatch/);
+rejectsCatalog(bundle => {
+  bundle.context.standardRevision = 'other-catalog';
+  reseal(bundle);
+}, /incompatible catalog revision/);
+rejectsCatalog(bundle => {
+  bundle.checkpoints[0].outcomes.push(bundle.checkpoints[1].outcomes[0]);
+}, /out-of-scope criterion/);
+rejectsCatalog(bundle => {
+  const id = bundle.context.candidates.AZN.pop();
+  bundle.context.candidates.ATH.push(id);
+  reseal(bundle);
+}, /scope manifest mismatch/);
+
+const disputed = structuredClone(catalogBundle);
+const claim = disputed.context.facts.find(fact => fact.id === absentKey);
+const affected = disputed.checkpoints.flatMap(checkpoint => checkpoint.outcomes)
+  .find(outcome => outcome.applicability === 'not-applicable' && outcome.facts.includes(absentKey));
+assert(affected, 'fixture needs a supported non-applicability decision');
+claim.state = 'unknown';
+delete claim.evidence;
+reseal(disputed);
+assert.throws(() => technicalHierarchy(disputed), /exclusion rests on unknown facts/);
+disputed.checkpoints[0].facts = [{ id: absentKey, state: 'present', evidence: ['scope'] }];
+assert.throws(() => technicalHierarchy(disputed), /applicability requires revalidation/);
+for (const outcome of disputed.checkpoints.flatMap(checkpoint => checkpoint.outcomes)) {
+  if (!outcome.facts.includes(absentKey)) continue;
+  const facts = new Map(catalogFacts).set(absentKey, disputed.checkpoints[0].facts[0]);
+  outcome.applicability = catalogApplicability(criteria.get(outcome.criterion), facts, outcome.facts);
+  delete outcome.score;
+  outcome.reason = 'Revalidated applicability. Satisfaction evidence still outstanding.';
+}
+technicalHierarchy(disputed);
+const alternate = { id: 'alternate', type: 'EVD.02', source: 'fixture:alternate',
+  observation: 'Corroborates synthetic predicate value.' };
+disputed.checkpoints[1].evidence = [alternate];
+disputed.checkpoints[1].facts = [{ id: absentKey, state: 'present', evidence: [alternate.id] }];
+const reconciled = consolidate(disputed, catalogContract);
+assert.deepEqual(reconciled.facts.get(absentKey).evidence, ['alternate', 'scope']);
+const reversed = { ...disputed, checkpoints: [...disputed.checkpoints].reverse() };
+assert.deepEqual(consolidate(reversed, catalogContract).facts, reconciled.facts);
+assert.deepEqual(technicalHierarchy(reversed), technicalHierarchy(disputed));
+disputed.checkpoints[1].facts[0].state = 'absent';
+assert.throws(() => technicalHierarchy(disputed), /conflicting resolved facts/);
+
+const withRecord = structuredClone(modular);
+const record = Buffer.from('Synthetic per-instance calculation and verification record.');
+const recordId = digest(record);
+withRecord.checkpoints[1].outcomes[1].record = recordId;
+assert.throws(() => consolidate(withRecord), /missing assessment record/);
+assert.throws(() => consolidate(withRecord, { attachments: new Map([[recordId, 'different bytes']]) }),
+  /invalid assessment record digest/);
+consolidate(withRecord, { attachments: new Map([[recordId, record]]) });
+rejectsModular(bundle => { delete bundle.checkpoints[1].outcomes[1].reason; }, /required property 'reason'/);
+rejectsModular(bundle => {
+  bundle.checkpoints[1].outcomes[1].score = 2;
+  delete bundle.checkpoints[1].outcomes[1].reason;
+}, /required property 'reason'/);
+rejectsModular(bundle => { delete bundle.checkpoints[1].outcomes[2].reason; }, /required property 'reason'/);
+console.log('Catalog-backed modular integration passed for all 522 candidates and 18 domain-dimension cells');

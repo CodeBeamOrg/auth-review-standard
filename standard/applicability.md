@@ -7,6 +7,9 @@
 
 ## 1. Purpose
 
+The [modular workflow](../assessment/modular-technical-assessment.md#2-resolve-applicability)
+shows how to reuse scoped capability facts when applying the rules below.
+
 This document defines the formal applicability expression model of the Auth Review Standard (ARS).
 
 The model establishes consistent rules for determining whether an atomic evaluation criterion applies to an evaluated product, component, configuration, integrated system, or assessment scenario.

@@ -93,7 +93,11 @@ facts, instance details and remaining work with it or in portable referenced art
 The receiving evaluator must be able to retrieve those artifacts without conversational
 context. A resumed evaluator verifies the context identity, continues the pending work,
 and supplies one authoritative snapshot for the domain. A checkpoint is partial while
-planned investigation remains. A submitted checkpoint may retain explicit unresolved results.
+planned investigation remains. A submitted checkpoint may retain explicit unresolved results after a stopping review.
+
+Before submission, review each unresolved applicability, applicable unscored outcome and material verification obligation, including incomplete security gate work. Record the open property or predicate, the investigation attempted, remaining material leads and why the work is pending or may stop. Distinguish feasible work not yet performed, an execution blocked by the environment, unavailable evidence within the declared scope, residual uncertainty after proportionate investigation, and an unresolved normative rule. Use existing reasons, pending work, evidence and portable attachments. A complete candidate inventory and schema-valid checkpoint establish record integrity. Investigation completion, supported satisfaction, verification coverage and qualification are separate judgments.
+
+Continue accessible, material and proportionate work before submitting. If interrupted with such work remaining, save a partial checkpoint with pending work. Where further work is unavailable, disproportionate at the declared depth, or cannot resolve the uncertainty, explain the stopping basis and retain the unresolved outcome. Assessment depth governs effort and attainable coverage; it never lowers criterion-specific minima or gate evidence requirements. Completion does not impose a scoring or coverage quota.
 
 Use an assigned anchor for confirmed full, partial, or zero satisfaction. For applicable
 work with insufficient evidence, omit the score and describe the gap in the outcome.

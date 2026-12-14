@@ -103,7 +103,7 @@ criteria:
       cross_domains:
         - IDN
   - id: ATH-03-C-001
-    revision: 1
+    revision: 2
     title: Single-factor interaction availability
     status: draft
     classification:
@@ -151,8 +151,16 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially different flow configurations can differ in completion of required routes
+        or factor combinations. Cover each required interaction within its own applicable
+        configuration before taking the minimum.
   - id: ATH-03-C-002
-    revision: 1
+    revision: 2
     title: Multi-factor flow availability
     status: draft
     classification:
@@ -196,6 +204,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially different flow configurations can differ in completion of required routes
+        or factor combinations. Cover each required interaction within its own applicable
+        configuration before taking the minimum.
   - id: ATH-03-E-002
     revision: 1
     title: Multi-factor interaction guidance

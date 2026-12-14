@@ -2216,7 +2216,11 @@ Publication status MUST NOT be represented as security certification, regulatory
 
 A criterion may require independent assessment across multiple evaluation instances.
 
-The aggregation model MUST be declared by the criterion specification and MUST NOT be selected according to observed satisfaction results.
+A required path, case, or interaction within an instance is part of the criterion’s evidence and anchor. It is not an independent score merely because it can be traced separately. For an anchor that requires every applicable path to succeed, establish the required path set before scoring and apply the anchor over that set. An independently applicable instance is a materially distinct configuration, component, role, or context evaluated against the criterion with its own applicability decision. Group variants only when evidence establishes equivalence for the assessed property, including relevant limits and adverse behavior. Record the class, representative and basis for equivalence. See [Applicability §14](applicability.md#14-configuration-and-evaluation-instances).
+
+The aggregation model for distinct instance outcomes MUST be declared by the criterion specification and MUST NOT be selected according to observed satisfaction results. If the criterion omits a declaration, one independently established material instance or one proven property-equivalent class can supply its own result without cross-instance aggregation. If multiple materially distinct instances remain and no rule governs their combination, retain the instance outcomes and leave the scalar criterion satisfaction unassigned. Keep confirmed applicability and the applicable coverage denominator. Do not infer a model from catalog defaults, equal observed scores, schema validity or the outcome of the investigated subset.
+
+Retain the criterion and assessment revision in reported results. A new aggregation declaration can change which scalar outcomes are defensible and therefore affect coverage and comparisons, even when anchors and weights are unchanged. Compare like revisions and scope, or disclose the difference and recalculate from compatible evidence where possible.
 
 #### Single Instance
 

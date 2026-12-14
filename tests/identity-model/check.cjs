@@ -729,6 +729,37 @@ for (const { id, input, expected } of instanceSuite.vectors) {
 }
 console.log(instanceSuite.vectors.length, 'known-minimum numerical cases passed');
 
+// Synthetic decision-contract fixtures. The selected classes are supplied by a reviewer;
+// this check cannot decide whether two real providers are equivalent or evidence is sufficient.
+const verifiedInstance = score => ({ applicability: 'applicable', score, verified: true });
+const scopedProvider = verifiedInstance(4);
+const distinctProvider = verifiedInstance(0);
+const unexaminedProvider = { applicability: 'undetermined' };
+const instanceResult = (model, instances) => {
+  if (model === 'minimum-satisfaction') return minimumResult(instances).score;
+  if (model === 'separate-results') return null;
+  if (model === 'single-instance') assert.equal(instances.length, 1);
+  const [instance] = instances;
+  return instances.length === 1 && instance.applicability === 'applicable' && !instance.material_conflict
+    ? instance.score ?? null : null;
+};
+assert.equal(instanceResult('single-instance', [scopedProvider]), 4);
+assert.throws(() => instanceResult('single-instance', [scopedProvider, distinctProvider]));
+// Both front ends normalize to the same path for this property. The worksheet retains both members.
+const equivalentClass = { members: ['front-end-a', 'front-end-b'], representative: scopedProvider };
+assert.equal(equivalentClass.members.length, 2);
+assert.equal(instanceResult(undefined, [equivalentClass.representative]), 4);
+assert.equal(instanceResult(undefined, [scopedProvider, distinctProvider]), null);
+assert.equal(instanceResult(undefined, [scopedProvider, scopedProvider]), null);
+assert.equal(instanceResult('minimum-satisfaction', [scopedProvider, distinctProvider]), 0);
+assert.equal(instanceResult('minimum-satisfaction', [distinctProvider, unexaminedProvider]), 0);
+assert.equal(minimumResult([distinctProvider, unexaminedProvider]).verification_complete, false);
+assert.equal(instanceResult('minimum-satisfaction', [scopedProvider, unexaminedProvider]), null);
+const separate = [scopedProvider, distinctProvider];
+assert.equal(instanceResult('separate-results', separate), null);
+assert.deepEqual(separate.map(instance => instance.score), [4, 0]);
+console.log('Instance selection, absent model and separate results contract cases passed');
+
 const knownZero = minimumResult(instanceSuite.vectors[0].input.instances);
 const incompleteCritical = { score: knownZero.score, critical: true,
   verification_complete: knownZero.verification_complete, required_verification_outstanding: true };

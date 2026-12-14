@@ -29,7 +29,7 @@ dependencies:
   references: 0.1.0
 criteria:
   - id: ATH-01-C-001
-    revision: 1
+    revision: 2
     title: Password authentication
     status: draft
     classification:
@@ -69,6 +69,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-Q-001
     revision: 1
     title: Password verification correctness
@@ -137,7 +146,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-01-C-002
-    revision: 1
+    revision: 2
     title: One-time code authentication
     status: draft
     classification:
@@ -177,6 +186,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-Q-002
     revision: 1
     title: Code validity envelope
@@ -312,7 +330,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-01-C-006
-    revision: 1
+    revision: 2
     title: Out-of-band authentication availability
     status: draft
     classification:
@@ -354,6 +372,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-Q-004
     revision: 1
     title: Authentication link scope
@@ -422,7 +449,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-01-C-007
-    revision: 1
+    revision: 2
     title: Authentication link availability
     status: draft
     classification:
@@ -462,8 +489,17 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-C-003
-    revision: 1
+    revision: 2
     title: Public-key authentication availability
     status: draft
     classification:
@@ -503,6 +539,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-Q-005
     revision: 1
     title: Proof of key possession
@@ -573,7 +618,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-01-C-004
-    revision: 1
+    revision: 2
     title: Passkey authentication availability
     status: draft
     classification:
@@ -617,6 +662,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-Q-006
     revision: 1
     title: WebAuthn relying-party scope
@@ -765,7 +819,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-01-C-008
-    revision: 1
+    revision: 2
     title: Certificate authentication availability
     status: draft
     classification:
@@ -807,6 +861,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-Q-008
     revision: 1
     title: Biometric result reliance
@@ -877,7 +940,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-EVIDENCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-01-C-009
-    revision: 1
+    revision: 2
     title: Biometric integration availability
     status: draft
     classification:
@@ -919,8 +982,17 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-C-005
-    revision: 1
+    revision: 2
     title: Non-human authentication availability
     status: draft
     classification:
@@ -962,6 +1034,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Required subject, credential and interaction paths can differ across material
+        authenticator, verifier or integration configurations. Cover the required paths within
+        each applicable instance; an established unavailable required path controls the
+        minimum.
   - id: ATH-01-E-001
     revision: 1
     title: Authentication method integration guidance

@@ -26,7 +26,7 @@ dependencies:
   security_gates: 0.1.1
 criteria:
   - id: ATH-04-C-001
-    revision: 1
+    revision: 2
     title: Assurance outcome representation
     status: draft
     classification:
@@ -68,6 +68,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct assurance consumers or step-up policies can differ in required
+        representation or transitions. Cover the required outcomes within each applicable
+        instance; a verified missing required outcome controls the minimum.
   - id: ATH-04-Q-001
     revision: 2
     title: Effective strength policy enforcement
@@ -485,7 +493,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-ASSURANCE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-04-C-002
-    revision: 1
+    revision: 2
     title: Step-up availability
     status: draft
     classification:
@@ -527,6 +535,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct assurance consumers or step-up policies can differ in required
+        representation or transitions. Cover the required outcomes within each applicable
+        instance; a verified missing required outcome controls the minimum.
   - id: ATH-04-Q-008
     revision: 1
     title: Step-up elevation integrity

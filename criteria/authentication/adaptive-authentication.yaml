@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.1
+catalog_version: 0.1.2
 catalog_id: CAT-ATH-07
 title: Adaptive Authentication
 description: >
@@ -292,7 +292,7 @@ criteria:
       threats:
         - unauthorized-disclosure
   - id: ATH-07-Q-005
-    revision: 2
+    revision: 3
     title: Risk decision correctness
     status: draft
     classification:
@@ -336,12 +336,11 @@ criteria:
           For each material applicable input state, the policy meets the independent obligation and the
           evaluated decision follows that policy.
       minimum_evidence: >-
-        Trace policy boundaries and missing or conflicting signal cases to the resulting decision. Assess
-        enforcement separately. Corroborate retained enforcement with effective implementation,
-        configuration or equivalent assurance evidence. Establish the independently applicable obligation
-        and confirm that the effective policy meets it for this evaluated property. Trace retained
-        enforcement across material configurations. Use targeted verification only if material
-        uncertainty remains.
+        Establish the independently applicable obligation. Trace effective policy selection and material
+        input states, including missing or conflicting signals, to the resulting risk decision. Corroborate
+        effective decision behavior across material configurations with implementation, configuration or
+        equivalent assurance evidence. Assess downstream enforcement of the decision separately. Use
+        targeted verification if material uncertainty remains.
       verification_methods:
         - implementation-analysis
         - configuration-analysis
@@ -364,7 +363,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-ADAPTIVE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-07-E-001
-    revision: 1
+    revision: 2
     title: Adaptive policy administration
     status: draft
     classification:
@@ -419,6 +418,14 @@ criteria:
         - >-
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
+    configuration:
+      scope: assessment-scope
+      aggregation: single-instance
+      rationale: >-
+        The criterion defines one representative administrator exercise. Select the signal conflict,
+        policy and administration surface from the declared assessment scope before observing the
+        outcome. Identification and preview are steps within that exercise.
+
   - id: ATH-07-C-001
     revision: 2
     title: Adaptive response availability

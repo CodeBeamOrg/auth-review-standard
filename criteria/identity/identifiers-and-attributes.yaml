@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.2
+catalog_version: 0.1.3
 catalog_id: CAT-IDN-04
 title: Identifiers & Attributes
 description: |
@@ -23,7 +23,7 @@ dependencies:
     SEC: 0.1.0
     THR: 0.1.0
   security_gates: 0.1.4
-  scenarios: 0.1.0
+  scenarios: 0.1.1
   criterion_catalogs:
     CAT-IDN-01: 0.1.4
 criteria:
@@ -81,7 +81,7 @@ criteria:
         profile operations. Evaluate each required combination or operation within its own
         applicable instance before taking the minimum.
   - id: IDN-04-E-001
-    revision: 2
+    revision: 3
     title: Identifier lookup diagnostics
     status: draft
     classification:
@@ -143,6 +143,13 @@ criteria:
     relationships:
       related:
         - IDN-01-Q-006
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        An integrator must be able to interpret inputs and applicable diagnostic failures on each
+        retained lookup contract. Namespaces and failure classes are tested within each contract.
+
   - id: IDN-04-Q-007
     revision: 2
     title: Noncanonical alias lookup
@@ -661,7 +668,7 @@ criteria:
       threats:
         - identifier-substitution
   - id: IDN-04-C-004
-    revision: 2
+    revision: 3
     title: Extensible profile schema
     status: draft
     classification:
@@ -707,6 +714,13 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each materially different schema delivery contract must support its required extension
+        classes. Declaration, writing and reading one field are checks within the same contract.
+
   - id: IDN-04-Q-006
     revision: 1
     title: Controlled identity data disclosure

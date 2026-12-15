@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.1
+catalog_version: 0.1.2
 catalog_id: CAT-ATH-02
 title: Authenticator Lifecycle
 description: >
@@ -147,7 +147,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-LIFECYCLE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-02-E-003
-    revision: 1
+    revision: 2
     title: Authenticator enrollment feedback
     status: draft
     classification:
@@ -188,13 +188,13 @@ criteria:
           The intended actor can distinguish the authenticator and determine whether it was enrolled, but
           lacks an actionable next step for at least one material outcome.
         "4": >-
-          The intended actor can identify the selected authenticator, confirm it was enrolled and
-          determine the applicable next action for successful and unsuccessful outcomes.
+          The intended actor can identify the selected authenticator, determine the enrollment disposition and identify the
+          applicable next action for successful and unsuccessful outcomes.
     evidence:
       expected_properties:
         - >-
-          The intended actor can identify the selected authenticator, confirm it was enrolled and
-          determine the applicable next action for successful and unsuccessful outcomes.
+          The intended actor can identify the selected authenticator, determine the enrollment disposition and identify the
+          applicable next action for successful and unsuccessful outcomes.
       minimum_evidence: >-
         Walk through selection, confirmation and incomplete or rejected enrollment using the supported
         interface and guidance. Where accessible alternatives are required by scope, include the intended
@@ -208,6 +208,13 @@ criteria:
         - >-
           A structured workflow inspection establishes available interaction outcomes. Record observed
           actor behavior only when independently observed.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each required enrollment workflow must help its intended actor interpret the outcome.
+        Selection, confirmation and rejection are checks within that workflow.
+
   - id: ATH-02-Q-002
     revision: 1
     title: Authenticator-to-subject binding
@@ -283,7 +290,7 @@ criteria:
       cross_domains:
         - IDN
   - id: ATH-02-E-001
-    revision: 1
+    revision: 2
     title: Authenticator inventory usability
     status: draft
     classification:
@@ -338,6 +345,14 @@ criteria:
         - >-
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each independently applicable inventory interface must let the manager find and distinguish
+        the intended authenticator. Similar entries and available actions are checked within that
+        interface.
+
   - id: ATH-02-Q-003
     revision: 2
     title: Password verifier protection
@@ -831,7 +846,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-LIFECYCLE
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-02-E-002
-    revision: 1
+    revision: 2
     title: Lifecycle policy administration
     status: draft
     classification:
@@ -886,6 +901,13 @@ criteria:
         - >-
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        A materially different administration surface or policy contract can change what the
+        administrator can establish. Before-change and after-change checks belong to one task.
+
 limitations:
   - >-
     For Quality criteria that rely on a policy, apply the Authentication policy evidence guidance in

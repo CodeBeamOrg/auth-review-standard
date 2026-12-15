@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.2
+catalog_version: 0.1.3
 catalog_id: CAT-IDN-06
 title: Identity Provisioning
 description: |
@@ -24,10 +24,10 @@ dependencies:
     THR: 0.1.0
   security_gates: 0.1.4
   references: 0.1.3
-  scenarios: 0.1.0
+  scenarios: 0.1.1
   criterion_catalogs:
-    CAT-IDN-02: 0.1.2
-    CAT-IDN-04: 0.1.2
+    CAT-IDN-02: 0.1.3
+    CAT-IDN-04: 0.1.3
 criteria:
   - id: IDN-06-C-001
     revision: 3
@@ -518,7 +518,7 @@ criteria:
       aggregation: minimum-satisfaction
       rationale: An applicable material configuration with a weaker guarantee limits the scope-wide result.
   - id: IDN-06-E-001
-    revision: 2
+    revision: 3
     title: Reconciliation operator workflow
     status: draft
     classification:
@@ -584,6 +584,13 @@ criteria:
         - >-
           A structured walkthrough supports the task outcome and leaves observed actor behavior
           unverified.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        An operator must be able to act safely on each required reconciliation workflow. Authority
+        selection, preview and outcome handling are steps of the same discrepancy task.
+
   - id: IDN-06-Q-006
     revision: 2
     title: Bulk outcome accounting
@@ -654,7 +661,7 @@ criteria:
           The cited section informs the ARS outcome within its publication scope. The ARS anchor does not
           establish conformance.
   - id: IDN-06-C-005
-    revision: 1
+    revision: 2
     title: Bulk provisioning operation
     status: draft
     classification:
@@ -700,6 +707,13 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each applicable batch contract must process the required logical batch within its declared
+        bounds. Batch elements are part of one request and do not receive separate scores.
+
   - id: IDN-06-C-004
     revision: 2
     title: Standardized provisioning interoperability

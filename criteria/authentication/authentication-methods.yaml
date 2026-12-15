@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.1
+catalog_version: 0.1.2
 catalog_id: CAT-ATH-01
 title: Authentication Methods
 description: >
@@ -1044,7 +1044,7 @@ criteria:
         each applicable instance; an established unavailable required path controls the
         minimum.
   - id: ATH-01-E-001
-    revision: 1
+    revision: 2
     title: Authentication method integration guidance
     status: draft
     classification:
@@ -1099,6 +1099,13 @@ criteria:
         - >-
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        An integrator needs the registration and failure guidance on each required extension surface.
+        Input and registration failures are cases within the same integration task.
+
   - id: ATH-01-Q-009
     revision: 1
     title: Extension result contract integrity

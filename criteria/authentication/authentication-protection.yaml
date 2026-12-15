@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.1
+catalog_version: 0.1.2
 catalog_id: CAT-ATH-06
 title: Authentication Protection
 description: >
@@ -466,7 +466,7 @@ criteria:
         - ATH-06-Q-012
         - ATH-06-E-001
   - id: ATH-06-E-001
-    revision: 1
+    revision: 2
     title: Lockout resolution workflow
     status: draft
     classification:
@@ -521,6 +521,13 @@ criteria:
         - >-
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each required actor-specific lockout resolution workflow must be intelligible without
+        disclosing protected status. Cases under the same actor and interface belong to one workflow.
+
   - id: ATH-06-Q-005
     revision: 1
     title: Account-existence disclosure control

@@ -1,7 +1,17 @@
-registry_version: 0.1.0
+registry_version: 0.1.1
 standard_version: 0.1.0
 status: draft
 scenarios:
+  - id: independent-lifecycle-record-modification
+    revision: 1
+    status: draft
+    family: consumer-identity-management
+    title: Independent Lifecycle Record Modification
+    scope: >-
+      An assessed workflow or independent obligation requires changing at least one identity-level
+      lifecycle property independently of profile edits, identifier operations or specialized lifecycle
+      transitions. A required modification remains in scope when an implementation is missing.
+    required_outcome: The intended actor can change each independently required property and observe its resulting state.
   - id: concurrent-identity-updates
     revision: 1
     status: draft

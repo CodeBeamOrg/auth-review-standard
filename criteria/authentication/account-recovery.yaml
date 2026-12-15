@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.1
+catalog_version: 0.1.2
 catalog_id: CAT-ATH-05
 title: Account Recovery
 description: >
@@ -26,7 +26,7 @@ dependencies:
   scenarios: 0.1.1
   security_gates: 0.1.1
   criterion_catalogs:
-    CAT-IDN-04: 0.1.2
+    CAT-IDN-04: 0.1.3
 criteria:
   - id: ATH-05-C-001
     revision: 2
@@ -464,7 +464,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-RECOVERY
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-05-E-001
-    revision: 1
+    revision: 2
     title: Recovery progress and redress
     status: draft
     classification:
@@ -519,6 +519,13 @@ criteria:
         - >-
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each required recovery route must communicate the next action and redress; a stronger route
+        cannot compensate for a blocked claimant. Initiation and rejection are steps within a route.
+
   - id: ATH-05-Q-006
     revision: 1
     title: Recovery event notification

@@ -95,7 +95,7 @@ criteria:
         - gate_id: GATE-IDENTITY-PROOFING
           condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
   - id: IDN-03-C-001
-    revision: 1
+    revision: 2
     title: Identity evidence validation availability
     status: draft
     classification:
@@ -137,6 +137,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct proofing or delegated enrollment configurations can differ in
+        whether their required evidence or outcome can complete. Cover required classes and
+        routes within each applicable configuration; a verified missing required operation
+        controls the minimum.
   - id: IDN-03-Q-002
     revision: 1
     title: Evidence acceptance integrity
@@ -280,7 +289,7 @@ criteria:
         - gate_id: GATE-IDENTITY-PROOFING
           condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
   - id: IDN-03-C-003
-    revision: 1
+    revision: 2
     title: Claimant verification availability
     status: draft
     classification:
@@ -328,6 +337,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct proofing or delegated enrollment configurations can differ in
+        whether their required evidence or outcome can complete. Cover required classes and
+        routes within each applicable configuration; a verified missing required operation
+        controls the minimum.
   - id: IDN-03-Q-004
     revision: 1
     title: Assurance outcome accuracy
@@ -396,7 +414,7 @@ criteria:
         - gate_id: GATE-IDENTITY-PROOFING
           condition: Use the independently verified prohibited outcome and scope defined in GATE-IDENTITY-PROOFING.
   - id: IDN-03-C-002
-    revision: 1
+    revision: 2
     title: Enrollment from proofing
     status: draft
     classification:
@@ -440,6 +458,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct proofing or delegated enrollment configurations can differ in
+        whether their required evidence or outcome can complete. Cover required classes and
+        routes within each applicable configuration; a verified missing required operation
+        controls the minimum.
   - id: IDN-03-Q-005
     revision: 1
     title: Enrollment prerequisite enforcement

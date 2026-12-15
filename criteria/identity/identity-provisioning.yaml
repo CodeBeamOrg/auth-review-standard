@@ -30,7 +30,7 @@ dependencies:
     CAT-IDN-04: 0.1.2
 criteria:
   - id: IDN-06-C-001
-    revision: 2
+    revision: 3
     title: External directory integration
     status: draft
     classification:
@@ -80,8 +80,16 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Independently applicable source, counterpart or integration configurations can differ
+        in required exchanges and destination effects. A missing required exchange or effect
+        in one applicable instance controls the minimum.
   - id: IDN-06-C-002
-    revision: 1
+    revision: 2
     title: Automated provisioning
     status: draft
     classification:
@@ -123,6 +131,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Independently applicable source, counterpart or integration configurations can differ
+        in required exchanges and destination effects. A missing required exchange or effect
+        in one applicable instance controls the minimum.
   - id: IDN-06-Q-001
     revision: 1
     title: Provisioning source authority
@@ -193,7 +209,7 @@ criteria:
             Use the independently verified prohibited outcome and scope defined in
             GATE-IDENTITY-PROVISIONING.
   - id: IDN-06-C-003
-    revision: 1
+    revision: 2
     title: Automated deprovisioning
     status: draft
     classification:
@@ -237,6 +253,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Independently applicable source, counterpart or integration configurations can differ
+        in required exchanges and destination effects. A missing required exchange or effect
+        in one applicable instance controls the minimum.
   - id: IDN-06-Q-002
     revision: 1
     title: Withdrawal ordering integrity
@@ -677,7 +701,7 @@ criteria:
         - implementation-analysis
         - positive-functional-testing
   - id: IDN-06-C-004
-    revision: 1
+    revision: 2
     title: Standardized provisioning interoperability
     status: draft
     classification:
@@ -739,3 +763,11 @@ criteria:
         interpretation: >-
           The cited section informs the ARS outcome within its publication scope. The ARS anchor does not
           establish conformance.
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Independently applicable source, counterpart or integration configurations can differ
+        in required exchanges and destination effects. A missing required exchange or effect
+        in one applicable instance controls the minimum.

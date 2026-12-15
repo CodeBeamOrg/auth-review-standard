@@ -30,7 +30,7 @@ dependencies:
     CAT-IDN-01: 0.1.4
 criteria:
   - id: ATH-02-C-001
-    revision: 1
+    revision: 2
     title: Authenticator enrollment availability
     status: draft
     classification:
@@ -72,6 +72,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct authenticator lifecycle providers or configurations can support
+        different required enrollment or revocation operations. Verify the required operations
+        within each applicable instance; an established missing required operation controls
+        the minimum.
   - id: ATH-02-Q-001
     revision: 1
     title: Enrollment authority
@@ -631,7 +640,7 @@ criteria:
           scope. Its recommendations about renewal or notification are outside this criterion.
         verification_status: unverified
   - id: ATH-02-C-002
-    revision: 1
+    revision: 2
     title: Authenticator revocation availability
     status: draft
     classification:
@@ -675,6 +684,15 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct authenticator lifecycle providers or configurations can support
+        different required enrollment or revocation operations. Verify the required operations
+        within each applicable instance; an established missing required operation controls
+        the minimum.
   - id: ATH-02-Q-007
     revision: 2
     title: Authenticator invalidation enforcement

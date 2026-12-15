@@ -29,7 +29,7 @@ dependencies:
     CAT-IDN-04: 0.1.2
 criteria:
   - id: ATH-05-C-001
-    revision: 1
+    revision: 2
     title: Password reset recovery availability
     status: draft
     classification:
@@ -69,6 +69,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct recovery modes or provider contracts can restore different
+        required credentials or account control. A missing required recovery route within an
+        applicable configuration controls the minimum.
   - id: ATH-05-Q-001
     revision: 1
     title: Recovery credential consumption
@@ -133,7 +141,7 @@ criteria:
         - gate_id: GATE-AUTHENTICATION-RECOVERY
           condition: Evaluate the gate independently against its prohibited outcome and passage evidence.
   - id: ATH-05-C-002
-    revision: 1
+    revision: 2
     title: Lost authenticator recovery availability
     status: draft
     classification:
@@ -180,6 +188,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct recovery modes or provider contracts can restore different
+        required credentials or account control. A missing required recovery route within an
+        applicable configuration controls the minimum.
   - id: ATH-05-Q-002
     revision: 2
     title: Recovery assurance for MFA accounts

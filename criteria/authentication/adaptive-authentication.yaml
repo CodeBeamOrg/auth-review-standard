@@ -420,7 +420,7 @@ criteria:
           Workflow inspection establishes available task outcomes. Record observed user behavior only
           when independently observed.
   - id: ATH-07-C-001
-    revision: 1
+    revision: 2
     title: Adaptive response availability
     status: draft
     classification:
@@ -462,6 +462,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct response policies or integration configurations can differ in the
+        ability to invoke a required response. Cover scoped decisions within each applicable
+        instance; an established missing required response controls the minimum.
   - id: ATH-07-Q-006
     revision: 2
     title: Adaptive response enforcement

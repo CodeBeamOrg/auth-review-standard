@@ -28,7 +28,7 @@ dependencies:
     CAT-IDN-01: 0.1.4
 criteria:
   - id: IDN-04-C-001
-    revision: 2
+    revision: 3
     title: Multiple identifier types
     status: draft
     classification:
@@ -72,6 +72,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct provider or policy contracts can differ in required identifier or
+        profile operations. Evaluate each required combination or operation within its own
+        applicable instance before taking the minimum.
   - id: IDN-04-E-001
     revision: 2
     title: Identifier lookup diagnostics
@@ -213,7 +221,7 @@ criteria:
             Use the independently verified prohibited outcome and scope defined in
             GATE-IDENTITY-CONFUSION.
   - id: IDN-04-C-002
-    revision: 2
+    revision: 3
     title: Identifier change
     status: draft
     classification:
@@ -261,6 +269,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct provider or policy contracts can differ in required identifier or
+        profile operations. Evaluate each required combination or operation within its own
+        applicable instance before taking the minimum.
   - id: IDN-04-Q-001
     revision: 1
     title: Reassignment boundary
@@ -415,7 +431,7 @@ criteria:
             Use the independently verified prohibited outcome and scope defined in
             GATE-IDENTITY-CONFUSION.
   - id: IDN-04-C-003
-    revision: 1
+    revision: 2
     title: Identity attribute management
     status: draft
     classification:
@@ -463,6 +479,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Materially distinct provider or policy contracts can differ in required identifier or
+        profile operations. Evaluate each required combination or operation within its own
+        applicable instance before taking the minimum.
   - id: IDN-04-Q-003
     revision: 1
     title: Attribute mutation authority

@@ -26,7 +26,7 @@ dependencies:
   scenarios: 0.1.0
 criteria:
   - id: IDN-05-C-001
-    revision: 1
+    revision: 2
     title: Identity group management
     status: draft
     classification:
@@ -68,8 +68,16 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Direct and delegated organization management configurations can support different
+        required operations. Cover the applicable required structure or operation within each
+        instance; a verified missing required outcome controls the minimum.
   - id: IDN-05-C-002
-    revision: 2
+    revision: 3
     title: Organization structures
     status: draft
     classification:
@@ -115,6 +123,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Direct and delegated organization management configurations can support different
+        required operations. Cover the applicable required structure or operation within each
+        instance; a verified missing required outcome controls the minimum.
   - id: IDN-05-Q-001
     revision: 1
     title: Hierarchy invariant preservation
@@ -302,7 +318,7 @@ criteria:
           A structured walkthrough supports the task outcome and leaves observed actor behavior
           unverified.
   - id: IDN-05-C-004
-    revision: 1
+    revision: 2
     title: Group membership management
     status: draft
     classification:
@@ -346,6 +362,14 @@ criteria:
         - interface-inspection
         - implementation-analysis
         - positive-functional-testing
+
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Direct and delegated organization management configurations can support different
+        required operations. Cover the applicable required structure or operation within each
+        instance; a verified missing required outcome controls the minimum.
   - id: IDN-05-Q-003
     revision: 1
     title: Identity partition enforcement

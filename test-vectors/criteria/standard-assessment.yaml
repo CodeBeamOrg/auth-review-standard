@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.4
+vector_version: 0.1.5
 suite_id: TV-CRT-STANDARD-ASSESSMENT
 title: Standard Assessment evidence and scope
 description: Focused synthetic regression cases for Standard Assessment.
@@ -362,3 +362,252 @@ vectors:
       applicability: applicable
       score: 4
       executed: false
+
+  - id: TV-CRT-621
+    title: Equivalent facts support the same overlap anchor
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '2.10'
+    input:
+      criterion: IDN-02-Q-004
+      evidence: >-
+        All material overlaps are covered by a versioned conditional write, a transaction that commits
+        the resulting valid state or rolls back, and a propagated conflict result. One dossier proves
+        these facts with an effective source and provider trace. Its test suite is absent. Another
+        dossier establishes the same facts and conditions with version-aligned provider assurance and
+        scoped observation. A suggestion that an undiscovered defect might exist identifies no different
+        path, contradicting fact, or unverified requirement.
+    expected:
+      static_score: 4
+      equivalent_assurance_score: 4
+      static_tests_executed: false
+
+  - id: TV-CRT-622
+    title: A concrete contradiction defeats full satisfaction
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '2.10'
+    input:
+      criterion: IDN-02-Q-004
+      evidence: >-
+        A normal update test passed. The effective source and configured store establish an accepted
+        overlap with a silent loss of a change the contract requires to preserve. Both observations
+        apply to the same scoped release, with the test covering only nonoverlapping writes.
+    expected:
+      score: 0
+
+  - id: TV-CRT-623
+    title: Material provider differences require separate conclusions
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/applicability.md
+        version: 0.1.0
+        section: '14'
+    input:
+      criterion: IDN-02-Q-004
+      evidence: >-
+        A selected in-process provider supports all required overlap cases and correctly reports a
+        conflict. The independently applicable relational adapter has a materially different write
+        and transaction contract. Its effective overlap outcome cannot be established from the
+        available implementation and provider records.
+    expected:
+      instance_scores: [4, null]
+      score: null
+      verification_complete: false
+
+  - id: TV-CRT-624
+    title: A disposition fact has property-specific reuse
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: assessment/standard-assessment.md
+        version: 0.1.0
+        section: Trace technical flows
+    input:
+      criterion: IDN-02-C-003
+      related_criteria: [IDN-02-Q-006, IDN-02-E-001]
+      evidence: >-
+        The supported required disposition is recoverable account deletion. One path trace establishes
+        that it commits and exposes the resulting deleted state. For Quality the trace covers the primary
+        record but leaves the effective expiry of a required recoverable copy unknown. For Experience
+        the trace proves the actual effect, but the intended UI's pre-commit presentation is unavailable.
+    expected:
+      capability: 4
+      quality: null
+      experience: null
+
+  - id: TV-CRT-625
+    title: A demonstrated incomplete result fixes a middle workflow anchor
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: criteria/identity/identity-lifecycle.yaml
+        version: 0.1.4
+        section: IDN-02-E-001 minimum evidence
+    input:
+      criterion: IDN-02-E-001
+      evidence: >-
+        The only applicable workflow identifies target and effect in all required pre-commit cases.
+        An applicable rejection omits an appropriate next action. A materially distinct pending
+        case remains unverified. Inspection established the supplied facts without a runtime run.
+    expected:
+      instance_score: 2
+      score: 2
+      verification_complete: false
+
+  - id: TV-CRT-626
+    title: Missing pre-commit evidence leaves a lower anchor possible
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: criteria/identity/identity-lifecycle.yaml
+        version: 0.1.4
+        section: IDN-02-E-001 minimum evidence
+    input:
+      criterion: IDN-02-E-001
+      evidence: >-
+        The only applicable workflow has an applicable rejection that omits a next action. One
+        required pre-commit case is unexamined, and no equivalence covers it. There is no observed
+        pre-commit deficiency.
+    expected:
+      instance_score: null
+      bounds: [0, 2]
+      score: null
+
+  - id: TV-CRT-627
+    title: A decisive pre-commit case fixes zero before the outcome census
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: criteria/identity/identity-lifecycle.yaml
+        version: 0.1.4
+        section: IDN-02-E-001 minimum evidence
+    input:
+      criterion: IDN-02-E-001
+      evidence: >-
+        In one confirmed applicable workflow a required pre-commit case cannot identify the effect.
+        The finding is sufficiently established at the intended interface. Some incomplete cases and
+        another required workflow remain unexamined.
+    expected:
+      observed_instance_score: 0
+      score: 0
+      verification_complete: false
+
+  - id: TV-CRT-628
+    title: Full workflow evidence is sufficient without observed actor behavior
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: criteria/identity/identity-lifecycle.yaml
+        version: 0.1.4
+        section: IDN-02-E-001 minimum evidence
+    input:
+      criterion: IDN-02-E-001
+      evidence: >-
+        The sole required workflow has known effective UI behavior. Source and version-aligned
+        guidance show target and effect before every required commitment and status and appropriate
+        next action for each applicable incomplete result. The trace establishes that a pending
+        result is outside this workflow's contract and effective operation. No actor was observed.
+    expected:
+      score: 4
+      verification_complete: true
+      actor_observed: false
+
+  - id: TV-CRT-629
+    title: Static evidence supports independent gate passage when the scope is covered
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/security-gates.md
+        version: 0.1.0
+        section: '16'
+    input:
+      criterion: GATE-IDENTITY-LIFECYCLE
+      evidence: >-
+        Pinned implementation and effective configuration cover the applicable authority, eligibility,
+        restriction and recovery decisions for all retained paths. The material allowed and disallowed
+        cases and final participation decisions satisfy all passage obligations for the declared scope.
+        There are no executed tests or material unresolved paths. An unrelated retention score is open.
+    expected:
+      gate: passed
+
+  - id: TV-CRT-630
+    title: An intermediate decision and passing tests do not establish a gate outcome
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/security-gates.md
+        version: 0.1.0
+        section: '16'
+    input:
+      criterion: GATE-IDENTITY-LIFECYCLE
+      evidence: >-
+        Account restriction is demonstrably available. Tests confirm its record write, and a static
+        trace identifies an intermediate consumer decision. The evidence leaves the final effective
+        participation decision and enforcement window unresolved. No unauthorized outcome has
+        been established.
+    expected:
+      capability: 4
+      gate: undetermined
+
+  - id: TV-CRT-631
+    title: An empirical criterion needs evidence for the actual interval
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/evidence.md
+        version: 0.1.0
+        section: '2.10'
+    input:
+      criterion: INF-05-Q-001
+      evidence: >-
+        Source and deployment records establish redundant service components. There is no availability
+        record or equivalent operational evidence for the required service boundary and interval, and
+        no alternative information that establishes the availability value.
+    expected:
+      score: null
+
+  - id: TV-CRT-632
+    title: Effective single-use enforcement does not require authored fixtures
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: criteria/authentication/authentication-protection.yaml
+        version: 0.1.3
+        section: ATH-06-Q-008 minimum evidence
+    input:
+      criterion: ATH-06-Q-008
+      evidence: >-
+        Source, effective configuration and the selected store contract establish that an accepted
+        single-use result depends on one atomic consumption across all applicable retained paths,
+        including competing use. No authored test fixture exists.
+    expected:
+      score: 4
+      test_artifact_present: false
+
+  - id: TV-CRT-633
+    title: A gate-specific counterexample stands with verification still open
+    kind: standard-assessment-evidence
+    execution_model: semantic
+    specification_mappings:
+      - document: standard/security-gates.md
+        version: 0.1.0
+        section: '16 and 17'
+    input:
+      criterion: GATE-IDENTITY-LIFECYCLE
+      evidence: >-
+        Effective policy prohibits participation for the scoped restricted account state. The pinned
+        effective implementation and configuration establish a final retained consumer decision that
+        grants the prohibited participation, with the applicable responsibility and consequence
+        established. Other consumers remain unexamined. The evidence is a complete trace for the
+        counterexample and does not include an execution record.
+    expected:
+      gate: failed
+      verification_complete: false

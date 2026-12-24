@@ -155,6 +155,36 @@ Reviewers must not:
 
 Evidence integrity is a prerequisite for a valid ARS assessment.
 
+### 2.10. Sufficient Static Evidence and Proportional Investigation
+
+A static trace of the effective implementation MAY independently establish any applicable scoring
+anchor, including full satisfaction, when it establishes the conditions of that anchor and meets
+its evidence requirements. Trace the relevant entry, selected implementation, effective settings,
+dependencies and consumer-visible result as far as the assessed property requires. Resolve material
+assumptions about contracts, providers, deployment and failure behavior before relying on them.
+
+Do not reduce satisfaction or withhold a supported anchor solely because tests are absent,
+unexecuted, or because the assessment did not include runtime verification or an exhaustive search
+for edge cases. Equivalent established technical facts support the same anchor regardless of
+evidence type. Use the observations, execution results, or independent corroboration required by
+the property or its explicit evidence requirements. Where static or equivalent existing evidence
+cannot establish a material fact, use targeted verification or preserve that uncertainty.
+
+ARS evaluates defined properties within the assessed scope. Full satisfaction establishes those
+properties under the criterion and does not certify an implementation as defect-free. A hypothetical
+undiscovered defect does not block a supported anchor. A demonstrated defect that contradicts an
+anchor remains relevant, and an unresolved concrete contradiction or material path prevents an
+anchor when the available evidence cannot distinguish it from alternatives. A known configuration,
+failure condition, or interaction capable of changing the assessed property is a material evidence
+question even when no deficiency has yet been demonstrated.
+
+Investigation MUST be proportionate to the property, review depth, material differences and
+available evidence. Cover the cases required by the anchor and by applicable verification
+obligations. Use justified equivalence classes, a bounded trace, or an established invariant to
+cover relevant branches and interactions. Exhaustive enumeration of configurations, providers,
+branches or interleavings is not a default requirement. Record why omitted combinations cannot
+change the assessed result or retain them as unresolved where that cannot be established.
+
 ## 3. Evidence Types
 
 Evidence types describe the nature of available assessment material.
@@ -1319,11 +1349,11 @@ It must not claim comprehensive implementation or security verification.
 
 Standard Assessment is the default and primary ARS review mode. Quick, Standard, and Comprehensive apply the same criteria, applicability rules, anchors, and scoring rules. They differ in depth, collection effort, verification coverage, and achievable assurance.
 
-Use public contracts, documentation, effective configuration, implementation and execution-flow analysis, existing verification artifacts, and supported integrations. Trace relevant entry points, component selection and resolution, effective defaults, orchestration, domain logic, effective persistence behavior, validation, enforcement, and adverse paths. Record the version, configuration, supporting locations, and reasoning connecting those paths to the anchor. Names, declarations, and isolated fragments alone cannot establish behavior.
+Begin with the effective source and configuration where available. Trace each material flow end to end for the assessed property, using public contracts, documentation, existing verification artifacts, and supported integrations as applicable. Record the version, configuration, supporting locations, and reasoning connecting the flow to the anchor. Names, declarations, and isolated fragments alone cannot establish behavior.
 
 Assign the applicable anchor when the evidence distinguishes it from the alternatives, including when inspection establishes a deficiency. Leave satisfaction unassigned where material uncertainty prevents anchor selection. Record evidence sufficiency and confidence independently. Additional verification can strengthen confidence without changing satisfaction. Equivalent closed-source evidence may establish the same outcome, including version-aligned assurance artifacts and interface observations that cover the required paths and conditions.
 
-Building, deployment, and test execution are conditional activities. Target runtime verification when material behavior cannot be reliably established through inspection or equivalent evidence. Record unmet criterion or gate evidence requirements. Distinguish inspected implementation behavior, inspected test artifacts, executed tests, and deployed observations. Cite the execution record before attributing a test result to an execution. Scored-weight coverage can include inspection and does not indicate how much behavior was exercised at runtime.
+Building, deployment, and test execution are conditional activities. Target runtime verification to material questions that inspection or equivalent existing evidence cannot answer, or to explicit observation or execution requirements. Record unmet criterion or gate evidence requirements. Distinguish inspected implementation behavior, inspected test artifacts, executed tests, and deployed observations. Cite the execution record before attributing a test result to an execution. Scored-weight coverage can include inspection and does not indicate how much behavior was exercised at runtime.
 
 Follow the [Standard Assessment workflow](../assessment/standard-assessment.md).
 

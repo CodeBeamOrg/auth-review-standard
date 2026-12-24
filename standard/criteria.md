@@ -618,6 +618,20 @@ The existence of a particular evidence category must not independently establish
 
 A criterion must identify the minimum evidence necessary to establish its relevant conclusions.
 
+Minimum evidence MUST be applied to the anchor being adjudicated. Establish the anchor's conditions,
+honor any explicit verification requirement for that conclusion, and exclude incompatible anchors.
+Record what remains required for verification completeness independently of what is sufficient for
+the score. Identify optional corroboration separately. Criterion authors SHOULD distinguish
+anchor-specific obligations when one investigation set would impose materially different work for
+different conclusions.
+
+A confirmed counterexample may establish a zero anchor whose definition requires one such case.
+An intermediate anchor may require establishing every foundational condition and demonstrating one
+specific shortfall. A universal positive anchor may require all relevant cases or justified
+equivalence or invariant evidence covering them. Apply the actual anchor's quantifiers and the
+criterion's declared aggregation. These patterns do not add implicit anchors or waive a required
+observation, adverse case, or independent security obligation.
+
 Evidence requirements may differ according to:
 
 - Security sensitivity.

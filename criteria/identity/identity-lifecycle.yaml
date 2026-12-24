@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.3
+catalog_version: 0.1.4
 catalog_id: CAT-IDN-02
 title: Identity Lifecycle
 description: |
@@ -696,7 +696,7 @@ criteria:
       threats:
         - unauthorized-disclosure
   - id: IDN-02-E-001
-    revision: 3
+    revision: 4
     title: Disposition workflow clarity
     status: draft
     classification:
@@ -748,9 +748,14 @@ criteria:
           The operator can establish the target and effect before committing and identify the disposition
           status and appropriate next action after an incomplete request.
       minimum_evidence: >-
-        For each required workflow, walk through target selection and effect confirmation, then trace
-        each materially distinct applicable rejected or pending outcome using the intended interface
-        and documentation. Reuse evidence for cases with established property equivalence.
+        For each required workflow, use the intended interface and documentation to assess its applicable
+        cases. For 0, establish a required case where the target or effect cannot be determined before
+        committing. For 2, establish pre-commit target and effect across every required case and
+        demonstrate one applicable rejected or pending outcome that omits status or an appropriate next
+        action. For 4, establish pre-commit target and effect across every required case and establish
+        status and an appropriate next action for each materially distinct applicable rejected or pending
+        outcome. Reuse evidence where the assessed property is equivalent.
+        Record unverified required cases independently when the evidenced anchor is decisive.
       verification_methods:
         - workflow-assessment
         - documentation-inspection

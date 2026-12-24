@@ -153,6 +153,32 @@ const catalogsById = new Map(catalogs.map(catalog => [catalog.catalog_id, catalo
 const catalogIds = new Set();
 const subdomains = uniqueById([...domains.values()].flatMap(record => record.taxonomy.subdomains), 'taxonomy subdomain');
 const coveredSubdomains = new Set();
+const reviewRows = read('assessment/criterion-consistency.jsonl').trim().split(/\r?\n/).map(line => JSON.parse(line));
+const review = uniqueById(reviewRows, 'review disposition');
+assert.equal(review.size, criteria.size, 'Criterion consistency register coverage');
+
+function checkScoringStructure(criterion) {
+  const { id, assessment, configuration } = criterion;
+  assert(configuration?.aggregation, id + ' missing explicit aggregation');
+  assert(['single-instance', 'minimum-satisfaction', 'separate-results'].includes(configuration.aggregation), id + ' invalid aggregation');
+  const texts = Object.values(assessment.anchors).map(text => text.trim().replace(/\s+/g, ' ').toLowerCase());
+  assert(texts.every(Boolean) && new Set(texts).size === texts.length, id + ' duplicate or empty anchors');
+  for (const text of [criterion.requirement, criterion.evidence.minimum_evidence, ...texts]) {
+    for (const reference of text.matchAll(/\b(?:ATH|AZN|IDN|INF|PFD|STM)-\d{2}-[CQE]-\d{3}\b/gi)) {
+      const target = reference[0].toUpperCase();
+      assert(criteria.has(target) && target !== id, id + ' unsupported criterion reference ' + target);
+    }
+  }
+}
+
+function checkRevision(prior, current) {
+  const { revision: oldRevision, ...oldDefinition } = prior;
+  const { revision: newRevision, ...newDefinition } = current;
+  const changed = canonicalContext(oldDefinition) !== canonicalContext(newDefinition);
+  assert(changed ? newRevision > oldRevision : newRevision === oldRevision, current.id + ' inconsistent revision');
+  return changed;
+}
+
 const anchors = { binary: ['0', '4'], ternary: ['0', '2', '4'], ordinal: ['0', '1', '2', '3', '4'] };
 
 function validateCriterion(criterion, catalog, subdomain, topics) {
@@ -203,6 +229,14 @@ function validateCriterion(criterion, catalog, subdomain, topics) {
     assert.notEqual(mapping.role, 'NR', 'Candidate references are not adopted normative references');
   }
   assert.deepEqual(Object.keys(criterion.assessment.anchors), anchors[criterion.assessment.model], criterion.id);
+  checkScoringStructure(criterion);
+  const row = review.get(criterion.id);
+  assert(row && ['confirmed-normative-defect', 'normative-ambiguity', 'guidance-deficiency',
+    'intentional-design', 'assessment-execution-limitation', 'no-change-required'].includes(row.disposition), criterion.id);
+  assert.equal(row.revision, criterion.revision, criterion.id + ' review revision');
+  assert.equal(row.aggregation, criterion.configuration.aggregation, criterion.id + ' review aggregation');
+  assert(row.reason?.trim(), criterion.id + ' missing review rationale');
+  if (row.base_revision !== row.revision) assert(row.change?.trim(), criterion.id + ' missing change rationale');
   if (c.dimension === 'experience') {
     assert(criterion.evidence.verification_methods.includes('workflow-assessment'), criterion.id);
   }
@@ -237,6 +271,20 @@ for (const catalog of catalogs) {
   assert.equal(topics.size, subdomain.topics.length, subdomain.id);
   for (const criterion of catalog.criteria) validateCriterion(criterion, catalog, subdomain, topics);
   assert.deepEqual(new Set(catalog.criteria.map(c => c.classification.topic)), topics, 'Topic coverage: ' + subdomain.id);
+}
+if (process.argv[3]) {
+  const base = process.argv[3];
+  for (const [relative, current] of records) {
+    if (!criterionDirs.some(directory => relative.startsWith(directory + '/'))) continue;
+    const oldPath = path.join(base, relative);
+    if (!fs.existsSync(oldPath)) continue;
+    const previous = parse(fs.readFileSync(oldPath, 'utf8'));
+    const currentById = uniqueById(current.criteria, 'current criterion');
+    for (const prior of previous.criteria) {
+      const candidate = currentById.get(prior.id);
+      if (candidate) checkRevision(prior, candidate);
+    }
+  }
 }
 assert.deepEqual(coveredSubdomains, new Set(subdomains.keys()), 'Auth Review Standard subdomain coverage');
 assert.equal(subdomains.size, 39, 'Authored technical subdomains');
@@ -519,7 +567,12 @@ const tests = [
   ['IDN-06-Q-002', asynchronousWithdrawal, true],
   ['IDN-06-C-001', { 'required-capability:external-directory-integration': true, 'implemented-capability:external-directory-integration': false }, true],
   ['IDN-06-C-001', { 'required-capability:external-directory-integration': false, 'implemented-capability:external-directory-integration': true }, false],
-  ['IDN-02-Q-004', { 'required-capability:identity-update': true, 'scenario:concurrent-identity-updates': true }, true],
+  ['IDN-02-C-007', { 'required-capability:identity-update': true, 'scenario:independent-lifecycle-record-modification': false }, false],
+  ['IDN-02-C-007', { 'required-capability:identity-update': true, 'scenario:independent-lifecycle-record-modification': true, 'implemented-capability:identity-update': false }, true],
+  ['IDN-02-C-007', { 'required-capability:identity-update': false, 'scenario:independent-lifecycle-record-modification': true, 'implemented-capability:identity-update': true }, false],
+  ['IDN-02-C-007', { 'required-capability:identity-update': true }, null],
+  ['IDN-02-Q-003', { 'required-capability:identity-update': true, 'scenario:independent-lifecycle-record-modification': false }, true],
+  ['IDN-02-Q-004', { 'required-capability:identity-update': true, 'scenario:independent-lifecycle-record-modification': false, 'scenario:concurrent-identity-updates': true }, true],
   ['IDN-02-Q-004', { 'required-capability:identity-update': true }, null],
   ['IDN-02-Q-004', { 'required-capability:identity-update': true, 'scenario:concurrent-identity-updates': false }, false],
   ['GATE-IDENTITY-PROOFING', { 'responsibility:identity-proofing': true, 'required-capability:identity-proofing': true, score: 4 }, true],
@@ -553,7 +606,7 @@ for (const [id, facts, expected] of tests) {
 assert.throws(() => checkExpression({ any: [{ type: 'responsibility', value: 'identity-linking' }] }));
 assert.throws(() => checkExpression({ type: 'score', value: '4' }));
 assert.throws(() => checkExpression({ type: 'responsibility', value: 'unknown-key' }));
-assert.throws(() => checkExpression({ type: 'scenario', value: 'unregistered-scenario' }, { scenarios: '0.1.0' }), /Unresolved scenario/);
+assert.throws(() => checkExpression({ type: 'scenario', value: 'unregistered-scenario' }, { scenarios: domains.get('IDN').scenarioRegistry.registry_version }), /Unresolved scenario/);
 assert.throws(() => checkExpression({ type: 'scenario', value: 'concurrent-identity-updates' }, {}), /Scenario registry dependency/);
 assert.throws(() => uniqueById([{ id: 'duplicate' }, { id: 'duplicate' }], 'criterion'), /Duplicate criterion/);
 const alias = criteria.get('IDN-04-Q-007');
@@ -758,7 +811,30 @@ assert.equal(instanceResult('minimum-satisfaction', [scopedProvider, unexaminedP
 const separate = [scopedProvider, distinctProvider];
 assert.equal(instanceResult('separate-results', separate), null);
 assert.deepEqual(separate.map(instance => instance.score), [4, 0]);
-console.log('Instance selection, absent model and separate results contract cases passed');
+const disposition = criteria.get('IDN-02-E-001');
+const dispositionModel = disposition.configuration.aggregation;
+assert.equal(instanceResult(dispositionModel, [verifiedInstance(2), verifiedInstance(4)]), 2);
+assert.equal(instanceResult(dispositionModel, [verifiedInstance(2), unexaminedProvider]), null);
+assert.equal(instanceResult(dispositionModel, [verifiedInstance(0), unexaminedProvider]), 0);
+assert.equal(minimumResult([verifiedInstance(0), unexaminedProvider]).verification_complete, false);
+const missingModel = structuredClone(disposition);
+delete missingModel.configuration.aggregation;
+assert.throws(() => checkScoringStructure(missingModel), /missing explicit aggregation/);
+missingModel.configuration.aggregation = 'mean';
+assert.throws(() => checkScoringStructure(missingModel), /invalid aggregation/);
+const duplicateAnchor = structuredClone(disposition);
+duplicateAnchor.assessment.anchors[0] = duplicateAnchor.assessment.anchors[4];
+assert.throws(() => checkScoringStructure(duplicateAnchor), /duplicate or empty anchors/);
+const badReference = structuredClone(disposition);
+badReference.evidence.minimum_evidence += ' See IDN-99-C-999.';
+assert.throws(() => checkScoringStructure(badReference), /unsupported criterion reference/);
+const changedCriterion = structuredClone(disposition);
+changedCriterion.requirement += ' Additional behavior.';
+assert.throws(() => checkRevision(disposition, changedCriterion), /inconsistent revision/);
+changedCriterion.revision += 1;
+assert(checkRevision(disposition, changedCriterion));
+assert.throws(() => checkRevision(disposition, { ...disposition, revision: disposition.revision + 1 }), /inconsistent revision/);
+console.log('Instance selection, disposition aggregation, validation and revision cases passed');
 
 const knownZero = minimumResult(instanceSuite.vectors[0].input.instances);
 const incompleteCritical = { score: knownZero.score, critical: true,

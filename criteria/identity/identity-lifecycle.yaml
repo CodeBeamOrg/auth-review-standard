@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.2
+catalog_version: 0.1.3
 catalog_id: CAT-IDN-02
 title: Identity Lifecycle
 description: |
@@ -23,7 +23,7 @@ dependencies:
     SEC: 0.1.0
     THR: 0.1.0
   security_gates: 0.1.4
-  scenarios: 0.1.0
+  scenarios: 0.1.1
 criteria:
   - id: IDN-02-C-001
     revision: 2
@@ -390,7 +390,7 @@ criteria:
       threats:
         - unauthorized-identity-mutation
   - id: IDN-02-C-007
-    revision: 2
+    revision: 3
     title: Identity record modification
     status: draft
     classification:
@@ -411,10 +411,13 @@ criteria:
       primary:
         - identity-lifecycle-management
     applicability:
-      description: Applies where identity-level record modification is required by scope.
+      description: Applies where the scope requires independent lifecycle record modification.
       expression:
-        type: required-capability
-        value: identity-update
+        all:
+          - type: required-capability
+            value: identity-update
+          - type: scenario
+            value: independent-lifecycle-record-modification
     assessment:
       model: binary
       anchors:
@@ -693,7 +696,7 @@ criteria:
       threats:
         - unauthorized-disclosure
   - id: IDN-02-E-001
-    revision: 2
+    revision: 3
     title: Disposition workflow clarity
     status: draft
     classification:
@@ -732,21 +735,22 @@ criteria:
     assessment:
       model: ternary
       anchors:
-        "0": The operator cannot establish the target and disposition effect before committing.
+        "0": In at least one required within-workflow case, the operator cannot establish the target or disposition effect before committing.
         "2": >-
-          The operator can establish the target and effect before committing, but the workflow omits the
-          status or appropriate next action after an incomplete request.
+          The operator can establish the target and effect before committing in each required case, but
+          at least one applicable incomplete outcome omits its status or appropriate next action.
         "4": >-
-          The operator can establish the target and effect before committing and identify the disposition
-          status and appropriate next action after an incomplete request.
+          The operator can establish the target and effect before committing in each required case and
+          identify the status and appropriate next action for each applicable incomplete outcome.
     evidence:
       expected_properties:
         - >-
           The operator can establish the target and effect before committing and identify the disposition
           status and appropriate next action after an incomplete request.
       minimum_evidence: >-
-        Walk through selecting a record, reviewing effects and handling a rejected or pending request with
-        the intended interface and documentation.
+        For each required workflow, walk through target selection and effect confirmation, then trace
+        each materially distinct applicable rejected or pending outcome using the intended interface
+        and documentation. Reuse evidence for cases with established property equivalence.
       verification_methods:
         - workflow-assessment
         - documentation-inspection
@@ -755,6 +759,16 @@ criteria:
         - >-
           A structured walkthrough supports the task outcome and leaves observed actor behavior
           unverified.
+    configuration:
+      scope: all-applicable-configurations
+      aggregation: minimum-satisfaction
+      rationale: >-
+        Each required disposition workflow must make the target, effect and incomplete outcome
+        intelligible. A clearer workflow cannot compensate for a missing decision or next action on
+        another required workflow.
+      limitations:
+        - Evaluate target selection, confirmation and applicable incomplete outcomes within each workflow.
+
   - id: IDN-02-C-004
     revision: 3
     title: Restore a recoverable identity

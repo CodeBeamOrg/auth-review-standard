@@ -2212,11 +2212,26 @@ Publication status MUST be recalculated when applicable evidence, satisfaction r
 
 Publication status MUST NOT be represented as security certification, regulatory compliance, or an unconditional production-readiness determination.
 
+### Criterion adjudication order
+
+1. Resolve applicability from the criterion expression and versioned scope facts. Record true, false or undetermined before using any satisfaction evidence.
+2. Identify independently applicable material instances and their required within-instance cases. Fix the selection and any equivalence basis independently of their results.
+3. Evaluate evidence sufficiency for the conclusion sought under the criterion revision. Static evidence may establish a behavior where it demonstrates the effective path and the criterion does not require empirical observation. Authored tests are implementation evidence and do not establish an executed result.
+4. Assign an instance anchor only when its conditions are established. A demonstrated required-case failure may support an anchor even when other cases remain open. Missing evidence alone establishes no anchor. Record remaining verification obligations and any justified bounds.
+5. Apply the declared instance aggregation model. Assign a scalar only when the model and evidence establish one permitted anchor. Preserve unassigned results, bounds and outstanding instance obligations.
+6. Calculate scores through the declared hierarchy using assigned contributions and the applicable denominators. Preserve unresolved applicability and report conditional results where required.
+7. Calculate verification coverage and qualification. A fixed scalar can coexist with incomplete required instance verification.
+8. Evaluate each applicable Security Gate from its independent scope, prohibited outcome and evidence requirements. Report its status alongside the numerical result.
+
+A referenced criterion identifies a boundary, prerequisite, or reusable evidence as declared by that relationship. It cannot make an unrelated satisfaction score a precondition for an otherwise supported anchor. If an applicable property depends on a prerequisite fact, establish that fact at the relevant boundary and preserve uncertainty where the fact remains open.
+
 ### Configuration and Evaluation Instance Aggregation
 
 A criterion may require independent assessment across multiple evaluation instances.
 
 A required path, case, or interaction within an instance is part of the criterion’s evidence and anchor. It is not an independent score merely because it can be traced separately. For an anchor that requires every applicable path to succeed, establish the required path set before scoring and apply the anchor over that set. An independently applicable instance is a materially distinct configuration, component, role, or context evaluated against the criterion with its own applicability decision. Group variants only when evidence establishes equivalence for the assessed property, including relevant limits and adverse behavior. Record the class, representative and basis for equivalence. See [Applicability §14](applicability.md#14-configuration-and-evaluation-instances).
+
+New or revised technical criteria MUST explicitly declare an instance aggregation model and its intended scope. A single-instance declaration MUST identify the assessment task or class independently of observed behavior. Where a criterion intentionally retains separate results, document the effect on scalar coverage.
 
 The aggregation model for distinct instance outcomes MUST be declared by the criterion specification and MUST NOT be selected according to observed satisfaction results. If the criterion omits a declaration, one independently established material instance or one proven property-equivalent class can supply its own result without cross-instance aggregation. If multiple materially distinct instances remain and no rule governs their combination, retain the instance outcomes and leave the scalar criterion satisfaction unassigned. Keep confirmed applicability and the applicable coverage denominator. Do not infer a model from catalog defaults, equal observed scores, schema validity or the outcome of the investigated subset.
 

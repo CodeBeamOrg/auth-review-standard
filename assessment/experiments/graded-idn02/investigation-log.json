@@ -1,0 +1,157 @@
+{
+  "method": "Two observed passes per listed flow group. Unchanged supporting paths use pinned established evidence.",
+  "iterations": [
+    {
+      "flow": "F1/F2",
+      "property": "authority and activation",
+      "iteration": 1,
+      "evidence": "Creation and status service commands",
+      "decision": "Identify discriminator and material trace extension."
+    },
+    {
+      "flow": "F1/F2",
+      "property": "authority and activation",
+      "iteration": 2,
+      "evidence": "Lab policy, membership and status resolution",
+      "decision": "Activation prerequisite mapping remains incomplete."
+    },
+    {
+      "flow": "F3",
+      "property": "concurrency maturity",
+      "iteration": 1,
+      "evidence": "Both lifecycle stores and concurrency tokens",
+      "decision": "Identify discriminator and material trace extension."
+    },
+    {
+      "flow": "F3",
+      "property": "concurrency maturity",
+      "iteration": 2,
+      "evidence": "Provider DI, transaction executor and HTTP exception mapping",
+      "decision": "Versioned writes proved; complete cross-operation and provider result contract open."
+    },
+    {
+      "flow": "F4",
+      "property": "retained restriction",
+      "iteration": 1,
+      "evidence": "Status update and authorization consumer",
+      "decision": "Identify discriminator and material trace extension."
+    },
+    {
+      "flow": "F4",
+      "property": "retained restriction",
+      "iteration": 2,
+      "evidence": "HubValidated selection and inactive metadata logic",
+      "decision": "Selected enforcement demonstrated; full retained boundary/window open."
+    },
+    {
+      "flow": "F5",
+      "property": "retention and restoration",
+      "iteration": 1,
+      "evidence": "Delete, restore and primary purge operations",
+      "decision": "Identify discriminator and material trace extension."
+    },
+    {
+      "flow": "F5",
+      "property": "retention and restoration",
+      "iteration": 2,
+      "evidence": "Cleanup hooks, owned stores, soft-delete default and Lab audit ownership",
+      "decision": "Primary retention demonstrated; product-owned inventory closure open."
+    },
+    {
+      "flow": "F6",
+      "property": "consumer disposition",
+      "iteration": 1,
+      "evidence": "Public SDK methods and sample confirmation",
+      "decision": "Identify discriminator and material trace extension."
+    },
+    {
+      "flow": "F6",
+      "property": "consumer disposition",
+      "iteration": 2,
+      "evidence": "Typed results, transport exceptions, guide divergence and real callback",
+      "decision": "Actionable feedback omissions prove intermediate implementation across scoped workflows."
+    }
+  ],
+  "criterionStops": [
+    {
+      "id": "IDN-02-C-001",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-C-002",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-C-003",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-C-004",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-C-005",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-C-006",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-C-007",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-Q-001",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-Q-002",
+      "reason": "effective policy or retained consumer contract not established by bounded source discovery",
+      "remaining": "The authoritative first-participation and reference activation prerequisite contract is still missing."
+    },
+    {
+      "id": "IDN-02-Q-003",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-Q-004",
+      "reason": "provider and cross-operation contract gap after tracing concrete registrations, commit, rollback, and error mapping",
+      "remaining": "Establish cross-operation coordination for all relevant side effects and the actual returned result of a provider-level abort. A version-aligned provider and transaction contract could resolve this without routine testing."
+    },
+    {
+      "id": "IDN-02-Q-005",
+      "reason": "effective policy or retained consumer contract not established by bounded source discovery",
+      "remaining": "The final scope and governing restriction window of each retained consumer remain unresolved."
+    },
+    {
+      "id": "IDN-02-Q-006",
+      "reason": "no authoritative eligible product-owned copy inventory identified after tracing cleanup registration and host ownership",
+      "remaining": "A versioned retained-copy inventory with governing expiry, hold and recovery duties, including any framework-owned records outside the inspected cascade."
+    },
+    {
+      "id": "IDN-02-Q-007",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-Q-008",
+      "reason": "established anchor or applicability",
+      "remaining": null
+    },
+    {
+      "id": "IDN-02-E-001",
+      "reason": "decisive integration limitation established by workflow reconstruction and effective result trace",
+      "remaining": "Complete verification of all distinct incomplete results remains open. The definite feedback shortfall fixes the instance anchor without that census."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "flowGroups": 5,
+  "technicalFlows": 6,
+  "iterations": 10,
+  "consumerWorkflowsReconstructed": 3,
+  "uniqueCitedProductFiles": 37,
+  "criteria": 16,
+  "applicable": 13,
+  "assigned": 9,
+  "productTestsExecuted": 0,
+  "elapsedTime": null,
+  "method": "Counted documented passes and distinct cited files. Timing and tool telemetry were not collected."
+}

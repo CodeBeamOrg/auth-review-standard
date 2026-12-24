@@ -1,0 +1,276 @@
+{
+  "experimental": true,
+  "product": "62ef229ac9c431fb45f2dcf4c494b09a50b03d87",
+  "arsBase": "9cb0d56d4bc0ff4efacb3c30d735fcf04e1232a2acb46faa3e7ca6cb5c313569",
+  "dimensions": {
+    "capability": {
+      "applicable": 5,
+      "assigned": 5,
+      "unassigned": 0,
+      "countCoverage": 100,
+      "weightedCoverage": 100,
+      "weightedCoverageNumerator": 5,
+      "weightedCoverageDenominator": 5,
+      "complete": 5,
+      "criticalComplete": 0,
+      "criticalApplicable": 0,
+      "criticalCoverage": null,
+      "observed": 100,
+      "bounds": [
+        100,
+        100
+      ],
+      "displayBounds": [
+        100,
+        100
+      ],
+      "boundsScope": "complete-scope",
+      "conditional": false,
+      "qualification": {
+        "weightedFloor": true,
+        "countFloor": true,
+        "materialAreaFloor": true,
+        "applicabilityResolved": true,
+        "criticalVerificationComplete": true,
+        "noOutstandingMaterialRequiredVerification": true,
+        "noUnresolvedContradictionsAffectingAssignedScores": true
+      },
+      "outstanding": [],
+      "unresolvedContradictions": [],
+      "status": "Complete"
+    },
+    "quality": {
+      "applicable": 7,
+      "assigned": 3,
+      "unassigned": 4,
+      "countCoverage": 42.857142857142854,
+      "weightedCoverage": 42.857142857142854,
+      "weightedCoverageNumerator": 3,
+      "weightedCoverageDenominator": 7,
+      "complete": 3,
+      "criticalComplete": 3,
+      "criticalApplicable": 5,
+      "criticalCoverage": 60,
+      "observed": 100,
+      "bounds": [
+        57.142857142857146,
+        100
+      ],
+      "displayBounds": [
+        57.1,
+        100
+      ],
+      "boundsScope": "complete-scope",
+      "conditional": false,
+      "qualification": {
+        "weightedFloor": false,
+        "countFloor": false,
+        "materialAreaFloor": true,
+        "applicabilityResolved": true,
+        "criticalVerificationComplete": false,
+        "noOutstandingMaterialRequiredVerification": false,
+        "noUnresolvedContradictionsAffectingAssignedScores": true
+      },
+      "outstanding": [
+        "IDN-02-Q-002",
+        "IDN-02-Q-004",
+        "IDN-02-Q-005",
+        "IDN-02-Q-006"
+      ],
+      "unresolvedContradictions": [],
+      "status": "Provisional"
+    },
+    "experience": {
+      "applicable": 1,
+      "assigned": 1,
+      "unassigned": 0,
+      "countCoverage": 100,
+      "weightedCoverage": 100,
+      "weightedCoverageNumerator": 1,
+      "weightedCoverageDenominator": 1,
+      "complete": 0,
+      "criticalComplete": 0,
+      "criticalApplicable": 0,
+      "criticalCoverage": null,
+      "observed": 50,
+      "bounds": [
+        50,
+        50
+      ],
+      "displayBounds": [
+        50,
+        50
+      ],
+      "boundsScope": "complete-scope",
+      "conditional": false,
+      "qualification": {
+        "weightedFloor": true,
+        "countFloor": true,
+        "materialAreaFloor": true,
+        "applicabilityResolved": true,
+        "criticalVerificationComplete": true,
+        "noOutstandingMaterialRequiredVerification": false,
+        "noUnresolvedContradictionsAffectingAssignedScores": true
+      },
+      "outstanding": [
+        "IDN-02-E-001"
+      ],
+      "unresolvedContradictions": [],
+      "status": "Provisional"
+    }
+  },
+  "subdomain": {
+    "applicable": 13,
+    "assigned": 9,
+    "unassigned": 4,
+    "countCoverage": 69.23076923076923,
+    "weightedCoverage": 74.28571428571429,
+    "weightedCoverageNumerator": 2600,
+    "weightedCoverageDenominator": 3500,
+    "complete": 8,
+    "criticalComplete": 3,
+    "criticalApplicable": 5,
+    "criticalCoverage": 60,
+    "observed": 86.53846153846153,
+    "bounds": [
+      70.71428571428571,
+      90
+    ],
+    "displayBounds": [
+      70.7,
+      90
+    ],
+    "boundsScope": "complete-scope",
+    "conditional": false,
+    "qualification": {
+      "weightedFloor": false,
+      "countFloor": false,
+      "materialAreaFloor": false,
+      "applicabilityResolved": true,
+      "criticalVerificationComplete": false,
+      "noOutstandingMaterialRequiredVerification": false,
+      "noUnresolvedContradictionsAffectingAssignedScores": true
+    },
+    "outstanding": [
+      "IDN-02-Q-002",
+      "IDN-02-Q-004",
+      "IDN-02-Q-005",
+      "IDN-02-Q-006",
+      "IDN-02-E-001"
+    ],
+    "unresolvedContradictions": [],
+    "status": "Provisional"
+  },
+  "candidates": 16,
+  "excluded": 3,
+  "applicabilityResolutionCoverage": 100,
+  "results": {
+    "IDN-02-C-001": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-C-002": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-C-003": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-C-004": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-C-005": null,
+    "IDN-02-C-006": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-C-007": null,
+    "IDN-02-Q-001": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-Q-002": {
+      "lower": 0,
+      "upper": 4,
+      "score": null,
+      "verified": false
+    },
+    "IDN-02-Q-003": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-Q-004": {
+      "lower": 2,
+      "upper": 4,
+      "score": null,
+      "verified": false
+    },
+    "IDN-02-Q-005": {
+      "lower": 0,
+      "upper": 4,
+      "score": null,
+      "verified": false
+    },
+    "IDN-02-Q-006": {
+      "lower": 2,
+      "upper": 4,
+      "score": null,
+      "verified": false
+    },
+    "IDN-02-Q-007": {
+      "lower": 4,
+      "upper": 4,
+      "score": 4,
+      "verified": true
+    },
+    "IDN-02-Q-008": null,
+    "IDN-02-E-001": {
+      "lower": 2,
+      "upper": 2,
+      "score": 2,
+      "verified": false
+    }
+  },
+  "gate": {
+    "id": "GATE-IDENTITY-LIFECYCLE",
+    "revision": 1,
+    "applicability": "applicable",
+    "status": "Undetermined",
+    "evidence": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "reason": "Identity lifecycle management and the relevant account capabilities are retained. Selected authority and restoration paths have corroboration. The applicable activation prerequisites and retained participation decisions and windows do not establish either an unauthorized participation consequence or sufficient coverage for passage."
+  },
+  "confirmedFindings": [
+    {
+      "id": "P008-E-01",
+      "criterion": "IDN-02-E-001",
+      "type": "documentation and feedback deficiency",
+      "evidence": [
+        "F6"
+      ],
+      "finding": "The documented administrator delete overload is absent from the public SDK. Generic incomplete-result feedback leaves the next action to the consumer.",
+      "gateImplication": "The finding does not establish the lifecycle gate prohibited consequence."
+    }
+  ]
+}

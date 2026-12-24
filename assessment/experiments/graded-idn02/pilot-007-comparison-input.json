@@ -1,0 +1,264 @@
+{
+  "provenance": "Pilot #007 calculation-results.json and assessment-efficiency.json, selected fields",
+  "product": "62ef229ac9c431fb45f2dcf4c494b09a50b03d87",
+  "ars": "9cb0d56d4bc0ff4efacb3c30d735fcf04e1232a2acb46faa3e7ca6cb5c313569",
+  "subdomain": {
+    "candidates": 16,
+    "applicable": 13,
+    "excluded": 3,
+    "undetermined": 0,
+    "applicabilityResolutionCoverage": 100,
+    "assigned": 8,
+    "unassigned": 5,
+    "scalarAssignmentCoverage": 61.53846153846154,
+    "countCoverage": 61.53846153846154,
+    "weightedCoverage": 54.285714285714285,
+    "complete": 8,
+    "criticalComplete": 3,
+    "criticalApplicable": 5,
+    "criticalCoverage": 60,
+    "open": [
+      "IDN-02-Q-002",
+      "IDN-02-Q-004",
+      "IDN-02-Q-005",
+      "IDN-02-Q-006",
+      "IDN-02-E-001"
+    ],
+    "observed": 100,
+    "bounds": [
+      54.285714285714285,
+      90
+    ],
+    "displayBounds": [
+      54.2,
+      90
+    ],
+    "status": "Provisional",
+    "qualification": {
+      "weightedFloor": false,
+      "countFloor": false,
+      "materialAreaFloor": false,
+      "criticalComplete": false,
+      "requiredVerificationComplete": false,
+      "applicabilityResolved": true,
+      "materialContradictionsToAssignedAnchors": false
+    }
+  },
+  "dimensions": {
+    "capability": {
+      "candidates": 7,
+      "applicable": 5,
+      "excluded": 2,
+      "undetermined": 0,
+      "applicabilityResolutionCoverage": 100,
+      "assigned": 5,
+      "unassigned": 0,
+      "scalarAssignmentCoverage": 100,
+      "countCoverage": 100,
+      "weightedCoverage": 100,
+      "complete": 5,
+      "criticalComplete": 0,
+      "criticalApplicable": 0,
+      "criticalCoverage": null,
+      "open": [],
+      "observed": 100,
+      "bounds": [
+        100,
+        100
+      ],
+      "displayBounds": [
+        100,
+        100
+      ],
+      "status": "Complete",
+      "qualification": {
+        "weightedFloor": true,
+        "countFloor": true,
+        "materialAreaFloor": true,
+        "criticalComplete": true,
+        "requiredVerificationComplete": true,
+        "applicabilityResolved": true,
+        "materialContradictionsToAssignedAnchors": false
+      }
+    },
+    "quality": {
+      "candidates": 8,
+      "applicable": 7,
+      "excluded": 1,
+      "undetermined": 0,
+      "applicabilityResolutionCoverage": 100,
+      "assigned": 3,
+      "unassigned": 4,
+      "scalarAssignmentCoverage": 42.857142857142854,
+      "countCoverage": 42.857142857142854,
+      "weightedCoverage": 42.857142857142854,
+      "complete": 3,
+      "criticalComplete": 3,
+      "criticalApplicable": 5,
+      "criticalCoverage": 60,
+      "open": [
+        "IDN-02-Q-002",
+        "IDN-02-Q-004",
+        "IDN-02-Q-005",
+        "IDN-02-Q-006"
+      ],
+      "observed": 100,
+      "bounds": [
+        42.857142857142854,
+        99.99999999999997
+      ],
+      "displayBounds": [
+        42.8,
+        100
+      ],
+      "status": "Provisional",
+      "qualification": {
+        "weightedFloor": false,
+        "countFloor": false,
+        "materialAreaFloor": true,
+        "criticalComplete": false,
+        "requiredVerificationComplete": false,
+        "applicabilityResolved": true,
+        "materialContradictionsToAssignedAnchors": false
+      }
+    },
+    "experience": {
+      "candidates": 1,
+      "applicable": 1,
+      "excluded": 0,
+      "undetermined": 0,
+      "applicabilityResolutionCoverage": 100,
+      "assigned": 0,
+      "unassigned": 1,
+      "scalarAssignmentCoverage": 0,
+      "countCoverage": 0,
+      "weightedCoverage": 0,
+      "complete": 0,
+      "criticalComplete": 0,
+      "criticalApplicable": 0,
+      "criticalCoverage": null,
+      "open": [
+        "IDN-02-E-001"
+      ],
+      "observed": null,
+      "bounds": [
+        0,
+        50
+      ],
+      "displayBounds": [
+        0,
+        50
+      ],
+      "status": "Unavailable",
+      "qualification": {
+        "weightedFloor": false,
+        "countFloor": false,
+        "materialAreaFloor": true,
+        "criticalComplete": true,
+        "requiredVerificationComplete": false,
+        "applicabilityResolved": true,
+        "materialContradictionsToAssignedAnchors": false
+      }
+    }
+  },
+  "gate": {
+    "id": "GATE-IDENTITY-LIFECYCLE",
+    "revision": 1,
+    "applicability": "applicable",
+    "status": "Undetermined",
+    "evidence": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "reason": "Identity lifecycle management and the relevant account capabilities are retained. Selected authority and restoration paths have corroboration. The applicable activation prerequisites and retained participation decisions and windows do not establish either an unauthorized participation consequence or sufficient coverage for passage."
+  },
+  "criteria": {
+    "IDN-02-C-001": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-C-002": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-C-003": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-C-004": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-C-005": null,
+    "IDN-02-C-006": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-C-007": null,
+    "IDN-02-Q-001": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-Q-002": {
+      "score": null,
+      "lower": 0,
+      "upper": 4
+    },
+    "IDN-02-Q-003": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-Q-004": {
+      "score": null,
+      "lower": 0,
+      "upper": 4
+    },
+    "IDN-02-Q-005": {
+      "score": null,
+      "lower": 0,
+      "upper": 4
+    },
+    "IDN-02-Q-006": {
+      "score": null,
+      "lower": 0,
+      "upper": 4
+    },
+    "IDN-02-Q-007": {
+      "score": 4,
+      "lower": 4,
+      "upper": 4
+    },
+    "IDN-02-Q-008": null,
+    "IDN-02-E-001": {
+      "score": null,
+      "lower": 0,
+      "upper": 2
+    }
+  },
+  "efficiency": {
+    "criteria": 16,
+    "applicable": 13,
+    "assigned": 8,
+    "applicableUnassigned": 5,
+    "technicalFlows": 6,
+    "uniqueRegisteredProductSourceFiles": 28,
+    "productTestsExecuted": 0,
+    "criteriaFlowLinks": 22,
+    "applicableCriteriaFlowLinks": 19,
+    "materialVariantCount": null,
+    "elapsedTime": null,
+    "toolCalls": null,
+    "tokenConsumption": null,
+    "limitation": "Source count is the unique cited inventory. Variant groups overlap across flows. No global elapsed, token or tool telemetry was collected."
+  }
+}

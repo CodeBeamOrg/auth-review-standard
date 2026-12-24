@@ -645,6 +645,7 @@ for (const suite of [numericalSuite, instanceSuite, ...evidenceSuites]) {
 const evidenceVectors = evidenceSuites.flatMap(suite => suite.vectors);
 for (const vector of evidenceVectors) {
   assert(criteria.has(vector.input.criterion) || gates.has(vector.input.criterion), vector.id);
+  for (const related of vector.input.related_criteria ?? []) assert(criteria.has(related), vector.id + ' related criterion');
 }
 
 // Test-only hierarchy evaluator. Fixtures declare sibling weights and atomic

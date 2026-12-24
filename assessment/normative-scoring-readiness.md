@@ -2,7 +2,7 @@
 
 The review covers the 522 technical criteria in the 39 authored subdomain catalogs at base commit
 `2ae3e17aa81267eb6e7975add431288142973527257ccc9b142f8883902277fd`. The
-[criterion consistency register](criterion-consistency.jsonl) has one JSON record per criterion and
+[criterion consistency register at PR #11](https://github.com/CodeBeamOrg/auth-review-standard/blob/18b9f326495b593c31ae01d3ebf3a4853e7b5df3a938a81200e541240af3a418/assessment/criterion-consistency.jsonl) has one JSON record per criterion and
 records its property, baseline and proposed revisions and aggregation, disposition, and rationale.
 Review findings concern the standard and use no product assessment as test evidence.
 

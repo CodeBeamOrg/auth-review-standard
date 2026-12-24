@@ -146,6 +146,11 @@ Capability evaluates the functional outcomes, supported operations, applicable u
 
 Capability describes what the product enables its consumers to accomplish.
 
+An effective implementation trace can establish the operation from a supported entry point through
+the outcome available to its intended consumer. Include the selected integration when it delivers
+part of the required operation. Evaluate the functional outcome at the boundary stated by the
+Capability criterion.
+
 Capability does not independently establish the security, correctness, reliability, performance, or usability of the corresponding implementation.
 
 ### 4.2. Capability Objectives
@@ -335,6 +340,13 @@ Quality evaluates the correctness, security, reliability, robustness, consistenc
 Quality describes whether the product's implemented mechanisms and applicable security controls satisfy their required properties under the evaluated conditions.
 
 Quality must be based on demonstrated behavior, implementation evidence, and applicable requirements.
+
+In a Standard Assessment, trace the effective implementation through the decision, state change,
+enforcement, or reported result required by the Quality criterion. For overlapping updates, consider
+effective version checks, conditional writes, transaction boundaries, conflict handling and the
+caller-visible result when they affect the required invariant. A trace may establish that invariant
+across material cases without executing a test. Use targeted verification when provider semantics,
+deployment behavior or another material condition remains unresolved.
 
 ### 5.2. Quality Objectives
 
@@ -571,6 +583,12 @@ A numerical Quality result must not be interpreted as an unconditional security 
 Experience evaluates the effectiveness, efficiency, clarity, accessibility, predictability, and usability with which applicable consumers can interact with the product and achieve supported outcomes.
 
 Experience considers the effort required to adopt, configure, integrate, use, administer, operate, and maintain applicable functionality.
+
+Evaluate the contract and workflow available to the applicable actor. An inspected SDK, public API,
+example, documentation set, effective default or UI can establish an anchor when it demonstrates the
+required task, feedback or next action. Inspect the actual consumer path when the task depends on
+implementation behavior. Live interaction is necessary where the property requires observed actor
+behavior or other facts that the available evidence cannot establish.
 
 Experience must include the ability to achieve intended security outcomes without unnecessary difficulty or avoidable mistakes.
 

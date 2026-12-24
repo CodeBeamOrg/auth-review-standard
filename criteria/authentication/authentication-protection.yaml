@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/criterion-catalog.schema.json
 
 schema_version: 0.1.0
-catalog_version: 0.1.2
+catalog_version: 0.1.3
 catalog_id: CAT-ATH-06
 title: Authentication Protection
 description: >
@@ -717,7 +717,7 @@ criteria:
       threats:
         - automated-authentication-abuse
   - id: ATH-06-Q-008
-    revision: 1
+    revision: 2
     title: Single-use authentication evidence
     status: draft
     classification:
@@ -763,9 +763,11 @@ criteria:
           All applicable retained paths enforce the consumption policy for accepted single-use proof or
           results.
       minimum_evidence: >-
-        Trace successful use and a repeated submission in synthetic fixtures. Include competing
-        submissions where the same evidence can reach concurrent paths. Corroborate retained enforcement
-        with effective implementation, configuration or equivalent assurance evidence.
+        Trace first use and the consumption decision on subsequent use under the effective policy.
+        For 0, establish an applicable repeated acceptance outside that policy. For 4, establish
+        enforcement on all material retained paths, including competing use where applicable.
+        Use effective implementation, configuration or equivalent assurance evidence. Synthetic
+        fixtures may corroborate the trace when relevant.
       verification_methods:
         - implementation-analysis
         - configuration-analysis

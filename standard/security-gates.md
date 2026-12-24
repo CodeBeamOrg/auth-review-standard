@@ -256,6 +256,14 @@ A Security Gate MUST NOT require a particular verification technique when an alt
 
 Implementation analysis, behavioral verification, formal analysis, configuration analysis, independent assessments, and other applicable verification approaches MAY establish gate outcomes when their evidence is sufficient.
 
+A static trace MAY establish passage or failure when it meets the applicable gate requirements.
+For passage, cover the material retained paths in the effective scope. For failure, establish the
+defined condition and any required consequence in an applicable path, as specified by the gate.
+Record the gate-specific conclusion and obligations when reusing a criterion's flow evidence.
+Passing tests and high criterion scores do not establish passage by themselves. Missing tests and
+unassigned unrelated criterion scores do not establish failure. Keep the outcome Undetermined when
+applicable gate evidence does not establish either determination.
+
 The execution of a working exploit MUST NOT be universally required to establish a security failure.
 
 The existence of source code, documentation, test artifacts, certifications, or verification tools MUST NOT independently establish evidence sufficiency.

@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-vector_version: 0.1.0
+vector_version: 0.1.1
 suite_id: TV-SCR-KNOWN-MINIMUM
 title: Known minimum with incomplete instance verification
 description: Numerical regression cases on the raw satisfaction scale.
@@ -112,3 +112,15 @@ vectors:
         - {applicability: applicable, score: 0, material_conflict: true}
         - {applicability: applicable, score: 4, verified: true}
     expected: {score: null, bounds: [0, 4], verification_complete: false, unresolved: 0}
+  - id: TV-SCR-709
+    title: A decisive middle anchor carries through a single incomplete workflow
+    kind: configuration-aggregation
+    execution_model: deterministic
+    specification_mappings:
+      - document: standard/scoring.md
+        version: 0.1.0
+        section: Configuration and Evaluation Instance Aggregation
+    input:
+      instances:
+        - {applicability: applicable, score: 2, verified: false}
+    expected: {score: 2, bounds: [2, 2], verification_complete: false, unresolved: 0}

@@ -9,10 +9,37 @@ It applies the workflow below and the same evidence and scoring requirements.
 1. Identify the product, exact version or service release, edition, ARS revision, and result scope. A product, service, documentation, or repository URL can start discovery. Identify excluded editions and any deliberately selected scenarios or configurations.
 2. Locate relevant repositories, packages, modules, integrations, and external services. Record component versions, compatibility, functional availability, prerequisites and maintenance or support evidence. Allocate product, component, developer, operator, and provider responsibilities and identify trust crossings. See [Product and Component Boundaries](../standard/profiles.md#42-product-and-component-boundaries).
 3. Record profiles, supported and required scenarios, conformance claims, and applicability facts once per relevant scope and configuration, with evidence. Reference those facts from each applicable decision. Use the [domain scope and capability mapping](../standard/applicability.md#77-required-capability-conditions). Assess each declared expression against true, false, or unknown facts. Retain factual exclusions and unresolved facts in the record.
-4. Inventory the material evaluation instances for each applicable criterion. Use shared evidence where it demonstrates equivalence for the evaluated property. Inspect public contracts, effective configuration, implementation and execution flows, documentation, and test artifacts. Use targeted execution for material uncertainties that require it.
-5. Assign the evidenced anchor for each applicable instance. Record the criterion revision, relevant path or task, evidence sufficiency and confidence, deficiencies, and limitations. Record each test artifact and execution according to the evidence available. Keep scores unassigned when the anchor cannot be established. Apply the declared aggregation. Assign a known aggregate even when instance verification remains incomplete, where the scoring rules establish it. Record the remaining instance obligations.
+4. Identify the technical flows and their material variants. Map applicable criteria to them, inventory the evaluation instances for each property, and trace effective implementation paths. Capture reusable evidence once and record why it supports each property and scope.
+5. Assign the evidenced anchor for each applicable instance. Record the criterion revision, relevant path or task, evidence sufficiency and confidence, deficiencies, and limitations. Use targeted investigation for material uncertainties that prevent adjudication or leave a required verification obligation open. Apply the declared aggregation. Preserve unassigned results and report verification obligations independently of any established scalar.
 6. Calculate Observed Scores, coverage, uncertainty bounds, and qualification for the declared scope, evaluated domains and subdomains, dimensions, and evaluated Product Assessment areas under the [scoring methodology](../standard/scoring.md). Reconcile the counts to the candidate inventory. Evaluate [Security Gates](../standard/security-gates.md) independently, including retained integration guarantees and unresolved verification obligations.
 7. Report the result for the declared scope using the structure below. Record enough evidence references, methods, scope facts, and calculation inputs for another reviewer to reproduce the assessment.
+
+## Trace technical flows
+
+A technical flow is a unit of investigation for an operation or interaction. Criteria remain the
+scoring units. Map a criterion to every material flow it depends on. One flow may supply evidence
+to multiple criteria, and one criterion may need several flows or evaluation instances.
+
+1. Start from the scoped responsibility, supported entry points and intended actors. Identify the
+   independently applicable requirements and material settings, provider or product variants.
+2. Trace the selected implementation from entry to the evidence boundary for the property. Relevant
+   stages may include configuration resolution, authority and prerequisites, orchestration, state
+   changes, persistence, transaction or conflict handling, integrations, and returned results.
+   Include the final consumer when the property concerns enforcement or actor-visible behavior.
+3. Record versioned facts once, including how effects or adverse outcomes follow, implementation
+   boundaries, assumptions, and evidence references. Group only evidenced equivalents. A setting
+   that changes behavior for one property may be irrelevant to another.
+4. Reference the facts from each criterion's own applicability, instance, case and anchor record.
+   Identify the specific evidence that supports the conclusion and any contrasting evidence.
+5. Once sufficient evidence fixes the anchor, direct further work to unresolved material anchors,
+   required instance or gate verification, or additional assurance required by the review depth.
+   Record those purposes separately from optional corroboration.
+
+A reusable flow record includes the pinned product and component versions, entry and end boundaries,
+actor and required outcome, effective settings and variants, evidence references, material adverse
+cases, and a fact with its conditions. At each reuse site, record the criterion revision, property,
+instance, within-instance cases and reason that the fact applies. This can be recorded in the existing
+evidence register and criterion records. See the [worked examples](flow-based-assessment-examples.md).
 
 ## Select scope, instances and evidence
 
@@ -37,7 +64,7 @@ An authored test establishes the scenario and expected assertion; cite the separ
 
 Consider an assessed administrative disposition task and its required functional operation. A complete supported trace of the operation and its resulting state can support full Capability satisfaction. For an Experience anchor that permits a middle result, a walkthrough can establish selection and effects but show a missing required next action after rejection; assign the documented middle anchor only when the omission is demonstrated. If an independently required operation is demonstrably unavailable, retain applicability and assign zero when that is the defined anchor. An observed unauthorized disposition can support the matching failure anchor and a separate gate finding when the gate’s prohibited outcome is established.
 
-If a required route is unexamined, record applicable and unscored unless the declared model already fixes the aggregate. If the relevant predicate is confirmed false, record Not Applicable with the reason. If the expression is still undecidable, record Undetermined applicability. A verified applicable zero fixes a declared minimum across other unresolved instances, but does not complete their critical verification or establish gate passage. Preserve those gaps and qualification independently.
+If an unexamined required case leaves multiple anchor outcomes possible, record the instance as applicable and unscored. An independently supported decisive anchor can coexist with open verification cases. If the relevant predicate is confirmed false, record Not Applicable with the reason. If the expression is still undecidable, record Undetermined applicability. A verified applicable zero fixes a declared minimum across other unresolved instances, but does not complete their critical verification or establish gate passage. Preserve those gaps and qualification independently.
 
 ### Reuse evidence across domains
 

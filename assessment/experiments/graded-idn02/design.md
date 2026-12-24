@@ -31,3 +31,22 @@ Use minimum across independently required, property-distinct instances for this 
 ## Compatibility
 
 The overlay uses the existing 0–4 scale and binary, ternary or ordinal semantics. No official schema field, catalog record, Security Gate or calculation formula changes. Pilot #007 remains the normative comparator. Compare the criteria with changed properties and responsibilities separately before interpreting any numerical delta.
+
+## Reading the experiment and its results
+
+This overlay and its synthetic examples are proposed methodology. Pilot #008 is the recorded application of that methodology to one pinned product and scope. The committed criterion input, evidence, workflow reconstructions and investigation log record the assessment judgments. The calculator and CI validate arithmetic and replay. They do not independently establish the semantic truth of an anchor or a Security Gate finding.
+
+The calculator applies the pinned ARS §19 and Publication Status Determination to these inputs. The 90% weighted and 80% count floors and the 75% floor for each predeclared applicable dimension use unrounded weights. Applicability must be resolved. Critical verification, material required verification obligations and unresolved contradictions affecting assigned scores are evaluated separately. The latter two are explicit input facts. An unassigned noncritical result can qualify when the other requirements are satisfied. Complete additionally requires all applicable scores and required instance verification. The gate remains independent. The pilot and its publication statuses are unchanged by this correction.
+
+## Q-004 maturity and invariant violations
+
+The original Q-004 binary anchor remains the normative comparison. The experimental anchor measures how far concurrency protection is implemented. Score 1 recognizes protection that demonstrably works on some required writes despite an unprotected competing path. Score 2 recognizes effective required write-level protection despite a proven gap in multi-step coordination. Neither partial anchor certifies the invariant across the required scope. A documented counterexample excludes anchors 3 and 4 in the affected instance, and no partial score may be assigned based merely on an unknown condition. Report any demonstrated violation as a separate concrete finding with its affected invariant, scope, evidence and consequence. Independently evaluate any applicable gate against its defined prohibited outcome and evidence. A confirmed invariant violation alone does not establish a gate-specific consequence. Pilot #008 established no Q-004 invariant violation and assigns only the unresolved 2–4 bound.
+
+Run from this directory with Node 24:
+
+```text
+node calculation.cjs
+node calculation.cjs --self-test
+```
+
+The first command prints the result computed from the committed criterion record. The second exercises aggregation, distinct ARS qualification conditions, and gate independence, and compares the full replay to the committed results.

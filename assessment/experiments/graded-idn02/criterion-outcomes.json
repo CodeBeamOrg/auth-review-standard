@@ -1,0 +1,749 @@
+{
+  "experimental": true,
+  "designCommit": "a335f198b7df11fc3f42dfd5be0a769d3fd161f62a4a455f0ddd37a617abfefe",
+  "product": "62ef229ac9c431fb45f2dcf4c494b09a50b03d87",
+  "arsBase": "9cb0d56d4bc0ff4efacb3c30d735fcf04e1232a2acb46faa3e7ca6cb5c313569",
+  "scopeFacts": {
+    "identity-creation": true,
+    "identity-activation": true,
+    "identity-update": true,
+    "identity-suspension": true,
+    "identity-deactivation": true,
+    "identity-deletion": true,
+    "identity-erasure": true,
+    "identity-restoration": true,
+    "identity-lifecycle-automation": false,
+    "identity-lifecycle-management": true,
+    "concurrent-identity-updates": true,
+    "independent-lifecycle-record-modification": false
+  },
+  "scope": "Reference server and SDK, bundled InMemory and EF Core, and the relevant shipped sample and Identity Lab individual-account workflows. Arbitrary replacements and sandbox-wide administration are excluded. Demo-only audit is supporting evidence and outside framework retention unless a retained duty is shown.",
+  "gate": {
+    "id": "GATE-IDENTITY-LIFECYCLE",
+    "revision": 1,
+    "applicability": "applicable",
+    "status": "Undetermined",
+    "evidence": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "reason": "Identity lifecycle management and the relevant account capabilities are retained. Selected authority and restoration paths have corroboration. The applicable activation prerequisites and retained participation decisions and windows do not establish either an unauthorized participation consequence or sufficient coverage for passage."
+  },
+  "criteria": [
+    {
+      "id": "IDN-02-C-001",
+      "revision": 2,
+      "dimension": "capability",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-creation"
+      },
+      "flowIds": [
+        "F1"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "At least one required path cannot create an identity usable by the intended consumer.",
+        "4": "Each required path returns or exposes a newly established identity to its intended consumer."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": true,
+      "reason": "Authorized creation writes lifecycle and profile records and publishes the new key. Lab delegates to the same creation service and completes onboarding.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Reference self-registration and administrator, Lab owner and delegated member, InMemory and EF Core",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-C-002",
+      "revision": 2,
+      "dimension": "capability",
+      "applicability": "applicable",
+      "predicate": {
+        "any": [
+          {
+            "type": "required-capability",
+            "value": "identity-suspension"
+          },
+          {
+            "type": "required-capability",
+            "value": "identity-deactivation"
+          }
+        ]
+      },
+      "flowIds": [
+        "F3",
+        "F4"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "At least one required restriction operation cannot put the identity in its intended restricted state.",
+        "4": "Each required restriction operation places the identity in the intended restricted state."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": true,
+      "reason": "The self and admin commands select and persist the scoped restriction states and report the transition.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Self and administrator status, status against delete and restore, InMemory and relational persistence",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        },
+        {
+          "scope": "Fresh login, status-aware authorized consumers and retained session or stateless consumers",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-C-003",
+      "revision": 2,
+      "dimension": "capability",
+      "applicability": "applicable",
+      "predicate": {
+        "any": [
+          {
+            "type": "required-capability",
+            "value": "identity-deletion"
+          },
+          {
+            "type": "required-capability",
+            "value": "identity-erasure"
+          }
+        ]
+      },
+      "flowIds": [
+        "F5"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "At least one required disposition operation cannot be completed.",
+        "4": "Each required disposition operation is available with its applicable target and disposition semantics."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": true,
+      "reason": "The reference service persists recoverable deletion and uses a separate age-guarded operation to purge the primary record and owned data.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Reference self/admin soft deletion, admin purge/restore, bundled stores and Lab host membership/audit data",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-C-004",
+      "revision": 3,
+      "dimension": "capability",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-restoration"
+      },
+      "flowIds": [
+        "F5"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "Restoration is unavailable for at least one required recoverable state.",
+        "4": "An intended actor can restore identities from each required recoverable state."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": true,
+      "reason": "Administrator restore checks the recoverable state then commits the restored account through the selected lifecycle store.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Reference self/admin soft deletion, admin purge/restore, bundled stores and Lab host membership/audit data",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-C-005",
+      "revision": 2,
+      "dimension": "capability",
+      "applicability": "not-applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-lifecycle-automation"
+      },
+      "flowIds": [
+        "F5"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "At least one required trigger cannot drive its configured transition.",
+        "4": "Each required trigger can drive its configured transition within the declared lifecycle scope."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": false,
+      "reason": "The scoped delivered account contract uses explicit requests. The background cleanup inspected concerns expired authentication artifacts; the scope supplies no independent automated account transition obligation.",
+      "remaining": null,
+      "instances": [],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-C-006",
+      "revision": 2,
+      "dimension": "capability",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-activation"
+      },
+      "flowIds": [
+        "F2",
+        "F3"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "An eligible identity cannot be activated through at least one required route.",
+        "4": "Every required route can make an eligible identity available for its intended participation."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": true,
+      "reason": "Creation makes the identity active and status handlers provide the intended admin activation and self-reactivation transitions. Prerequisite enforcement is a separate property.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Initial active record, administrator activation, self-reactivation and Lab membership onboarding",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        },
+        {
+          "scope": "Self and administrator status, status against delete and restore, InMemory and relational persistence",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-C-007",
+      "revision": 3,
+      "dimension": "capability",
+      "applicability": "not-applicable",
+      "predicate": {
+        "all": [
+          {
+            "type": "required-capability",
+            "value": "identity-update"
+          },
+          {
+            "type": "scenario",
+            "value": "independent-lifecycle-record-modification"
+          }
+        ]
+      },
+      "flowIds": [
+        "F3"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "At least one required identity-level record update cannot be completed.",
+        "4": "An intended actor can update each required identity-level property and observe the resulting record state."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": false,
+      "reason": "The assessed account contract requires specialized status and disposition transitions. Profile and identifier edits are separate, and no independently required lifecycle metadata edit is in this scope.",
+      "remaining": null,
+      "instances": [],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-001",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-creation"
+      },
+      "flowIds": [
+        "F1"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "A creation path accepts an actor or source outside its configured authority.",
+        "4": "Every applicable creation path enforces its configured authority before establishing the identity."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": true,
+      "verificationComplete": true,
+      "reason": "Handlers supply the creation action and the access orchestrator applies policy before executing the creation command. Lab owner and delegated provisioning have additional host authorization.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Reference self-registration and administrator, Lab owner and delegated member, InMemory and EF Core",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-002",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-activation"
+      },
+      "flowIds": [
+        "F1",
+        "F2"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "An identity becomes eligible with a required prerequisite unmet.",
+        "4": "Eligibility is withheld until all configured prerequisites are met, including when activation occurs during creation."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": true,
+      "verificationComplete": false,
+      "reason": "Lab establishes membership and role after base account creation. It is unclear which first participation decisions require those prerequisites and which reference activation routes require independent prerequisites. C-006 establishes route availability only. Checked host registration and sandbox access policy after creation flow. Membership gating is evidenced for selected operations.",
+      "remaining": "The authoritative first-participation and reference activation prerequisite contract is still missing.",
+      "instances": [
+        {
+          "scope": "Reference self-registration and administrator, Lab owner and delegated member, InMemory and EF Core",
+          "lower": 0,
+          "upper": 4,
+          "verified": false
+        },
+        {
+          "scope": "Initial active record, administrator activation, self-reactivation and Lab membership onboarding",
+          "lower": 0,
+          "upper": 4,
+          "verified": false
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "effective policy or retained consumer contract not established by bounded source discovery",
+      "materialRequiredVerificationOutstanding": true,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-003",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-update"
+      },
+      "flowIds": [
+        "F1",
+        "F3"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "An actor can commit an identity-level change outside its permitted mutation scope.",
+        "4": "Every applicable mutation route enforces the actor’s permitted identity and operation scope before committing."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": true,
+      "verificationComplete": true,
+      "reason": "The access orchestrator decides against the actor, target and action before executing a mutation; self status transitions are further constrained in the command.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Reference self-registration and administrator, Lab owner and delegated member, InMemory and EF Core",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        },
+        {
+          "scope": "Self and administrator status, status against delete and restore, InMemory and relational persistence",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-004",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "all": [
+          {
+            "type": "required-capability",
+            "value": "identity-update"
+          },
+          {
+            "type": "scenario",
+            "value": "concurrent-identity-updates"
+          }
+        ]
+      },
+      "flowIds": [
+        "F3",
+        "F5"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "An accepted overlap silently loses a change that the contract requires to be preserved or violates a lifecycle invariant.",
+        "4": "Every material overlap serializes, merges according to the contract, or rejects a conflict without violating invariants."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": false,
+      "reason": "Both stores enforce versioned writes. The in-memory coordinator and relational executor establish transaction mechanisms, but the scoped interactions and provider abort mapping are not complete enough to exclude 2 or establish 3 or 4.",
+      "remaining": "Establish cross-operation coordination for all relevant side effects and the actual returned result of a provider-level abort. A version-aligned provider and transaction contract could resolve this without routine testing.",
+      "instances": [
+        {
+          "scope": "InMemory bundle",
+          "lower": 2,
+          "upper": 4,
+          "verified": false
+        },
+        {
+          "scope": "EF Core and Lab PostgreSQL contract",
+          "lower": 2,
+          "upper": 4,
+          "verified": false
+        }
+      ],
+      "experimentalRevision": "exp1",
+      "stop": "provider and cross-operation contract gap after tracing concrete registrations, commit, rollback, and error mapping",
+      "materialRequiredVerificationOutstanding": true,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-005",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "any": [
+          {
+            "type": "required-capability",
+            "value": "identity-suspension"
+          },
+          {
+            "type": "required-capability",
+            "value": "identity-deactivation"
+          }
+        ]
+      },
+      "flowIds": [
+        "F3",
+        "F4"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "A retained eligibility decision permits participation contrary to the effective restriction.",
+        "4": "All retained eligibility paths honor the effective restriction within the applicable enforcement window."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": true,
+      "verificationComplete": false,
+      "reason": "A status write and selected status-aware authorization decisions are established. The retained consumer inventory and effective enforcement window are open for the material session and stateless boundaries. Followed the ASP.NET handler through HubValidated selection, effective status and inactive endpoint allowance.",
+      "remaining": "The final scope and governing restriction window of each retained consumer remain unresolved.",
+      "instances": [
+        {
+          "scope": "Self and administrator status, status against delete and restore, InMemory and relational persistence",
+          "lower": 0,
+          "upper": 4,
+          "verified": false
+        },
+        {
+          "scope": "Fresh login, status-aware authorized consumers and retained session or stateless consumers",
+          "lower": 0,
+          "upper": 4,
+          "verified": false
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "effective policy or retained consumer contract not established by bounded source discovery",
+      "materialRequiredVerificationOutstanding": true,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-006",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "any": [
+          {
+            "type": "required-capability",
+            "value": "identity-deletion"
+          },
+          {
+            "type": "required-capability",
+            "value": "identity-erasure"
+          }
+        ]
+      },
+      "flowIds": [
+        "F5"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "A material record is removed before a required retention period expires or remains retrievable beyond its permitted disposition window.",
+        "4": "Applicable record copies follow the effective retention and disposition policy, including restrictions on held copies."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": false,
+      "reason": "Primary cutoff is enforced. The command invokes known authorization and credential hooks and purges profile, identifier and authentication records. Lab audit records belong to the demonstration host and supply no framework deficiency. Closure of the product-controlled copy inventory and retention duties remains unresolved.",
+      "remaining": "A versioned retained-copy inventory with governing expiry, hold and recovery duties, including any framework-owned records outside the inspected cascade.",
+      "instances": [
+        {
+          "scope": "Reference InMemory",
+          "lower": 2,
+          "upper": 4,
+          "verified": false
+        },
+        {
+          "scope": "Reference EF Core",
+          "lower": 2,
+          "upper": 4,
+          "verified": false
+        }
+      ],
+      "experimentalRevision": "exp1",
+      "stop": "no authoritative eligible product-owned copy inventory identified after tracing cleanup registration and host ownership",
+      "materialRequiredVerificationOutstanding": true,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-007",
+      "revision": 1,
+      "dimension": "quality",
+      "applicability": "applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-restoration"
+      },
+      "flowIds": [
+        "F5"
+      ],
+      "satisfaction": 4,
+      "anchors": {
+        "0": "Restoration can silently reinstate identity participation withdrawn by an applicable restriction.",
+        "4": "Restoration preserves the effective restriction or requires fresh authorization for reactivation under current policy."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": true,
+      "verificationComplete": true,
+      "reason": "Restore requires a deleted record and preserves its prior lifecycle state. Deletion revokes existing lineage and the restoration command does not reinstate it or separately removed dependent data.",
+      "remaining": null,
+      "instances": [
+        {
+          "scope": "Reference self/admin soft deletion, admin purge/restore, bundled stores and Lab host membership/audit data",
+          "lower": 4,
+          "upper": 4,
+          "verified": true
+        }
+      ],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-Q-008",
+      "revision": 2,
+      "dimension": "quality",
+      "applicability": "not-applicable",
+      "predicate": {
+        "type": "required-capability",
+        "value": "identity-lifecycle-automation"
+      },
+      "flowIds": [
+        "F5"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "Repetition or interruption can produce a forbidden state or a false success.",
+        "2": "Repetition or interruption preserves valid state and avoids false success, but at least one applicable case lacks reliable continuation or an explicit handoff identifying the outstanding work.",
+        "4": "Repetition or interruption preserves valid state, avoids false success and provides reliable continuation or an explicit handoff identifying the outstanding work."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": false,
+      "reason": "Independent automatic account transitions are outside the required lifecycle contract, so their repeated-delivery and failure behavior is outside scope.",
+      "remaining": null,
+      "instances": [],
+      "experimentalRevision": null,
+      "stop": "established anchor or applicability",
+      "materialRequiredVerificationOutstanding": false,
+      "materialContradictionAffectingScore": false
+    },
+    {
+      "id": "IDN-02-E-001",
+      "revision": 4,
+      "dimension": "experience",
+      "applicability": "applicable",
+      "predicate": {
+        "all": [
+          {
+            "type": "responsibility",
+            "value": "identity-lifecycle-management"
+          },
+          {
+            "any": [
+              {
+                "type": "required-capability",
+                "value": "identity-deletion"
+              },
+              {
+                "type": "required-capability",
+                "value": "identity-erasure"
+              }
+            ]
+          }
+        ]
+      },
+      "flowIds": [
+        "F6"
+      ],
+      "satisfaction": null,
+      "anchors": {
+        "0": "In at least one required within-workflow case, the operator cannot establish the target or disposition effect before committing.",
+        "2": "The operator can establish the target and effect before committing in each required case, but at least one applicable incomplete outcome omits its status or appropriate next action.",
+        "4": "The operator can establish the target and effect before committing in each required case and identify the status and appropriate next action for each applicable incomplete outcome."
+      },
+      "aggregation": "minimum-satisfaction",
+      "weight": 1,
+      "critical": false,
+      "verificationComplete": false,
+      "reason": "Each boundary exposes a direct single operation with a known intended account and effect. SDK operation names, route handlers and distinct result contracts establish what the callable task does. Rejections or unavailable outcomes leave the consuming actor to derive a next action so the demonstrated workflow maturity is 2. The stale SDK guide remains a documented defect. The ordinary actor-owned selection, confirmation and error display do not constitute multi-operation orchestration.",
+      "remaining": "Complete verification of all distinct incomplete results remains open. The definite feedback shortfall fixes the instance anchor without that census.",
+      "instances": [
+        {
+          "scope": "Administrative SDK soft delete and purge",
+          "lower": 2,
+          "upper": 2,
+          "verified": false
+        },
+        {
+          "scope": "Self SDK",
+          "lower": 2,
+          "upper": 2,
+          "verified": false
+        },
+        {
+          "scope": "Bundled sample administrator",
+          "lower": 2,
+          "upper": 2,
+          "verified": false
+        },
+        {
+          "scope": "Bundled sample signed-in user",
+          "lower": 2,
+          "upper": 2,
+          "verified": false
+        },
+        {
+          "scope": "Lab administrator",
+          "lower": 2,
+          "upper": 2,
+          "verified": false
+        },
+        {
+          "scope": "Lab member self disposition",
+          "lower": 2,
+          "upper": 2,
+          "verified": false
+        }
+      ],
+      "experimentalRevision": "exp1",
+      "stop": "decisive integration limitation established by workflow reconstruction and effective result trace",
+      "materialRequiredVerificationOutstanding": true,
+      "materialContradictionAffectingScore": false
+    }
+  ],
+  "confirmedFindings": [
+    {
+      "id": "P008-E-01",
+      "criterion": "IDN-02-E-001",
+      "type": "documentation and feedback deficiency",
+      "evidence": [
+        "F6"
+      ],
+      "finding": "The documented administrator delete overload is absent from the public SDK. Generic incomplete-result feedback leaves the next action to the consumer.",
+      "gateImplication": "The finding does not establish the lifecycle gate prohibited consequence."
+    }
+  ],
+  "concurrencyFindingStatus": "No invariant violation was established in the Q-004 evidence. Bounds reflect unresolved coordination and provider result behavior."
+}
